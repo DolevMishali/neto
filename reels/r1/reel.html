@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../android/app/src/main/assets/www/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0d1a;font-family:Rubik,sans-serif;color:#f2f3f8}
+#bg{position:absolute;inset:0;overflow:hidden}
+.blob{position:absolute;width:1100px;height:1100px;border-radius:50%;filter:blur(140px);opacity:.55}
+.L{position:absolute;inset:0}
+.abs{position:absolute}
+#brand{position:absolute;top:96px;right:70px;display:flex;align-items:center;gap:18px;font-size:44px;font-weight:800;letter-spacing:.5px}
+#brand .lg{width:74px;height:74px}
+#tagtop{position:absolute;top:110px;left:70px;font-size:34px;font-weight:700;color:#0e1020;background:#f5b400;padding:10px 26px;border-radius:999px}
+#cap{position:absolute;left:60px;right:60px;top:1240px;text-align:center;font-size:96px;line-height:1.12;font-weight:800;text-shadow:0 6px 30px rgba(0,0,0,.55)}
+#cap span{display:inline-block;margin:0 12px;transition:none}
+.card{background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.09);border-radius:44px;backdrop-filter:blur(8px)}
+.coin{width:380px;height:380px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe27a,#f5b400 55%,#c98d00);display:grid;place-items:center;color:#5a3d00;font-size:220px;font-weight:800;box-shadow:0 30px 80px rgba(245,180,0,.35),inset 0 -14px 0 rgba(0,0,0,.12)}
+.mini{position:absolute;width:110px;height:110px;font-size:62px;box-shadow:0 10px 30px rgba(245,180,0,.3)}
+.row{display:flex;align-items:center;gap:30px;padding:34px 40px;width:900px;font-size:52px;font-weight:700}
+.row .ic{width:110px;height:110px;flex:none;border-radius:32px;display:grid;place-items:center}
+.row .ic svg{width:60px;height:60px}
+.row .tx{flex:1}
+.row .ck{width:84px;height:84px;border-radius:50%;background:#3cc48a;display:grid;place-items:center;flex:none}
+.row .ck svg{width:50px;height:50px}
+.bar{position:absolute;width:150px;border-radius:30px 30px 0 0;bottom:0}
+.lbl{font-size:40px;font-weight:700;color:#a9aec8;text-align:center}
+.yr{width:140px;height:110px;border-radius:30px;display:grid;place-items:center;font-size:44px;font-weight:800;background:rgba(255,255,255,.07);color:#8d93b0}
+.x{position:absolute;inset:0;display:grid;place-items:center}
+.strike{font-size:84px;font-weight:800;position:relative;display:inline-block;padding:10px 30px}
+.strike i{position:absolute;left:0;top:50%;height:14px;background:#ff5d73;border-radius:8px}
+.doc{width:300px;height:390px;border-radius:30px;background:#f6f7fb;color:#1a1d2e;padding:36px;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.doc b{font-size:62px;display:block}
+.doc i{display:block;height:20px;border-radius:10px;background:#d5d9e8;margin-top:24px}
+.cal{width:520px;border-radius:52px;overflow:hidden;background:#f6f7fb;color:#1a1d2e;text-align:center;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.cal .h{background:#ff5d73;color:#fff;font-size:60px;font-weight:800;padding:26px}
+.cal .d{font-size:260px;font-weight:800;line-height:1.1;padding:20px 0 30px}
+.phone{width:560px;height:1000px;border-radius:80px;background:#0e1020;border:14px solid #2a2e48;overflow:hidden;box-shadow:0 50px 120px rgba(0,0,0,.6);padding:70px 36px}
+.phone h3{font-size:50px;font-weight:800;margin-bottom:30px}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#181b2e;border-radius:30px;padding:24px 26px;margin-bottom:18px;font-size:30px;font-weight:600}
+.sw{width:90px;height:52px;border-radius:30px;background:#2e3350;position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:6px;right:6px;width:40px;height:40px;border-radius:50%;background:#fff}
+.sw.on{background:#3cc48a}.sw.on::after{right:44px}
+.res{margin-top:26px;border-radius:30px;background:#12392a;padding:28px;font-size:40px;font-weight:800;color:#7fe0b4}
+</style></head><body>
+<div id="bg"><div class="blob" id="b1"></div><div class="blob" id="b2"></div></div>
+<div id="brand"><span class="lg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true" focusable="false">
+<defs>
+<path id="nl1" d="M30 94 C30 71.33 30 48.67 30 26 C35 31.67 40 37.33 45 43 C50 48.67 55 54.33 60 60"></path>
+<path id="nl2" d="M60 60 C65 65.67 70 71.33 75 77 C80 82.67 85 88.33 90 94 C90 71.33 90 48.67 90 26"></path>
+</defs>
+<rect width="120" height="120" rx="28" fill="#17192b"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(0 3.5)" stroke="#a86f00" stroke-width="17" opacity="1"><use href="#nl1"/><use href="#nl2"/></g>
+<g transform="translate(0 0)" stroke="#f7b500" stroke-width="17" opacity="1"><use href="#nl1"/><use href="#nl2"/></g>
+<g transform="translate(-2.2 -2.6)" stroke="#fff1b8" stroke-width="5.5" opacity="0.9"><use href="#nl1"/><use href="#nl2"/></g>
+</g>
+<g fill="#f7b500">
+<path d="M104 8 Q104 14 110 14 Q104 14 104 20 Q104 14 98 14 Q104 14 104 8z" opacity="0"></path>
+<path d="M12 99.5 Q12 104 16.5 104 Q12 104 12 108.5 Q12 104 7.5 104 Q12 104 12 99.5z" opacity="0"></path>
+<path d="M108 58.5 Q108 62 111.5 62 Q108 62 108 65.5 Q108 62 104.5 62 Q108 62 108 58.5z" opacity="0"></path>
+</g>
+</svg></span>נטו</div>
+<div id="tagtop">החזר מס</div>
+
+<!-- S1 hook -->
+<div class="L" id="s1">
+ <div class="abs coin" id="c1" style="left:350px;top:420px">₪</div>
+ <div id="minis"></div>
+ <div class="abs" id="q1" style="left:0;right:0;top:880px;text-align:center;font-size:72px;font-weight:800;color:#f5b400">המדינה חייבת לך?</div>
+</div>
+<!-- S2 checklist -->
+<div class="L" id="s2">
+ <div class="abs" style="left:90px;top:330px" id="r1"><div class="row card"><span class="ic" style="background:#2a3166;color:#7b93ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span><span class="tx">עבדתי רק חלק מהשנה</span><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#0b3a26" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span></div></div>
+ <div class="abs" style="left:90px;top:580px" id="r2"><div class="row card"><span class="ic" style="background:#3d2a22;color:#ff8a5b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5h6v2"/></svg></span><span class="tx">שתי עבודות במקביל</span><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#0b3a26" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span></div></div>
+ <div class="abs" style="left:90px;top:830px" id="r3"><div class="row card"><span class="ic" style="background:#1f3a30;color:#3cc48a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></span><span class="tx">תואר או ילד חדש</span><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#0b3a26" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span></div></div>
+</div>
+<!-- S3 overpaid -->
+<div class="L" id="s3">
+ <div class="abs" style="left:240px;top:320px;width:600px;height:700px" id="chart">
+  <div class="bar" id="bA" style="right:60px;background:#7b93ff"></div>
+  <div class="bar" id="bB" style="left:60px;background:#ff5d73"></div>
+  <div class="abs" id="over" style="left:40px;width:190px;height:0;border:6px dashed #ff5d73;border-radius:30px;bottom:0;opacity:0"></div>
+  <div class="abs lbl" style="right:0;width:270px;bottom:-80px">צריך לשלם</div>
+  <div class="abs lbl" style="left:0;width:270px;bottom:-80px;color:#ff9aa8">שילמתם</div>
+ </div>
+</div>
+<!-- S4 refund -->
+<div class="L" id="s4">
+ <div class="abs coin" id="c4" style="left:350px;top:330px;background:radial-gradient(circle at 35% 30%,#8af0c2,#3cc48a 55%,#1f8a5c);color:#0b3a26">↩</div>
+ <div class="abs" id="back" style="left:0;right:0;top:760px;text-align:center;font-size:76px;font-weight:800;color:#3cc48a">חוזר אליכם</div>
+ <div class="abs" id="yrs" style="left:60px;right:60px;top:930px;display:flex;justify-content:center;gap:16px"></div>
+</div>
+<!-- S5 no advisor + how -->
+<div class="L" id="s5">
+ <div class="abs" id="n1" style="left:0;right:0;top:330px;text-align:center"><span class="strike">יועץ<i></i></span></div>
+ <div class="abs" id="n2" style="left:0;right:0;top:480px;text-align:center"><span class="strike">עמלה באחוזים<i></i></span></div>
+ <div class="abs card" id="web" style="left:110px;top:660px;width:860px;padding:34px 40px">
+  <div style="display:flex;gap:14px;margin-bottom:26px"><i style="width:22px;height:22px;border-radius:50%;background:#ff5d73"></i><i style="width:22px;height:22px;border-radius:50%;background:#f5b400"></i><i style="width:22px;height:22px;border-radius:50%;background:#3cc48a"></i></div>
+  <div style="font-size:54px;font-weight:800">האזור האישי</div><div style="font-size:38px;color:#a9aec8;margin-top:6px">רשות המסים · בקשה להחזר</div>
+ </div>
+ <div class="abs" id="docs" style="left:390px;top:610px;width:300px;height:390px">
+  <div class="abs doc" id="d3" style="transform:rotate(-8deg)"><b>106</b><i></i><i style="width:70%"></i><i></i></div>
+  <div class="abs doc" id="d2" style="transform:rotate(6deg)"><b>106</b><i></i><i style="width:70%"></i><i></i></div>
+  <div class="abs doc" id="d1"><b>טופס 106</b><i></i><i style="width:60%"></i><i></i><i style="width:80%"></i></div>
+ </div>
+</div>
+<!-- S6 deadline -->
+<div class="L" id="s6">
+ <div class="abs cal" id="cal" style="left:280px;top:300px"><div class="h">דצמבר</div><div class="d">31</div></div>
+ <div class="abs" id="y20" style="left:0;right:0;top:1000px;text-align:center"><span style="display:inline-block;font-size:64px;font-weight:800;background:#f5b400;color:#1a1400;padding:14px 44px;border-radius:999px">על שנת 2020</span></div>
+ <div class="abs" id="lock" style="left:440px;top:560px;width:200px;height:200px;border-radius:60px;background:#ff5d73;display:grid;place-items:center;box-shadow:0 30px 70px rgba(255,93,115,.45)"><svg viewBox="0 0 24 24" width="110" height="110" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2" fill="#fff" stroke="none"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+</div>
+<!-- S7 CTA -->
+<div class="L" id="s7">
+ <div class="abs phone" id="ph" style="left:260px;top:220px">
+  <h3>מגיע לי החזר מס?</h3>
+  <div class="tg">עבדתי רק חלק מהשנה<span class="sw" id="sw1"></span></div>
+  <div class="tg">שתי עבודות בלי תיאום<span class="sw"></span></div>
+  <div class="tg">סיימתי תואר<span class="sw" id="sw2"></span></div>
+  <div class="tg">נולד לי ילד<span class="sw"></span></div>
+  <div class="res" id="res">יש סיכוי טוב להחזר</div>
+ </div>
+ <div class="abs" id="t2" style="left:150px;top:250px;width:210px;height:210px;border-radius:50%;background:#f5b400;color:#1a1400;display:grid;place-items:center;text-align:center;font-weight:800;font-size:44px;line-height:1.05;box-shadow:0 20px 60px rgba(245,180,0,.4)">2<br>דקות</div>
+</div>
+<!-- end -->
+<div class="L" id="s8" style="background:#0b0d1a">
+ <div class="abs" id="elogo" style="left:390px;top:560px;width:300px;height:300px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true" focusable="false">
+<defs>
+<path id="nl1" d="M30 94 C30 71.33 30 48.67 30 26 C35 31.67 40 37.33 45 43 C50 48.67 55 54.33 60 60"></path>
+<path id="nl2" d="M60 60 C65 65.67 70 71.33 75 77 C80 82.67 85 88.33 90 94 C90 71.33 90 48.67 90 26"></path>
+</defs>
+<rect width="120" height="120" rx="28" fill="#17192b"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(0 3.5)" stroke="#a86f00" stroke-width="17" opacity="1"><use href="#nl1"/><use href="#nl2"/></g>
+<g transform="translate(0 0)" stroke="#f7b500" stroke-width="17" opacity="1"><use href="#nl1"/><use href="#nl2"/></g>
+<g transform="translate(-2.2 -2.6)" stroke="#fff1b8" stroke-width="5.5" opacity="0.9"><use href="#nl1"/><use href="#nl2"/></g>
+</g>
+<g fill="#f7b500">
+<path d="M104 8 Q104 14 110 14 Q104 14 104 20 Q104 14 98 14 Q104 14 104 8z" opacity="0"></path>
+<path d="M12 99.5 Q12 104 16.5 104 Q12 104 12 108.5 Q12 104 7.5 104 Q12 104 12 99.5z" opacity="0"></path>
+<path d="M108 58.5 Q108 62 111.5 62 Q108 62 108 65.5 Q108 62 104.5 62 Q108 62 108 58.5z" opacity="0"></path>
+</g>
+</svg></div>
+ <div class="abs" id="eh" style="left:0;right:0;top:900px;text-align:center;font-size:120px;font-weight:800">נטו</div>
+ <div class="abs" id="es" style="left:0;right:0;top:1050px;text-align:center;font-size:50px;font-weight:600;color:#a9aec8">כסף, עבודה ודיור. בשפה פשוטה.</div>
+</div>
+<div id="cap"></div>
+<script>
+const CAPS=[{"s": 0.08, "e": 0.52, "w": [["רגע", 0.08, 0.52]]}, {"s": 0.64, "e": 2.28, "w": [["לפני", 0.64, 0.88], ["שאתם", 0.92, 1.2], ["גוללים", 1.28, 1.6], ["הלאה", 1.68, 2.28]]}, {"s": 2.56, "e": 3.6, "w": [["יכול", 2.56, 2.88], ["להיות", 2.92, 3.12], ["שהמדינה", 3.2, 3.6]]}, {"s": 3.76, "e": 4.96, "w": [["חייבת", 3.76, 4.0], ["לכם", 4.04, 4.24], ["כסף", 4.32, 4.96]]}, {"s": 5.376, "e": 6.88, "w": [["עבדתם", 5.376, 5.6], ["רק", 5.72, 5.84], ["חלק", 5.96, 6.08], ["מהשנה?", 6.16, 6.88]]}, {"s": 7.0, "e": 7.84, "w": [["אחרי", 7.0, 7.2], ["הצבא", 7.24, 7.84]]}, {"s": 7.92, "e": 9.28, "w": [["או", 7.92, 8.0], ["בזמן", 8.08, 8.32], ["הלימודים?", 8.4, 9.28]]}, {"s": 9.32, "e": 9.76, "w": [["היו", 9.32, 9.44], ["לכם", 9.52, 9.76]]}, {"s": 9.84, "e": 11.36, "w": [["שתי", 9.84, 10.0], ["עבודות", 10.16, 10.4], ["באותו", 10.44, 10.72], ["זמן?", 10.88, 11.36]]}, {"s": 11.44, "e": 12.373, "w": [["סיימתם", 11.44, 11.92], ["תואר", 12.12, 12.373]]}, {"s": 12.427, "e": 13.92, "w": [["או", 12.427, 12.48], ["שנולד", 12.56, 12.88], ["לכם", 12.96, 13.2], ["ילד?", 13.4, 13.92]]}, {"s": 14.0, "e": 14.88, "w": [["אז", 14.0, 14.08], ["יש", 14.16, 14.24], ["סיכוי", 14.28, 14.56], ["טוב", 14.64, 14.88]]}, {"s": 14.96, "e": 16.8, "w": [["ששילמתם", 14.96, 15.44], ["יותר", 15.52, 15.84], ["מדי", 16.0, 16.16], ["מס", 16.36, 16.8]]}, {"s": 16.937, "e": 18.16, "w": [["והחדשות", 16.937, 17.36], ["הטובות", 17.4, 18.16]]}, {"s": 18.2, "e": 19.04, "w": [["את", 18.2, 18.24], ["הכסף", 18.32, 18.72], ["הזה", 18.76, 19.04]]}, {"s": 19.2, "e": 20.56, "w": [["אפשר", 19.2, 19.36], ["לבקש", 19.4, 19.76], ["בחזרה", 19.88, 20.56]]}, {"s": 20.68, "e": 22.0, "w": [["עד", 20.68, 20.8], ["שש", 20.84, 21.04], ["שנים", 21.08, 21.28], ["אחורה", 21.36, 22.0]]}, {"s": 22.04, "e": 22.68, "w": [["בלי", 22.04, 22.16], ["יועץ", 22.2, 22.68]]}, {"s": 22.72, "e": 23.76, "w": [["ובלי", 22.72, 22.96], ["לשלם", 23.04, 23.36], ["אחוזים", 23.4, 23.76]]}, {"s": 23.92, "e": 24.8, "w": [["לאף", 23.92, 24.16], ["אחד", 24.36, 24.8]]}, {"s": 24.84, "e": 26.0, "w": [["נכנסים", 24.84, 25.28], ["לאזור", 25.36, 25.6], ["האישי", 25.64, 26.0]]}, {"s": 26.04, "e": 27.2, "w": [["באתר", 26.04, 26.32], ["רשות", 26.4, 26.64], ["המסים", 26.68, 27.2]]}, {"s": 27.28, "e": 28.0, "w": [["עם", 27.28, 27.36], ["טופס", 27.44, 27.76], ["106", 27.84, 28.0]]}, {"s": 28.16, "e": 29.6, "w": [["מכל", 28.16, 28.8], ["מעסיק", 28.92, 29.6]]}, {"s": 29.81, "e": 30.8, "w": [["ורק", 29.81, 29.88], ["תשימו", 29.92, 30.24], ["לב", 30.32, 30.8]]}, {"s": 30.88, "e": 32.4, "w": [["עד", 30.88, 30.96], ["31", 31.08, 31.28], ["בדצמבר", 31.36, 32.4]]}, {"s": 32.56, "e": 33.2, "w": [["אפשר", 32.56, 32.72], ["עוד", 32.76, 32.8], ["לבקש", 32.84, 33.2]]}, {"s": 33.4, "e": 35.04, "w": [["החזר", 33.4, 33.6], ["על", 33.64, 33.68], ["שנת", 33.72, 33.92], ["2020", 34.0, 35.04]]}, {"s": 35.16, "e": 35.76, "w": [["אחר", 35.16, 35.28], ["כך", 35.36, 35.76]]}, {"s": 35.84, "e": 36.72, "w": [["זה", 35.84, 35.92], ["נסגר", 36.04, 36.72]]}, {"s": 36.8, "e": 37.68, "w": [["בנטו", 36.8, 37.12], ["יש", 37.2, 37.36], ["בדיקה", 37.52, 37.68]]}, {"s": 37.76, "e": 38.56, "w": [["של", 37.76, 37.84], ["שתי", 37.92, 38.08], ["דקות", 38.16, 38.56]]}, {"s": 38.68, "e": 39.2, "w": [["שתגיד", 38.68, 38.96], ["לכם", 39.0, 39.2]]}, {"s": 39.24, "e": 40.08, "w": [["אם", 39.24, 39.28], ["זה", 39.36, 39.44], ["שווה", 39.48, 40.08]]}, {"s": 40.12, "e": 40.8, "w": [["תבדקו", 40.12, 40.8]]}, {"s": 40.84, "e": 42.16, "w": [["זה", 40.84, 40.88], ["הכסף", 40.96, 41.28], ["שלכם", 41.4, 42.16]]}];
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-x,3);
+const back=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const k=(t,t0,d)=>cl((t-t0)/d);
+const $=id=>document.getElementById(id);
+function vis(id,t,a,b,fi=.3,fo=.3){const e=$(id);let o=Math.min(k(t,a,fi),1-k(t,b-fo,fo));e.style.opacity=o;e.style.visibility=o<=0?'hidden':'visible';return o}
+function pop(id,t,t0,d=.45,extra=''){const e=$(id),p=k(t,t0,d);e.style.opacity=cl(p*3);e.style.transform=`scale(${.4+.6*back(p)}) ${extra}`;return p}
+const yrs=$('yrs');for(let y=2020;y<=2025;y++)yrs.insertAdjacentHTML('beforeend',`<div class="yr" id="y${y}">${y}</div>`);
+const mn=$('minis');const MP=[[120,320,3.25],[840,300,3.45],[160,760,3.7],[820,720,3.95],[480,250,4.15]];
+MP.forEach((m,i)=>mn.insertAdjacentHTML('beforeend',`<div class="coin mini" id="m${i}" style="left:${m[0]}px;top:${m[1]}px">₪</div>`));
+const SC=[['s1',0,5.15],['s2',5.15,14.0],['s3',14.0,16.9],['s4',16.9,22.05],['s5',22.05,29.75],['s6',29.75,36.75],['s7',36.75,42.4],['s8',42.4,99]];
+const BG=[['#f5b400','#7b93ff'],['#7b93ff','#b58cff'],['#ff5d73','#7b93ff'],['#3cc48a','#2ec4c9'],['#7b93ff','#3cc48a'],['#ff5d73','#f5b400'],['#f5b400','#3cc48a'],['#f5b400','#7b93ff']];
+function seek(t){
+ // background
+ let si=SC.findIndex(s=>t>=s[1]&&t<s[2]);if(si<0)si=0;
+ const b1=$('b1'),b2=$('b2');b1.style.background=BG[si][0];b2.style.background=BG[si][1];
+ b1.style.transform=`translate(${-300+Math.sin(t*.4)*120}px,${-250+Math.cos(t*.3)*140}px)`;
+ b2.style.transform=`translate(${300+Math.cos(t*.35)*140}px,${1100+Math.sin(t*.45)*120}px)`;
+ SC.forEach(([id,a,b])=>vis(id,t,a,b,.25,.25));
+ // S1
+ const p=k(t,.05,.6);$('c1').style.transform=`translateY(${(1-eo(p))*-700}px) rotate(${(1-eo(p))*-120+Math.sin(t*3)*4}deg) scale(${1+Math.sin(t*5)*.015})`;$('c1').style.opacity=cl(p*4);
+ MP.forEach((m,i)=>{const q=k(t,m[2],.5);const e=$('m'+i);e.style.opacity=cl(q*3);e.style.transform=`translateY(${(1-eo(q))*-260+Math.sin(t*2+i)*14}px) rotate(${Math.sin(t+i)*18}deg) scale(${.5+.5*back(q)})`});
+ pop('q1',t,2.6);
+ // S2
+ [['r1',5.4,6.9],['r2',9.3,11.3],['r3',11.45,13.9]].forEach(([id,a,c])=>{const q=k(t,a,.45);const e=$(id);e.style.opacity=cl(q*2);e.style.transform=`translateX(${(1-eo(q))*500}px)`;const ck=e.querySelector('.ck');const r=k(t,c,.3);ck.style.transform=`scale(${back(r)})`;ck.style.opacity=r>0?1:0});
+ // S3
+ const a3=eo(k(t,14.1,.6)),b3=eo(k(t,14.9,1.0));$('bA').style.height=(420*a3)+'px';$('bB').style.height=(620*b3)+'px';
+ const ov=k(t,15.9,.4);$('over').style.opacity=ov;$('over').style.height='200px';$('over').style.bottom='420px';
+ // S4
+ const p4=k(t,17.0,.6);$('c4').style.transform=`scale(${.3+.7*back(p4)}) rotate(${(1-eo(p4))*300}deg)`;$('c4').style.opacity=cl(p4*3);
+ pop('back',t,19.4);
+ for(let y=2020;y<=2025;y++){const q=k(t,20.7+(y-2020)*.18,.3);const e=$('y'+y);e.style.opacity=cl(q*2);e.style.transform=`translateY(${(1-eo(q))*60}px)`;const on=t>21.0+(y-2020)*.14;e.style.background=on?'#3cc48a':'rgba(255,255,255,.07)';e.style.color=on?'#0b3a26':'#8d93b0'}
+ // S5
+ [['n1',22.1,22.45],['n2',22.75,23.6]].forEach(([id,a,c])=>{const e=$(id);const q=k(t,a,.35);e.style.opacity=cl(q*2)*(1-k(t,24.6,.3));e.style.transform=`translateY(${(1-eo(q))*40}px)`;e.querySelector('i').style.width=(100*eo(k(t,c,.35)))+'%'});
+ const w=k(t,24.85,.5);$('web').style.opacity=cl(w*2)*(1-k(t,27.2,.3));$('web').style.transform=`translateY(${(1-eo(w))*120}px)`;
+ [['d1',27.45],['d2',28.2],['d3',28.95]].forEach(([id,a],i)=>{const q=k(t,a,.45);const e=$(id);e.style.opacity=cl(q*3);const rot=[0,6,-8][i];e.style.transform=`translateY(${(1-eo(q))*500}px) rotate(${rot}deg)`});
+ // S6
+ const c6=k(t,29.85,.6);$('cal').style.transform=`scale(${.5+.5*back(c6)}) rotate(${(1-eo(c6))*-10}deg)`;$('cal').style.opacity=cl(c6*3);
+ const yy=pop('y20',t,33.7);
+ const lk=k(t,35.85,.4);$('lock').style.opacity=lk>0?1:0;$('lock').style.transform=`scale(${back(lk)}) rotate(${(1-lk)*30}deg)`;
+ $('cal').style.filter=`grayscale(${k(t,35.9,.5)})`;
+ // S7
+ const ph=k(t,36.85,.6);$('ph').style.transform=`translateY(${(1-eo(ph))*900}px)`;
+ $('sw1').classList.toggle('on',t>38.2);$('sw2').classList.toggle('on',t>38.9);
+ const rs=k(t,39.5,.4);$('res').style.opacity=rs;$('res').style.transform=`scale(${.8+.2*back(rs)})`;
+ pop('t2',t,38.0,.45,`rotate(${-8+Math.sin(t*3)*3}deg)`);
+ // end
+ const e1=k(t,42.5,.6);$('elogo').style.transform=`scale(${.3+.7*back(e1)})`;$('elogo').style.opacity=cl(e1*3);
+ const e2=k(t,42.8,.5);$('eh').style.opacity=e2;$('eh').style.transform=`translateY(${(1-eo(e2))*40}px)`;
+ const e3=k(t,43.1,.5);$('es').style.opacity=e3;
+ $('brand').style.opacity=1-k(t,42.3,.3);$('tagtop').style.opacity=(1-k(t,42.3,.3))*k(t,.3,.4);
+ // captions
+ const cap=$('cap');const c=CAPS.find((x,i)=>t>=x.s-.05&&t<(CAPS[i+1]?CAPS[i+1].s-.05:x.e+.6));
+ if(!c||t>42.4){cap.innerHTML='';return}
+ const cp=k(t,c.s-.05,.18);
+ cap.innerHTML=c.w.map(([w,a,b])=>{const on=t>=a-.02;const act=t>=a-.02&&t<b+.12;return `<span style="color:${act?'#f5b400':on?'#fff':'rgba(255,255,255,.38)'};transform:scale(${act?1.08:1})">${w}</span>`}).join(' ');
+ cap.style.transform=`translateY(${(1-eo(cp))*40}px) scale(${.92+.08*eo(cp)})`;cap.style.opacity=cl(cp*2);
+}
+window.seek=seek;seek(0);
+</script></body></html>

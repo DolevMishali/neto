@@ -1,0 +1,33 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'il.neto.app'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'il.neto.app'
+        minSdk 24
+        targetSdk 35
+        versionCode 17
+        versionName '2.0.3'
+    }
+    signingConfigs {
+        release {
+            storeFile file(System.getenv('NETO_KS_FILE') ?: '../neto-release.jks')
+            storePassword System.getenv('NETO_KS_PASS')
+            keyAlias 'neto'
+            keyPassword System.getenv('NETO_KS_PASS')
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            signingConfig signingConfigs.release
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+    implementation 'androidx.core:core-splashscreen:1.0.1'
+    implementation 'androidx.webkit:webkit:1.12.1'
+}

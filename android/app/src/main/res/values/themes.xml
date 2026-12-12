@@ -1,0 +1,15 @@
+<resources>
+    <style name="Theme.Neto.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/neto_bg</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/neto_icon_bg</item>
+        <item name="windowSplashScreenAnimationDuration">300</item>
+        <item name="postSplashScreenTheme">@style/Theme.Neto</item>
+    </style>
+    <style name="Theme.Neto" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/neto_bg</item>
+        <item name="android:statusBarColor">@color/neto_bg</item>
+        <item name="android:navigationBarColor">@color/neto_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

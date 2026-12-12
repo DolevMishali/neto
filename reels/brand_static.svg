@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true" focusable="false">
+<defs>
+<path id="nl1" d="M30 94 C30 71.33 30 48.67 30 26 C35 31.67 40 37.33 45 43 C50 48.67 55 54.33 60 60"></path>
+<path id="nl2" d="M60 60 C65 65.67 70 71.33 75 77 C80 82.67 85 88.33 90 94 C90 71.33 90 48.67 90 26"></path>
+</defs>
+<rect width="120" height="120" rx="28" fill="#17192b"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(0 3.5)" stroke="#a86f00" stroke-width="17" opacity="1"><use href="#nl1"/><use href="#nl2"/></g>
+<g transform="translate(0 0)" stroke="#f7b500" stroke-width="17" opacity="1"><use href="#nl1"/><use href="#nl2"/></g>
+<g transform="translate(-2.2 -2.6)" stroke="#fff1b8" stroke-width="5.5" opacity="0.9"><use href="#nl1"/><use href="#nl2"/></g>
+</g>
+<g fill="#f7b500">
+<path d="M104 8 Q104 14 110 14 Q104 14 104 20 Q104 14 98 14 Q104 14 104 8z" opacity="0"></path>
+<path d="M12 99.5 Q12 104 16.5 104 Q12 104 12 108.5 Q12 104 7.5 104 Q12 104 12 99.5z" opacity="0"></path>
+<path d="M108 58.5 Q108 62 111.5 62 Q108 62 108 65.5 Q108 62 104.5 62 Q108 62 108 58.5z" opacity="0"></path>
+</g>
+</svg>

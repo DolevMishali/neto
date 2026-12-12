@@ -1,0 +1,79 @@
+import sys,json,re
+import os
+HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.dirname(HERE)
+sys.path.insert(0,HERE)
+from jstok import Tok,HEB
+SRC=os.path.join(ROOT,'src','index.html');OUT=os.path.join(ROOT,'dist','index.html')
+s=open(SRC).read()
+D=json.load(open(os.path.join(HERE,'dict.json')))
+ids={};HE=[];EN=[];missing=[]
+def gid(v):
+    if v not in ids:
+        ids[v]=len(HE);HE.append(v)
+        if v not in D:missing.append(v)
+        EN.append(D.get(v,v))
+    return ids[v]
+def unesc_str(raw):
+    body=raw[1:-1]
+    return re.sub(r'\\(u\{?[0-9a-fA-F]+\}?|.)',lambda m:{'n':'\n','t':'\t'}.get(m.group(1),m.group(1)) if not m.group(1).startswith('u') else chr(int(m.group(1)[1:].strip('{}'),16)),body)
+a=s.index('<script>')+8;b=s.index('</script>',a)
+js=s[a:b]
+t=Tok(js);t.run()
+recs=[r for r in t.recs if HEB.search(js[r[1]:r[2]])]
+out=[];pos=0
+for kind,st,en,prev in recs:
+    raw=js[st:en]
+    if kind=='str':
+        before=js[max(0,st-6):st].rstrip()
+        if before.endswith('KZ(') or before.endswith('KZP('):continue
+        v=unesc_str(raw);i=gid(v)
+        # object key?
+        k=en
+        while js[k] in ' \t\n':k+=1
+        isKey = js[k]==':' and prev in ('{',',')
+        rep=f'[_t({i})]' if isKey else f'_t({i})'
+    else:
+        v=raw.replace('\\`','`').replace('\\$','$').replace('\\\\','\\');i=gid(v)
+        rep='${_t(%d)}'%i
+    out.append(js[pos:st]);out.append(rep);pos=en
+out.append(js[pos:]);js2=''.join(out)
+# markup
+m0=s.index('<body>')+6;m1=s.index('<script>')
+mk=s[m0:m1]
+parts=re.split(r'(<style>.*?</style>)',mk,flags=re.S)
+styles=[];shell=[]
+for p in parts:
+    if p.startswith('<style>'):styles.append(p);continue
+    def tx(m):
+        t0=m.group(1)
+        if not HEB.search(t0):return '>'+t0+'<'
+        k=t0.strip()
+        if k=='נטו':
+            i=gid('נטו\u2060');EN[i]='Neto';HE[i]='נטו'
+        else:i=gid(k)
+        return '>'+t0.replace(k,'{{%d}}'%i)+'<'
+    p=re.sub(r'>([^<]+)<',tx,p)
+    def ta(m):
+        v=m.group(2)
+        if not HEB.search(v):return m.group(0)
+        if v=='נטו':
+            i=gid('נטו\u2060');EN[i]='Neto';HE[i]='נטו'
+        else:i=gid(v)
+        return m.group(1)+'="{{%d}}"'%i
+    p=re.sub(r'(\w[\w-]*)="([^"]*)"',ta,p)
+    shell.append(p)
+title=re.search(r'<title>(.*?)</title>',s).group(1);tid=gid(title)
+if missing:print('MISSING',len(missing));[print(json.dumps(x,ensure_ascii=False)) for x in missing]
+def J(x):return json.dumps(x,ensure_ascii=False).replace('</','<\\/')
+boot=f'''const LANG=(()=>{{try{{const v=JSON.parse(localStorage.getItem('shekel-v1')||'{{}}');return v.lang==='en'?'en':'he'}}catch(e){{return 'he'}}}})();
+const I18N={{he:{J(HE)},en:{J(EN)}}};
+const _t=i=>I18N[LANG][i];
+const BK=LANG==='he'?'→':'←',FW=LANG==='he'?'←':'→';
+document.documentElement.lang=LANG;document.documentElement.dir=LANG==='he'?'rtl':'ltr';document.title=_t({tid});
+document.body.insertAdjacentHTML('afterbegin',document.getElementById('shellT').innerHTML.replace(/\\{{\\{{(\\d+)\\}}\\}}/g,(m,i)=>_t(+i)));
+'''
+body='<body>\n'+''.join(styles)+'\n<template id="shellT">'+''.join(shell)+'</template>\n'
+res=s[:s.index('<body>')]+body+'<script>\n'+boot+js2+s[b:]
+os.makedirs(os.path.join(ROOT,'dist'),exist_ok=True)
+open(OUT,'w').write(res)
+print('ok',len(HE),'strings',len(res),'bytes')

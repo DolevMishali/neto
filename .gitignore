@@ -1,0 +1,23 @@
+dist/
+tests/out/
+__pycache__/
+*.pyc
+i18n/he_all.json
+i18n/en_*.json
+reels/*/silent*.mp4
+reels/*/mix.wav
+reels/*/frame_*.jpg
+reels/*/audio/
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/www/index.html
+android/app/src/main/assets/www/reels/
+# Secrets — never commit
+*.jks
+*.keystore
+keystore-password.txt
+.env
+.DS_Store

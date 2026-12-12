@@ -1,0 +1,87 @@
+# CLAUDE.md — נטו (Neto)
+
+Duolingo-style financial-literacy app in Hebrew (with an English mode): payslips, tax, pension, saving, renting/buying, rights, teens & money. Mobile-first web app, also wrapped as an Android APK.
+
+**Talk to the owner (Dolev) in Hebrew.** Code, comments and commit messages in English.
+
+## Layout
+
+```
+src/index.html        THE source of truth. Single-file app (markup + CSS + vanilla JS), Hebrew only.
+i18n/                 Build step that produces the HE+EN app
+  build.py            src/index.html -> dist/index.html (extracts Hebrew strings, swaps in _t(id))
+  jstok.py            JS tokenizer used by build.py
+  dict.json           Hebrew -> English dictionary (add new strings here)
+  extract.py          Dumps all Hebrew strings to i18n/he_all.json (debug aid)
+public/               Static assets copied into dist/ (reels videos + posters)
+reels/                Reel production pipeline (animated HTML -> MP4 + ElevenLabs voice/music)
+android/              Java WebView wrapper (Gradle, AGP 8.7, compileSdk/targetSdk 35, minSdk 24)
+tests/e2e.py          Playwright: runs every lesson + opens every page, HE and EN
+design/               Claude Design canvases (*.dc.html). V2* = current design reference
+brand/                Logo (animated SVG + GIF)
+scripts/              build.sh · test.sh · apk.sh
+```
+
+`dist/` is generated — never edit it.
+
+## Commands
+
+```bash
+./scripts/build.sh            # src -> dist/index.html (+ public assets). Prints MISSING strings if any
+python3 tests/e2e.py he       # all lessons + pages, Hebrew  (needs: pip install playwright && playwright install chromium)
+python3 tests/e2e.py en       # same in English
+./scripts/test.sh             # build + both
+./scripts/apk.sh              # signed release APK (needs ANDROID_HOME, NETO_KS_PASS, keystore — see Android)
+```
+
+Always run the build and both e2e runs after changing `src/index.html`. Screenshots land in `tests/out/` — look at them for UI changes.
+
+## How the app is built (src/index.html)
+
+- All JS lives inside ONE `<script>` wrapped in a `{ ... }` block, so top-level `const`s are not on `window`. Tests use the hook `window.NETO = {lessons(), open(id), back()}` defined at the end of the block.
+- **State:** `S` object persisted to `localStorage['shekel-v1']` via `save()`. Keys: `done, xp, streak, last, days, big, theme, lang, age, ageSet, status (array; legacy string supported via stList()), ints, miss, bud, rl/rs/rw (reels likes/saves/watched), rmute, opens`.
+- **Routing:** hash routes in `route()` → page functions: `home, learnPage, reelsPage, toolsPage, profilePage`, `cat(id)`, `topic(t)`, `tool-*` pages (`slipPage, refundPage, mortgagePage, budgetPage, rightsPage, retirePage, investPage, glossPage, jobqPage`), `a11yPage, privacyPage`. `setTab()` highlights the bottom tab bar (בית / ללמוד / רילס / כלים / פרופיל). Onboarding (`obPage`, 3 steps: age, status multi-select, interests) shows while `S.ageSet == null`.
+- **Content model:** `CATS` (categories → topic ids) and `TOPICS` (`{name, desc, tool?, kz:[[label,url]], lessons:[{name,min,steps}]}`). Lesson steps use helpers:
+  - `C(title, html)` card · `X(card, exampleTitle, exampleHtml)` card with expandable example
+  - `Q(question, options, answerIndex, explanation)` · `T(statement, bool, explanation)` · `QUIZ(n)` quiz divider
+  - `KZ(query)` / `KZP(page)` build Kol Zchut links (their arguments are NOT translated)
+- **Personalization:** `recTopics()` = interests (`INTS`) → status (`STATUS`) → age profile (`AGEP`).
+- **Lesson player:** `openLesson / step / check / finish / closeLesson`; stories-style segments (`segDraw`), tap zones + swipe (`lessonNav`), haptics (`buzz`), confetti finish screen with related tool (`TOOLFOR`).
+- **Themes:** `html[data-theme=dark|light]` with explicit CSS variables (`--bg --soft --line --ink --mute --xp --work --save --home --daily --rights --teen --link ...`). Don't use `light-dark()` — the Claude artifact host overrides it.
+- **Native bridge (APK only):** `html.app-native` class; `window.NetoNative.setTheme(theme)` recolors system bars; CSS vars `--sat`/`--sab` carry status/nav-bar insets (px) from Android; back button calls `NETO.back()`.
+
+## i18n rules
+
+- Write UI text in **Hebrew only** in `src/index.html`. `build.py` replaces Hebrew JS string literals/template chunks with `_t(id)` (named `_t` because `T` is the true/false helper) and moves body markup into `<template id="shellT">`.
+- After building, any untranslated string prints under `MISSING` and falls back to Hebrew → add `"hebrew": "English"` to `i18n/dict.json` (exact key, including surrounding HTML/whitespace in template chunks) and rebuild until clean.
+- The brand `נטו` in markup is special-cased to "Neto" (elsewhere `נטו` means "net").
+- English mode sets `dir=ltr`; use logical CSS (`inset-inline-*`, `margin-inline-*`) and check chevrons/arrows flip.
+
+## Content accuracy (money + law = trust)
+
+Figures are current to **December 2026** and must be re-checked each year (search official sources: רשות המסים, ביטוח לאומי, בנק ישראל, כל זכות). Current values used in the app:
+- Tax brackets (monthly): 10% ≤7,010 · 14% ≤10,060 · 20% ≤~19,000 · 31% ≤~25,100 · 35% ≤46,690 · 47% above; surtax 3% above 60,131/month. Credit point = 242 ₪/month.
+- Minimum wage 6,443.85 ₪ (from April 2026). Bank of Israel rate 3.25%, prime 4.75%. Avg new mortgage rate ~5.3% (Oct 2026).
+- Retirement age: men 67; women 62→65 by birth year (1970+ = 65). Senior allowance 1,838 / 2,757 with full seniority. Pension tax exemption 57.5%.
+- Tax refunds: up to 6 years back (Dec 31 2026 is the last day for tax year 2020).
+Never invent numbers. If unsure, write around it and point to the official source. Keep the "general information, not financial advice" disclaimers.
+
+## UX / accessibility conventions
+
+- RTL first, mobile first (test at 360–412px wide), tap targets ≥44px, visible focus, `aria-*` on custom controls (switches use `role=switch aria-checked`, chips `aria-pressed`), respect `prefers-reduced-motion`.
+- Plain, friendly Hebrew; address the user in plural or gender-neutral forms (את/ה, שכיר/ה).
+- New tools: inputs → live result with `flag(ok|warn|bad, html)` messages → link to the related lesson → disclaimer.
+
+## Reels (reels/)
+
+Each reel = `reels/<id>/reel.html` (1080×1920 page exposing `seek(t)`, pure function of time) + `caps.json` (word-timed captions from the ElevenLabs alignment) → `render.py` (silent MP4) → `mix.sh` (voice + ducked music → `public/reels/<id>.mp4`). Register it in the `REELS` array in `src/index.html` (src, poster, title, topic, tool, end-of-reel question). Voice: ElevenLabs "Maya" (`DwEX1bYIaaaG9Hn19vOi`, eleven_v4); music: eleven_music_v2_5. See `.claude/skills/new-reel/SKILL.md`.
+
+## Android (android/)
+
+- WebView loads `https://appassets.androidplatform.net/assets/www/index.html` via `WebViewAssetLoader`; fonts are bundled in `assets/www/fonts` (no network needed).
+- Edge-to-edge (targetSdk 35): `MainActivity` passes insets to CSS (`--sat/--sab`) — don't add padding on the native side again (it double-counts).
+- Signing: `android/app/build.gradle` reads `NETO_KS_FILE` (default `android/neto-release.jks`) and `NETO_KS_PASS`. **The keystore and its password are never committed.** Every update must be signed with the same key. Bump `versionCode`/`versionName` for each release.
+
+## Publishing
+
+The web app is also published as a public Claude artifact (claude.ai) — upload `dist/index.html` plus `dist/reels/*`. The owner currently prefers updates to the web version over new APK builds unless asked.

@@ -1,0 +1,233 @@
+{
+"v": 3,
+"createdOnFiles": {
+"v": 1,
+"at": "2026-12-10T08:56:31Z"
+},
+"title": "נטו – תכנון UI",
+"launch": {
+"view": "canvas",
+"page": "v2"
+},
+"pages": [
+{
+"id": "v1",
+"name": "גרסה 1"
+},
+{
+"id": "v2",
+"name": "גרסה 2 · עיצוב חדש"
+}
+],
+"boards": {
+"Onboarding.dc.html": {
+"x": 0,
+"y": 0,
+"w": 390,
+"h": 844,
+"title": "1 · היכרות",
+"is_interactive": true,
+"radius": 28
+},
+"Main.dc.html": {
+"x": 470,
+"y": 0,
+"w": 390,
+"h": 844,
+"title": "2 · בית",
+"is_interactive": true,
+"radius": 28
+},
+"Category.dc.html": {
+"x": 940,
+"y": 0,
+"w": 390,
+"h": 844,
+"title": "3 · קטגוריה",
+"is_interactive": true,
+"radius": 28
+},
+"Topic.dc.html": {
+"x": 1410,
+"y": 0,
+"w": 390,
+"h": 844,
+"title": "4 · מסלול נושא",
+"is_interactive": true,
+"radius": 28
+},
+"Tour.dc.html": {
+"x": 1880,
+"y": 0,
+"w": 390,
+"h": 844,
+"title": "5 · סיור בתלוש",
+"is_interactive": true,
+"radius": 28
+},
+"Question.dc.html": {
+"x": 2350,
+"y": 0,
+"w": 390,
+"h": 844,
+"title": "6 · שאלה ומשוב",
+"is_interactive": true,
+"radius": 28
+},
+"Done.dc.html": {
+"x": 2820,
+"y": 0,
+"w": 390,
+"h": 844,
+"title": "7 · סיום שיעור",
+"is_interactive": true,
+"radius": 28
+},
+"V2Onboard.dc.html": {
+"x": 0,
+"y": 0,
+"w": 390,
+"h": 844,
+"title": "1 · היכרות (3 שאלות)",
+"is_interactive": true,
+"radius": 36,
+"page": "v2"
+},
+"V2Home.dc.html": {
+"x": 470,
+"y": 0,
+"w": 390,
+"h": 844,
+"title": "2 · בית, כהה",
+"is_interactive": true,
+"radius": 36,
+"page": "v2"
+},
+"V2HomeLight.dc.html": {
+"x": 940,
+"y": 0,
+"w": 390,
+"h": 844,
+"title": "3 · בית, בהיר",
+"is_interactive": true,
+"radius": 36,
+"page": "v2"
+},
+"V2Learn.dc.html": {
+"x": 1410,
+"y": 0,
+"w": 390,
+"h": 844,
+"title": "4 · ללמוד + חיפוש",
+"is_interactive": true,
+"radius": 36,
+"page": "v2"
+},
+"V2Lesson.dc.html": {
+"x": 1880,
+"y": 0,
+"w": 390,
+"h": 844,
+"title": "5 · שיעור בסגנון סטוריז",
+"is_interactive": true,
+"radius": 36,
+"page": "v2"
+},
+"V2Quiz.dc.html": {
+"x": 2350,
+"y": 0,
+"w": 390,
+"h": 844,
+"title": "6 · שאלה ומשוב",
+"is_interactive": true,
+"radius": 36,
+"page": "v2"
+},
+"V2Finish.dc.html": {
+"x": 2820,
+"y": 0,
+"w": 390,
+"h": 844,
+"title": "7 · סיום שיעור",
+"is_interactive": true,
+"radius": 36,
+"page": "v2"
+},
+"V2Tools.dc.html": {
+"x": 3290,
+"y": 0,
+"w": 390,
+"h": 844,
+"title": "8 · כלים",
+"is_interactive": true,
+"radius": 36,
+"page": "v2"
+},
+"V2TaxRefund.dc.html": {
+"x": 3760,
+"y": 0,
+"w": 390,
+"h": 844,
+"title": "9 · מגיע לי החזר מס?",
+"is_interactive": true,
+"radius": 36,
+"page": "v2"
+},
+"V2Profile.dc.html": {
+"x": 4230,
+"y": 0,
+"w": 390,
+"h": 844,
+"title": "10 · פרופיל והגדרות",
+"is_interactive": true,
+"radius": 36,
+"page": "v2"
+}
+},
+"order": [
+"Onboarding.dc.html",
+"Main.dc.html",
+"Category.dc.html",
+"Topic.dc.html",
+"Tour.dc.html",
+"Question.dc.html",
+"Done.dc.html",
+"V2Onboard.dc.html",
+"V2Home.dc.html",
+"V2HomeLight.dc.html",
+"V2Learn.dc.html",
+"V2Lesson.dc.html",
+"V2Quiz.dc.html",
+"V2Finish.dc.html",
+"V2Tools.dc.html",
+"V2TaxRefund.dc.html",
+"V2Profile.dc.html"
+],
+"notes": {
+"flow": {
+"x": 0,
+"y": -260,
+"text": "נטו · מההיכרות ועד סוף השיעור",
+"kind": "title1",
+"maxW": 3210
+},
+"v2title": {
+"x": 0,
+"y": -260,
+"text": "נטו · גרסה 2: מודרני, קליל, פשוט",
+"kind": "title1",
+"maxW": 4600,
+"page": "v2"
+},
+"v2sticky": {
+"x": 0,
+"y": 964,
+"w": 520,
+"text": "מה השתנה בגרסה 2:\n• ניווט תחתון: בית / ללמוד / כלים / פרופיל\n• בית מינימלי: כרטיס 'להמשיך', שאלה, המלצות, מה חדש\n• שיעור בסגנון סטוריז: הקשה בצדדים או החלקה\n• בלי מסגרות, כרטיסים רכים, צבעי קטגוריה עמומים\n• היכרות של 3 שאלות שמתאימה את הכול",
+"size": "m",
+"fill": "orange",
+"page": "v2"
+}
+},
+"designSystems": []
+}

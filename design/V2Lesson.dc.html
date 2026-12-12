@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>נטו · שיעור</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#f5b400;text-decoration:none}a:hover{color:#ffd24d}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #0e1020; color: #f2f3f8; font-family: Rubik, Arial, sans-serif; display: flex; flex-direction: column; position: relative; overflow: hidden">
+
+  <div style="padding: 14px 16px 0; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px" role="progressbar" aria-label="התקדמות בשיעור" aria-valuemin="1" aria-valuemax="8" aria-valuenow="{{pos}}">
+      <sc-for list="{{segs}}" as="s" hint-placeholder-count="8">
+        <span style="height: 4px; border-radius: 4px; background: {{s.bg}}"></span>
+      </sc-for>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a href="V2Home.dc.html" aria-label="יציאה מהשיעור" style="width: 44px; height: 44px; flex: none; border-radius: 14px; background: #181b2e; display: flex; align-items: center; justify-content: center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f2f3f8" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></a>
+      <span style="flex: 1; display: flex; flex-direction: column"><b style="font-size: 15px">מתי יוצאים לפנסיה?</b><span style="font-size: 13px; color: #9aa0b8">פנסיה · 4 דק'</span></span>
+      <button aria-label="לשאול את נטו על ההסבר הזה" style="height: 44px; padding: 0 14px; border: 0; border-radius: 14px; background: rgba(245,180,0,0.14); color: #f5b400; font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 6px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f5b400" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z"></path></svg>שאל</button>
+    </div>
+  </div>
+
+  <div style="flex: 1; display: flex; flex-direction: column; gap: 18px; padding: 26px 26px 0">
+    <span style="align-self: flex-start; font-size: 13px; font-weight: 700; color: #b58cff; background: rgba(181,140,255,0.16); padding: 5px 12px; border-radius: 999px">{{card.tag}}</span>
+    <h1 style="margin: 0; font-size: 32px; line-height: 1.15; font-weight: 800; letter-spacing: -0.01em">{{card.h}}</h1>
+    <p style="margin: 0; font-size: 18px; line-height: 1.55; color: #c9cde0">{{card.p}}</p>
+
+    <sc-if value="{{c0}}" hint-placeholder-val="{{ true }}">
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+        <div style="padding: 18px; border-radius: 22px; background: #181b2e; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 44px; font-weight: 800; color: #f5b400; line-height: 1">67</span><span style="font-size: 14px; color: #9aa0b8">גברים</span></div>
+        <div style="padding: 18px; border-radius: 22px; background: #181b2e; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 44px; font-weight: 800; color: #f5b400; line-height: 1">62–65</span><span style="font-size: 14px; color: #9aa0b8">נשים, לפי שנת לידה</span></div>
+      </div>
+    </sc-if>
+    <sc-if value="{{c1}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <sc-for list="{{cons}}" as="k" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px; background: #181b2e; font-size: 16px">
+            <span style="width: 34px; height: 34px; flex: none; border-radius: 12px; background: rgba(255,138,91,0.16); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff8a5b" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></span>{{k}}</div>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{c2}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 22px 12px; border-radius: 22px; background: #181b2e; font-weight: 800; font-size: 22px; direction: ltr">
+        <span>900,000</span><span style="color: #9aa0b8">÷</span><span style="color: #b58cff">190</span><span style="color: #9aa0b8">=</span><span style="color: #3cc48a">₪4,740</span>
+      </div>
+    </sc-if>
+
+    <div style="border-radius: 20px; background: #15182a; overflow: hidden">
+      <button onClick="{{toggle}}" aria-expanded="{{openA}}" style="width: 100%; min-height: 56px; display: flex; align-items: center; gap: 10px; padding: 0 16px; border: 0; background: transparent; color: #f2f3f8; font-size: 16px; font-weight: 700; text-align: start">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3cc48a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"></path></svg>
+        <span style="flex: 1">דוגמה להרחבה</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9aa0b8" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="transform: {{chev}}"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
+      <sc-if value="{{open}}" hint-placeholder-val="{{ false }}">
+        <p style="margin: 0; padding: 0 16px 16px; font-size: 16px; line-height: 1.55; color: #c9cde0">{{card.ex}}</p>
+      </sc-if>
+    </div>
+  </div>
+
+  <button onClick="{{prev}}" aria-label="הכרטיס הקודם" style="position: absolute; right: 0; top: 120px; bottom: 110px; width: 44px; border: 0; background: transparent"></button>
+  <button onClick="{{next}}" aria-label="הכרטיס הבא" style="position: absolute; left: 0; top: 120px; bottom: 110px; width: 44px; border: 0; background: transparent"></button>
+
+  <div style="padding: 16px 22px 28px; display: flex; flex-direction: column; gap: 10px; align-items: center">
+    <button onClick="{{next}}" style="width: 100%; min-height: 56px; border: 0; border-radius: 18px; background: #f5b400; color: #1a1400; font-weight: 800; font-size: 18px">הבא</button>
+    <span style="font-size: 13px; color: #9aa0b8">אפשר גם להקיש בצדדים או להחליק</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { i: 0, open: false }; }
+  renderVals() {
+    const { i, open } = this.state;
+    const cards = [
+      { tag: 'כרטיס 1 · גיל הפרישה', h: 'מתי מותר לצאת?', p: 'בגיל הפרישה מתחברים שלושה דברים: קצבת אזרח ותיק, פטור ממס על חלק מהפנסיה, וסיום עבודה בלי קנס.', ex: 'ילידת 1966 פורשת בגיל 64. ילידת 1968 בגיל 64 ושישה חודשים. ילידת 1972 בגיל 65.' },
+      { tag: 'כרטיס 2 · פרישה מוקדמת', h: 'אפשר מגיל 60. אבל זה עולה', p: 'הקרן תשלם לך יותר שנים, אז כל חודש יקבל פחות.', ex: 'צבירה של 1.5 מיליון ₪: בגיל 62 כ-7,460 ₪ בחודש, בגיל 67 כ-7,980 ₪. ההפרש נשאר לכל החיים.' },
+      { tag: 'כרטיס 3 · מקדם המרה', h: 'איך מחושבת הקצבה?', p: 'מחלקים את מה שצברת במקדם. מקדם נמוך יותר = קצבה גבוהה יותר.', ex: 'מקדם 200 אומר שכל מיליון ₪ שווה כ-5,000 ₪ בחודש לכל החיים.' }
+    ];
+    const card = cards[i];
+    const segs = Array.from({ length: 8 }, (_, k) => ({ bg: k < i ? '#f2f3f8' : k === i ? '#f5b400' : '#2a2e48' }));
+    return {
+      card, segs, pos: String(i + 1), c0: i === 0, c1: i === 1, c2: i === 2,
+      cons: ['קצבה נמוכה יותר לכל החיים', 'עד גיל הפרישה: בלי קצבת אזרח ותיק', 'עד גיל הפרישה: בלי פטור ממס'],
+      open, openA: String(open), chev: open ? 'rotate(180deg)' : 'none',
+      toggle: () => this.setState({ open: !open }),
+      next: () => this.setState({ i: (i + 1) % 3, open: false }),
+      prev: () => this.setState({ i: Math.max(0, i - 1), open: false })
+    };
+  }
+}
+</script>
+</body>
+</html>
