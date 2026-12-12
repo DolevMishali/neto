@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../android/app/src/main/assets/www/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:clip;background:#0b0d1a;font-family:Rubik,sans-serif;color:#f2f3f8}
+#bg{position:absolute;inset:0;overflow:hidden}
+.blob{position:absolute;width:1100px;height:1100px;border-radius:50%;filter:blur(140px);opacity:.5}
+.L{position:absolute;inset:0;overflow:clip}
+.abs{position:absolute}
+#brand{position:absolute;top:96px;right:70px;display:flex;align-items:center;gap:18px;font-size:44px;font-weight:800;letter-spacing:.5px;z-index:5}
+#brand .lg{width:74px;height:74px}
+#tagtop{position:absolute;top:110px;left:70px;font-size:34px;font-weight:700;color:#0e1020;background:#f5b400;padding:10px 26px;border-radius:999px;z-index:5}
+#cap{position:absolute;left:60px;right:60px;top:1240px;text-align:center;font-size:96px;line-height:1.12;font-weight:800;text-shadow:0 6px 30px rgba(0,0,0,.6);z-index:6}
+#cap span{display:inline-block;margin:0 12px}
+.ctr{left:0;right:0;text-align:center}
+.big{font-size:200px;white-space:nowrap;font-weight:800;letter-spacing:-4px;line-height:1}
+.pill{display:inline-block;font-weight:800;border-radius:999px;padding:14px 44px}
+/* lineup wall */
+#wall{position:absolute;left:0;right:0;top:250px;height:900px;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.07) 0 4px,transparent 4px 100px)}
+#wall b{position:absolute;right:40px;font-size:30px;color:rgba(255,255,255,.28);font-weight:700}
+.plate{position:absolute;left:50%;width:640px;margin-left:-320px;top:930px;background:#14162a;border:4px solid #2a2e48;border-radius:24px;padding:18px 30px;text-align:center}
+.plate small{display:block;font-size:34px;color:#a9aec8;font-weight:700}
+.plate b{display:block;font-size:66px;font-weight:800}
+.sus{position:absolute;left:50%;width:520px;height:560px;margin-left:-260px;top:340px}
+.chip{position:absolute;font-weight:800;font-size:56px;border-radius:28px;padding:16px 30px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.stamp{position:absolute;font-weight:800;border:12px solid currentColor;border-radius:30px;padding:10px 40px;letter-spacing:2px;text-align:center}
+.file{position:absolute;left:190px;top:330px;width:700px;height:760px;background:#d9b46a;border-radius:24px 24px 30px 30px;box-shadow:0 40px 90px rgba(0,0,0,.5);color:#3b2a0c}
+.file::before{content:"";position:absolute;top:-50px;right:60px;width:260px;height:70px;background:#d9b46a;border-radius:24px 24px 0 0}
+.file .t{position:absolute;top:70px;right:60px;left:60px;font-size:60px;font-weight:800}
+.file i{position:absolute;right:60px;height:22px;border-radius:11px;background:rgba(59,42,12,.22)}
+.bars{position:absolute;left:160px;right:160px;top:300px;height:780px}
+.col{position:absolute;bottom:90px;width:300px;border-radius:30px 30px 10px 10px;overflow:hidden;display:flex;flex-direction:column-reverse}
+.col i{display:block;width:100%}
+.clbl{position:absolute;bottom:0;width:300px;text-align:center;font-size:52px;font-weight:800}
+.seg{position:absolute;font-size:34px;font-weight:700;white-space:nowrap}
+.phone{width:560px;height:960px;border-radius:80px;background:#0e1020;border:14px solid #2a2e48;overflow:hidden;box-shadow:0 50px 120px rgba(0,0,0,.6);padding:70px 36px}
+.phone h3{font-size:48px;font-weight:800;margin-bottom:30px}
+.rw{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#181b2e;border-radius:28px;padding:24px 26px;margin-bottom:18px;font-size:34px;font-weight:600}
+.ok{width:56px;height:56px;border-radius:50%;background:#3cc48a;display:grid;place-items:center;flex:none}
+.res{margin-top:26px;border-radius:30px;background:#12392a;padding:28px;font-size:40px;font-weight:800;color:#7fe0b4}
+</style></head><body>
+<div id="bg"><div class="blob" id="b1"></div><div class="blob" id="b2"></div></div>
+<div id="brand"><span class="lg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true" focusable="false">
+<defs>
+<path id="nl1" d="M30 94 C30 71.33 30 48.67 30 26 C35 31.67 40 37.33 45 43 C50 48.67 55 54.33 60 60"></path>
+<path id="nl2" d="M60 60 C65 65.67 70 71.33 75 77 C80 82.67 85 88.33 90 94 C90 71.33 90 48.67 90 26"></path>
+</defs>
+<rect width="120" height="120" rx="28" fill="#17192b"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(0 3.5)" stroke="#a86f00" stroke-width="17" opacity="1"><use href="#nl1"/><use href="#nl2"/></g>
+<g transform="translate(0 0)" stroke="#f7b500" stroke-width="17" opacity="1"><use href="#nl1"/><use href="#nl2"/></g>
+<g transform="translate(-2.2 -2.6)" stroke="#fff1b8" stroke-width="5.5" opacity="0.9"><use href="#nl1"/><use href="#nl2"/></g>
+</g>
+<g fill="#f7b500">
+<path d="M104 8 Q104 14 110 14 Q104 14 104 20 Q104 14 98 14 Q104 14 104 8z" opacity="0"></path>
+<path d="M12 99.5 Q12 104 16.5 104 Q12 104 12 108.5 Q12 104 7.5 104 Q12 104 12 99.5z" opacity="0"></path>
+<path d="M108 58.5 Q108 62 111.5 62 Q108 62 108 65.5 Q108 62 104.5 62 Q108 62 108 58.5z" opacity="0"></path>
+</g>
+</svg></span>נטו</div>
+<div id="tagtop">תלוש שכר</div>
+
+<!-- S1 hook: promised 10,000 gets eaten -->
+<div class="L" id="s1">
+ <div class="abs ctr" id="h0" style="top:330px;font-size:60px;font-weight:700;color:#a9aec8">הבטיחו לכם</div>
+ <div class="abs ctr" id="h1" style="top:430px"><span class="big" id="num" style="display:inline-block;color:#f5b400">10,000 ₪</span></div>
+ <svg class="abs" id="bites" style="left:0;top:380px" width="1080" height="380"></svg>
+ <div class="abs" id="bank" style="left:140px;top:780px;width:800px;background:#f6f7fb;color:#14162a;border-radius:40px;padding:30px 36px;display:flex;gap:26px;align-items:center;box-shadow:0 30px 70px rgba(0,0,0,.45)">
+  <span style="width:96px;height:96px;border-radius:26px;background:#3cc48a;display:grid;place-items:center;flex:none"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v9M19 10v9M9 10v9M15 10v9M3 21h18"/></svg></span>
+  <span><b style="display:block;font-size:44px">הבנק</b><span style="font-size:38px;color:#5d6378">נכנסה משכורת: <b id="bq" style="color:#c93a52">פחות</b> 🤨</span></span>
+ </div>
+</div>
+
+<!-- S2 case opened -->
+<div class="L" id="s2">
+ <div class="file" id="file"><div class="t">תיק: הכסף הנעלם</div><i style="top:200px;left:60px"></i><i style="top:260px;left:200px"></i><i style="top:320px;left:120px"></i><i style="top:380px;left:260px"></i>
+  <div class="stamp" id="sec" style="left:90px;bottom:120px;font-size:90px;color:#c93a52;transform:rotate(-12deg)">סודי</div></div>
+ <svg class="abs" id="mag" style="left:0;top:0" width="380" height="380" viewBox="0 0 100 100"><circle cx="40" cy="40" r="28" fill="rgba(180,220,255,.18)" stroke="#f2f3f8" stroke-width="7"/><path d="M61 61l26 26" stroke="#f5b400" stroke-width="12" stroke-linecap="round"/></svg>
+</div>
+
+<!-- S3..S5 lineup -->
+<div class="L" id="lineup">
+ <div id="wall"></div>
+ <div class="sus" id="sus1"></div><div class="sus" id="sus2"></div><div class="sus" id="sus3"></div>
+ <div class="plate" id="pl"><small id="plN">חשוד #1</small><b id="plT">מס הכנסה</b></div>
+ <div class="chip" id="kz" style="left:70px;top:330px;background:#7b93ff;color:#0e1020">🛡️ נקודות זיכוי</div>
+ <div class="chip" id="k242" style="right:70px;top:500px;background:#3cc48a;color:#0b3a26;font-size:64px">−242 ₪<span style="font-size:36px"> / חודש</span></div>
+ <div class="chip" id="p6" style="left:90px;top:420px;background:#f5b400;color:#1a1400;font-size:90px">6%</div>
+ <div class="stamp" id="notg" style="left:180px;top:560px;font-size:110px;color:#ff5d73;transform:rotate(-10deg);background:rgba(11,13,26,.6)">לא גנב!</div>
+</div>
+
+<!-- S6 saving: jar fills from two streams -->
+<div class="L" id="s6">
+ <svg class="abs" id="jar" style="left:290px;top:330px" width="500" height="640" viewBox="0 0 500 640">
+  <defs><clipPath id="jc"><path d="M90 120h320v440a50 50 0 0 1-50 50H140a50 50 0 0 1-50-50z"/></clipPath></defs>
+  <rect id="fill" x="90" y="610" width="320" height="0" fill="#3cc48a" clip-path="url(#jc)"/>
+  <path d="M90 120h320v440a50 50 0 0 1-50 50H140a50 50 0 0 1-50-50z" fill="none" stroke="#f2f3f8" stroke-width="12"/>
+  <rect x="70" y="80" width="360" height="50" rx="20" fill="#f2f3f8"/>
+  <text x="250" y="420" text-anchor="middle" font-size="64" font-weight="800" fill="#0b3a26" id="jt">לפרישה</text>
+ </svg>
+ <div id="coins"></div>
+ <div class="chip" id="you" style="right:60px;top:300px;background:#f5b400;color:#1a1400">אתם</div>
+ <div class="chip" id="emp" style="left:60px;top:300px;background:#7b93ff;color:#0e1020">המעסיק +</div>
+</div>
+
+<!-- S7 gross vs net -->
+<div class="L" id="s7">
+ <div class="bars">
+  <div class="col" id="cg" style="right:0;height:0"><i style="height:100%;background:#f5b400"></i></div>
+  <div class="col" id="cn" style="left:0;height:0"><i id="nn" style="height:100%;background:#3cc48a"></i></div>
+  <div class="abs" id="gone" style="left:0;width:300px;bottom:90px;height:0">
+   <div class="seg" id="g1" style="left:0;width:300px;background:#ff5d73;border-radius:30px 30px 0 0;color:#2a0a10;text-align:center;padding-top:14px">מס</div>
+   <div class="seg" id="g2" style="left:0;width:300px;background:#7b93ff;color:#0e1020;text-align:center;padding-top:14px">ביטוח לאומי</div>
+   <div class="seg" id="g3" style="left:0;width:300px;background:#b58cff;color:#1d0e33;text-align:center;padding-top:14px">פנסיה</div>
+  </div>
+  <div class="clbl" style="right:0">ברוטו</div><div class="clbl" style="left:0;color:#3cc48a">נטו</div>
+  <div class="abs" id="gq" style="right:0;width:300px;top:-10px;text-align:center;font-size:40px;color:#a9aec8;font-weight:700">מה שהבטיחו</div>
+  <div class="abs" id="nq" style="left:0;width:300px;text-align:center;font-size:42px;color:#0b3a26;font-weight:800">מה שנשאר</div>
+ </div>
+</div>
+
+<!-- S8 CTA phone -->
+<div class="L" id="s8">
+ <div class="abs phone" id="ph" style="left:260px;top:230px">
+  <h3>בדיקת התלוש שלי</h3>
+  <div class="rw">שכר מינימום<span class="ok" id="o1"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0b3a26" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span></div>
+  <div class="rw">נקודות זיכוי<span class="ok" id="o2"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0b3a26" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span></div>
+  <div class="rw">הפרשה לפנסיה<span class="ok" id="o3"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0b3a26" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span></div>
+  <div class="rw">ביטוח לאומי<span class="ok" id="o4"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0b3a26" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span></div>
+  <div class="res" id="res">התלוש נראה תקין</div>
+ </div>
+</div>
+
+<!-- S9 case closed -->
+<div class="L" id="s9">
+ <div class="file" id="file2"><div class="t">תיק: הכסף הנעלם</div><i style="top:200px;left:60px"></i><i style="top:260px;left:200px"></i><i style="top:320px;left:120px"></i></div>
+ <div class="stamp" id="closed" style="left:150px;top:560px;font-size:130px;color:#3cc48a;background:rgba(11,13,26,.55);transform:rotate(-8deg)">תיק סגור</div>
+</div>
+
+<!-- end -->
+<div class="L" id="s10" style="background:#0b0d1a">
+ <div class="abs" id="elogo" style="left:390px;top:560px;width:300px;height:300px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true" focusable="false">
+<defs>
+<path id="nl1" d="M30 94 C30 71.33 30 48.67 30 26 C35 31.67 40 37.33 45 43 C50 48.67 55 54.33 60 60"></path>
+<path id="nl2" d="M60 60 C65 65.67 70 71.33 75 77 C80 82.67 85 88.33 90 94 C90 71.33 90 48.67 90 26"></path>
+</defs>
+<rect width="120" height="120" rx="28" fill="#17192b"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(0 3.5)" stroke="#a86f00" stroke-width="17" opacity="1"><use href="#nl1"/><use href="#nl2"/></g>
+<g transform="translate(0 0)" stroke="#f7b500" stroke-width="17" opacity="1"><use href="#nl1"/><use href="#nl2"/></g>
+<g transform="translate(-2.2 -2.6)" stroke="#fff1b8" stroke-width="5.5" opacity="0.9"><use href="#nl1"/><use href="#nl2"/></g>
+</g>
+<g fill="#f7b500">
+<path d="M104 8 Q104 14 110 14 Q104 14 104 20 Q104 14 98 14 Q104 14 104 8z" opacity="0"></path>
+<path d="M12 99.5 Q12 104 16.5 104 Q12 104 12 108.5 Q12 104 7.5 104 Q12 104 12 99.5z" opacity="0"></path>
+<path d="M108 58.5 Q108 62 111.5 62 Q108 62 108 65.5 Q108 62 104.5 62 Q108 62 108 58.5z" opacity="0"></path>
+</g>
+</svg></div>
+ <div class="abs ctr" id="eh" style="top:900px;font-size:120px;font-weight:800">נטו</div>
+ <div class="abs ctr" id="es" style="top:1050px;font-size:50px;font-weight:600;color:#a9aec8">כסף, עבודה ודיור. בשפה פשוטה.</div>
+</div>
+<div id="cap"></div>
+<script>
+const CAPS=[{"s": 0.08, "e": 0.48, "w": [["רגע", 0.08, 0.48]]}, {"s": 0.56, "e": 2.0, "w": [["לפני", 0.56, 0.88], ["שאתם", 0.92, 1.2], ["גוללים", 1.28, 2.0]]}, {"s": 2.08, "e": 4.48, "w": [["הבטיחו", 2.08, 2.453], ["לכם", 2.507, 2.72], ["10,000", 2.8, 3.52], ["₪", 3.6, 4.48]]}, {"s": 4.68, "e": 6.16, "w": [["ובבנק", 4.68, 5.2], ["נחת", 5.28, 5.52], ["פחות", 5.8, 6.16]]}, {"s": 6.72, "e": 7.92, "w": [["מי", 6.72, 6.8], ["אכל", 6.84, 7.04], ["לכם", 7.08, 7.28], ["את", 7.32, 7.36], ["הכסף?", 7.4, 7.92]]}, {"s": 8.24, "e": 8.88, "w": [["בואו", 8.24, 8.4], ["נחקור", 8.44, 8.88]]}, {"s": 9.36, "e": 10.32, "w": [["חשוד", 9.36, 9.6], ["ראשון", 9.68, 10.32]]}, {"s": 10.4, "e": 11.12, "w": [["מס", 10.4, 10.48], ["הכנסה", 10.52, 11.12]]}, {"s": 11.28, "e": 12.0, "w": [["אבל", 11.28, 11.68], ["יש", 11.76, 11.92], ["לו", 11.96, 12.0]]}, {"s": 12.2, "e": 12.96, "w": [["נקודת", 12.2, 12.4], ["תורפה", 12.453, 12.96]]}, {"s": 13.04, "e": 14.08, "w": [["נקודות", 13.04, 13.36], ["זיכוי", 13.4, 14.08]]}, {"s": 14.16, "e": 15.36, "w": [["כל", 14.16, 14.24], ["נקודה", 14.48, 14.72], ["חוסכת", 14.84, 15.12], ["לכם", 15.16, 15.36]]}, {"s": 15.44, "e": 17.84, "w": [["242", 15.44, 15.84], ["₪", 15.92, 16.88], ["בחודש", 17.04, 17.84]]}, {"s": 17.92, "e": 18.72, "w": [["חשוד", 17.92, 18.16], ["שני", 18.24, 18.72]]}, {"s": 18.92, "e": 19.52, "w": [["ביטוח", 18.92, 19.12], ["לאומי", 19.32, 19.52]]}, {"s": 19.6, "e": 20.72, "w": [["ומס", 19.6, 19.92], ["בריאות", 19.96, 20.72]]}, {"s": 20.8, "e": 21.76, "w": [["חשוד", 20.8, 21.04], ["שלישי", 21.12, 21.76]]}, {"s": 21.92, "e": 22.52, "w": [["הפנסיה", 21.92, 22.52]]}, {"s": 22.64, "e": 24.0, "w": [["6%", 22.64, 23.36], ["מהשכר", 23.44, 24.0]]}, {"s": 24.48, "e": 25.2, "w": [["רגע", 24.48, 25.2]]}, {"s": 25.269, "e": 26.32, "w": [["הוא", 25.269, 25.28], ["בכלל", 25.36, 25.68], ["לא", 25.72, 25.76], ["גנב", 25.84, 26.32]]}, {"s": 26.48, "e": 27.68, "w": [["הוא", 26.48, 26.56], ["חוסך", 26.72, 26.96], ["בשבילכם", 27.04, 27.68]]}, {"s": 27.76, "e": 28.88, "w": [["והמעסיק", 27.76, 28.32], ["מוסיף", 28.44, 28.72], ["עוד", 28.8, 28.88]]}, {"s": 28.96, "e": 29.68, "w": [["מהכיס", 28.96, 29.28], ["שלו", 29.4, 29.68]]}, {"s": 29.92, "e": 30.64, "w": [["אז", 29.92, 30.0], ["ככה", 30.08, 30.64]]}, {"s": 30.72, "e": 32.32, "w": [["ברוטו", 30.72, 31.12], ["זה", 31.28, 31.36], ["מה", 31.44, 31.52], ["שהבטיחו", 31.6, 32.32]]}, {"s": 32.4, "e": 33.92, "w": [["נטו", 32.4, 32.8], ["זה", 32.96, 33.04], ["מה", 33.08, 33.12], ["שנשאר", 33.2, 33.92]]}, {"s": 34.04, "e": 34.56, "w": [["רוצים", 34.04, 34.16], ["לדעת", 34.24, 34.56]]}, {"s": 34.68, "e": 35.52, "w": [["שאף", 34.68, 34.88], ["אחד", 35.0, 35.12], ["לא", 35.16, 35.2], ["לקח", 35.36, 35.52]]}, {"s": 35.64, "e": 36.32, "w": [["יותר", 35.64, 35.76], ["מדי?", 35.92, 36.32]]}, {"s": 36.52, "e": 37.76, "w": [["בדיקת", 36.52, 36.72], ["התלוש", 36.8, 37.04], ["בנטו", 37.12, 37.76]]}, {"s": 37.897, "e": 38.56, "w": [["תיק", 37.897, 37.92], ["סגור", 38.0, 38.56]]}];
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-x,3);
+const back=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const k=(t,t0,d)=>cl((t-t0)/d);
+const $=id=>document.getElementById(id);
+function vis(id,t,a,b,fi=.25,fo=.25){const e=$(id);const o=Math.min(k(t,a,fi),1-k(t,b-fo,fo));e.style.opacity=o;e.style.visibility=o<=0?'hidden':'visible';return o}
+function pop(id,t,t0,d=.45,extra=''){const e=$(id),p=k(t,t0,d);e.style.opacity=cl(p*3);e.style.transform=`scale(${.4+.6*back(p)}) ${extra}`;return p}
+// lineup wall height marks
+const wall=$('wall');for(let i=0;i<9;i++)wall.insertAdjacentHTML('beforeend',`<b style="top:${i*100+10}px">${200-i*10}</b>`);
+// suspects: googly-eyed blobs with props
+function sus(color,prop){return `<svg viewBox="0 0 260 280" width="520" height="560">
+<path d="M130 30c62 0 100 44 100 112v86c0 22-16 32-34 22-14-8-24-8-34 2-12 12-24 12-36 0-10-10-20-10-34-2-18 10-32 0-32-22v-86C30 74 68 30 130 30z" fill="${color}"/>
+<g class="eyes"><circle cx="100" cy="120" r="30" fill="#fff"/><circle cx="162" cy="120" r="30" fill="#fff"/><circle class="pu" cx="100" cy="120" r="13" fill="#0b0d1a"/><circle class="pu" cx="162" cy="120" r="13" fill="#0b0d1a"/></g>
+<path class="mouth" d="M108 178q22 18 44 0" stroke="#0b0d1a" stroke-width="8" fill="none" stroke-linecap="round"/>${prop}</svg>`}
+$('sus1').innerHTML=sus('#ff5d73',`<g transform="translate(206 150) rotate(18)"><rect x="-6" y="0" width="12" height="90" rx="6" fill="#d5d9e8"/><path d="M-16 0v30q16 14 32 0V0" stroke="#d5d9e8" stroke-width="8" fill="none"/></g><g transform="translate(40 150) rotate(-18)"><rect x="-6" y="20" width="12" height="70" rx="6" fill="#d5d9e8"/><path d="M-6 20v-40q22 10 12 40z" fill="#d5d9e8"/></g><rect x="70" y="8" width="120" height="30" rx="10" fill="#1a1d2e"/><rect x="92" y="-40" width="76" height="56" rx="8" fill="#1a1d2e"/>`);
+$('sus2').innerHTML=sus('#7b93ff',`<path d="M70 196q-30 40 10 60q40 18 50-20" stroke="#d5d9e8" stroke-width="8" fill="none"/><circle cx="132" cy="236" r="16" fill="#d5d9e8"/><g transform="translate(130 18)"><rect x="-40" y="-8" width="80" height="34" rx="10" fill="#fff"/><path d="M-6 -2h12v10h10v12h-10v10h-12v-10h-10v-12h10z" fill="#ff5d73"/></g>`);
+$('sus3').innerHTML=sus('#3cc48a',`<rect x="104" y="24" width="52" height="12" rx="6" fill="#0b3a26"/><ellipse class="halo" cx="130" cy="2" rx="62" ry="14" fill="none" stroke="#f5b400" stroke-width="9" opacity="0"/><circle cx="210" cy="190" r="16" fill="#2fa774"/><circle cx="50" cy="190" r="16" fill="#2fa774"/>`);
+// coins for jar
+const coins=$('coins');for(let i=0;i<12;i++)coins.insertAdjacentHTML('beforeend',`<div class="abs" id="cn${i}" style="width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe27a,#f5b400 60%,#c98d00);color:#5a3d00;font-weight:800;font-size:40px;display:grid;place-items:center">₪</div>`);
+const SC=[['s1',0,6.6],['s2',6.6,9.25],['lineup',9.25,29.85],['s6',26.35,29.85],['s7',29.85,34.0],['s8',34.0,37.85],['s9',37.85,39.6],['s10',39.6,99]];
+const BG=[[0,'#f5b400','#7b93ff'],[6.6,'#b58cff','#ff5d73'],[9.25,'#ff5d73','#7b93ff'],[17.9,'#7b93ff','#2ec4c9'],[20.8,'#3cc48a','#7b93ff'],[24.4,'#3cc48a','#f5b400'],[29.85,'#f5b400','#3cc48a'],[34,'#7b93ff','#3cc48a'],[37.85,'#3cc48a','#f5b400']];
+function eyes(id,t,sx,sy){document.querySelectorAll('#'+id+' .pu').forEach((p,i)=>{p.setAttribute('cx',(i?162:100)+sx);p.setAttribute('cy',120+sy)})}
+function seek(t){
+ const bg=[...BG].reverse().find(b=>t>=b[0]);$('b1').style.background=bg[1];$('b2').style.background=bg[2];
+ $('b1').style.transform=`translate(${-300+Math.sin(t*.4)*120}px,${-250+Math.cos(t*.3)*140}px)`;
+ $('b2').style.transform=`translate(${300+Math.cos(t*.35)*140}px,${1100+Math.sin(t*.45)*120}px)`;
+ SC.forEach(([id,a,b])=>vis(id,t,a,b));
+ // S1
+ pop('h0',t,.15,.4);const n=k(t,.3,.6);$('num').style.transform=`scale(${.3+.7*back(n)}) rotate(${Math.sin(t*2)*2}deg)`;$('h1').style.opacity=cl(n*3);
+ // bites: semicircles "eaten" out of the number edge
+ const B=[[4.7,850,150],[5.1,230,90],[5.5,560,260],[5.85,700,40]];let bs='';B.forEach(([tb,x,y],i)=>{const q=k(t,tb,.12);if(q>0)bs+=`<circle cx="${x}" cy="${y}" r="${(70+i*8)*eo(q)}" fill="#0b0d1a"/><circle cx="${x+60}" cy="${y+40}" r="${(48)*eo(q)}" fill="#0b0d1a"/>`});$('bites').innerHTML=bs;
+ const bk=k(t,4.6,.45);$('bank').style.opacity=cl(bk*3);$('bank').style.transform=`translateY(${(1-eo(bk))*300}px) rotate(${(1-eo(bk))*4}deg)`;
+ // S2
+ const f=k(t,6.65,.5);$('file').style.transform=`translateY(${(1-eo(f))*700}px) rotate(${-3+(1-eo(f))*-12}deg)`;
+ pop('sec',t,7.4,.3,'rotate(-12deg)');
+ const mg=k(t,7.0,2.2);$('mag').style.transform=`translate(${300+Math.sin(mg*6.3)*240}px,${520+Math.cos(mg*5)*160}px) scale(${.6+.4*eo(k(t,6.9,.4))})`;
+ // lineup: suspects slide in/out
+ const SUS=[['sus1',9.3,17.9],['sus2',17.9,20.8],['sus3',20.8,99]];
+ SUS.forEach(([id,a,b],i)=>{const e=$(id);const inn=eo(k(t,a,.45)),out=eo(k(t,b-.1,.4));e.style.opacity=inn*(1-out);e.style.transform=`translateX(${(1-inn)*-900+out*900}px) translateY(${Math.sin(t*3+i)*8}px) rotate(${Math.sin(t*2.2+i)*3}deg)`;
+   eyes(id,t,Math.sin(t*2.7+i*2)*12,Math.cos(t*3.1+i)*8)});
+ // plate text
+ const ps=t<17.9?['חשוד #1','מס הכנסה']:t<20.8?['חשוד #2','ביטוח לאומי + בריאות']:t<24.4?['חשוד #3','הפנסיה']:['חשוד #3','בעצם... חוסך'];
+ $('plN').textContent=ps[0];$('plT').textContent=ps[1];$('plT').style.color=t>=24.4?'#3cc48a':'#f2f3f8';$('plT').style.fontSize=ps[1].length>12?'52px':'66px';
+ const pc=[9.3,17.9,20.8,24.5].filter(x=>t>=x).pop()||9.3;const pp=k(t,pc,.3);$('pl').style.transform=`scale(${.85+.15*back(pp)})`;
+ $('pl').style.opacity=1-k(t,25.8,.3);
+ // tax chips
+ const kz=k(t,13.0,.4);$('kz').style.opacity=cl(kz*3)*(1-k(t,17.7,.25));$('kz').style.transform=`scale(${.4+.6*back(kz)}) rotate(-6deg)`;
+ const kk=k(t,15.4,.4);$('k242').style.opacity=cl(kk*3)*(1-k(t,17.7,.25));$('k242').style.transform=`scale(${.4+.6*back(kk)}) rotate(5deg)`;
+ // tax blob shrinks a bit when credit points hit
+ const shr=1-.18*eo(k(t,15.5,.5));if(t<17.9)$('sus1').style.transform+=` scale(${shr})`;
+ const p6=k(t,22.6,.4);$('p6').style.opacity=cl(p6*3)*(1-k(t,25.8,.3));$('p6').style.transform=`scale(${.4+.6*back(p6)}) rotate(-8deg)`;
+ // twist
+ const ng=k(t,25.75,.25);$('notg').style.opacity=ng>0?1-k(t,26.1,.25):0;$('notg').style.transform=`scale(${2.2-1.2*eo(ng)}) rotate(-10deg)`;
+ const halo=document.querySelector('#sus3 .halo');halo.setAttribute('opacity',k(t,25.3,.4));halo.setAttribute('cy',2+Math.sin(t*4)*4);
+ document.querySelector('#sus3 .mouth').setAttribute('d',t>25.3?'M100 172q30 34 60 0':'M108 178q22 18 44 0');
+ $('sus3').style.opacity=parseFloat($('sus3').style.opacity)*(1-k(t,26.05,.3));
+ $('wall').style.opacity=1-k(t,26.0,.4);
+ // S6 jar
+ const jf=eo(k(t,26.5,3.0));$('fill').setAttribute('y',610-470*jf);$('fill').setAttribute('height',470*jf);$('jt').setAttribute('opacity',k(t,27.4,.4));
+ pop('you',t,26.6,.4,'rotate(4deg)');pop('emp',t,27.8,.4,'rotate(-4deg)');
+ for(let i=0;i<12;i++){const left=i%2===1;const st=(left?27.9:26.7)+Math.floor(i/2)*.32;const q=k(t,st,.7);const e=$('cn'+i);
+   const x0=left?160:850,y0=420,x1=540,y1=520;e.style.opacity=q>0&&q<1?1:0;e.style.left=(x0+(x1-x0)*q-35)+'px';e.style.top=(y0+(y1-y0)*q-180*Math.sin(q*Math.PI)-35)+'px';e.style.transform=`rotate(${q*360}deg)`}
+ // S7 bars
+ const H=600,g=eo(k(t,30.7,.5)),nb=eo(k(t,32.4,.5));$('cg').style.height=(H*g)+'px';
+ const net=.72;$('cn').style.height=(H*net*nb)+'px';
+ const gone=eo(k(t,32.9,.6));const G=$('gone');G.style.bottom=(90+H*net)+'px';G.style.height=(H*(1-net))+'px';G.style.opacity=gone;
+ const segH=[.11,.07,.10].map(x=>x*H);let acc=0;['g1','g2','g3'].forEach((id,i)=>{const e=$(id);e.style.height=segH[i]+'px';e.style.bottom=acc+'px';acc+=segH[i];e.style.transform=`translateY(${(1-gone)*-80*(3-i)}px)`;e.style.fontSize=(i==1?28:34)+'px'});
+ $('gq').style.top=(780-90-H*g-70)+'px';$('gq').style.opacity=k(t,31.4,.4);
+ $('nq').style.top=(780-90-H*net*nb+30)+'px';$('nq').style.opacity=k(t,33.0,.4);
+ // S8 phone
+ const ph=k(t,34.05,.6);$('ph').style.transform=`translateY(${(1-eo(ph))*900}px)`;
+ [['o1',34.9],['o2',35.3],['o3',35.7],['o4',36.1]].forEach(([id,a])=>{const q=k(t,a,.3);$(id).style.transform=`scale(${back(q)})`;$(id).style.opacity=q>0?1:0});
+ const rs=k(t,36.5,.4);$('res').style.opacity=rs;$('res').style.transform=`scale(${.8+.2*back(rs)})`;
+ // S9 closed stamp
+ const f2=k(t,37.85,.4);$('file2').style.transform=`translateY(${(1-eo(f2))*600}px) rotate(-3deg)`;
+ const cs=k(t,37.95,.22);$('closed').style.opacity=cs>0?1:0;$('closed').style.transform=`scale(${2.4-1.4*eo(cs)}) rotate(-8deg)`;
+ const shake=t>38.17&&t<38.5?Math.sin(t*90)*10*(1-k(t,38.17,.33)):0;$('file2').style.translate=`${shake}px 0`;
+ // end
+ const e1=k(t,39.7,.6);$('elogo').style.transform=`scale(${.3+.7*back(e1)})`;$('elogo').style.opacity=cl(e1*3);
+ const e2=k(t,40.0,.5);$('eh').style.opacity=e2;$('eh').style.transform=`translateY(${(1-eo(e2))*40}px)`;
+ $('es').style.opacity=k(t,40.3,.5);
+ $('brand').style.opacity=1-k(t,39.5,.3);$('tagtop').style.opacity=(1-k(t,39.5,.3))*k(t,.3,.4);
+ // captions
+ const cap=$('cap');const c=CAPS.find((x,i)=>t>=x.s-.05&&t<(CAPS[i+1]?CAPS[i+1].s-.05:x.e+.6));
+ if(!c||t>39.4){cap.innerHTML='';return}
+ const cp=k(t,c.s-.05,.18);
+ cap.innerHTML=c.w.map(([w,a,b])=>{const on=t>=a-.02;const act=t>=a-.02&&t<b+.12;return `<span style="color:${act?'#f5b400':on?'#fff':'rgba(255,255,255,.38)'};transform:scale(${act?1.08:1})">${w}</span>`}).join(' ');
+ cap.style.transform=`translateY(${(1-eo(cp))*40}px) scale(${.92+.08*eo(cp)})`;cap.style.opacity=cl(cp*2);
+}
+window.seek=seek;seek(0);
+</script></body></html>
