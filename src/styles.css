@@ -750,3 +750,6 @@ html[dir=ltr] .split i{transform-origin:0 50%}
 .rfyl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .rfyl span{padding:6px 12px;border-radius:999px;background:var(--surf2);font-weight:700;font-variant-numeric:tabular-nums}
 .rfyl span.exp{background:color-mix(in srgb,var(--bad) 18%,var(--soft));color:var(--bad);outline:2px solid var(--bad)}
+/* home "what changed" box: when each figure applies, and the link to all sources */
+.news .kv small{display:block;color:var(--mute);font-size:.75rem;font-weight:500}
+.news .srcs{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-size:.85rem;font-weight:700}

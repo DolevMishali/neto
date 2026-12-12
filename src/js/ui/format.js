@@ -15,3 +15,15 @@ const IC = {
   info: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--home)"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>',
 };
 const backBtn = (href, label) => `<button class="back" data-href="${href}">${BK} ${label}</button>`;
+const nf0 = (n) => Math.round(n).toLocaleString('he-IL');
+// a RATES entry as display text: % for rates, ₪ for amounts, plain for counts
+const rateTxt = (k, r) =>
+  k === 'tax'
+    ? r.v.map((x) => Math.round(x[1] * 100) + '%').join(' · ')
+    : Array.isArray(r.v)
+      ? r.v.map((x) => Math.round(x * 100) + '%').join(' · ')
+      : r.f === 'n'
+        ? String(r.v)
+        : r.f === '%'
+          ? (r.v < 1 ? +(r.v * 100).toFixed(1) : r.v) + '%'
+          : (Number.isInteger(r.v) ? nf0(r.v) : nf(r.v)) + ' ₪';

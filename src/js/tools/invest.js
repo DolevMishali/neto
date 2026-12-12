@@ -83,7 +83,6 @@ function ivRecs() {
     notes.push('לפני השקעה לטווח ארוך, כדאי שתהיה לך קרן חירום נזילה של כמה חודשי הוצאות.');
   return { R, notes, lump, mo, years: H[h][1] };
 }
-const nf0 = (n) => Math.round(n).toLocaleString('he-IL');
 function ivResults() {
   const box = $('ivRes');
   if (!box) return;
