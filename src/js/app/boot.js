@@ -1,0 +1,31 @@
+// Global navigation clicks, first route, splash, test hook.
+app.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g)return openLesson(g.dataset.go);
+  const c=e.target.closest('[data-cat]');if(c){location.hash='cat-'+c.dataset.cat;return}
+  const h=e.target.closest('[data-href]');if(h){location.hash=h.dataset.href;if(!h.dataset.href)route()}
+});
+
+window.addEventListener('hashchange',route);
+if(checkAch().length)save(); // record achievements already earned, without celebrating them
+route();
+/* ===== splash ===== */
+(function(){
+ const sp=$('splash');if(!sp)return;
+ const t0=performance.now();document.body.classList.add('splashing');
+ sp.querySelector('.slogo').insertAdjacentHTML('beforeend',LOGO);
+ // first open: start just before the N -> shekel morph so it plays while the splash is up
+ logoMotion(sp,S.opens?0:2.1);
+ const wm=sp.querySelector('.wm'),word=wm.dataset.wm;
+ wm.innerHTML=[...word].map((c,i)=>`<span style="animation-delay:${620+i*90}ms">${c}</span>`).join('');
+ const dots=sp.querySelector('.dots');let h='';for(let i=0;i<14;i++){const a=i/14*Math.PI*2,r=110+Math.random()*80;h+=`<b style="left:50%;top:46%;--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px;animation-delay:${700+Math.random()*250}ms"></b>`}dots.innerHTML=h;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ S.opens=(S.opens||0)+1;save();const MIN=reduce?500:(S.opens>1?900:2300);
+ let gone=false;
+ function stagger(){[...app.children].forEach((e,i)=>e.style.setProperty('--i',i));app.querySelectorAll('.hscroll,.catl,.tgrid').forEach(g=>[...g.children].forEach((e,i)=>e.style.setProperty('--i',i+2)))}
+ function finish(){if(gone)return;gone=true;stagger();sp.classList.add('out');document.body.classList.remove('splashing');document.body.classList.add('enter');
+  setTimeout(()=>{sp.remove();},700);setTimeout(()=>document.body.classList.remove('enter'),1800)}
+ const go=()=>setTimeout(finish,Math.max(0,MIN-(performance.now()-t0)));
+ if(document.fonts&&document.fonts.ready)Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]).then(go);else go();
+ sp.addEventListener('click',()=>{if(performance.now()-t0>700)finish()});
+})();
+window.NETO={calc:{incomeTax,fv,level},lessons:()=>ALL.map(l=>l.id),open:id=>openLesson(id),back:()=>{if(!$('chat').hidden){closeChat();return true}if(!$('lesson').hidden){closeLesson();return true}if(location.hash&&location.hash!=='#'){location.hash='';return true}return false}};

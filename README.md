@@ -12,7 +12,7 @@ pip install playwright && playwright install chromium   # for tests / reel rende
 ./scripts/test.sh           # all lessons, Hebrew + English
 ```
 
-- Source: `src/index.html` (Hebrew). Translations: `i18n/dict.json`.
+- Source: `src/index.html` + `src/styles.css` + `src/js/**` (Hebrew). Translations: `i18n/dict.json`.
 - Android: `./scripts/apk.sh` (requires the signing keystore, kept outside the repo).
 - Working with Claude Code: see [CLAUDE.md](CLAUDE.md) and the skills in `.claude/skills/`.
 

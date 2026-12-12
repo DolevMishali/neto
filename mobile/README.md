@@ -90,7 +90,7 @@ npm run sync-content          # writes only if something changed; prints a repor
 npm run sync-content -- --check
 ```
 
-`scripts/sync-content.mjs` reads `../src/index.html` (the source of truth). It runs **no page
+`scripts/sync-content.mjs` reads the web app script (`../src/js/**`, joined in the order `../src/index.html` lists them, via `scripts/srcload.mjs`; the source of truth). It runs **no page
 code**: no `eval`, no `vm`, no WebView. `scripts/jsdata.mjs` is a small tokenizer and
 interpreter for data literals only. It handles objects, arrays, strings, numbers, booleans,
 `null`, and calls to the 8 lesson helpers (`C Q T R X QUIZ KZ KZP`). Anything else stops the
