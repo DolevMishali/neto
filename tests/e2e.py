@@ -1,42 +1,180 @@
-"""Run every lesson to completion and open every page; fail on JS errors or stuck lessons.
-usage: python3 tests/e2e.py he|en      (screenshots -> tests/out/)"""
-import os, sys
+"""End-to-end checks for the built web app (dist/index.html). Fails on any JS error.
+
+usage: python3 tests/e2e.py he|en        screenshots -> tests/out/
+
+Checks:
+  onboarding   a fresh visitor sees onboarding; a seeded profile skips it
+  pages        every route renders its own page (title, not onboarding), with a screenshot
+  lessons      every lesson can be played to the end
+  persistence  a finished lesson survives a reload
+  two tabs     progress saved in one tab is not overwritten by another tab's older copy
+"""
+import os
+import pathlib
+import sys
+
 from playwright.sync_api import sync_playwright
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-U = 'file://' + os.path.join(ROOT, 'dist', 'index.html')
-OUT = os.path.join(ROOT, 'tests', 'out'); os.makedirs(OUT, exist_ok=True)
-PAGES = ['', '#learn', '#reels', '#tools', '#profile', '#tool-refund', '#tool-mortgage', '#tool-budget', '#tool-rights',
-         '#tool-slip', '#tool-invest', '#tool-compound', '#tool-tax', '#tool-retire', '#tool-jobq', '#tool-gloss', '#cat-teen', '#topic-tax', '#a11y', '#privacy']
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+URL = (ROOT / 'dist' / 'index.html').as_uri()
+OUT = ROOT / 'tests' / 'out'
+KEY = 'shekel-v1'
+CHROME = '/opt/pw-browsers/chromium'  # preinstalled in cloud sessions; otherwise Playwright's own
+
+# route -> CSS selector that only that page renders (besides a non-empty <h1>)
+PAGES = {
+    '': '#app .ph', '#learn': '#app .ph', '#tools': '#app .ph', '#profile': '#app .ph',
+    '#reels': '#app .reel', '#tool-refund': '#app h1', '#tool-mortgage': '#app input',
+    '#tool-budget': '#app input', '#tool-rights': '#app h1', '#tool-slip': '#app input',
+    '#tool-invest': '#app button', '#tool-compound': '#app input', '#tool-tax': '#app h1',
+    '#tool-retire': '#app input', '#tool-jobq': '#app input', '#tool-gloss': '#app h1',
+    '#cat-teen': '#app .topic', '#topic-tax': '#app .node', '#a11y': '#app .prose', '#privacy': '#app .prose',
+}
+NO_H1 = {'#reels'}
+
+
+class Check:
+    def __init__(self):
+        self.failures = []
+
+    def __call__(self, ok, what):
+        if not ok:
+            self.failures.append(what)
+        return ok
+
+
+def profile(lang):
+    return {'lang': lang, 'ageSet': 1, 'age': 30, 'status': ['emp', 'student'], 'ints': [0, 4], 'opens': 3}
+
+
+def seed(page, state):
+    page.goto(URL)
+    page.evaluate('([k, v]) => localStorage.setItem(k, JSON.stringify(v))', [KEY, state])
+    page.reload()
+    page.wait_for_timeout(400)
+
+
+def stored(page):
+    return page.evaluate('k => JSON.parse(localStorage.getItem(k) || "{}")', KEY)
+
+
+def on_onboarding(page):
+    return page.evaluate("!!document.querySelector('#app .ob')")
+
+
+def play_lesson(page, lesson_id, max_steps=120):
+    """Answer each question (cycling through options on retries) until the lesson closes."""
+    page.evaluate('id => NETO.open(id)', lesson_id)
+    page.wait_for_timeout(30)
+    tries = {}
+    for _ in range(max_steps):
+        if page.evaluate("document.getElementById('lesson').hidden"):
+            return True
+        if page.query_selector('#lesson .done2'):
+            page.click('#closeL')
+            continue
+        if page.query_selector('#lesson .opt:not([disabled])'):
+            key = page.evaluate("document.querySelector('#lesson h2')?.textContent || ''")
+            i = tries.get(key, 0)
+            tries[key] = i + 1
+            opts = page.query_selector_all('#lesson .opt')
+            opts[i % len(opts)].click()
+        act = page.query_selector('#act')
+        if act and act.is_enabled():
+            act.click()
+        page.wait_for_timeout(15)
+    return False
+
+
+def check_onboarding(browser, lang, check):
+    page = browser.new_page()
+    page.goto(URL)
+    page.evaluate('() => localStorage.clear()')
+    page.reload()
+    page.wait_for_timeout(400)
+    check(on_onboarding(page), 'fresh visitor should see onboarding')
+    seed(page, profile(lang))
+    check(not on_onboarding(page), 'seeded profile should skip onboarding')
+    page.close()
+
+
+def check_pages(page, lang, check):
+    for route, marker in PAGES.items():
+        page.goto(URL + route)
+        page.wait_for_timeout(400)
+        name = route.strip('#') or 'home'
+        check(not on_onboarding(page), f'{name}: shows onboarding instead of the page')
+        check(page.query_selector(marker) is not None, f'{name}: missing {marker}')
+        if route not in NO_H1:
+            h1 = page.evaluate("document.querySelector('#app h1')?.textContent.trim() || ''")
+            check(bool(h1), f'{name}: empty <h1>')
+        page.screenshot(path=str(OUT / f'{lang}_{name}.png'), full_page=True)
+
+
+def check_lessons(page, check):
+    ids = page.evaluate('NETO.lessons()')
+    for lid in ids:
+        check(play_lesson(page, lid), f'lesson {lid}: stuck')
+    return ids
+
+
+def check_persistence(page, lesson_id, check):
+    page.reload()
+    page.wait_for_timeout(400)
+    check(lesson_id in stored(page).get('done', {}), f'lesson {lesson_id}: progress lost after reload')
+
+
+def check_two_tabs(browser, lang, check):
+    """Tab B finishes a lesson; tab A, holding an older copy with a pending save, must not erase it."""
+    ctx = browser.new_context()
+    a, b = ctx.new_page(), ctx.new_page()
+    seed(a, profile(lang))
+    b.goto(URL)
+    b.wait_for_timeout(400)
+    lesson = b.evaluate('NETO.lessons()[0]')
+    play_lesson(b, lesson)
+    a.evaluate("() => { location.hash = 'cat-home' }")  # same document: tab A keeps its older copy of S
+    a.wait_for_timeout(200)
+    seg = a.query_selector('[data-hm]')  # a debounced save, still pending when the page unloads
+    if not check(seg is not None, 'two tabs: housing page did not render in tab A'):
+        ctx.close()
+        return
+    seg.click()
+    a.reload()
+    a.wait_for_timeout(400)
+    check(lesson in stored(a).get('done', {}), 'two tabs: progress from the other tab was overwritten')
+    ctx.close()
+
 
 def run(lang):
+    OUT.mkdir(parents=True, exist_ok=True)
+    check = Check()
     with sync_playwright() as p:
-        b = p.chromium.launch(); pg = b.new_page(viewport={'width': 390, 'height': 844})
-        errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
-        pg.route('**/fonts.googleapis.com/**', lambda r: r.abort())
-        pg.goto(U)
-        pg.evaluate(f"localStorage.setItem('shekel-v1',JSON.stringify({{lang:'{lang}',ageSet:1,age:30,status:['emp','student'],ints:[0,4],opens:3}}))")
-        pg.reload(); pg.wait_for_timeout(400)
-        ids = pg.evaluate('NETO.lessons()'); stuck = []
-        for lid in ids:
-            pg.evaluate(f"NETO.open('{lid}')"); pg.wait_for_timeout(30)
-            n = 0; tries = {}
-            while not pg.evaluate("document.getElementById('lesson').hidden") and n < 120:
-                n += 1
-                if pg.evaluate("!!document.querySelector('#lesson .done2')"):
-                    pg.click('#closeL'); continue
-                if pg.evaluate("!!document.querySelector('#lesson .opt:not([disabled])')"):
-                    k = pg.evaluate("document.querySelector('#lesson h2')?.textContent||''")
-                    i = tries.get(k, 0); tries[k] = i + 1
-                    opts = pg.query_selector_all('#lesson .opt'); opts[i % len(opts)].click()
-                act = pg.query_selector('#act')
-                if act and act.is_enabled(): act.click()
-                pg.wait_for_timeout(15)
-            if n >= 120: stuck.append(lid)
-        for h in PAGES:
-            pg.goto(U + h); pg.wait_for_timeout(500)
-            pg.screenshot(path=os.path.join(OUT, f'{lang}_{h.strip("#") or "home"}.png'), full_page=True)
-        b.close()
-    print(lang, 'lessons', len(ids), 'stuck', stuck, 'errors', errs[:5])
-    if stuck or errs: sys.exit(1)
+        opts = {'executable_path': CHROME} if os.path.exists(CHROME) else {}
+        browser = p.chromium.launch(**opts)
+        errors = []
+        browser.on('disconnected', lambda *_: None)
+        page = browser.new_page(viewport={'width': 390, 'height': 844})
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.route('**/fonts.googleapis.com/**', lambda r: r.abort())
 
-run(sys.argv[1] if len(sys.argv) > 1 else 'he')
+        check_onboarding(browser, lang, check)
+        seed(page, profile(lang))
+        ids = check_lessons(page, check)
+        if ids:
+            check_persistence(page, ids[0], check)
+        check_pages(page, lang, check)
+        check_two_tabs(browser, lang, check)
+        browser.close()
+
+    for e in errors[:5]:
+        check(False, f'JS error: {e}')
+    print(f'{lang}: {len(ids)} lessons, {len(PAGES)} pages, {len(check.failures)} failures')
+    for f in check.failures:
+        print('  FAIL', f)
+    if check.failures:
+        sys.exit(1)
+
+
+if __name__ == '__main__':
+    run(sys.argv[1] if len(sys.argv) > 1 else 'he')
