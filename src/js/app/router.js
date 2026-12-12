@@ -33,6 +33,7 @@ function route() {
       'tool-gloss': glossPage,
       'tool-jobq': jobqPage,
       'tool-refund': refundPage,
+      'tool-money': moneyPage,
       'tool-mortgage': mortgagePage,
       'tool-budget': budgetPage,
       'tool-rights': rightsPage,

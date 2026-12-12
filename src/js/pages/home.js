@@ -30,6 +30,7 @@ function home() {
   </button>`
      : `<div class="hero2"><span class="pill">סיימת הכול</span><h2>כל השיעורים הושלמו</h2><p>שיעורים חדשים בדרך. בינתיים אפשר לחזור על כל שיעור.</p></div>`
  }
+ ${!(S.mq && S.mq.length) ? `<a class="rowlink rvdue" href="#tool-money"><span class="ic">${SV(TI.refund, 2.2)}</span><span style="flex:1"><b>הכסף שלי על השולחן</b><small>שתי דקות, ורואים מה שווה לבדוק</small></span>${CHEV}</a>` : ''}
  ${due ? `<button class="rowlink rvdue" data-review="1"><span class="ic">${SV(TI.review, 2.2)}</span><span style="flex:1"><b>חזרה חכמה</b><small>${due === 1 ? 'שאלה אחת מחכה' : due + ' שאלות מחכות'} לחזרה היום</small></span>${CHEV}</button>` : ''}
  ${askHTML()}
  ${

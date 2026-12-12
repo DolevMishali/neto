@@ -760,3 +760,9 @@ html[dir=ltr] .split i{transform-origin:0 50%}
 .rmute{min-width:44px;min-height:44px;justify-content:center}
 .rbtn.rmute[aria-pressed=true]{color:#fff}
 .seg2 button{min-height:44px}
+/* "my money on the table" */
+.mqsum{margin:14px 0 8px;font-size:1rem}
+.opp h2{font-size:1.1rem;margin-bottom:6px}
+.opp .steps{margin:8px 0 10px}
+.opp.done{opacity:.72}
+.opp .ichip{margin-top:4px}

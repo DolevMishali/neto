@@ -25,6 +25,8 @@ function sanitize(v) {
     rfHide: num,
     rf: Array.isArray,
     ev: Array.isArray,
+    mq: Array.isArray,
+    mt: obj,
     days: Array.isArray,
     last: (x) => typeof x === 'string',
   };
