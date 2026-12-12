@@ -22,6 +22,7 @@ i18n/                 Build step that produces the HE+EN app
   srcload.py          Reads src/index.html with local CSS inlined and src/js files joined into one script (used by build + extract)
   jstok.py            JS tokenizer used by build.py
   dict.json           Hebrew -> English dictionary (add new strings here)
+  dictcheck.py        Dictionary checks run by every build: missing, unused, number and HTML-tag mismatches
   extract.py          Dumps all Hebrew strings to i18n/he_all.json (debug aid)
 public/               Static assets copied into dist/ (reels videos + posters)
 reels/                Reel production pipeline (animated HTML -> MP4 + ElevenLabs voice/music)
@@ -65,7 +66,7 @@ Also: `npm run lint` (ESLint, incl. src/js) and `ruff check .`. Always run the b
 ## i18n rules
 
 - Write UI text in **Hebrew only** in `src/` (markup and `src/js`). `build.py` replaces Hebrew JS string literals/template chunks with `_t(id)` (named `_t` because `T` is the true/false helper) and moves body markup into `<template id="shellT">`.
-- After building, any untranslated string prints under `MISSING` and falls back to Hebrew → add `"hebrew": "English"` to `i18n/dict.json` (exact key, including surrounding HTML/whitespace in template chunks) and rebuild until clean.
+- The Hebrew text itself is the key (gettext style), so editing Hebrew orphans its translation. Every build reports dictionary problems: `MISSING` (no English yet; falls back to Hebrew → add `"hebrew": "English"` to `i18n/dict.json`, exact key including surrounding HTML/whitespace in template chunks), `UNUSED` (stale; `python i18n/build.py --prune` removes them), `NUMBERS` (the English has different numbers than the Hebrew — fix the translation, money figures must match; write "million shekels" rather than "₪1 million") and `TAGS` (different HTML tags). CI runs `python i18n/build.py --strict`, which fails on any of them. Rebuild until clean.
 - The brand `נטו` in markup is special-cased to "Neto" (elsewhere `נטו` means "net").
 - English mode sets `dir=ltr`; use logical CSS (`inset-inline-*`, `margin-inline-*`) and check chevrons/arrows flip.
 

@@ -32,10 +32,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: pip install playwright && python -m playwright install --with-deps chromium
-      - name: Build (fails on untranslated strings)
+      - name: Build (fails on any i18n dictionary problem)
         run: |
-          python i18n/build.py | tee build.log
-          ! grep -q MISSING build.log
+          python i18n/build.py --strict
           node scripts/copy-public.mjs
       - run: python tests/e2e.py he
       - run: python tests/e2e.py en
