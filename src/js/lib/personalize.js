@@ -11,6 +11,7 @@ const CATI = {
   rights: 'M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z',
 };
 const TI = {
+  scam: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM12 8v5M12 16h.01',
   slip: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5',
   refund: 'M12 3v12M7 10l5 5 5-5M5 21h14',
   mortgage: CATI.home,

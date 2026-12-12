@@ -24,7 +24,7 @@ CHROME = '/opt/pw-browsers/chromium'  # preinstalled in cloud sessions; otherwis
 # route -> CSS selector that only that page renders (besides a non-empty <h1>)
 PAGES = {
     '': '#app .ph', '#learn': '#app .ph', '#tools': '#app .ph', '#profile': '#app .ph',
-    '#reels': '#app .reel', '#tool-refund': '#app h1', '#tool-money': '#app [data-mq]', '#tool-mortgage': '#app input',
+    '#reels': '#app .reel', '#tool-refund': '#app h1', '#tool-money': '#app [data-mq]', '#tool-scam': '#app #scText', '#tool-mortgage': '#app input',
     '#tool-budget': '#app input', '#tool-rights': '#app h1', '#tool-slip': '#app input',
     '#tool-invest': '#app button', '#tool-compound': '#app input', '#tool-tax': '#app h1',
     '#tool-retire': '#app input', '#tool-jobq': '#app input', '#tool-gloss': '#app h1',

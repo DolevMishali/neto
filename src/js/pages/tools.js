@@ -9,6 +9,7 @@ const TOOLS = () => [
   ['invest', 'במה לחסוך?', 'סכום, זמן, ומה מתאים', 'var(--save)', 0],
   ['compound', 'ריבית דריבית', 'סליידרים וגרף לפי שנים', 'var(--save)', 1],
   ['tax', 'מדרגות מס הכנסה', 'כמה מס על כל שקל', 'var(--work)', 1],
+  ['scam', 'בדיקת הודעה חשודה', 'מדביקים SMS ורואים סימני אזהרה', 'var(--daily)', 1],
 ];
 function toolsPage() {
   const mn = Object.keys(S.miss || {}).length;

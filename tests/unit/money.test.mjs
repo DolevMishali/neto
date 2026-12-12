@@ -20,7 +20,10 @@ describe('moneyOpps', () => {
   });
   it('parent: credit points, refund and the child savings plan', () => {
     const got = ids(['kids']);
-    assert.ok(['refund', 'credit', 'kidsave'].every((x) => got.includes(x)), got.join());
+    assert.ok(
+      ['refund', 'credit', 'kidsave'].every((x) => got.includes(x)),
+      got.join(),
+    );
     assert.equal(got.length, 3);
   });
   it('two jobs: refund and tax coordination', () => {

@@ -34,6 +34,7 @@ function route() {
       'tool-jobq': jobqPage,
       'tool-refund': refundPage,
       'tool-money': moneyPage,
+      'tool-scam': scamPage,
       'tool-mortgage': mortgagePage,
       'tool-budget': budgetPage,
       'tool-rights': rightsPage,
