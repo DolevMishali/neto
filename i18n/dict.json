@@ -1788,5 +1788,20 @@
 " · מקור: <a href=\"": " · Source: <a href=\"",
 "</ul>\n <h2>הנחות להמחשה (לא כללים)</h2><p>במחשבונים יש גם הנחות שנועדו להמחיש. הן לא כלל ולא תחזית:</p>\n <ul class=\"srcl\">": "</ul>\n <h2>Illustrative assumptions (not rules)</h2><p>The calculators also use assumptions meant to illustrate. They are not rules and not forecasts:</p>\n <ul class=\"srcl\">",
 "</ul>\n <h2>זה לא ייעוץ</h2><p>נטו מלמדת ומסבירה. היא לא מחליפה ייעוץ פנסיוני, השקעות, מס או משפטי שמותאם אליך. לפני החלטה גדולה, בדקו מול גורם מוסמך.</p></div>": "</ul>\n <h2>This isn't advice</h2><p>Neto teaches and explains. It doesn't replace pension, investment, tax or legal advice tailored to you. Before a big decision, check with a licensed professional.</p></div>",
-"נטו": "Net"
+"נטו": "Net",
+" ימים": " days left",
+" לבקש עליה החזר. אחרי זה הכסף נשאר אצל המדינה.": " to claim a refund for it. After that, the money stays with the state.",
+" נסגרת ב-": " closes on ",
+". בודקים בדקה אם מגיע לכם.</small></span></a><button class=\"rfx\" data-rfhide=\"": ". Check in a minute whether you're owed one.</small></span></a><button class=\"rfx\" data-rfhide=\"",
+": החזר מס על ": ": tax refund for ",
+"</span><span style=\"flex:1\"><b>עד ": "</span><span style=\"flex:1\"><b>By ",
+"<b>שנת המס ": "<b>Tax year ",
+"<section class=\"tbox rfy\" aria-labelledby=\"rfyH\"><h2 id=\"rfyH\">אפשר לבקש החזר על השנים</h2>\n <div class=\"rfyl\">": "<section class=\"tbox rfy\" aria-labelledby=\"rfyH\"><h2 id=\"rfyH\">Tax years you can still claim</h2>\n <div class=\"rfyl\">",
+"\" aria-label=\"הסתרת התזכורת\">×</button></div>": "\" aria-label=\"Hide the reminder\">×</button></div>",
+"החזר מס לשכירים: כמה שנות מס אחורה אפשר לבקש": "Tax refund for employees: how many tax years back you can claim",
+"היום הוא היום האחרון": "Today is the last day",
+"השנה הוותיקה ביותר נסגרת ב-31 בדצמבר. ב-2026 זו שנת המס 2020.": "The oldest year closes on December 31. In 2026 that is tax year 2020.",
+"נשאר יום אחד": "One day left",
+"נשארו ": "",
+"קבוע": "Fixed"
 }

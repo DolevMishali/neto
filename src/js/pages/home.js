@@ -9,9 +9,15 @@ function home() {
     .filter((t) => !next || t !== next.topic)
     .slice(0, 6);
   const gd = goalDone(),
-    due = dueKeys().length;
+    due = dueKeys().length,
+    W = refundWindow(new Date());
   app.innerHTML = `<div class="ph"><div><small>${greet()}</small><h1>מה לומדים היום?</h1></div>
   <span class="streakc${gd ? ' goal' : ''}" role="img" aria-label="${S.streak} ימי רצף. ${gd ? 'היעד היומי הושלם' : 'היעד היומי: שיעור אחד'}">${SV('M12 22c4 0 7-2.8 7-7 0-4.6-4.2-7.2-5-12-2.6 2-4.5 4.8-4.5 7.6C8 9.4 7 8.3 6.6 7 5.6 8.6 5 10.6 5 13c0 5 3 9 7 9z', 2.2)}${S.streak} ${S.streak === 1 ? 'יום' : 'ימים'}</span></div>
+ ${
+   W.soon && S.rfHide !== W.oldest
+     ? `<div class="rfban"><a class="rowlink rvdue" href="#tool-refund"><span class="ic">${SV('M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', 2.2)}</span><span style="flex:1"><b>עד ${W.lastDay}: החזר מס על ${W.oldest}</b><small>${rfDaysTxt(W.daysLeft)}. בודקים בדקה אם מגיע לכם.</small></span></a><button class="rfx" data-rfhide="${W.oldest}" aria-label="הסתרת התזכורת">×</button></div>`
+     : ''
+ }
  ${
    next
      ? `<button class="hero2" data-go="${next.id}">
@@ -43,3 +49,11 @@ function home() {
  </section>
  <p class="disc">מידע כללי לצורכי לימוד, נכון לדצמבר 2026. זה לא ייעוץ פיננסי, פנסיוני או משפטי.</p>`;
 }
+// hide the tax-refund deadline banner for this tax year
+app.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-rfhide]');
+  if (!b) return;
+  S.rfHide = +b.dataset.rfhide;
+  save();
+  home();
+});

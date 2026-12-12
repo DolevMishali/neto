@@ -742,3 +742,11 @@ html[dir=ltr] .brks .bb i{transform-origin:0 50%}
 .srcl span,.srcl small{color:var(--mute)}
 .split i{animation:grow var(--dur-4) var(--ease-out) both;transform-origin:100% 50%}
 html[dir=ltr] .split i{transform-origin:0 50%}
+/* tax-refund deadline: home banner and the open-years strip in the refund tool */
+.rfban{position:relative}
+.rfban .rowlink.rvdue{background:color-mix(in srgb,var(--bad) 14%,var(--soft));padding-inline-end:52px}
+.rfban .rvdue .ic{background:color-mix(in srgb,var(--bad) 24%,transparent);color:var(--bad)}
+.rfx{position:absolute;inset-inline-end:4px;top:10px;width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--mute);font-size:1.4rem;line-height:1;cursor:pointer}
+.rfyl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.rfyl span{padding:6px 12px;border-radius:999px;background:var(--surf2);font-weight:700;font-variant-numeric:tabular-nums}
+.rfyl span.exp{background:color-mix(in srgb,var(--bad) 18%,var(--soft));color:var(--bad);outline:2px solid var(--bad)}

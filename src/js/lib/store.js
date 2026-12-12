@@ -22,6 +22,7 @@ function sanitize(v) {
     xp: num,
     streak: num,
     opens: num,
+    rfHide: num,
     days: Array.isArray,
     last: (x) => typeof x === 'string',
   };

@@ -71,7 +71,7 @@ route();
   });
 })();
 window.NETO = {
-  calc: { incomeTax, fv, payment, legalAge, level },
+  calc: { incomeTax, fv, payment, legalAge, refundWindow, level },
   lessons: () => ALL.map((l) => l.id),
   open: (id) => openLesson(id),
   back: () => {
