@@ -766,3 +766,6 @@ html[dir=ltr] .split i{transform-origin:0 50%}
 .opp .steps{margin:8px 0 10px}
 .opp.done{opacity:.72}
 .opp .ichip{margin-top:4px}
+/* profile: backup and restore */
+.bkh{font-size:1.05rem;margin:18px 0 4px}
+#bkText{width:100%;font:inherit;font-size:.8rem;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:8px}

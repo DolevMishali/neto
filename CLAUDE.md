@@ -13,7 +13,7 @@ src/js/               The app script, split by area (Hebrew only). Load order = 
   content/            helpers.js (C/Q/T/X/QUIZ/KZ/KZP), categories.js (CATS), topics/<category>.js (lessons), order.js, reels.js (REELS)
   lib/                Store/state, RATES, pure calculators, calendar files (ics.js), money.js ("money on the table" rules), dates, progress, review, personalization
   ui/                 DOM + format helpers, kit (sheet/toast), tab bar, line chart, logo
-  pages/              home, learn, tools, profile, onboarding, reels, settings
+  pages/              home, learn, tools, profile, onboarding, reels, settings, backup (export/restore)
   tools/              One file per calculator/tool page
   lesson/             Lesson player, finish screen, sample payslip doc + tour, review
   app/                router.js (route()), boot.js (window.NETO, startup)

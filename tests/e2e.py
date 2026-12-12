@@ -143,6 +143,36 @@ def check_tool_answers(page, check):
     check(page.get_attribute('[data-rf="1"]', 'aria-checked') == 'true', 'refund tool: saved answer not shown')
 
 
+def check_backup(browser, lang, check):
+    """Back up, reset, restore from the pasted backup: progress comes back."""
+    ctx = browser.new_context(accept_downloads=True)
+    page = ctx.new_page()
+    seed(page, {**profile(lang), 'done': {'tax-0': 1}, 'xp': 30})
+    page.evaluate("() => { location.hash = 'profile' }")
+    page.wait_for_timeout(300)
+    with page.expect_download() as d:
+        page.click('[data-backup]')
+    text = pathlib.Path(d.value.path()).read_text(encoding='utf-8')
+    page.click('[data-reset]')
+    page.click('[data-shok]')
+    page.wait_for_timeout(400)
+    if not check('tax-0' not in stored(page).get('done', {}), 'backup: reset did not clear progress'):
+        ctx.close()
+        return
+    page.click('[data-restore]')
+    page.fill('#bkText', text)
+    page.click('[data-shok]')
+    page.wait_for_timeout(400)
+    s = stored(page)
+    check('tax-0' in s.get('done', {}) and s.get('xp') == 30, 'backup: restore did not bring progress back')
+    page.click('[data-restore]')
+    page.fill('#bkText', '{"not": "a backup"}')
+    page.click('[data-shok]')
+    page.wait_for_timeout(300)
+    check('tax-0' in stored(page).get('done', {}), 'backup: a bad backup changed the progress')
+    ctx.close()
+
+
 def check_two_tabs(browser, lang, check):
     """Tab B finishes a lesson; tab A, holding an older copy with a pending save, must not erase it."""
     ctx = browser.new_context()
@@ -184,6 +214,7 @@ def run(lang):
             check_persistence(page, ids[0], check)
         check_pages(page, lang, check)
         check_tool_answers(page, check)
+        check_backup(browser, lang, check)
         check_two_tabs(browser, lang, check)
         browser.close()
 

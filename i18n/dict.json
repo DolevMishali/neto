@@ -1444,7 +1444,6 @@
 "</div></div>\n  <div class=\"setr\"><span>תצוגה</span><div class=\"seg2\" role=\"radiogroup\" aria-label=\"תצוגה\">": "</div></div>\n  <div class=\"setr\"><span>Display</span><div class=\"seg2\" role=\"radiogroup\" aria-label=\"Display\">",
 "\" data-bigt=\"1\"><span>טקסט גדול<small>לקריאה נוחה יותר</small></span><span class=\"sw\" aria-hidden=\"true\"></span></button>\n </div>\n <a class=\"rowlink\" href=\"#a11y\"><span>הצהרת נגישות</span>": "\" data-bigt=\"1\"><span>Large text<small>Easier reading</small></span><span class=\"sw\" aria-hidden=\"true\"></span></button>\n </div>\n <a class=\"rowlink\" href=\"#a11y\"><span>Accessibility statement</span>",
 "</a>\n <a class=\"rowlink\" href=\"#privacy\"><span>פרטיות ומקורות המידע</span>": "</a>\n <a class=\"rowlink\" href=\"#privacy\"><span>Privacy and sources</span>",
-"</a>\n <button class=\"rowlink\" data-reset=\"1\" style=\"color:var(--bad)\"><span>איפוס התקדמות</span></button>\n <p class=\"disc\">נטו · גרסה 2.0 · התוכן נבדק לאחרונה בדצמבר 2026</p>": "</a>\n <button class=\"rowlink\" data-reset=\"1\" style=\"color:var(--bad)\"><span>Reset progress</span></button>\n <p class=\"disc\">Neto · Version 2.0 · Content last reviewed December 2026</p>",
 "<h1>בן או בת כמה את/ה?</h1><p>ככה נדע מה הכי רלוונטי בשבילך עכשיו.</p>\n  <label class=\"sr\" for=\"obAge\">גיל</label><input id=\"obAge\" class=\"obage\" type=\"number\" inputmode=\"numeric\" min=\"12\" max=\"110\" placeholder=\"למשל 24\" value=\"": "<h1>How old are you?</h1><p>So we know what's most relevant for you right now.</p>\n  <label class=\"sr\" for=\"obAge\">Age</label><input id=\"obAge\" class=\"obage\" type=\"number\" inputmode=\"numeric\" min=\"12\" max=\"110\" placeholder=\"E.g. 24\" value=\"",
 "<h1>מה הכי מעניין אותך עכשיו?</h1><p>אפשר לבחור כמה. נתחיל משם.</p>\n  <div class=\"ichips\">": "<h1>What interests you most right now?</h1><p>You can pick several. We'll start there.</p>\n  <div class=\"ichips\">",
 "<section class=\"ob\">\n  <div class=\"obtop\"><button class=\"bk\" data-obback=\"1\" aria-label=\"חזרה\" style=\"visibility:": "<section class=\"ob\">\n  <div class=\"obtop\"><button class=\"bk\" data-obback=\"1\" aria-label=\"Back\" style=\"visibility:",
@@ -1877,5 +1876,16 @@
 "תואר, שחרור מצה\"ל, ילדים ומילואים יכולים לזכות בנקודות זיכוי, שמורידות את המס בכל חודש.": "A degree, IDF discharge, children and reserve duty can earn credit points, which lower your tax every month.",
 "תיאום מס בין המעסיקים": "Tax coordination between employers",
 "תרמתי לעמותה מוכרת, או הפקדתי לפנסיה באופן עצמאי": "I donated to a recognised charity, or paid into a pension on my own",
-"<p class=\"lbl\">אפשר לבקש על כל שנה מ-": "<p class=\"lbl\">You can claim for every year from "
+"<p class=\"lbl\">אפשר לבקש על כל שנה מ-": "<p class=\"lbl\">You can claim for every year from ",
+"</button>\n <button class=\"rowlink\" data-restore=\"1\"><span>שחזור מגיבוי</span>": "</button>\n <button class=\"rowlink\" data-restore=\"1\"><span>Restore from a backup</span>",
+"<h2 class=\"bkh\">גיבוי והעברה למכשיר אחר</h2>\n <p class=\"hint\">הגיבוי כולל את ההתקדמות, ההגדרות והתשובות שסימנת בכלים. הוא נשאר אצלך ולא נשלח לשום מקום.</p>\n <button class=\"rowlink\" data-backup=\"1\"><span>שמירת גיבוי</span>": "<h2 class=\"bkh\">Backup and moving to another device</h2>\n <p class=\"hint\">The backup includes your progress, settings and the answers you marked in the tools. It stays with you and is not sent anywhere.</p>\n <button class=\"rowlink\" data-backup=\"1\"><span>Save a backup</span>",
+"<p>השחזור מחליף את ההתקדמות שיש עכשיו במכשיר הזה.</p>\n <label class=\"fld\"><span class=\"flab\">קובץ גיבוי</span><input type=\"file\" id=\"bkFile\" accept=\".json,application/json\"></label>\n <label class=\"fld\"><span class=\"flab\">או הדביקו כאן את הגיבוי</span><textarea id=\"bkText\" rows=\"3\" dir=\"ltr\"></textarea></label>": "<p>Restoring replaces the progress currently on this device.</p>\n <label class=\"fld\"><span class=\"flab\">Backup file</span><input type=\"file\" id=\"bkFile\" accept=\".json,application/json\"></label>\n <label class=\"fld\"><span class=\"flab\">Or paste the backup here</span><textarea id=\"bkText\" rows=\"3\" dir=\"ltr\"></textarea></label>",
+"\n <button class=\"rowlink\" data-reset=\"1\" style=\"color:var(--bad)\"><span>איפוס התקדמות</span></button>\n <p class=\"disc\">נטו · גרסה 2.0 · התוכן נבדק לאחרונה בדצמבר 2026</p>": "\n <button class=\"rowlink\" data-reset=\"1\" style=\"color:var(--bad)\"><span>Reset progress</span></button>\n <p class=\"disc\">Neto · Version 2.0 · Content last reviewed December 2026</p>",
+"הגיבוי הועתק. הדביקו אותו בפתק או בהודעה לעצמכם.": "Backup copied. Paste it into a note or a message to yourself.",
+"הגיבוי נשמר בהורדות": "Backup saved to your downloads",
+"ההתקדמות שוחזרה": "Progress restored",
+"זה לא נראה כמו גיבוי של נטו. שום דבר לא השתנה.": "That doesn't look like a Neto backup. Nothing was changed.",
+"לא הצלחנו לשמור את הגיבוי כאן": "We couldn't save the backup here",
+"שחזור מגיבוי": "Restore from a backup",
+"שחזור": "Restore"
 }
