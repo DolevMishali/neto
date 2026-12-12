@@ -60,4 +60,5 @@ app.addEventListener('click', (e) => {
   S.rfHide = +b.dataset.rfhide;
   save();
   home();
+  focusBack();
 });

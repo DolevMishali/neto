@@ -164,7 +164,7 @@ body.enter #app>*,body.enter #app .recs>*,body.enter #app .tools>*{animation:enU
 .node b{font-size:.95rem}
 .node span{font-size:.8rem;color:var(--mute)}
 .kz{padding:14px 16px;margin-top:8px}
-.kz h3{font-size:1rem;margin-bottom:6px}
+.kz h2,.kz h3{font-size:1rem;margin-bottom:6px}
 .kz a{display:flex;align-items:center;min-height:44px;font-weight:500;border-top:1px solid var(--line);text-decoration:none}
 .kz a:first-of-type{border-top:0}
 .lesson{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column}
@@ -257,7 +257,7 @@ body.enter #app>*,body.enter #app .recs>*,body.enter #app .tools>*{animation:enU
 .qh{font-size:.95rem;margin:14px 0 4px}
 .recs{list-style:none;padding:0;margin:0;display:grid;gap:14px}
 .recs li{display:flex;gap:12px}
-.recs .num{width:30px;height:30px;flex:none;border-radius:50%;background:var(--save);color:#fff;font-weight:800;display:grid;place-items:center}
+.recs .num{width:30px;height:30px;flex:none;border-radius:50%;background:var(--save);color:var(--oncat);font-weight:800;display:grid;place-items:center}
 .recs b{display:block;font-size:1.02rem}
 .recs p{margin:2px 0 4px;font-size:.92rem}
 .recs a,.gl a{font-size:.9rem;font-weight:500}
@@ -281,7 +281,7 @@ button.tool{text-align:start;font:inherit;cursor:pointer}
 .done .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}
 /* ===== theme palettes (html[data-theme]) + layout ===== */
 html[data-theme=dark]{--bg:#0e1020!important;--soft:#181b2e!important;--line:#22263d!important;--ink:#f2f3f8!important;--mute:#9aa0b8!important;--surf2:#15182a;--work:#7b93ff;--save:#3cc48a;--home:#ff8a5b;--daily:#2ec4c9;--rights:#b58cff;--teen:#f5b400;--xp:#f5b400;--ok:#3cc48a;--bad:#ff7a8c;--oncat:#0e1020;--navbg:#12152a;--shadow:0 14px 34px rgba(0,0,0,.35);--link:#f5b400}
-html[data-theme=light]{--bg:#f6f7fb!important;--soft:#ffffff!important;--line:#e6e8f0!important;--ink:#14162a!important;--mute:#5d6378!important;--surf2:#eef0f6;--work:#3f5bd8;--save:#1d8657;--home:#c8571f;--daily:#0b7f84;--rights:#7a4ed4;--teen:#946800;--xp:#f5b400;--ok:#1d8657;--bad:#c93a52;--oncat:#ffffff;--navbg:#ffffff;--shadow:0 10px 28px rgba(20,22,42,.10);--link:#8a5f00}
+html[data-theme=light]{--bg:#f6f7fb!important;--soft:#ffffff!important;--line:#e6e8f0!important;--ink:#14162a!important;--mute:#5d6378!important;--surf2:#eef0f6;--work:#3f5bd8;--save:#1d8657;--home:#c8571f;--daily:#0b7f84;--rights:#7a4ed4;--teen:#946800;--xp:#f5b400;--ok:#1d8657;--bad:#b52f47;--oncat:#ffffff;--navbg:#ffffff;--shadow:0 10px 28px rgba(20,22,42,.10);--link:#8a5f00}
 body{font-family:Rubik,"Segoe UI",Arial,sans-serif}
 .wrap{padding:0 20px calc(110px + max(env(safe-area-inset-bottom,0px),var(--sab,0px)))}
 body.notab .wrap{padding-bottom:40px}
@@ -473,7 +473,7 @@ html[data-theme=dark] .lf.no .fb b{color:#ff9aa8}
 .k3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .k3 div{background:var(--soft);border-radius:20px;padding:14px 6px}
 .k3 b{display:block;font-size:1.5rem}
-.k3 span{font-size:.78rem;color:var(--mute)}
+.k3 > div > span{font-size:.78rem;color:var(--mute)}
 .nextt{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:20px;background:var(--soft);color:var(--ink);text-decoration:none;margin-top:16px;text-align:start}
 /* profile */
 .pcard{display:flex;align-items:center;gap:14px}
@@ -753,3 +753,10 @@ html[dir=ltr] .split i{transform-origin:0 50%}
 /* home "what changed" box: when each figure applies, and the link to all sources */
 .news .kv small{display:block;color:var(--mute);font-size:.75rem;font-weight:500}
 .news .srcs{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-size:.85rem;font-weight:700}
+/* tap targets of at least 44px (QA) */
+.smallbtn,.sech a,.sech button,#slipSample{min-height:44px}
+.sech a,.sech button{display:inline-flex;align-items:center;min-width:44px;justify-content:center}
+#slipSample{display:inline-flex;align-items:center}
+.rmute{min-width:44px;min-height:44px;justify-content:center}
+.rbtn.rmute[aria-pressed=true]{color:#fff}
+.seg2 button{min-height:44px}

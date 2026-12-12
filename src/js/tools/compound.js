@@ -2,7 +2,7 @@
 /* ===== compound interest explorer ===== */
 const CP = { lump: 10000, mo: 500, y: 20, r: 4, late: 1 };
 const rng = (o, k, t, min, max, st, v) =>
-  `<label class="rng"><span class="rl"><span>${t}</span><output id="o-${k}">${rngTxt(k, v)}</output></span><input type="range" ${o} min="${min}" max="${max}" step="${st}" value="${esc(v)}" aria-valuetext="${rngTxt(k, v)}"></label>`;
+  `<label class="rng"><span class="rl"><span>${t}</span><output id="o-${k}">${rngTxt(k, v)}</output></span><input type="range" aria-label="${t}" ${o} min="${min}" max="${max}" step="${st}" value="${esc(v)}" aria-valuetext="${rngTxt(k, v)}"></label>`;
 function rngTxt(k, v) {
   return k === 'r'
     ? v + '%'

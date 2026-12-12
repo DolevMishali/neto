@@ -66,6 +66,7 @@ app.addEventListener('click', (e) => {
   if (ag) {
     OB.age = ag.dataset.obage;
     obPage();
+    focusBack(ag);
     return;
   }
   const s = t.closest('[data-obst]');
@@ -73,6 +74,7 @@ app.addEventListener('click', (e) => {
     const k = s.dataset.obst;
     OB.st = OB.st.includes(k) ? OB.st.filter((x) => x !== k) : [...OB.st, k];
     obPage();
+    focusBack(s);
     return;
   }
   const it = t.closest('[data-obint]');
@@ -80,17 +82,20 @@ app.addEventListener('click', (e) => {
     const i = +it.dataset.obint;
     OB.ints = OB.ints.includes(i) ? OB.ints.filter((x) => x !== i) : [...OB.ints, i];
     obPage();
+    focusBack(it);
     return;
   }
   if (t.closest('[data-obback]')) {
     OB.step = Math.max(0, OB.step - 1);
     obPage();
+    focusBack();
     return;
   }
   if (t.closest('[data-obskip]')) {
     if (OB.step < 2) {
       OB.step++;
       obPage();
+      focusBack();
     } else obFinish();
     return;
   }
@@ -109,6 +114,7 @@ app.addEventListener('click', (e) => {
     if (OB.step < 2) {
       OB.step++;
       obPage();
+      focusBack();
     } else obFinish();
   }
 });

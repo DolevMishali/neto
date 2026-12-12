@@ -102,6 +102,6 @@ function topic(t) {
       <span class="c" aria-hidden="true">${done ? '✓' : !open ? '<svg width="26" height="26" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>' : i + 1}</span><b>${l.name}</b><span>${l.min} דקות${done ? ' · ' + S.done[l.id] + '%' : ''}</span></button>`;
     })
     .join('')}</div>
-  ${T.kz.length ? `<div class="kz"><h3>להעמיק: מה מגיע לי לפי כל זכות</h3>${T.kz.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n} ${FW}</a>`).join('')}</div>` : ''}
+  ${T.kz.length ? `<div class="kz"><h2>להעמיק: מה מגיע לי לפי כל זכות</h2>${T.kz.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n} ${FW}</a>`).join('')}</div>` : ''}
   <p class="disc">מידע כללי, נכון לדצמבר 2026. לא ייעוץ.</p>`;
 }

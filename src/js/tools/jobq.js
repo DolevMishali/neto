@@ -29,7 +29,7 @@ function jobqPage() {
   <ul class="qlist">${JOBQ.map(([q, w], i) => `<li><label><input type="checkbox" data-jq="${i}" ${JQ[i] ? 'checked' : ''}><span><b>${q}</b><small>${w}</small></span></label></li>`).join('')}</ul>
   <div class="row2"><button class="big-btn" id="jqCopy">העתקת הרשימה</button></div>
   <p class="hint" id="jqMsg" aria-live="polite"></p>
-  <div class="kz"><h3>ללמוד את זה לעומק</h3><a href="#topic-newjob">שיעור: לפני עבודה חדשה ←</a><a href="${KZP('חובת ביטוח פנסיוני לעובדים')}" target="_blank" rel="noopener">כל זכות: חובת ביטוח פנסיוני ←</a></div>`;
+  <div class="kz"><h2>ללמוד את זה לעומק</h2><a href="#topic-newjob">שיעור: לפני עבודה חדשה ←</a><a href="${KZP('חובת ביטוח פנסיוני לעובדים')}" target="_blank" rel="noopener">כל זכות: חובת ביטוח פנסיוני ←</a></div>`;
 }
 app.addEventListener('change', (e) => {
   const c = e.target.closest('[data-jq]');

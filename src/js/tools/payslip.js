@@ -33,11 +33,6 @@ const SAMPLE = {
   hours: 182,
 };
 const SL = { v: {}, adult: true, ran: false, msg: '', prev: '' };
-const num = (x) => {
-  if (x == null || x === '') return null;
-  const n = parseFloat(String(x).replace(/[,\s₪]/g, ''));
-  return isFinite(n) ? n : null;
-};
 
 function slipPage() {
   app.innerHTML = `${backBtn('', 'בית')}
@@ -87,7 +82,8 @@ function slipAnalyze() {
     hours = g('hours');
   const C = [];
   const L = (t, u) => `<a href="${u}" target="_blank" rel="noopener">${t} ${FW}</a>`;
-  if (gross == null) {
+  if (!gross) {
+    // also 0: every share of gross below would divide by zero
     return { err: 'צריך לפחות שכר יסוד או ברוטו כדי לבדוק.' };
   }
   if (base != null && g('gross') != null && Math.abs(pays - gross) > 1)

@@ -61,7 +61,7 @@ async function slipPdf(buf, pw) {
     const t = l.items.map((i) => i.s).join(' '),
       rt = [...t].reverse().join('');
     const nums = l.items
-      .map((i) => ({ x: i.x, n: /^-?[\d,]+(\.\d+)?$/.test(i.s) ? num(i.s) : null }))
+      .map((i) => ({ x: i.x, n: /^-?[\d,]+(\.\d+)?$/.test(i.s) ? numRaw(i.s) : null }))
       .filter((i) => i.n != null);
     for (const [k, re] of LABELS) {
       if (found[k] != null || !(re.test(t) || re.test(rt))) continue;

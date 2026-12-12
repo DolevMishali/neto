@@ -70,11 +70,13 @@ function profilePage() {
  <p class="disc">נטו · גרסה 2.0 · התוכן נבדק לאחרונה בדצמבר 2026</p>`;
 }
 app.addEventListener('click', (e) => {
-  if (e.target.closest('[data-bigt]')) {
+  const bt = e.target.closest('[data-bigt]');
+  if (bt) {
     S.big = !S.big;
     save();
     header();
     profilePage();
+    focusBack(bt);
     return;
   }
   if (e.target.closest('[data-obedit]')) {

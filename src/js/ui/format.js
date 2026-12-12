@@ -27,3 +27,14 @@ const rateTxt = (k, r) =>
         : r.f === '%'
           ? (r.v < 1 ? +(r.v * 100).toFixed(1) : r.v) + '%'
           : (Number.isInteger(r.v) ? nf0(r.v) : nf(r.v)) + ' ₪';
+// parse a typed or extracted number ("12,500 ₪" -> 12500); null when empty or not a number
+const numRaw = (x) => {
+  if (x == null || x === '') return null;
+  const n = parseFloat(String(x).replace(/[,\s₪]/g, ''));
+  return isFinite(n) ? n : null;
+};
+// user input in the calculators: amounts, rates and counts are never negative
+const num = (x) => {
+  const n = numRaw(x);
+  return n == null ? null : Math.max(0, n);
+};

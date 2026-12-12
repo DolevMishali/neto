@@ -162,3 +162,16 @@ function download(name, text, type) {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   return true;
 }
+// after a re-render, put focus back on the element that opened something (or its re-rendered twin)
+function focusBack(el) {
+  let t = el && el !== document.body && el.isConnected ? el : null;
+  if (!t && el && el !== document.body) {
+    const attr = [...el.attributes].find((a) => a.name.startsWith('data-'));
+    if (attr) t = app.querySelector(`[${attr.name}="${CSS.escape(attr.value)}"]`);
+  }
+  if (!t) {
+    t = app.querySelector('h1');
+    if (t) t.tabIndex = -1;
+  }
+  t?.focus({ preventScroll: true });
+}

@@ -18,10 +18,10 @@ function investPage() {
   <section class="tbox"><div class="fgrid">
     <label class="fld"><span>סכום חד-פעמי (₪)</span><input inputmode="numeric" data-ivn="lump" value="${esc(IV.lump)}"></label>
     <label class="fld"><span>הפקדה חודשית (₪)</span><input inputmode="numeric" data-ivn="month" value="${esc(IV.month)}"></label></div>
-    <h3 class="qh">לכמה זמן?</h3>${seg('h', H, IV.h)}
-    <h3 class="qh">ייתכן שתצטרך את הכסף לפני הזמן?</h3>${seg('early', ['לא', 'כן, ייתכן'], IV.early)}
-    <h3 class="qh">ירידות זמניות בדרך?</h3>${seg('risk', RISK, IV.risk)}
-    <h3 class="qh">המצב שלך</h3>${seg('st', ST, IV.st)}
+    <h2 class="qh">לכמה זמן?</h2>${seg('h', H, IV.h)}
+    <h2 class="qh">ייתכן שתצטרך את הכסף לפני הזמן?</h2>${seg('early', ['לא', 'כן, ייתכן'], IV.early)}
+    <h2 class="qh">ירידות זמניות בדרך?</h2>${seg('risk', RISK, IV.risk)}
+    <h2 class="qh">המצב שלך</h2>${seg('st', ST, IV.st)}
   </section><section id="ivRes"></section>`;
   ivResults();
 }

@@ -15,6 +15,7 @@ app.addEventListener('click', (e) => {
     save();
     header();
     profilePage();
+    focusBack(t);
     return;
   }
   const rg = e.target.closest('[data-reelgo]');
