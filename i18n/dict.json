@@ -1714,5 +1714,9 @@
 "כסף שהולך לאיבוד": "Money that's lost",
 "חיסכון שלכם לפרישה": "Your own retirement savings",
 "עוד מס": "Another tax",
-"6% מהשכר הולכים לחיסכון הפנסיוני שלכם, והמעסיק מפריש עוד משלו.": "6% of your salary goes into your own pension savings, and your employer adds more on top."
+"6% מהשכר הולכים לחיסכון הפנסיוני שלכם, והמעסיק מפריש עוד משלו.": "6% of your salary goes into your own pension savings, and your employer adds more on top.",
+"הפעלת קול": "Turn on sound",
+"הקישו להפעלת קול": "Tap to turn on sound",
+"\">לשיעור המלא</a></div></div>\n  <button class=\"rsnd\" aria-label=\"הפעלת קול\">": "\">Full lesson</a></div></div>\n  <button class=\"rsnd\" aria-label=\"Turn on sound\">",
+"הקישו להפעלת קול</button>\n  <div class=\"rprog\" aria-hidden=\"true\"><i></i></div>\n  <div class=\"rquiz\" hidden></div>\n </article>": "Tap to turn on sound</button>\n  <div class=\"rprog\" aria-hidden=\"true\"><i></i></div>\n  <div class=\"rquiz\" hidden></div>\n </article>"
 }

@@ -607,6 +607,9 @@ body.reelm .wrap{padding:0!important;max-width:none}
 .rgo,.rgo2{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;font:inherit;font-weight:700;font-size:.9rem;text-decoration:none;border:0;cursor:pointer}
 .rgo{background:#f5b400;color:#1a1400}
 .rgo2{background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(6px)}
+.rsnd{position:absolute;top:calc(64px + var(--top,0px));left:50%;transform:translateX(-50%);display:none;align-items:center;gap:8px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);color:#fff;border:0;border-radius:999px;padding:10px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;z-index:2}
+.rsnd svg{width:20px;height:20px}
+.reel.needsnd .rsnd{display:flex}
 .rprog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.2)}
 .rprog i{display:block;height:100%;width:0;background:#f5b400}
 html[dir=rtl] .rprog i{margin-right:0;margin-left:auto}
@@ -1914,6 +1917,7 @@ function reelsPage(){
   </div>
   <div class="rbot"><span class="rchip">${TOPICS[r.topic]?TOPICS[r.topic].name:''}</span><h2>${r.title}</h2><p>${r.sub}</p>
    <div class="rcta"><a class="rgo" href="#tool-${r.tool}">${r.toolName}</a><a class="rgo2" href="#topic-${r.topic}">לשיעור המלא</a></div></div>
+  <button class="rsnd" aria-label="הפעלת קול">${RSV(RI.mute)}הקישו להפעלת קול</button>
   <div class="rprog" aria-hidden="true"><i></i></div>
   <div class="rquiz" hidden></div>
  </article>`).join('')}
@@ -1928,15 +1932,29 @@ function reelsPage(){
  if(RIO)RIO.disconnect();
  RIO=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target.querySelector('video');if(!v)return;if(en.isIntersecting&&en.intersectionRatio>.6)reelPlay(v);else v.pause()}),{threshold:[0,.6,1]});
  feed.querySelectorAll('.reel').forEach(r=>RIO.observe(r));
+ ['pointerup','touchend','keydown'].forEach(ev=>feed.addEventListener(ev,reelPrime,{passive:true}));
 }
-function reelPlay(v){v.muted=!!S.rmute;const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(()=>{});const b=v.closest('.reel').querySelector('[data-rmute]');if(b)b.innerHTML=RSV(RI.mute)})}
+function reelPlay(v){
+ v.muted=!!S.rmute;const el=v.closest('.reel');
+ const p=v.play();
+ if(p&&p.catch)p.then(()=>el.classList.remove('needsnd')).catch(()=>{
+  // the browser blocked sound without a fresh tap: play silently for now and ask for one tap, without changing the user's setting
+  v.muted=true;v.play().catch(()=>{});el.classList.add('needsnd')});
+}
+// prime every reel video inside a real user gesture, so the browser lets the next ones play with sound
+let RPRIMED=false;
+function reelPrime(){if(RPRIMED||S.rmute)return;RPRIMED=true;
+ app.querySelectorAll('.reel video').forEach(v=>{if(!v.paused)return;v.muted=false;const q=v.play();if(q&&q.then)q.then(()=>{const r=v.closest('.reel').getBoundingClientRect();if(Math.abs(r.top)>40){v.pause();v.currentTime=0}}).catch(()=>{})})}
+function reelSound(el){const v=el.querySelector('video');S.rmute=false;save();el.classList.remove('needsnd');v.muted=false;v.play().catch(()=>{});
+ app.querySelectorAll('[data-rmute]').forEach(b=>b.innerHTML=RSV(RI.vol));reelPrime()}
 function reelEnd(el){const r=REELS.find(x=>x.id===el.dataset.r);if(!r)return;S.rw[r.id]=1;save();const qz=el.querySelector('.rquiz');
  qz.innerHTML=`<div class="rqc"><small>שאלה אחת לפני שממשיכים</small><h3>${r.q.q}</h3>${r.q.o.map((o,i)=>`<button class="opt" data-rq="${i}" data-n="${i+1}">${o}</button>`).join('')}<div class="rqf" aria-live="polite"></div>
  <div class="rqa"><button class="rgo2" data-rreplay="1">לצפות שוב</button><button class="rgo" data-rnext="1">לרילס הבא</button></div></div>`;qz.hidden=false}
 app.addEventListener('click',e=>{
  const t=e.target;const el=t.closest('.reel');if(!el)return;
+ if(el.classList.contains('needsnd')&&(t.closest('[data-rtap]')||t.closest('.rsnd'))){reelSound(el);return}
  if(t.closest('[data-rtap]')){const v=el.querySelector('video');if(v.paused)reelPlay(v);else v.pause();return}
- if(t.closest('[data-rmute]')){S.rmute=!S.rmute;save();app.querySelectorAll('.reel video').forEach(v=>v.muted=S.rmute);app.querySelectorAll('[data-rmute]').forEach(b=>b.innerHTML=RSV(S.rmute?RI.mute:RI.vol));return}
+ if(t.closest('[data-rmute]')){S.rmute=!S.rmute;save();app.querySelectorAll('.reel video').forEach(v=>v.muted=S.rmute);if(!S.rmute){el.classList.remove('needsnd');RPRIMED=false;reelPrime()}app.querySelectorAll('[data-rmute]').forEach(b=>b.innerHTML=RSV(S.rmute?RI.mute:RI.vol));return}
  const lk=t.closest('[data-rlike]');if(lk){const id=lk.dataset.rlike;S.rl[id]=!S.rl[id];save();lk.setAttribute('aria-pressed',!!S.rl[id]);lk.innerHTML=RSV(RI.heart,S.rl[id])+'<span>אהבתי</span>';buzz(12);return}
  const sv=t.closest('[data-rsave]');if(sv){const id=sv.dataset.rsave;S.rs[id]=!S.rs[id];save();sv.setAttribute('aria-pressed',!!S.rs[id]);sv.innerHTML=RSV(RI.save,S.rs[id])+'<span>שמירה</span>';buzz(12);return}
  const sh=t.closest('[data-rshare]');if(sh){const r=REELS.find(x=>x.id===sh.dataset.rshare);const txt=r.title+' · '+r.sub+' · נטו';
