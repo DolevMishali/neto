@@ -10,12 +10,12 @@ Duolingo-style financial-literacy app in Hebrew (with an English mode): payslips
 src/index.html        Markup (Hebrew only); links styles.css and lists the script files in load order
 src/styles.css        All app CSS
 src/js/               The app script, split by area (Hebrew only). Load order = <script src> order in index.html
-  content/            helpers.js (C/Q/T/X/QUIZ/KZ/KZP), categories.js (CATS), topics/<category>.js (lessons), order.js
+  content/            helpers.js (C/Q/T/X/QUIZ/KZ/KZP), categories.js (CATS), topics/<category>.js (lessons), order.js, reels.js (REELS)
   lib/                Store/state, RATES, pure calculators, dates, progress, review, personalization
   ui/                 DOM + format helpers, kit (sheet/toast), tab bar, line chart, logo
-  pages/              home, learn, tools, profile, onboarding, reels (REELS), settings
+  pages/              home, learn, tools, profile, onboarding, reels, settings
   tools/              One file per calculator/tool page
-  lesson/             Lesson player and review
+  lesson/             Lesson player, finish screen, sample payslip doc + tour, review
   app/                router.js (route()), boot.js (window.NETO, startup)
 i18n/                 Build step that produces the HE+EN app
   build.py            src/ -> dist/index.html (inlines local CSS, extracts Hebrew strings, swaps in _t(id))
@@ -89,7 +89,7 @@ Never invent numbers. If unsure, write around it and point to the official sourc
 
 ## Reels (reels/)
 
-Each reel = `reels/<id>/reel.html` (1080×1920 page exposing `seek(t)`, pure function of time) + `caps.json` (word-timed captions from the ElevenLabs alignment) → `render.py` (silent MP4) → `mix.sh` (voice + ducked music → `public/reels/<id>.mp4`). Register it in the `REELS` array in `src/js/pages/reels.js` (src, poster, title, topic, tool, end-of-reel question). Voice: ElevenLabs "Maya" (`DwEX1bYIaaaG9Hn19vOi`, eleven_v4); music: eleven_music_v2_5. See `.claude/skills/new-reel/SKILL.md`.
+Each reel = `reels/<id>/reel.html` (1080×1920 page exposing `seek(t)`, pure function of time) + `caps.json` (word-timed captions from the ElevenLabs alignment) → `render.py` (silent MP4) → `mix.sh` (voice + ducked music → `public/reels/<id>.mp4`). Register it in the `REELS` array in `src/js/content/reels.js` (src, poster, title, topic, tool, end-of-reel question). Voice: ElevenLabs "Maya" (`DwEX1bYIaaaG9Hn19vOi`, eleven_v4); music: eleven_music_v2_5. See `.claude/skills/new-reel/SKILL.md`.
 
 ## Android (android/)
 

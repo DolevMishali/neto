@@ -1,4 +1,4 @@
-// Lesson player: steps, answers, finish screen, keyboard and swipe.
+// Lesson player: open/close, steps, answers, tour, keyboard and swipe.
 /* lesson player */
 let L = null;
 const lesson = $('lesson'),
@@ -90,116 +90,6 @@ $('askL').addEventListener('click', (e) => {
   f.click();
   f.remove();
 });
-const TOOLFOR = {
-  payslip: 'slip',
-  tax: 'refund',
-  yearly: 'refund',
-  budget: 'budget',
-  mortgage: 'mortgage',
-  buyproc: 'mortgage',
-  buy: 'mortgage',
-  pension: 'retire',
-  compound: 'invest',
-  gemel: 'invest',
-  kaspit: 'invest',
-  kolzchut: 'rights',
-  lifeev: 'rights',
-  newjob: 'jobq',
-  leaving: 'rights',
-};
-function confetti() {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return '';
-  const C = ['var(--xp)', 'var(--save)', 'var(--work)', 'var(--home)', 'var(--rights)', 'var(--daily)'];
-  let h = '';
-  for (let i = 0; i < 26; i++) {
-    const a = Math.random() * Math.PI * 2,
-      r = 90 + Math.random() * 120;
-    h += `<i style="background:${C[i % 6]};--dx:${Math.round(Math.cos(a) * r)}px;--dy:${Math.round(Math.sin(a) * r - 60)}px;--r:${Math.round(Math.random() * 540)}deg;animation-delay:${Math.round(Math.random() * 120)}ms"></i>`;
-  }
-  return `<div class="conf" aria-hidden="true">${h}</div>`;
-}
-function trackDay() {
-  const t = day();
-  S.days = S.days || [];
-  if (!S.days.includes(t)) {
-    S.days.push(t);
-    S.days = S.days.slice(-30);
-  }
-}
-
-const STOPS = [
-  [
-    'who',
-    'פרטי המעסיק והעובד',
-    'בדקו שהשם ומספר הזהות נכונים. תאריך תחילת העבודה חשוב: לפיו נקבעים הוותק, ימי החופשה והפיצויים.',
-  ],
-  [
-    'status',
-    'נקודות זיכוי והיקף משרה',
-    'מספר נקודות הזיכוי מגיע מטופס 101 שמילאתם, וכל נקודה מורידה 242 ₪ מהמס בחודש. היקף המשרה והשעות צריכים להתאים למה שעבדתם בפועל.',
-  ],
-  [
-    'pay',
-    'תשלומים',
-    'כל מה שהרווחתם החודש: שכר יסוד, שעות נוספות (125% על השעתיים הראשונות ביום, 150% אחריהן) ודמי נסיעות. חסרה שעה נוספת? כאן תגלו.',
-  ],
-  [
-    'gross',
-    'ברוטו',
-    'סכום כל התשלומים לפני ניכויים. זה המספר שמדברים עליו בראיון עבודה, אבל הוא לא מה שנכנס לבנק.',
-  ],
-  [
-    'must',
-    'ניכויי חובה',
-    'כסף שחובה לשלם: מס הכנסה (לפי מדרגות, אחרי נקודות הזיכוי), ביטוח לאומי ומס בריאות. בזכותם מגיעים דמי אבטלה, דמי לידה וסל הבריאות.',
-  ],
-  [
-    'save',
-    'ניכויים לחיסכון שלך',
-    'יורדים מהשכר אבל נשארים שלכם: 6% לפנסיה ו-2.5% לקרן השתלמות (אם יש). הכסף נצבר בקרן על שמכם.',
-  ],
-  [
-    'emp',
-    'הפרשות המעסיק',
-    'המעסיק מוסיף מכיסו לחיסכון שלכם: 6.5% לפנסיה, 6% לפיצויים ו-7.5% להשתלמות. הסכומים לא יורדים מהנטו. כאן רק רואים שהם הופרשו.',
-  ],
-  [
-    'bal',
-    'יתרות חופשה ומחלה',
-    'כמה ימים צברתם. ימי חופשה שלא נוצלו משולמים בסיום העבודה (פדיון חופשה). ימי מחלה בדרך כלל לא נפדים בכסף, אבל מגינים עליכם כשאתם חולים.',
-  ],
-  [
-    'net',
-    'נטו לתשלום',
-    'ברוטו פחות כל הניכויים: הסכום שנכנס לחשבון הבנק. אם בבנק נכנס סכום אחר, משהו לא תקין.',
-  ],
-];
-const ln = (a, b) => `<div class="ln"><span>${a}</span><span>${b}</span></div>`;
-function slipDoc(tour) {
-  const sec = (k, h, body, cls = '') =>
-    `<div class="sec ${cls}" data-s="${k}"${tour ? ` role="button" tabindex="0" aria-label="${STOPS.find((x) => x[0] === k)[1]}"` : ''}>${h ? `<h4>${h}</h4>` : ''}${body}</div>`;
-  return `<div class="doc${tour ? ' tour' : ''}" id="${tour ? 'tourDoc' : ''}"><div class="dh"><b>תלוש שכר · נובמבר 2026</b><span>תלוש לדוגמה</span></div>
-  ${sec('who', 'פרטים', `<div class="kv">${ln('מעסיק', 'חברה לדוגמה בע"מ')}${ln('תיק ניכויים', '900000000')}${ln('עובד', 'ישראל ישראלי')}${ln('מספר זהות', '000000000')}${ln('תחילת עבודה', '01/03/2024')}${ln('ותק', '2 שנים, 8 חודשים')}</div>`)}
-  ${sec('status', '', `<div class="kv">${ln('מצב משפחתי', 'רווק')}${ln('נקודות זיכוי', '2.25')}${ln('היקף משרה', '100%')}${ln('שעות החודש', '182')}</div>`)}
-  ${sec('pay', 'תשלומים', ln('שכר יסוד', '9,000.00') + ln('שעות נוספות 125% (6 ש׳)', '370.88') + ln('דמי נסיעות', '450.00'))}
-  ${sec('gross', '', ln('סה"כ ברוטו', '9,820.88'), 'tot')}
-  ${sec('must', 'ניכויי חובה', ln('מס הכנסה', '361.00') + ln('ביטוח לאומי', '195.00') + ln('מס בריאות', '347.00'))}
-  ${sec('save', 'ניכויים לחיסכון', ln('קרן פנסיה, עובד 6%', '540.00') + ln('קרן השתלמות, עובד 2.5%', '225.00'))}
-  ${sec('emp', 'הפרשות מעסיק (לא יורדות מהשכר)', ln('פנסיה, תגמולי מעסיק 6.5%', '585.00') + ln('פיצויים 6%', '540.00') + ln('קרן השתלמות, מעסיק 7.5%', '675.00'))}
-  ${sec('bal', 'יתרות', `<div class="kv">${ln('חופשה', '14.5 ימים')}${ln('מחלה', '22 ימים')}</div>`)}
-  ${sec('net', '', ln('סה"כ ניכויים', '1,668.00') + `<div class="netl">${ln('נטו לתשלום', '8,152.88 ₪')}</div>`, 'tot')}
-  </div><p class="note-s">תלוש לדוגמה. השמות והמספרים להמחשה בלבד.</p>`;
-}
-function cmpHTML() {
-  const r = [
-    ['קרן כספית', 'תוך יום עסקים בערך', 'כסף לטווח קצר, קרן חירום'],
-    ['פיקדון בנקאי', 'בסוף התקופה', 'מי שרוצה ריבית ידועה מראש'],
-    ['גמל להשקעה', 'בכל זמן', 'חיסכון ארוך וגמיש'],
-    ['קרן השתלמות', 'אחרי 6 שנים', 'שכירים שהמעסיק מפריש להם'],
-  ];
-  return `<table class="cmp"><thead><tr><th>מוצר</th><th>מתי הכסף זמין</th><th>מתאים ל</th></tr></thead><tbody>${r.map((x) => `<tr>${x.map((v, i) => (i ? `<td>${v}</td>` : `<td><b>${v}</b></td>`)).join('')}</tr>`).join('')}</tbody></table>`;
-}
-
 function openLesson(id, obj) {
   const l = obj || ALL.find((x) => x.id === id);
   if (!l || !isOpen(l)) return;
@@ -346,62 +236,6 @@ function check() {
   fb.innerHTML = `<div class="cardtop"><b>${ok ? 'נכון!' : 'לא בדיוק'}</b></div>${s.e}`;
   act.textContent = 'המשך';
   L.phase = 'fb';
-}
-
-function finish() {
-  const l = L.l,
-    score = L.qs ? Math.round((100 * (L.qs - L.firstWrong.size)) / L.qs) : 100;
-  const first = S.done[l.id] == null;
-  const gain = first ? 10 + (score === 100 ? 5 : 0) : 3;
-  const lv0 = level(),
-    g0 = goalDone();
-  S.done[l.id] = Math.max(score, S.done[l.id] || 0);
-  S.xp += gain;
-  const t = day();
-  if (S.last !== t) {
-    S.streak = S.last === yest() ? S.streak + 1 : 1;
-    S.last = t;
-  }
-  trackDay();
-  const lv1 = level(),
-    fa = checkAch(l.id === 'review-0' ? 'review' : null);
-  save(true);
-  header();
-  const wins = [
-    lv1.n > lv0.n ? ['lv', 'עלית לרמה ' + lv1.n] : null,
-    !g0 && goalDone() ? ['goal', 'היעד היומי הושלם'] : null,
-    ...fa.map((a) => ['ach', 'הישג חדש: ' + a[1]]),
-  ].filter(Boolean);
-  const lvFrom = lv1.n > lv0.n ? 0 : lv0.pct / 100;
-  segDraw(1);
-  lesson.classList.add('noTap');
-  foot.className = 'lf';
-  fb.innerHTML = '';
-  buzz([20, 40, 20, 40, 60]);
-  const nx =
-      TOPICS[l.topic].lessons[l.i + 1] ||
-      (L.l.id.startsWith('review') || L.l.id.startsWith('mine') ? null : recNext()),
-    tl = TOOLFOR[l.topic],
-    tt =
-      tl &&
-      (TOOLS().find((x) => x[0] === tl) ||
-        (tl === 'slip'
-          ? ['slip', 'בדיקת התלוש שלי', 'מעלים או מקלידים, ועוברים ביחד']
-          : tl === 'jobq'
-            ? ['jobq', '10 שאלות לפני עבודה חדשה', 'מה לשאול לפני שחותמים']
-            : null));
-  box.innerHTML = `<div class="done2">${confetti()}<div class="badge2">${SV('M5 12l5 5 9-10', 3)}</div><small>השיעור הושלם</small><h2>${l.name}</h2>
-  <div class="k3"><div><b style="color:var(--xp)" dir="ltr">+<span data-count="${gain}">0</span></b><span>נקודות</span></div><div><b style="color:var(--ok)"><span data-count="${score}" data-suf="%">0%</span></b><span>דיוק</span></div><div><b style="color:var(--home)">${S.streak}</b><span>ימי רצף</span></div></div>
-  <div class="lvrow"><span>רמה ${lv1.n}</span><span class="lvbar" role="progressbar" aria-label="התקדמות לרמה הבאה" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${lv1.pct}" style="--from:${lvFrom};--to:${lv1.pct / 100}"><i></i></span></div>
-  ${wins.length ? `<ul class="wins">${wins.map(([k, w], i) => `<li class="w-${k}" style="--i:${i}">${SV(k === 'lv' ? 'M12 19V5M5 12l7-7 7 7' : k === 'goal' ? 'M5 12l5 5 9-10' : 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8z', 2.4)}${w}</li>`).join('')}</ul>` : ''}
-  ${score < 60 && !/^(review|mine)/.test(l.id) ? `<p class="hint">השאלות שהיו קשות נשמרו לחזרה חכמה. אפשר לחזור עליהן כבר היום.</p>` : ''}
-  ${tt ? `<a class="nextt" href="#tool-${tt[0]}" data-closeto="1"><span class="ic" style="color:var(--save)">${SV(TI[tt[0]])}</span><span style="flex:1"><small>נסו את זה על המספרים שלכם</small><b style="display:block">${tt[1]}</b></span>${CHEV}</a>` : ''}
-  ${nx ? `<p class="hint" style="margin-top:14px">הבא בתור: <b>${nx.name}</b></p>` : ''}</div>`;
-  countUp(box);
-  act.textContent = nx ? 'לשיעור הבא' : 'סיום';
-  act.disabled = false;
-  L.phase = 'end';
-  L.next = nx && nx.id;
 }
 
 act.addEventListener('click', () => {
