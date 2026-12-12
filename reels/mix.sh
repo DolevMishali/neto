@@ -5,7 +5,8 @@
 set -e
 D="$1"; VO="$2"; MU="$3"; DUR="${4:-44}"; ID=$(basename "$D")
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-FO=$(python3 -c "print(max(0,$DUR-1.7))")
+PY=$(command -v python3 || command -v python)
+FO=$("$PY" -c "print(max(0,$DUR-1.7))")
 # 1) mix: voice centred in stereo, music -8 dB under it, ducked a further ~6 dB while the voice speaks
 ffmpeg -y -loglevel error -i "$VO" -i "$MU" -filter_complex "\
 [0:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur=$DUR,asplit=2[vo][vosc];\
@@ -15,7 +16,7 @@ ffmpeg -y -loglevel error -i "$VO" -i "$MU" -filter_complex "\
   -map "[out]" -c:a pcm_s24le "$D/premix.wav"
 # 2) two-pass loudness normalisation (linear, no pumping), back to 48 kHz
 M=$(ffmpeg -hide_banner -i "$D/premix.wav" -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
-J() { python3 -c "import json,sys;print(json.loads(sys.argv[1])['$1'])" "$M"; }
+J() { "$PY" -c "import json,sys;print(json.loads(sys.argv[1])['$1'])" "$M"; }
 ffmpeg -y -loglevel error -i "$D/premix.wav" -af "loudnorm=I=-14:TP=-1.5:LRA=11:linear=true:\
 measured_I=$(J input_i):measured_TP=$(J input_tp):measured_LRA=$(J input_lra):measured_thresh=$(J input_thresh):offset=$(J target_offset),\
 aresample=48000" -c:a pcm_s24le "$D/mix.wav"
