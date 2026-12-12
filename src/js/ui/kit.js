@@ -149,3 +149,16 @@ function toast(msg) {
   clearTimeout(t._h);
   t._h = setTimeout(() => t.classList.remove('on'), 2600);
 }
+// save text as a file (calendar reminder, backup). Returns false where downloads are not possible
+// (the Android app's WebView has no download handler), so the caller can offer another way.
+function download(name, text, type) {
+  if (document.documentElement.classList.contains('app-native')) return false;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  return true;
+}

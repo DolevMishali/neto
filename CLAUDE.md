@@ -11,7 +11,7 @@ src/index.html        Markup (Hebrew only); links styles.css and lists the scrip
 src/styles.css        All app CSS
 src/js/               The app script, split by area (Hebrew only). Load order = <script src> order in index.html
   content/            helpers.js (C/Q/T/X/QUIZ/KZ/KZP), categories.js (CATS), topics/<category>.js (lessons), order.js, reels.js (REELS)
-  lib/                Store/state, RATES, pure calculators, dates, progress, review, personalization
+  lib/                Store/state, RATES, pure calculators, calendar files (ics.js), dates, progress, review, personalization
   ui/                 DOM + format helpers, kit (sheet/toast), tab bar, line chart, logo
   pages/              home, learn, tools, profile, onboarding, reels, settings
   tools/              One file per calculator/tool page

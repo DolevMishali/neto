@@ -1809,5 +1809,16 @@
 "\n  <div class=\"kv\"><span>מדרגת המס של ": "\n  <div class=\"kv\"><span>The ",
 "\n <section class=\"news\" aria-labelledby=\"newsH\"><div class=\"nh\"><span class=\"badge\">חדש</span><h2 id=\"newsH\">מה השתנה ב-2026</h2></div>\n  ": "\n <section class=\"news\" aria-labelledby=\"newsH\"><div class=\"nh\"><span class=\"badge\">New</span><h2 id=\"newsH\">What changed in 2026</h2></div>\n  ",
 "</small></span><b>כ-": "</small></span><b>about ",
-"<p><b>יימחקו:</b> שיעורים שהושלמו, נקודות, רצף, הישגים, שאלות לחזרה והתשובות שסימנת בכלים.</p><p><b>יישארו:</b> השפה, התצוגה, הפרטים מההיכרות והרילס ששמרת.</p><p>אי אפשר לבטל את זה.</p>": "<p><b>Deleted:</b> completed lessons, points, streak, achievements, questions waiting for review and the answers you marked in the tools.</p><p><b>Kept:</b> language, display, your onboarding answers and the reels you saved.</p><p>This cannot be undone.</p>"
+"<p><b>יימחקו:</b> שיעורים שהושלמו, נקודות, רצף, הישגים, שאלות לחזרה והתשובות שסימנת בכלים.</p><p><b>יישארו:</b> השפה, התצוגה, הפרטים מההיכרות והרילס ששמרת.</p><p>אי אפשר לבטל את זה.</p>": "<p><b>Deleted:</b> completed lessons, points, streak, achievements, questions waiting for review and the answers you marked in the tools.</p><p><b>Kept:</b> language, display, your onboarding answers and the reels you saved.</p><p>This cannot be undone.</p>",
+", בחינם, באזור האישי באתר רשות המסים. מה צריך: טופס 106 מכל מעסיק באותה שנה.": ", free, in your personal area on the Tax Authority website. What you need: Form 106 from each employer that year.",
+". התזכורת תופיע שבוע לפני.</p><a class=\"rowlink\" href=\"": ". The reminder will appear a week before.</p><a class=\"rowlink\" href=\"",
+": היום האחרון לבקש": ": last day to claim",
+"\" target=\"_blank\" rel=\"noopener\"><span>הוספה ל-Google Calendar</span>": "\" target=\"_blank\" rel=\"noopener\"><span>Add to Google Calendar</span>",
+"\n <button class=\"rowlink rfcal\" data-rfcal=\"1\"><span>הוספת התאריך האחרון ליומן</span>": "\n <button class=\"rowlink rfcal\" data-rfcal=\"1\"><span>Add the last day to your calendar</span>",
+"אפשר לבקש החזר מס על שנת ": "You can claim a tax refund for ",
+"הורדת קובץ ליומן (ics)": "Download a calendar file (ics)",
+"החזר מס על ": "Tax refund for ",
+"כאן אי אפשר להוריד קבצים. אפשר להוסיף דרך Google Calendar.": "Files can't be downloaded here. You can add it through Google Calendar.",
+"תזכורת ביומן": "Calendar reminder",
+" עד ה-": " until "
 }
