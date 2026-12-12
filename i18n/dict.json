@@ -1699,7 +1699,6 @@
 "הוסר מהשמורים": "Removed from saved",
 "לאפס את ההתקדמות?": "Reset your progress?",
 "כן, לאפס": "Yes, reset",
-"<p><b>יימחקו:</b> שיעורים שהושלמו, נקודות, רצף, הישגים ושאלות לחזרה.</p><p><b>יישארו:</b> השפה, התצוגה, הפרטים מההיכרות והרילס ששמרת.</p><p>אי אפשר לבטל את זה.</p>": "<p><b>Deleted:</b> completed lessons, points, streak, achievements and questions waiting for review.</p><p><b>Kept:</b> language, display, your onboarding answers and the reels you saved.</p><p>This cannot be undone.</p>",
 "ההתקדמות אופסה": "Progress reset",
 "עלית לרמה ": "You reached level ",
 "</b><span>ימי רצף</span></div></div>\n  <div class=\"lvrow\"><span>רמה ": "</b><span>Day streak</span></div></div>\n  <div class=\"lvrow\"><span>Level ",
@@ -1809,5 +1808,6 @@
 "\n  <a class=\"srcs\" href=\"#privacy\">כל המספרים והמקורות שלהם</a>\n </section>\n <p class=\"disc\">מידע כללי לצורכי לימוד, נכון לדצמבר 2026. זה לא ייעוץ פיננסי, פנסיוני או משפטי.</p>": "\n  <a class=\"srcs\" href=\"#privacy\">All figures and their sources</a>\n </section>\n <p class=\"disc\">General information for learning, current as of December 2026. This is not financial, pension or legal advice.</p>",
 "\n  <div class=\"kv\"><span>מדרגת המס של ": "\n  <div class=\"kv\"><span>The ",
 "\n <section class=\"news\" aria-labelledby=\"newsH\"><div class=\"nh\"><span class=\"badge\">חדש</span><h2 id=\"newsH\">מה השתנה ב-2026</h2></div>\n  ": "\n <section class=\"news\" aria-labelledby=\"newsH\"><div class=\"nh\"><span class=\"badge\">New</span><h2 id=\"newsH\">What changed in 2026</h2></div>\n  ",
-"</small></span><b>כ-": "</small></span><b>about "
+"</small></span><b>כ-": "</small></span><b>about ",
+"<p><b>יימחקו:</b> שיעורים שהושלמו, נקודות, רצף, הישגים, שאלות לחזרה והתשובות שסימנת בכלים.</p><p><b>יישארו:</b> השפה, התצוגה, הפרטים מההיכרות והרילס ששמרת.</p><p>אי אפשר לבטל את זה.</p>": "<p><b>Deleted:</b> completed lessons, points, streak, achievements, questions waiting for review and the answers you marked in the tools.</p><p><b>Kept:</b> language, display, your onboarding answers and the reels you saved.</p><p>This cannot be undone.</p>"
 }

@@ -124,6 +124,25 @@ def check_persistence(page, lesson_id, check):
     check(lesson_id in stored(page).get('done', {}), f'lesson {lesson_id}: progress lost after reload')
 
 
+def check_tool_answers(page, check):
+    """Answers in the refund and rights tools survive a reload."""
+    page.evaluate("() => { location.hash = 'tool-refund' }")
+    page.wait_for_timeout(300)
+    page.click('[data-rf="1"]')
+    page.evaluate("() => { location.hash = 'tool-rights' }")
+    page.wait_for_timeout(300)
+    page.click('[data-ev]')
+    page.wait_for_timeout(500)  # debounced save
+    page.reload()
+    page.wait_for_timeout(400)
+    s = stored(page)
+    check(s.get('rf', [None, None])[1] is True, 'refund tool: answer lost after reload')
+    check(len(s.get('ev', [])) == 1, 'rights tool: chosen event lost after reload')
+    page.evaluate("() => { location.hash = 'tool-refund' }")
+    page.wait_for_timeout(300)
+    check(page.get_attribute('[data-rf="1"]', 'aria-checked') == 'true', 'refund tool: saved answer not shown')
+
+
 def check_two_tabs(browser, lang, check):
     """Tab B finishes a lesson; tab A, holding an older copy with a pending save, must not erase it."""
     ctx = browser.new_context()
@@ -164,6 +183,7 @@ def run(lang):
         if ids:
             check_persistence(page, ids[0], check)
         check_pages(page, lang, check)
+        check_tool_answers(page, check)
         check_two_tabs(browser, lang, check)
         browser.close()
 

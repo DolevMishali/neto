@@ -1,6 +1,5 @@
 // Tool: am I owed a tax refund?
 /* ===== tax refund check ===== */
-const RF = [false, false, false, false, false, false];
 const RFQ = [
   'עבדתי רק חלק מהשנה (למשל אחרי צבא או לימודים)',
   'עבדתי בשתי עבודות בלי תיאום מס',
@@ -18,15 +17,21 @@ function rfYears() {
  <div class="rfyl">${W.years.map((y) => `<span${W.soon && y === W.oldest ? ' class="exp"' : ''}>${y}</span>`).join('')}</div>
  ${W.soon ? flag('warn', `<b>שנת המס ${W.oldest} נסגרת ב-${W.lastDay}.</b> ${rfDaysTxt(W.daysLeft)} לבקש עליה החזר. אחרי זה הכסף נשאר אצל המדינה.`) : ''}</section>`;
 }
+// answers, kept in S.rf so they survive a reload (one bool per RFQ item)
+function rfState() {
+  const old = Array.isArray(S.rf) ? S.rf : [];
+  if (old.length !== RFQ.length) S.rf = RFQ.map((_, i) => old[i] === true);
+  return S.rf;
+}
 function refundPage() {
   app.innerHTML = `${backBtn('tools', 'כלים')}<div class="ph" style="padding-top:8px"><div><h1>מגיע לי החזר מס?</h1><p>סמנו מה קרה לך בשנים האחרונות</p></div></div>
  ${rfYears()}
- ${RFQ.map((q, i) => `<button class="tgl" role="switch" aria-checked="${RF[i]}" data-rf="${i}"><span>${q}</span><span class="sw" aria-hidden="true"></span></button>`).join('')}
+ ${RFQ.map((q, i) => `<button class="tgl" role="switch" aria-checked="${rfState()[i]}" data-rf="${i}"><span>${q}</span><span class="sw" aria-hidden="true"></span></button>`).join('')}
  <div id="rfRes" aria-live="polite"></div>`;
   rfRes();
 }
 function rfRes() {
-  const k = RF.filter(Boolean).length,
+  const k = rfState().filter(Boolean).length,
     el = $('rfRes');
   if (!el) return;
   const [h, s, c] =
@@ -49,8 +54,10 @@ app.addEventListener('click', (e) => {
   const b = e.target.closest('[data-rf]');
   if (!b) return;
   const i = +b.dataset.rf;
-  RF[i] = !RF[i];
-  b.setAttribute('aria-checked', RF[i]);
+  const rf = rfState();
+  rf[i] = !rf[i];
+  b.setAttribute('aria-checked', rf[i]);
+  save();
   if (navigator.vibrate) navigator.vibrate(8);
   rfRes();
 });
