@@ -21,3 +21,4 @@ android/app/src/main/assets/www/reels/
 keystore-password.txt
 .env
 .DS_Store
+reels/*/render.log
