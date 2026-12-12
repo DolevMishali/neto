@@ -3,9 +3,10 @@ import os
 HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.dirname(HERE)
 sys.path.insert(0,HERE)
 from jstok import Tok,HEB
+from srcload import load
 SRC=os.path.join(ROOT,'src','index.html');OUT=os.path.join(ROOT,'dist','index.html')
-s=open(SRC).read()
-D=json.load(open(os.path.join(HERE,'dict.json')))
+s=load(ROOT)
+D=json.load(open(os.path.join(HERE,'dict.json'),encoding='utf-8'))
 ids={};HE=[];EN=[];missing=[]
 def gid(v):
     if v not in ids:
@@ -75,5 +76,5 @@ document.body.insertAdjacentHTML('afterbegin',document.getElementById('shellT').
 body='<body>\n'+''.join(styles)+'\n<template id="shellT">'+''.join(shell)+'</template>\n'
 res=s[:s.index('<body>')]+body+'<script>\n'+boot+js2+s[b:]
 os.makedirs(os.path.join(ROOT,'dist'),exist_ok=True)
-open(OUT,'w').write(res)
+open(OUT,'w',encoding='utf-8').write(res)
 print('ok',len(HE),'strings',len(res),'bytes')

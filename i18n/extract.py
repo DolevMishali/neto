@@ -3,7 +3,8 @@ import os
 HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.dirname(HERE)
 sys.path.insert(0,HERE)
 from jstok import Tok,HEB
-s=open(os.path.join(ROOT,'src','index.html')).read()
+from srcload import load
+s=load(ROOT)
 a=s.index('<script>')+8;b=s.index('</script>',a)
 js=s[a:b]
 t=Tok(js);t.run()
@@ -35,4 +36,4 @@ u=[]
 for v in allv:
     if v not in u:u.append(v)
 print('unique',len(u),'chars',sum(len(x) for x in u))
-json.dump(u,open(os.path.join(HERE,'he_all.json'),'w'),ensure_ascii=False,indent=0)
+json.dump(u,open(os.path.join(HERE,'he_all.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=0)

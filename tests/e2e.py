@@ -6,7 +6,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 U = 'file://' + os.path.join(ROOT, 'dist', 'index.html')
 OUT = os.path.join(ROOT, 'tests', 'out'); os.makedirs(OUT, exist_ok=True)
 PAGES = ['', '#learn', '#reels', '#tools', '#profile', '#tool-refund', '#tool-mortgage', '#tool-budget', '#tool-rights',
-         '#tool-slip', '#tool-invest', '#tool-retire', '#tool-jobq', '#tool-gloss', '#cat-teen', '#topic-tax', '#a11y', '#privacy']
+         '#tool-slip', '#tool-invest', '#tool-compound', '#tool-tax', '#tool-retire', '#tool-jobq', '#tool-gloss', '#cat-teen', '#topic-tax', '#a11y', '#privacy']
 
 def run(lang):
     with sync_playwright() as p:

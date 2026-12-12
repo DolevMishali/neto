@@ -7,9 +7,11 @@ Duolingo-style financial-literacy app in Hebrew (with an English mode): payslips
 ## Layout
 
 ```
-src/index.html        THE source of truth. Single-file app (markup + CSS + vanilla JS), Hebrew only.
+src/index.html        THE source of truth: markup + vanilla JS, Hebrew only. Links its CSS locally
+src/styles.css        All app CSS. build.py inlines it back, so dist/index.html stays one self-contained file
 i18n/                 Build step that produces the HE+EN app
-  build.py            src/index.html -> dist/index.html (extracts Hebrew strings, swaps in _t(id))
+  build.py            src/ -> dist/index.html (inlines local CSS, extracts Hebrew strings, swaps in _t(id))
+  srcload.py          Reads src/index.html with local <link rel="stylesheet" href="*.css"> inlined (used by build + extract)
   jstok.py            JS tokenizer used by build.py
   dict.json           Hebrew -> English dictionary (add new strings here)
   extract.py          Dumps all Hebrew strings to i18n/he_all.json (debug aid)
@@ -39,7 +41,8 @@ Always run the build and both e2e runs after changing `src/index.html`. Screensh
 ## How the app is built (src/index.html)
 
 - All JS lives inside ONE `<script>` wrapped in a `{ ... }` block, so top-level `const`s are not on `window`. Tests use the hook `window.NETO = {lessons(), open(id), back()}` defined at the end of the block.
-- **State:** `S` object persisted to `localStorage['shekel-v1']` via `save()`. Keys: `done, xp, streak, last, days, big, theme, lang, age, ageSet, status (array; legacy string supported via stList()), ints, miss, bud, rl/rs/rw (reels likes/saves/watched), rmute, opens`.
+- **State:** `S` object persisted to `localStorage['shekel-v1']` via `save()` (debounced 300 ms; `save(true)` writes now; a pending write is flushed on pagehide). `sanitize()` drops wrongly typed keys on load and keeps the original under `shekel-v1-bad`; if storage is blocked, `STORE.mem` is set and progress lives in memory. Keys: `v` (schema, now 2), `done, xp, streak, last, days, big, theme, lang, age, ageSet, status (array; legacy string supported via stList()), ints, miss` (question key → review box 1/2), `mdue` (question key → due date), `ach` (achievement id → date earned), `bud, rl/rs/rw (reels likes/saves/watched), rmute, opens`.
+- **Progress & review (rule-based, deterministic):** `level()` (XP to reach level n = 5·n·(n−1)), `goalDone()` (daily goal = one lesson today), `ACH` + `checkAch()`, `mastery(t)`, `missAdd/missPass/missDrop` (two-box spaced review), `dueKeys()`, `whyTopic(t)` (the reason shown on the home hero). UI kit: `sheet()` (bottom sheet; never use `confirm()` — the artifact frame blocks it), `toast()`, `spring()`, `logoMotion()` (SMIL ignores reduced motion, so the logo is paused by hand).
 - **Routing:** hash routes in `route()` → page functions: `home, learnPage, reelsPage, toolsPage, profilePage`, `cat(id)`, `topic(t)`, `tool-*` pages (`slipPage, refundPage, mortgagePage, budgetPage, rightsPage, retirePage, investPage, glossPage, jobqPage`), `a11yPage, privacyPage`. `setTab()` highlights the bottom tab bar (בית / ללמוד / רילס / כלים / פרופיל). Onboarding (`obPage`, 3 steps: age, status multi-select, interests) shows while `S.ageSet == null`.
 - **Content model:** `CATS` (categories → topic ids) and `TOPICS` (`{name, desc, tool?, kz:[[label,url]], lessons:[{name,min,steps}]}`). Lesson steps use helpers:
   - `C(title, html)` card · `X(card, exampleTitle, exampleHtml)` card with expandable example
@@ -58,6 +61,8 @@ Always run the build and both e2e runs after changing `src/index.html`. Screensh
 - English mode sets `dir=ltr`; use logical CSS (`inset-inline-*`, `margin-inline-*`) and check chevrons/arrows flip.
 
 ## Content accuracy (money + law = trust)
+
+All time-sensitive figures used by calculators live in `RATES` in `src/index.html` (value, source, URL, effective date; `RATES_V` is the data version) and are listed on the #privacy page; illustrative assumptions live in `ASSUME`. `incomeTax()` and `fv()` are pure and exposed as `window.NETO.calc` for tests. Charts use `lineChart(fig, {series, xl, tt, fmt})`.
 
 Figures are current to **December 2026** and must be re-checked each year (search official sources: רשות המסים, ביטוח לאומי, בנק ישראל, כל זכות). Current values used in the app:
 - Tax brackets (monthly): 10% ≤7,010 · 14% ≤10,060 · 20% ≤~19,000 · 31% ≤~25,100 · 35% ≤46,690 · 47% above; surtax 3% above 60,131/month. Credit point = 242 ₪/month.
