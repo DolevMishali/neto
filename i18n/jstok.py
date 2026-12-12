@@ -1,4 +1,5 @@
 import re
+
 HEB=re.compile(r'[\u0590-\u05FF]')
 KW={'return','typeof','case','do','else','in','of','new','delete','void','throw','instanceof','yield','await'}
 class Tok:

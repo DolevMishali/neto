@@ -1,0 +1,14 @@
+# Python tooling: i18n build, e2e tests, reel pipeline.
+line-length = 140
+target-version = "py311"
+extend-exclude = ["mobile", "android", "dist", "node_modules"]
+
+[lint]
+select = ["E", "F", "W", "B", "I"]
+# Compact one-file tools: allow `a; b` on one line and long data/ffmpeg-filter lines.
+ignore = ["E501", "E701", "E702", "E731", "E741"]
+
+[lint.per-file-ignores]
+"i18n/*.py" = ["E402"]          # sys.path is set up before importing sibling modules
+"reels/**/words.py" = ["E402"]  # the word-timing table comes first, by design
+"reels/promo/mix.py" = ["E743"]

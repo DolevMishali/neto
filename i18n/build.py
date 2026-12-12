@@ -1,9 +1,13 @@
-import sys,json,re
+import json
 import os
+import re
+import sys
+
 HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.dirname(HERE)
 sys.path.insert(0,HERE)
-from jstok import Tok,HEB
+from jstok import HEB, Tok
 from srcload import load
+
 SRC=os.path.join(ROOT,'src','index.html');OUT=os.path.join(ROOT,'dist','index.html')
 s=load(ROOT)
 D=json.load(open(os.path.join(HERE,'dict.json'),encoding='utf-8'))

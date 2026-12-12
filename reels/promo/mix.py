@@ -1,8 +1,10 @@
 """Promo mix: 3 voice clips, 2 music beds (trailer + pop), ducking, SFX. usage: python3 reels/promo/mix.py"""
-import os, subprocess
+import os
+import subprocess
+
 D = os.path.dirname(os.path.abspath(__file__)); A = os.path.join(D, 'audio'); R3 = os.path.join(D, '..', 'r3', 'audio')
 ROOT = os.path.dirname(os.path.dirname(D)); DUR = 53.5
-inp = []; 
+inp = []
 def I(p): inp.extend(['-i', p]); return len(inp)//2 - 1
 vt, vm, vp = I(f'{A}/trailer.mp3'), I(f'{A}/maya.mp3'), I(f'{A}/tag.mp3')
 mt, mp = I(f'{A}/music_trailer.mp3'), I(f'{A}/music_pop.mp3')
@@ -12,7 +14,7 @@ d = lambda s: f'adelay={int(s*1000)}|{int(s*1000)}'
 F = [f'[{vt}:a]aresample=48000,{d(0.6)}[v1]', f'[{vm}:a]aresample=48000,{d(19.6)}[v2]', f'[{vp}:a]aresample=48000,{d(45.6)}[v3]',
      f'[v1][v2][v3]amix=inputs=3:duration=longest:normalize=0,apad=whole_dur={DUR},asplit=2[vo][vo2]',
      f'[{mt}:a]aresample=48000,asplit=2[mta][mtb]',
-     f'[mta]atrim=0:19.3,afade=t=out:st=19.15:d=0.15,volume=0.95[m1]',
+     '[mta]atrim=0:19.3,afade=t=out:st=19.15:d=0.15,volume=0.95[m1]',
      f'[mtb]atrim=0:5.6,afade=t=in:d=0.2,afade=t=out:st=4.9:d=0.7,volume=0.8,{d(45.35)}[m2]',
      f'[{mp}:a]aresample=48000,asplit=2[mpa][mpb]',
      f'[mpa]atrim=0:25.9,afade=t=in:d=0.08,afade=t=out:st=25.5:d=0.4,{d(19.5)}[m3]',

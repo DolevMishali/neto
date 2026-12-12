@@ -1,0 +1,56 @@
+name: CI
+on:
+  push:
+    branches: [main, 'refactor/**', modernize-web-and-mobile]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx eslint .
+      - uses: astral-sh/ruff-action@v3
+
+  web:
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - uses: actions/checkout@v4
+        with: { lfs: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: Build (fails on untranslated strings)
+        run: |
+          python i18n/build.py | tee build.log
+          ! grep -q MISSING build.log
+          node scripts/copy-public.mjs
+      - run: python tests/e2e.py he
+      - run: python tests/e2e.py en
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: e2e-screenshots, path: tests/out }
+
+  mobile:
+    runs-on: ubuntu-latest
+    defaults:
+      run: { working-directory: mobile }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: mobile/package-lock.json }
+      - run: npm ci
+      - run: npm run sync-content -- --check
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test -- --ci

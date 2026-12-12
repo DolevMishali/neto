@@ -1,8 +1,12 @@
 """Render a reel's animated HTML to a silent 1080x1920 MP4.
 usage: python3 reels/render.py reels/r1 [duration_seconds]
 The page must expose window.seek(t) that draws the frame at time t (pure function of t)."""
-import os, sys, subprocess
+import os
+import subprocess
+import sys
+
 from playwright.sync_api import sync_playwright
+
 CHROME = '/opt/pw-browsers/chromium'  # preinstalled in cloud sessions; otherwise Playwright's own
 d = os.path.abspath(sys.argv[1]); DUR = float(sys.argv[2]) if len(sys.argv) > 2 else 44.0
 FPS = 30; N = int(DUR * FPS); tmp = os.path.join(d, 'silent_tmp.mp4'); out = os.path.join(d, 'silent.mp4')

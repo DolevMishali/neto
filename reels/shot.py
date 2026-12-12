@@ -1,7 +1,10 @@
 """Screenshot single frames of a reel for review.
 usage: python3 reels/shot.py reels/r1 1.5 12 30"""
-import os, sys
+import os
+import sys
+
 from playwright.sync_api import sync_playwright
+
 CHROME = '/opt/pw-browsers/chromium'  # preinstalled in cloud sessions; otherwise Playwright's own
 d = os.path.abspath(sys.argv[1])
 with sync_playwright() as p:

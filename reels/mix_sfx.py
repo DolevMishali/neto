@@ -2,7 +2,11 @@
 usage: python3 reels/mix_sfx.py reels/<id> <duration>
 expects reels/<id>/audio/{voice,music}.mp3 and reels/<id>/sfx.json:
   {"files": {"whoosh": "audio/whoosh.mp3", ...}, "events": [["whoosh", 5.15, -8], ...]}  # name, start sec, gain dB"""
-import json, os, subprocess, sys
+import json
+import os
+import subprocess
+import sys
+
 d = os.path.abspath(sys.argv[1]); dur = float(sys.argv[2]); rid = os.path.basename(d)
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 cfg = json.load(open(os.path.join(d, 'sfx.json')))

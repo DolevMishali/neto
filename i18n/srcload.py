@@ -4,7 +4,8 @@ src/index.html links local CSS (e.g. <link rel="stylesheet" href="styles.css">) 
 opened directly in a browser during development. The build needs one self-contained page,
 so each such link is replaced by a <style> block with the file's content.
 Remote links (fonts.googleapis.com) are left alone."""
-import os, re
+import os
+import re
 
 LINK = re.compile(r'<link rel="stylesheet" href="([\w./-]+\.css)">')
 
