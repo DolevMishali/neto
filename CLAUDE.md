@@ -27,6 +27,7 @@ public/               Static assets copied into dist/ (reels videos + posters)
 reels/                Reel production pipeline (animated HTML -> MP4 + ElevenLabs voice/music)
 android/              Java WebView wrapper (Gradle, AGP 8.7, compileSdk/targetSdk 35, minSdk 24)
 tests/e2e.py          Playwright: runs every lesson + opens every page, HE and EN
+tests/unit/           Unit tests for the pure calculators (node:test, no dependencies)
 design/               Claude Design canvases (*.dc.html). V2* = current design reference
 brand/                Logo (animated SVG + GIF)
 scripts/              build.sh · test.sh · apk.sh
@@ -70,7 +71,7 @@ Also: `npm run lint` (ESLint, incl. src/js) and `ruff check .`. Always run the b
 
 ## Content accuracy (money + law = trust)
 
-All time-sensitive figures used by calculators live in `RATES` in `src/js/lib/rates.js` (value, source, URL, effective date; `RATES_V` is the data version) and are listed on the #privacy page; illustrative assumptions live in `ASSUME`. `incomeTax()` and `fv()` are pure and exposed as `window.NETO.calc` for tests. Charts use `lineChart(fig, {series, xl, tt, fmt})`.
+All time-sensitive figures used by calculators live in `RATES` in `src/js/lib/rates.js` (value, source, URL, effective date; `RATES_V` is the data version) and are listed on the #privacy page; illustrative assumptions live in `ASSUME`. Pure calculators live in `src/js/lib/calc.js` (`incomeTax, fv, payment, legalAge`), are exposed as `window.NETO.calc`, and are unit-tested against hand-computed values in `tests/unit/calc.test.mjs` (`npm run test:unit`, Node's built-in runner). Put new money math there, as a pure function with a test, not inline in a page. Charts use `lineChart(fig, {series, xl, tt, fmt})`.
 
 Figures are current to **December 2026** and must be re-checked each year (search official sources: רשות המסים, ביטוח לאומי, בנק ישראל, כל זכות). Current values used in the app:
 - Tax brackets (monthly): 10% ≤7,010 · 14% ≤10,060 · 20% ≤~19,000 · 31% ≤~25,100 · 35% ≤46,690 · 47% above; surtax 3% above 60,131/month. Credit point = 242 ₪/month.

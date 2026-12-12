@@ -28,4 +28,4 @@ route();
  if(document.fonts&&document.fonts.ready)Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]).then(go);else go();
  sp.addEventListener('click',()=>{if(performance.now()-t0>700)finish()});
 })();
-window.NETO={calc:{incomeTax,fv,level},lessons:()=>ALL.map(l=>l.id),open:id=>openLesson(id),back:()=>{if(!$('chat').hidden){closeChat();return true}if(!$('lesson').hidden){closeLesson();return true}if(location.hash&&location.hash!=='#'){location.hash='';return true}return false}};
+window.NETO={calc:{incomeTax,fv,payment,legalAge,level},lessons:()=>ALL.map(l=>l.id),open:id=>openLesson(id),back:()=>{if(!$('chat').hidden){closeChat();return true}if(!$('lesson').hidden){closeLesson();return true}if(location.hash&&location.hash!=='#'){location.hash='';return true}return false}};

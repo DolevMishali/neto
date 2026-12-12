@@ -16,7 +16,7 @@ function mortgagePage(){
 }
 function mgRes(){const el=$('mgRes');if(!el)return;
  const P=num(MG.price)||0,E=num(MG.eq)||0,I=num(MG.inc)||0,r=(num(MG.rate)||0)/100/12,n=MGY[MG.y]*12,cap=MGT[MG.type][1];
- const loan=Math.max(0,P-E),max=P*cap,pmt=loan?(r?loan*r/(1-Math.pow(1+r,-n)):loan/n):0,tot=pmt*n,pti=I?pmt/I:0;
+ const loan=Math.max(0,P-E),max=P*cap,pmt=payment(loan,r,n),tot=pmt*n,pti=I?pmt/I:0;
  if(!P){el.innerHTML='';return}
  const fl=[];
  if(loan>max)fl.push(flag('bad',`<b>ההון העצמי לא מספיק.</b> ל${MGT[MG.type][0]} הבנק מממן עד ${Math.round(cap*100)}%, כלומר עד ${nf0(max)} ₪. צריך הון עצמי של לפחות ${nf0(P-max)} ₪.`));

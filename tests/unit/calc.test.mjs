@@ -1,0 +1,112 @@
+// Unit tests for the pure calculators in src/js/lib/calc.js, against hand-computed values.
+// Run: npm run test:unit
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import { loadApp } from './load.mjs';
+
+const { RATES, incomeTax, fv, payment, legalAge } = loadApp(
+  ['lib/rates.js', 'lib/calc.js'],
+  ['RATES', 'incomeTax', 'fv', 'payment', 'legalAge'],
+);
+const near = (actual, expected, eps = 0.01) =>
+  assert.ok(Math.abs(actual - expected) <= eps, `expected ${expected}, got ${actual}`);
+
+describe('incomeTax (monthly, 2026 brackets)', () => {
+  it('uses the 2026 bracket table and credit point', () => {
+    assert.deepEqual(JSON.parse(JSON.stringify(RATES.tax.v.slice(0, 2))), [[7010, 0.1], [10060, 0.14]]);
+    assert.equal(RATES.creditPoint.v, 242);
+  });
+  it('taxes bracket by bracket, then subtracts credit points', () => {
+    // 7,010 x 10% + 2,990 x 14% = 1,119.60; 2.25 points x 242 = 544.50
+    const r = incomeTax(10000, 2.25);
+    near(r.before, 1119.6);
+    near(r.credit, 544.5);
+    near(r.tax, 575.1);
+    assert.equal(r.marg, 0.14);
+    near(r.avg, 0.05751, 1e-5);
+  });
+  it('never goes below zero: credit is capped at the tax', () => {
+    const r = incomeTax(5000, 2.25); // 500 tax, 544.50 credit
+    near(r.credit, 500);
+    assert.equal(r.tax, 0);
+  });
+  it('handles zero, negative and non-numeric input', () => {
+    for (const g of [0, -100, 'abc', undefined]) assert.equal(incomeTax(g, 2.25).tax, 0);
+    assert.equal(incomeTax(0, 2.25).avg, 0);
+  });
+  it('rows add up to the tax before credits', () => {
+    const r = incomeTax(30000, 0);
+    near(r.rows.reduce((s, x) => s + x.tax, 0), r.before);
+    near(r.rows.reduce((s, x) => s + x.inB, 0), 30000);
+  });
+  it('top marginal rate includes the 3% surtax', () => {
+    assert.equal(incomeTax(70000, 2.25).marg, 0.5);
+    assert.equal(incomeTax(50000, 2.25).marg, 0.47);
+  });
+  it('is non-decreasing in gross pay', () => {
+    let prev = -1;
+    for (let g = 0; g <= 80000; g += 250) {
+      const t = incomeTax(g, 2.25).tax;
+      assert.ok(t >= prev, `tax dropped at ${g}`);
+      prev = t;
+    }
+  });
+});
+
+describe('fv (monthly compounding)', () => {
+  it('returns the inputs when the rate is zero', () => {
+    assert.equal(fv(1000, 0, 0, 10), 1000);
+    assert.equal(fv(0, 100, 0, 1), 1200);
+    assert.equal(fv(0, 0, 0.05, 30), 0);
+  });
+  it('compounds a lump sum monthly', () => {
+    near(fv(1000, 0, 0.12, 1), 1000 * 1.01 ** 12); // 1,126.83
+  });
+  it('matches the annuity formula for monthly deposits', () => {
+    const mr = 0.06 / 12, n = 240;
+    near(fv(0, 500, 0.06, 20), (500 * ((1 + mr) ** n - 1)) / mr); // ~231,020.45
+  });
+});
+
+describe('payment (fixed monthly loan payment)', () => {
+  it('matches the standard annuity figure', () => {
+    near(payment(1_000_000, 0.05 / 12, 360), 5368.22); // 1M at 5% over 30 years
+  });
+  it('splits evenly at zero interest', () => {
+    assert.equal(payment(1200, 0, 12), 100);
+  });
+  it('is zero with no loan or no term', () => {
+    assert.equal(payment(0, 0.004, 360), 0);
+    assert.equal(payment(-5, 0.004, 360), 0);
+    assert.equal(payment(1000, 0.004, 0), 0);
+  });
+  it('pays the loan off exactly', () => {
+    const loan = 800_000, mr = 0.053 / 12, n = 300, p = payment(loan, mr, n);
+    let b = loan;
+    for (let i = 0; i < n; i++) b = b * (1 + mr) - p;
+    near(b, 0, 1e-4);
+  });
+});
+
+describe('legalAge (retirement age by sex and birth year)', () => {
+  it('men retire at 67', () => {
+    for (const by of [1950, 1965, 1990]) assert.equal(legalAge('m', by), 67);
+  });
+  it('women: 62 up to 1959, rising to 65 for 1970 and later', () => {
+    assert.equal(legalAge('f', 1955), 62);
+    assert.equal(legalAge('f', 1959), 62);
+    near(legalAge('f', 1960), 62 + 4 / 12, 1e-9);
+    near(legalAge('f', 1961), 62 + 8 / 12, 1e-9);
+    assert.equal(legalAge('f', 1962), 63);
+    assert.equal(legalAge('f', 1966), 64);
+    assert.equal(legalAge('f', 1970), 65);
+    assert.equal(legalAge('f', 1985), 65);
+  });
+  it('never decreases with birth year', () => {
+    let prev = 0;
+    for (let by = 1950; by <= 2000; by++) {
+      assert.ok(legalAge('f', by) >= prev);
+      prev = legalAge('f', by);
+    }
+  });
+});

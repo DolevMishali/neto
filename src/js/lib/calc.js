@@ -1,5 +1,5 @@
-// Pure calculations (no DOM): income tax, future value. Exposed to tests via NETO.calc.
-/* pure calculations: no DOM, no randomness; window.NETO.calc exposes them to tests */
+// Pure calculations (no DOM, no randomness): income tax, future value, loan payment, retirement age.
+// Unit-tested in tests/unit/calc.test.mjs; window.NETO.calc exposes them to the e2e tests.
 // monthly income tax on income from work: bracket by bracket, then credit points (never below zero)
 function incomeTax(gross,pts){
   const g=Math.max(0,+gross||0),rows=[];let prev=0,before=0,marg=0;
@@ -9,3 +9,7 @@ function incomeTax(gross,pts){
 }
 // future value: lump sum plus a monthly deposit, compounded monthly at annual rate r, for y years
 function fv(l,m,r,y){let b=l;const mr=r/12;for(let i=0;i<Math.round(y*12);i++)b=b*(1+mr)+m;return b}
+// fixed monthly payment (Spitzer / annuity) on a loan at monthly rate mr over n months
+function payment(loan,mr,n){if(!(loan>0)||!(n>0))return 0;return mr?loan*mr/(1-Math.pow(1+mr,-n)):loan/n}
+// legal retirement age in years: men 67; women 62, rising by birth year to 65 for 1970 and later
+function legalAge(g,by){if(g==='m')return 67;if(by<=1959)return 62;if(by===1960)return 62+4/12;if(by===1961)return 62+8/12;return Math.min(65,63+(by-1962)*0.25)}

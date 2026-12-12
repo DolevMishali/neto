@@ -3,7 +3,6 @@
 const RT={g:'m',by:'1972',bal:'600000',sal:'14000',r:1,ins:'35',need:'',sing:1};
 const RTR=[[2,'זהירה, 2%'],[3.5,'ממוצעת, 3.5%'],[5,'אופטימית, 5%']];
 const BL26={base:RATES.blSenior.v,test:RATES.blTest.v};const EX26={rate:RATES.pensionExempt.v,cap:RATES.pensionCap.v};
-function legalAge(g,by){if(g==='m')return 67;if(by<=1959)return 62;if(by===1960)return 62+4/12;if(by===1961)return 62+8/12;return Math.min(65,63+(by-1962)*0.25)}
 const ageTxt=a=>{const y=Math.floor(a+1e-9),m=Math.round((a-y)*12);return m?`${y} ו-${m} חודשים`:`${y}`};
 const FAC={60:215,61:211,62:204,63:200,64:196,65:193,66:190,67:188,68:185,69:181,70:177};
 const factor=(a,g)=>FAC[a]+(g==='f'?4:0);

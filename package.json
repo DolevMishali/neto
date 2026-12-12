@@ -6,7 +6,8 @@
     "build": "python i18n/build.py && node scripts/copy-public.mjs",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "test:e2e": "python tests/e2e.py he && python tests/e2e.py en"
+    "test:e2e": "python tests/e2e.py he && python tests/e2e.py en",
+    "test:unit": "node --test tests/unit/"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",
