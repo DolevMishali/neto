@@ -1,0 +1,293 @@
+// Tool: payslip check (manual entry, analysis, guided tour lesson).
+/* --- payslip check --- */
+const FIELDS = [
+  ['base', 'שכר יסוד / בסיס'],
+  ['ot', 'שעות נוספות (סכום)'],
+  ['travel', 'דמי נסיעות'],
+  ['otherPay', 'תוספות אחרות'],
+  ['gross', 'סה"כ ברוטו'],
+  ['tax', 'מס הכנסה'],
+  ['bl', 'ביטוח לאומי'],
+  ['health', 'מס בריאות'],
+  ['pen', 'פנסיה, חלק העובד'],
+  ['hish', 'השתלמות, חלק העובד'],
+  ['otherDed', 'ניכויים אחרים'],
+  ['net', 'נטו לתשלום'],
+  ['points', 'נקודות זיכוי'],
+  ['scope', 'היקף משרה (%)'],
+  ['hours', 'שעות עבודה בחודש'],
+];
+const SAMPLE = {
+  base: 9000,
+  ot: 370.88,
+  travel: 450,
+  gross: 9820.88,
+  tax: 361,
+  bl: 195,
+  health: 347,
+  pen: 540,
+  hish: 225,
+  net: 8152.88,
+  points: 2.25,
+  scope: 100,
+  hours: 182,
+};
+const SL = { v: {}, adult: true, ran: false, msg: '', prev: '' };
+const num = (x) => {
+  if (x == null || x === '') return null;
+  const n = parseFloat(String(x).replace(/[,\s₪]/g, ''));
+  return isFinite(n) ? n : null;
+};
+
+function slipPage() {
+  app.innerHTML = `${backBtn('', 'בית')}
+  <div class="band" style="--c:var(--work)"><h1>בדיקת התלוש שלי</h1><p>מעלים תלוש או מזינים את המספרים, ועוברים עליו יחד.</p></div>
+  <div class="priv"><i>${IC.lock}</i><p><b>הקובץ נשאר אצלך.</b> הכול מעובד בדפדפן במכשיר שלך. שום דבר לא נשלח לשרת, ושום דבר לא נשמר כשסוגרים את הדף.</p></div>
+  <section class="tbox"><h2>1. העלאת תלוש <small>(לא חובה)</small></h2>
+    <label class="drop" for="slipFile"><i>${IC.up}</i><b>בחירת קובץ PDF או תמונה</b><span>PDF מהמעסיק עובד הכי טוב</span></label>
+    <input type="file" id="slipFile" accept="application/pdf,image/*" class="fileinp">
+    <div id="slipPw"></div><p class="hint" id="slipMsg" aria-live="polite">${esc(SL.msg)}</p><div id="slipPrev" class="prev">${SL.prev}</div>
+  </section>
+  <section class="tbox"><h2>2. המספרים מהתלוש</h2>
+    <p class="hint">שדה שלא מופיע בתלוש אפשר להשאיר ריק. <button class="linkbtn" id="slipSample">מילוי מספרים לדוגמה</button></p>
+    <div class="fgrid">${FIELDS.map(([k, l]) => `<label class="fld"><span>${l}</span><input inputmode="decimal" autocomplete="off" data-f="${k}" value="${esc(SL.v[k] ?? '')}"></label>`).join('')}</div>
+    <label class="chk"><input type="checkbox" id="slipAdult" ${SL.adult ? 'checked' : ''}> אני בן או בת 18 ומעלה</label>
+    <button class="big-btn" id="slipGo">בדיקה</button>
+  </section>
+  <section id="slipRes"></section>`;
+  if (SL.ran) slipResults();
+}
+
+function slipRead() {
+  app.querySelectorAll('[data-f]').forEach((i) => (SL.v[i.dataset.f] = i.value.trim()));
+  const a = $('slipAdult');
+  if (a) SL.adult = a.checked;
+}
+
+function slipAnalyze() {
+  const g = (k) => num(SL.v[k]);
+  const base = g('base'),
+    ot = g('ot') || 0,
+    travel = g('travel') || 0,
+    op = g('otherPay') || 0;
+  let gross = g('gross');
+  const pays = (base || 0) + ot + travel + op;
+  if (gross == null && base != null) gross = pays;
+  const tax = g('tax') || 0,
+    bl = g('bl') || 0,
+    health = g('health') || 0,
+    pen = g('pen') || 0,
+    hish = g('hish') || 0,
+    od = g('otherDed') || 0;
+  let net = g('net');
+  const ded = tax + bl + health + pen + hish + od;
+  if (net == null && gross != null) net = gross - ded;
+  const pts = g('points'),
+    scope = g('scope'),
+    hours = g('hours');
+  const C = [];
+  const L = (t, u) => `<a href="${u}" target="_blank" rel="noopener">${t} ${FW}</a>`;
+  if (gross == null) {
+    return { err: 'צריך לפחות שכר יסוד או ברוטו כדי לבדוק.' };
+  }
+  if (base != null && g('gross') != null && Math.abs(pays - gross) > 1)
+    C.push([
+      'info',
+      'הברוטו כולל עוד רכיבים',
+      `סכום התשלומים שהזנת הוא ${nf(pays)} ₪, והברוטו בתלוש ${nf(gross)} ₪. כנראה יש בתלוש רכיבים נוספים, כמו שווי או תוספות. שווה לעבור עליהם.`,
+    ]);
+  if (g('net') != null && Math.abs(gross - ded - net) > 1) {
+    const d = gross - ded - net;
+    C.push([
+      'warn',
+      'הנטו לא מסתדר עם הניכויים',
+      `ברוטו פחות הניכויים שהזנת יוצא ${nf(gross - ded)} ₪, אבל בתלוש הנטו ${nf(net)} ₪. ההפרש הוא ${nf(Math.abs(d))} ₪. ${d > 0 ? 'כנראה יש ניכוי שלא הזנת (למשל ועד, ארוחות או מקדמה).' : 'כנראה יש תשלום שלא הזנת.'}`,
+    ]);
+  } else if (g('net') != null)
+    C.push(['ok', 'החשבון מסתדר', `ברוטו ${nf(gross)} ₪ פחות ניכויים ${nf(ded)} ₪ = נטו ${nf(net)} ₪.`]);
+  const AVG = 13769,
+    pb = base != null ? Math.min(base, AVG) : null;
+  if (pen === 0)
+    C.push([
+      'warn',
+      'לא מופיעה הפרשה לפנסיה',
+      `אם עבדת פחות מחצי שנה ואין לך קרן פנסיה קודמת, ייתכן שזה עדיין בסדר. אחרת כדאי לברר עם מחלקת השכר. ${L('כל זכות: חובת ביטוח פנסיוני', KZP('חובת ביטוח פנסיוני לעובדים'))}`,
+    ]);
+  else if (pb) {
+    const r = pen / pb;
+    if (r < 0.055)
+      C.push([
+        'warn',
+        'הפרשה לפנסיה נמוכה',
+        `חלק העובד הוא ${(r * 100).toFixed(1)}% משכר הבסיס, פחות מ-6%. ייתכן שהיא מחושבת רק על חלק מהשכר, או שהתחילה באמצע החודש. ${L('כל זכות: חובת ביטוח פנסיוני', KZP('חובת ביטוח פנסיוני לעובדים'))}`,
+      ]);
+    else if (r <= 0.075)
+      C.push([
+        'ok',
+        'ההפרשה לפנסיה תקינה',
+        `חלק העובד הוא כ-${(r * 100).toFixed(1)}% משכר הבסיס, כמו שצריך. המעסיק מוסיף לפחות עוד 12.5%, כלומר כ-${nf(pb * 0.125)} ₪ בחודש.`,
+      ]);
+    else
+      C.push([
+        'info',
+        'הפרשה לפנסיה גבוהה מהמינימום',
+        `חלק העובד הוא ${(r * 100).toFixed(1)}% משכר הבסיס. אולי בחרת להפריש יותר, או שמפרישים גם מרכיבים נוספים. זה טוב לחיסכון שלך.`,
+      ]);
+  }
+  if (SL.adult && base != null) {
+    if (hours) {
+      const h = base / hours;
+      C.push(
+        h < 35.4
+          ? [
+              'warn',
+              'שכר שעתי מתחת למינימום',
+              `שכר הבסיס לשעה יוצא ${nf(h)} ₪, ושכר המינימום מאפריל 2026 הוא 35.40 ₪. כדאי לבדוק. ${L('כל זכות: שכר מינימום', KZ('שכר מינימום'))}`,
+            ]
+          : ['ok', 'מעל שכר המינימום', `שכר הבסיס לשעה יוצא ${nf(h)} ₪, מעל המינימום של 35.40 ₪.`],
+      );
+    } else if (scope) {
+      const full = base / (scope / 100);
+      C.push(
+        full < RATES.minWage.v
+          ? [
+              'warn',
+              'שכר מתחת למינימום',
+              `במשרה מלאה זה היה ${nf(full)} ₪, פחות משכר המינימום (6,443.85 ₪). כדאי לבדוק. ${L('כל זכות: שכר מינימום', KZ('שכר מינימום'))}`,
+            ]
+          : ['ok', 'מעל שכר המינימום', `ביחס להיקף המשרה, השכר מעל המינימום החודשי (6,443.85 ₪).`],
+      );
+    }
+  }
+  if (pts != null) {
+    if (pts === 0)
+      C.push([
+        'warn',
+        'אין נקודות זיכוי',
+        `בלי נקודות זיכוי משלמים יותר מס. אם זו העבודה העיקרית שלך, מלאו טופס 101. ${L('כל זכות: נקודות זיכוי', KZP('נקודות זיכוי ממס הכנסה'))}`,
+      ]);
+    else
+      C.push([
+        'ok',
+        `${pts} נקודות זיכוי`,
+        `הן חוסכות לך ${nf(pts * RATES.creditPoint.v)} ₪ מס בחודש. סיימת תואר, נולד ילד או שירתת במילואים? ייתכן שמגיעות לך עוד.`,
+      ]);
+  }
+  if (hish > 0 && base)
+    C.push([
+      'info',
+      'יש לך קרן השתלמות',
+      `חלקך כ-${((hish / base) * 100).toFixed(1)}% מהבסיס. אם המעסיק מפריש 7.5%, הוא מוסיף כ-${nf(base * 0.075)} ₪ בחודש.`,
+    ]);
+  if (tax > 0)
+    C.push([
+      'info',
+      'כמה מס שילמת',
+      `מס הכנסה הוא ${((tax / gross) * 100).toFixed(1)}% מהברוטו שלך. עבדת רק חלק מהשנה או בשתי עבודות? בדקו זכאות להחזר מס.`,
+    ]);
+  const mand = tax + bl + health,
+    sav = pen + hish,
+    other = Math.max(0, gross - (net ?? 0) - mand - sav);
+  return {
+    gross,
+    net: net ?? 0,
+    mand,
+    sav,
+    other,
+    C,
+    base,
+    ot,
+    travel,
+    op,
+    tax,
+    bl,
+    health,
+    pen,
+    hish,
+    od,
+    pts,
+  };
+}
+
+function slipResults() {
+  const R = slipAnalyze(),
+    box = $('slipRes');
+  if (!box) return;
+  if (R.err) {
+    box.innerHTML = `<p class="hint warnt">${R.err}</p>`;
+    return;
+  }
+  const seg = [
+    ['נטו לבנק', R.net, 'var(--save)'],
+    ['ניכויי חובה', R.mand, 'var(--work)'],
+    ['חיסכון שלך', R.sav, 'var(--home)'],
+    ['אחר', R.other, 'var(--mute)'],
+  ].filter((s) => s[1] > 0.5);
+  const tot = seg.reduce((a, s) => a + s[1], 0) || 1;
+  box.innerHTML = `<div class="tbox"><h2>לאן הלך הברוטו שלך</h2>
+   <div class="split" role="img" aria-label="${seg.map((s) => s[0] + ' ' + Math.round((100 * s[1]) / tot) + '%').join(', ')}">${seg.map((s) => `<i style="width:${(100 * s[1]) / tot}%;background:${s[2]}"></i>`).join('')}</div>
+   <ul class="legend">${seg.map((s) => `<li><i style="background:${s[2]}"></i>${s[0]}<b>${nf(s[1])} ₪</b><span>${Math.round((100 * s[1]) / tot)}%</span></li>`).join('')}</ul></div>
+  <div class="tbox"><h2>מה מצאנו</h2><ul class="checks">${R.C.map(([k, t, b]) => `<li class="${k}"><i>${IC[k]}</i><div><b>${t}</b><p>${b}</p></div></li>`).join('')}</ul>
+   <p class="note-s">בדיקה אוטומטית כללית לפי הכללים של 2026. היא לא מחליפה בדיקה של מחלקת השכר או ייעוץ.</p>
+   <button class="big-btn" id="slipTour" style="margin-top:14px">סיור בתלוש שלי</button></div>`;
+}
+
+function mineLesson() {
+  const R = slipAnalyze();
+  if (R.err) return null;
+  const tb = (rows) =>
+    `<div class="doc mine">${rows
+      .filter((r) => r[1])
+      .map(
+        ([a, b, c]) => `<div class="ln${c ? ' strong' : ''}"><span>${a}</span><span>${nf(b)} ₪</span></div>`,
+      )
+      .join('')}</div>`;
+  const warns = R.C.filter((c) => c[0] === 'warn');
+  const steps = [
+    C('התלוש שלך', '<p>נעבור על התלוש שלך לפי הסדר. כל מספר כאן הוא מה שהזנת או מה שזיהינו בקובץ.</p>'),
+    C(
+      'מה הרווחת',
+      '<p>אלה התשלומים בתלוש: שכר הבסיס, ומה שנוסף עליו החודש.</p>' +
+        tb([
+          ['שכר יסוד', R.base],
+          ['שעות נוספות', R.ot],
+          ['דמי נסיעות', R.travel],
+          ['תוספות אחרות', R.op],
+          ['סה"כ ברוטו', R.gross, 1],
+        ]),
+    ),
+    C(
+      'מה הלך למדינה',
+      `<p>ניכויי החובה: ${((R.mand / R.gross) * 100).toFixed(1)}% מהברוטו. בזכותם יש לך ביטוח בריאות וזכאות לקצבאות כמו אבטלה.</p>` +
+        tb([
+          ['מס הכנסה', R.tax],
+          ['ביטוח לאומי', R.bl],
+          ['מס בריאות', R.health],
+        ]) +
+        (R.pts
+          ? `<p class="note-s">${R.pts} נקודות זיכוי כבר הורידו מהמס ${nf(R.pts * RATES.creditPoint.v)} ₪.</p>`
+          : ''),
+    ),
+    C(
+      'מה נשאר שלך לעתיד',
+      R.sav
+        ? `<p>הסכומים האלה ירדו מהנטו, אבל הם בחיסכון שלך. המעסיק מוסיף עליהם עוד.</p>` +
+            tb([
+              ['פנסיה, חלק העובד', R.pen],
+              ['השתלמות, חלק העובד', R.hish],
+            ])
+        : '<p>לא הזנת הפרשות לחיסכון. אם אין פנסיה בתלוש, בדקו ממתי היא אמורה להתחיל.</p>',
+    ),
+    C(
+      'נטו',
+      `<p>מכל ${nf(R.gross)} ₪ ברוטו נכנסו לבנק <b>${nf(R.net)} ₪</b>, כלומר ${((R.net / R.gross) * 100).toFixed(0)}%.</p><p>${R.other > 0.5 ? `עוד ${nf(R.other)} ₪ ירדו בניכויים אחרים. בדקו שאתם מכירים כל אחד מהם.` : 'כל שקל מוסבר.'}</p>`,
+    ),
+    C(
+      warns.length ? 'מה כדאי לבדוק' : 'נראה טוב',
+      warns.length
+        ? `<ul class="checks">${warns.map(([k, t, b]) => `<li class="warn"><i>${IC.warn}</i><div><b>${t}</b><p>${b}</p></div></li>`).join('')}</ul>`
+        : '<p>לא מצאנו משהו חריג בתלוש. כל הכבוד שבדקת. שווה לחזור על זה כל כמה חודשים.</p>',
+    ),
+  ];
+  return { id: 'mine-0', topic: 'mine', i: 0, name: 'סיור בתלוש שלי', min: 2, steps };
+}

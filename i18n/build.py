@@ -1,11 +1,17 @@
-import sys,json,re
+import json
 import os
+import re
+import sys
+
 HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.dirname(HERE)
 sys.path.insert(0,HERE)
-from jstok import Tok,HEB
+import dictcheck
+from jstok import HEB, Tok
+from srcload import load
+
 SRC=os.path.join(ROOT,'src','index.html');OUT=os.path.join(ROOT,'dist','index.html')
-s=open(SRC).read()
-D=json.load(open(os.path.join(HERE,'dict.json')))
+s=load(ROOT)
+D=json.load(open(os.path.join(HERE,'dict.json'),encoding='utf-8'))
 ids={};HE=[];EN=[];missing=[]
 def gid(v):
     if v not in ids:
@@ -63,7 +69,15 @@ for p in parts:
     p=re.sub(r'(\w[\w-]*)="([^"]*)"',ta,p)
     shell.append(p)
 title=re.search(r'<title>(.*?)</title>',s).group(1);tid=gid(title)
-if missing:print('MISSING',len(missing));[print(json.dumps(x,ensure_ascii=False)) for x in missing]
+# dictionary checks (see dictcheck.py). --strict fails the build on any problem (CI);
+# --prune deletes dictionary entries the source no longer uses.
+used=list(ids)  # lookup keys: the brand is keyed 'נטו' + U+2060 (see above)
+problems=dictcheck.check(D,used)
+if '--prune' in sys.argv and problems['unused']:
+    keep={k:v for k,v in D.items() if k in set(used)}
+    with open(os.path.join(HERE,'dict.json'),'w',encoding='utf-8',newline='\n') as f:f.write(json.dumps(keep,ensure_ascii=False,indent=0)+'\n')
+    print('pruned',len(D)-len(keep),'unused entries');problems['unused']=[]
+n_problems=dictcheck.report(problems)
 def J(x):return json.dumps(x,ensure_ascii=False).replace('</','<\\/')
 boot=f'''const LANG=(()=>{{try{{const v=JSON.parse(localStorage.getItem('shekel-v1')||'{{}}');return v.lang==='en'?'en':'he'}}catch(e){{return 'he'}}}})();
 const I18N={{he:{J(HE)},en:{J(EN)}}};
@@ -75,5 +89,6 @@ document.body.insertAdjacentHTML('afterbegin',document.getElementById('shellT').
 body='<body>\n'+''.join(styles)+'\n<template id="shellT">'+''.join(shell)+'</template>\n'
 res=s[:s.index('<body>')]+body+'<script>\n'+boot+js2+s[b:]
 os.makedirs(os.path.join(ROOT,'dist'),exist_ok=True)
-open(OUT,'w').write(res)
+open(OUT,'w',encoding='utf-8').write(res)
 print('ok',len(HE),'strings',len(res),'bytes')
+if n_problems and '--strict' in sys.argv:sys.exit(f'i18n: {n_problems} dictionary problem(s), see above')

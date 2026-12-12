@@ -7,16 +7,28 @@ Duolingo-style financial-literacy app in Hebrew (with an English mode): payslips
 ## Layout
 
 ```
-src/index.html        THE source of truth. Single-file app (markup + CSS + vanilla JS), Hebrew only.
+src/index.html        Markup (Hebrew only); links styles.css and lists the script files in load order
+src/styles.css        All app CSS
+src/js/               The app script, split by area (Hebrew only). Load order = <script src> order in index.html
+  content/            helpers.js (C/Q/T/X/QUIZ/KZ/KZP), categories.js (CATS), topics/<category>.js (lessons), order.js, reels.js (REELS)
+  lib/                Store/state, RATES, pure calculators, dates, progress, review, personalization
+  ui/                 DOM + format helpers, kit (sheet/toast), tab bar, line chart, logo
+  pages/              home, learn, tools, profile, onboarding, reels, settings
+  tools/              One file per calculator/tool page
+  lesson/             Lesson player, finish screen, sample payslip doc + tour, review
+  app/                router.js (route()), boot.js (window.NETO, startup)
 i18n/                 Build step that produces the HE+EN app
-  build.py            src/index.html -> dist/index.html (extracts Hebrew strings, swaps in _t(id))
+  build.py            src/ -> dist/index.html (inlines local CSS, extracts Hebrew strings, swaps in _t(id))
+  srcload.py          Reads src/index.html with local CSS inlined and src/js files joined into one script (used by build + extract)
   jstok.py            JS tokenizer used by build.py
   dict.json           Hebrew -> English dictionary (add new strings here)
+  dictcheck.py        Dictionary checks run by every build: missing, unused, number and HTML-tag mismatches
   extract.py          Dumps all Hebrew strings to i18n/he_all.json (debug aid)
 public/               Static assets copied into dist/ (reels videos + posters)
 reels/                Reel production pipeline (animated HTML -> MP4 + ElevenLabs voice/music)
 android/              Java WebView wrapper (Gradle, AGP 8.7, compileSdk/targetSdk 35, minSdk 24)
 tests/e2e.py          Playwright: runs every lesson + opens every page, HE and EN
+tests/unit/           Unit tests for the pure calculators (node:test, no dependencies)
 design/               Claude Design canvases (*.dc.html). V2* = current design reference
 brand/                Logo (animated SVG + GIF)
 scripts/              build.sh · test.sh · apk.sh
@@ -34,12 +46,13 @@ python3 tests/e2e.py en       # same in English
 ./scripts/apk.sh              # signed release APK (needs ANDROID_HOME, NETO_KS_PASS, keystore — see Android)
 ```
 
-Always run the build and both e2e runs after changing `src/index.html`. Screenshots land in `tests/out/` — look at them for UI changes.
+Also: `npm run lint` (ESLint, incl. src/js), `npm run format` (Prettier, src/js; CI checks it), `npm run test:unit` and `ruff check .`. Always run the build and both e2e runs after changing anything in `src/`. Open `dist/index.html`, not `src/index.html`: `_t`, `BK`, `FW` are injected by the build. Screenshots land in `tests/out/` — look at them for UI changes.
 
-## How the app is built (src/index.html)
+## How the app is built (src/index.html + src/js)
 
-- All JS lives inside ONE `<script>` wrapped in a `{ ... }` block, so top-level `const`s are not on `window`. Tests use the hook `window.NETO = {lessons(), open(id), back()}` defined at the end of the block.
-- **State:** `S` object persisted to `localStorage['shekel-v1']` via `save()`. Keys: `done, xp, streak, last, days, big, theme, lang, age, ageSet, status (array; legacy string supported via stList()), ints, miss, bud, rl/rs/rw (reels likes/saves/watched), rmute, opens`.
+- The files in `src/js/` are NOT modules: the build (`i18n/srcload.py`) concatenates them, in the order of the `<script src>` tags, into ONE `<script>` wrapped in a `{ ... }` block. They share one scope, so a top-level `const` is visible to later files (functions are hoisted and visible everywhere) and nothing is on `window`. A new file must be added to the `<script src>` list; keep files short and one area each. ESLint lints each file with the other files' top-level names as globals (`scripts/app-globals.mjs`). Tests use the hook `window.NETO = {lessons(), open(id), back()}` defined at the end of the block.
+- **State:** `S` object persisted to `localStorage['shekel-v1']` via `save()` (debounced 300 ms; `save(true)` writes now; a pending write is flushed on pagehide). `sanitize()` drops wrongly typed keys on load and keeps the original under `shekel-v1-bad`; if storage is blocked, `STORE.mem` is set and progress lives in memory. Keys: `v` (schema, now 2), `done, xp, streak, last, days, big, theme, lang, age, ageSet, status (array; legacy string supported via stList()), ints, miss` (question key → review box 1/2), `mdue` (question key → due date), `ach` (achievement id → date earned), `bud, rl/rs/rw (reels likes/saves/watched), rmute, opens`.
+- **Progress & review (rule-based, deterministic):** `level()` (XP to reach level n = 5·n·(n−1)), `goalDone()` (daily goal = one lesson today), `ACH` + `checkAch()`, `mastery(t)`, `missAdd/missPass/missDrop` (two-box spaced review), `dueKeys()`, `whyTopic(t)` (the reason shown on the home hero). UI kit: `sheet()` (bottom sheet; never use `confirm()` — the artifact frame blocks it), `toast()`, `spring()`, `logoMotion()` (SMIL ignores reduced motion, so the logo is paused by hand).
 - **Routing:** hash routes in `route()` → page functions: `home, learnPage, reelsPage, toolsPage, profilePage`, `cat(id)`, `topic(t)`, `tool-*` pages (`slipPage, refundPage, mortgagePage, budgetPage, rightsPage, retirePage, investPage, glossPage, jobqPage`), `a11yPage, privacyPage`. `setTab()` highlights the bottom tab bar (בית / ללמוד / רילס / כלים / פרופיל). Onboarding (`obPage`, 3 steps: age, status multi-select, interests) shows while `S.ageSet == null`.
 - **Content model:** `CATS` (categories → topic ids) and `TOPICS` (`{name, desc, tool?, kz:[[label,url]], lessons:[{name,min,steps}]}`). Lesson steps use helpers:
   - `C(title, html)` card · `X(card, exampleTitle, exampleHtml)` card with expandable example
@@ -52,12 +65,14 @@ Always run the build and both e2e runs after changing `src/index.html`. Screensh
 
 ## i18n rules
 
-- Write UI text in **Hebrew only** in `src/index.html`. `build.py` replaces Hebrew JS string literals/template chunks with `_t(id)` (named `_t` because `T` is the true/false helper) and moves body markup into `<template id="shellT">`.
-- After building, any untranslated string prints under `MISSING` and falls back to Hebrew → add `"hebrew": "English"` to `i18n/dict.json` (exact key, including surrounding HTML/whitespace in template chunks) and rebuild until clean.
+- Write UI text in **Hebrew only** in `src/` (markup and `src/js`). `build.py` replaces Hebrew JS string literals/template chunks with `_t(id)` (named `_t` because `T` is the true/false helper) and moves body markup into `<template id="shellT">`.
+- The Hebrew text itself is the key (gettext style), so editing Hebrew orphans its translation. Every build reports dictionary problems: `MISSING` (no English yet; falls back to Hebrew → add `"hebrew": "English"` to `i18n/dict.json`, exact key including surrounding HTML/whitespace in template chunks), `UNUSED` (stale; `python i18n/build.py --prune` removes them), `NUMBERS` (the English has different numbers than the Hebrew — fix the translation, money figures must match; write "million shekels" rather than "₪1 million") and `TAGS` (different HTML tags). CI runs `python i18n/build.py --strict`, which fails on any of them. Rebuild until clean.
 - The brand `נטו` in markup is special-cased to "Neto" (elsewhere `נטו` means "net").
 - English mode sets `dir=ltr`; use logical CSS (`inset-inline-*`, `margin-inline-*`) and check chevrons/arrows flip.
 
 ## Content accuracy (money + law = trust)
+
+All time-sensitive figures used by calculators live in `RATES` in `src/js/lib/rates.js` (value, source, URL, effective date; `RATES_V` is the data version) and are listed on the #privacy page; illustrative assumptions live in `ASSUME`. Pure calculators live in `src/js/lib/calc.js` (`incomeTax, fv, payment, legalAge`), are exposed as `window.NETO.calc`, and are unit-tested against hand-computed values in `tests/unit/calc.test.mjs` (`npm run test:unit`, Node's built-in runner). Put new money math there, as a pure function with a test, not inline in a page. Charts use `lineChart(fig, {series, xl, tt, fmt})`.
 
 Figures are current to **December 2026** and must be re-checked each year (search official sources: רשות המסים, ביטוח לאומי, בנק ישראל, כל זכות). Current values used in the app:
 - Tax brackets (monthly): 10% ≤7,010 · 14% ≤10,060 · 20% ≤~19,000 · 31% ≤~25,100 · 35% ≤46,690 · 47% above; surtax 3% above 60,131/month. Credit point = 242 ₪/month.
@@ -74,7 +89,7 @@ Never invent numbers. If unsure, write around it and point to the official sourc
 
 ## Reels (reels/)
 
-Each reel = `reels/<id>/reel.html` (1080×1920 page exposing `seek(t)`, pure function of time) + `caps.json` (word-timed captions from the ElevenLabs alignment) → `render.py` (silent MP4) → `mix.sh` (voice + ducked music → `public/reels/<id>.mp4`). Register it in the `REELS` array in `src/index.html` (src, poster, title, topic, tool, end-of-reel question). Voice: ElevenLabs "Maya" (`DwEX1bYIaaaG9Hn19vOi`, eleven_v4); music: eleven_music_v2_5. See `.claude/skills/new-reel/SKILL.md`.
+Each reel = `reels/<id>/reel.html` (1080×1920 page exposing `seek(t)`, pure function of time) + `caps.json` (word-timed captions from the ElevenLabs alignment) → `render.py` (silent MP4) → `mix.sh` (voice + ducked music → `public/reels/<id>.mp4`). Register it in the `REELS` array in `src/js/content/reels.js` (src, poster, title, topic, tool, end-of-reel question). Voice: ElevenLabs "Maya" (`DwEX1bYIaaaG9Hn19vOi`, eleven_v4); music: eleven_music_v2_5. See `.claude/skills/new-reel/SKILL.md`.
 
 ## Android (android/)
 

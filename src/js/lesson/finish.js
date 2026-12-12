@@ -1,0 +1,93 @@
+// Lesson finish screen: XP, streak day, confetti and the related tool (TOOLFOR).
+const TOOLFOR = {
+  payslip: 'slip',
+  tax: 'refund',
+  yearly: 'refund',
+  budget: 'budget',
+  mortgage: 'mortgage',
+  buyproc: 'mortgage',
+  buy: 'mortgage',
+  pension: 'retire',
+  compound: 'invest',
+  gemel: 'invest',
+  kaspit: 'invest',
+  kolzchut: 'rights',
+  lifeev: 'rights',
+  newjob: 'jobq',
+  leaving: 'rights',
+};
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return '';
+  const C = ['var(--xp)', 'var(--save)', 'var(--work)', 'var(--home)', 'var(--rights)', 'var(--daily)'];
+  let h = '';
+  for (let i = 0; i < 26; i++) {
+    const a = Math.random() * Math.PI * 2,
+      r = 90 + Math.random() * 120;
+    h += `<i style="background:${C[i % 6]};--dx:${Math.round(Math.cos(a) * r)}px;--dy:${Math.round(Math.sin(a) * r - 60)}px;--r:${Math.round(Math.random() * 540)}deg;animation-delay:${Math.round(Math.random() * 120)}ms"></i>`;
+  }
+  return `<div class="conf" aria-hidden="true">${h}</div>`;
+}
+function trackDay() {
+  const t = day();
+  S.days = S.days || [];
+  if (!S.days.includes(t)) {
+    S.days.push(t);
+    S.days = S.days.slice(-30);
+  }
+}
+
+function finish() {
+  const l = L.l,
+    score = L.qs ? Math.round((100 * (L.qs - L.firstWrong.size)) / L.qs) : 100;
+  const first = S.done[l.id] == null;
+  const gain = first ? 10 + (score === 100 ? 5 : 0) : 3;
+  const lv0 = level(),
+    g0 = goalDone();
+  S.done[l.id] = Math.max(score, S.done[l.id] || 0);
+  S.xp += gain;
+  const t = day();
+  if (S.last !== t) {
+    S.streak = S.last === yest() ? S.streak + 1 : 1;
+    S.last = t;
+  }
+  trackDay();
+  const lv1 = level(),
+    fa = checkAch(l.id === 'review-0' ? 'review' : null);
+  save(true);
+  header();
+  const wins = [
+    lv1.n > lv0.n ? ['lv', 'עלית לרמה ' + lv1.n] : null,
+    !g0 && goalDone() ? ['goal', 'היעד היומי הושלם'] : null,
+    ...fa.map((a) => ['ach', 'הישג חדש: ' + a[1]]),
+  ].filter(Boolean);
+  const lvFrom = lv1.n > lv0.n ? 0 : lv0.pct / 100;
+  segDraw(1);
+  lesson.classList.add('noTap');
+  foot.className = 'lf';
+  fb.innerHTML = '';
+  buzz([20, 40, 20, 40, 60]);
+  const nx =
+      TOPICS[l.topic].lessons[l.i + 1] ||
+      (L.l.id.startsWith('review') || L.l.id.startsWith('mine') ? null : recNext()),
+    tl = TOOLFOR[l.topic],
+    tt =
+      tl &&
+      (TOOLS().find((x) => x[0] === tl) ||
+        (tl === 'slip'
+          ? ['slip', 'בדיקת התלוש שלי', 'מעלים או מקלידים, ועוברים ביחד']
+          : tl === 'jobq'
+            ? ['jobq', '10 שאלות לפני עבודה חדשה', 'מה לשאול לפני שחותמים']
+            : null));
+  box.innerHTML = `<div class="done2">${confetti()}<div class="badge2">${SV('M5 12l5 5 9-10', 3)}</div><small>השיעור הושלם</small><h2>${l.name}</h2>
+  <div class="k3"><div><b style="color:var(--xp)" dir="ltr">+<span data-count="${gain}">0</span></b><span>נקודות</span></div><div><b style="color:var(--ok)"><span data-count="${score}" data-suf="%">0%</span></b><span>דיוק</span></div><div><b style="color:var(--home)">${S.streak}</b><span>ימי רצף</span></div></div>
+  <div class="lvrow"><span>רמה ${lv1.n}</span><span class="lvbar" role="progressbar" aria-label="התקדמות לרמה הבאה" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${lv1.pct}" style="--from:${lvFrom};--to:${lv1.pct / 100}"><i></i></span></div>
+  ${wins.length ? `<ul class="wins">${wins.map(([k, w], i) => `<li class="w-${k}" style="--i:${i}">${SV(k === 'lv' ? 'M12 19V5M5 12l7-7 7 7' : k === 'goal' ? 'M5 12l5 5 9-10' : 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8z', 2.4)}${w}</li>`).join('')}</ul>` : ''}
+  ${score < 60 && !/^(review|mine)/.test(l.id) ? `<p class="hint">השאלות שהיו קשות נשמרו לחזרה חכמה. אפשר לחזור עליהן כבר היום.</p>` : ''}
+  ${tt ? `<a class="nextt" href="#tool-${tt[0]}" data-closeto="1"><span class="ic" style="color:var(--save)">${SV(TI[tt[0]])}</span><span style="flex:1"><small>נסו את זה על המספרים שלכם</small><b style="display:block">${tt[1]}</b></span>${CHEV}</a>` : ''}
+  ${nx ? `<p class="hint" style="margin-top:14px">הבא בתור: <b>${nx.name}</b></p>` : ''}</div>`;
+  countUp(box);
+  act.textContent = nx ? 'לשיעור הבא' : 'סיום';
+  act.disabled = false;
+  L.phase = 'end';
+  L.next = nx && nx.id;
+}
