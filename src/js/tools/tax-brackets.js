@@ -29,7 +29,7 @@ function txRes() {
     up = incomeTax(TX.g + 1000, TX.pts).tax - R.tax;
   $('txH').textContent = `מס הכנסה בחודש: ${nf0(R.tax)} ₪`;
   $('txK').innerHTML =
-    `<div><b>${nf0(R.before)} ₪</b><span>לפני נקודות זיכוי</span></div><div><b>${nf0(R.credit)} ₪</b><span>חוסכות נקודות הזיכוי</span></div><div><b>${(R.avg * 100).toFixed(1)}%</b><span>שיעור המס הממוצע</span></div>`;
+    `<div><b>${nf0(R.before)} ₪</b><span>לפני נקודות זיכוי</span></div><div><b>${nf0(Math.round(R.before) - Math.round(R.tax))} ₪</b><span>חוסכות נקודות הזיכוי</span></div><div><b>${(R.avg * 100).toFixed(1)}%</b><span>שיעור המס הממוצע</span></div>`;
   R.rows.forEach((r, i) => {
     const li = app.querySelector(`.brks [data-b="${i}"]`);
     if (!li) return;
@@ -58,4 +58,8 @@ app.addEventListener('input', (e) => {
   }
   cancelAnimationFrame(txF);
   txF = requestAnimationFrame(txRes);
+});
+// show the value the maths used (clamped to 0..20) once the field is left
+app.addEventListener('change', (e) => {
+  if (e.target.dataset && e.target.dataset.tx === 'pts') e.target.value = TX.pts;
 });
