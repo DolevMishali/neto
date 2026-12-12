@@ -1,3 +1,3 @@
 // DOM shortcuts.
-const $=id=>document.getElementById(id);
-const app=$('app');
+const $ = (id) => document.getElementById(id);
+const app = $('app');

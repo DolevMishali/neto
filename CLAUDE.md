@@ -10,7 +10,7 @@ Duolingo-style financial-literacy app in Hebrew (with an English mode): payslips
 src/index.html        Markup (Hebrew only); links styles.css and lists the script files in load order
 src/styles.css        All app CSS
 src/js/               The app script, split by area (Hebrew only). Load order = <script src> order in index.html
-  content/            Lesson helpers (C/Q/T/X/QUIZ/KZ), CATS, TOPICS (topics.js + topics-more.js)
+  content/            helpers.js (C/Q/T/X/QUIZ/KZ/KZP), categories.js (CATS), topics/<category>.js (lessons), order.js
   lib/                Store/state, RATES, pure calculators, dates, progress, review, personalization
   ui/                 DOM + format helpers, kit (sheet/toast), tab bar, line chart, logo
   pages/              home, learn, tools, profile, onboarding, reels (REELS), settings
@@ -46,7 +46,7 @@ python3 tests/e2e.py en       # same in English
 ./scripts/apk.sh              # signed release APK (needs ANDROID_HOME, NETO_KS_PASS, keystore — see Android)
 ```
 
-Also: `npm run lint` (ESLint, incl. src/js) and `ruff check .`. Always run the build and both e2e runs after changing anything in `src/`. Open `dist/index.html`, not `src/index.html`: `_t`, `BK`, `FW` are injected by the build. Screenshots land in `tests/out/` — look at them for UI changes.
+Also: `npm run lint` (ESLint, incl. src/js), `npm run format` (Prettier, src/js; CI checks it), `npm run test:unit` and `ruff check .`. Always run the build and both e2e runs after changing anything in `src/`. Open `dist/index.html`, not `src/index.html`: `_t`, `BK`, `FW` are injected by the build. Screenshots land in `tests/out/` — look at them for UI changes.
 
 ## How the app is built (src/index.html + src/js)
 

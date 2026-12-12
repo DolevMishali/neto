@@ -42,19 +42,31 @@ const warnings = [];
 // ---------------------------------------------------------------- helpers (mirror of the web source)
 const QUIZ_BODY = (n) => `<p>${n} שאלות קצרות על מה שלמדת. טעית? השאלה תחזור בסוף.</p>`;
 const HELPER_SRC = {
-  KZ: "const KZ=s=>'https://www.kolzchut.org.il/he/Special:Search?search='+encodeURIComponent(s);",
-  C: "const C=(h,b,x)=>({t:'c',h,b,x});",
-  Q: "const Q=(q,o,a,e)=>({t:'q',q,o,a,e});",
-  T: "const T=(q,a,e)=>({t:'q',q,o:['נכון','לא נכון'],a:a?0:1,e});",
-  R: 'const R=o=>(o.r=1,o);',
-  QUIZ: "const QUIZ=n=>({t:'c',tag:'תרגול',h:'עכשיו נבדוק',b:`<p>${n} שאלות קצרות על מה שלמדת. טעית? השאלה תחזור בסוף.</p>`});",
-  KZP: "const KZP=p=>'https://www.kolzchut.org.il/he/'+encodeURIComponent(p.replace(/ /g,'_'));",
-  X: 'const X=(c,h,b)=>(c.ex={h,b},c);',
+  KZ: "const KZ = (s) => 'https://www.kolzchut.org.il/he/Special:Search?search=' + encodeURIComponent(s);",
+  C: "const C = (h, b, x) => ({ t: 'c', h, b, x });",
+  Q: "const Q = (q, o, a, e) => ({ t: 'q', q, o, a, e });",
+  T: "const T = (q, a, e) => ({ t: 'q', q, o: ['נכון', 'לא נכון'], a: a ? 0 : 1, e });",
+  R: 'const R = (o) => ((o.r = 1), o);',
+  QUIZ: "const QUIZ = (n) => ({ t: 'c', tag: 'תרגול', h: 'עכשיו נבדוק', b: `<p>${n} שאלות קצרות על מה שלמדת. טעית? השאלה תחזור בסוף.</p>` });",
+  KZP: "const KZP = (p) => 'https://www.kolzchut.org.il/he/' + encodeURIComponent(p.replace(/ /g, '_'));",
+  X: 'const X = (c, h, b) => ((c.ex = { h, b }), c);',
 };
+/** Compare code ignoring formatting: whitespace and trailing commas (Prettier output may wrap). */
+const norm = (code) => code.replace(/\s+/g, '').replace(/,([)}\]])/g, '$1');
+/** The statement starting at the line `const NAME =`, as [firstLine, lastLine, text]. */
+function statementAt(name) {
+  const s = lines.findIndex((l) => new RegExp(`^const ${name} ?=`).test(l));
+  if (s < 0) return null;
+  let e = s, text = lines[s];
+  while (!/;\s*$/.test(lines[e]) && e < lines.length - 1) text += '\n' + lines[++e];
+  return [s, e, text];
+}
+const helperLines = new Set();
 for (const [name, expected] of Object.entries(HELPER_SRC)) {
-  const found = lines.find((l) => l.startsWith(`const ${name}=`));
-  if (found?.trim() !== expected)
-    throw new Error(`sync-content: helper ${name} changed in src/js/content/helpers.js; update scripts/sync-content.mjs.\n  expected: ${expected}\n  found:    ${found}`);
+  const st = statementAt(name);
+  if (!st || norm(st[2]) !== norm(expected))
+    throw new Error(`sync-content: helper ${name} changed in src/js/content/helpers.js; update scripts/sync-content.mjs.\n  expected: ${expected}\n  found:    ${st?.[2]}`);
+  for (let i = st[0]; i <= st[1]; i++) helperLines.add(i);
 }
 const helpers = {
   KZ: (s) => 'https://www.kolzchut.org.il/he/Special:Search?search=' + encodeURIComponent(s),
@@ -68,24 +80,26 @@ const helpers = {
 };
 
 // ---------------------------------------------------------------- read the data
-const idx = (prefix) => {
-  const i = lines.findIndex((l) => l.startsWith(prefix));
-  if (i < 0) throw new Error(`sync-content: "${prefix}" not found in the app script (src/js)`);
+const idx = (name) => {
+  const i = lines.findIndex((l) => new RegExp(`^const ${name} ?= ?`).test(l));
+  if (i < 0) throw new Error(`sync-content: "const ${name}" not found in the app script (src/js)`);
   return i;
 };
 // content region: from the first helper to just before ORDER (CATS, TOPICS, Object.assign(TOPICS,...))
-const regionStart = idx('const KZ=');
-const regionEnd = idx('const ORDER=');
-// helper definitions were verified above by exact text; blank them (keeping line numbers) so
+const regionStart = idx('KZ');
+const regionEnd = idx('ORDER');
+// helper definitions were verified above (formatting aside); blank them (keeping line numbers) so
 // only data statements are parsed
-const helperLine = (l) => Object.values(HELPER_SRC).includes(l.trim());
-const regionText = lines.slice(regionStart, regionEnd).map((l) => (helperLine(l) ? '' : l)).join('\n');
+const regionText = lines
+  .slice(regionStart, regionEnd)
+  .map((l, i) => (helperLines.has(regionStart + i) ? '' : l))
+  .join('\n');
 const region = readData(regionText, { helpers, baseLine: regionStart + 1 });
 const { CATS, TOPICS } = region.decls;
 if (!CATS || !TOPICS) throw new Error('sync-content: CATS/TOPICS not found');
 
 function arrayDecl(name) {
-  const s = idx(`const ${name}=[`);
+  const s = idx(name);
   let e = s;
   while (lines[e] !== '];') e++;
   return readData(lines.slice(s, e + 1).join('\n'), { helpers: {}, baseLine: s + 1 }).decls[name];
@@ -219,9 +233,9 @@ function slipSections() {
   const dh = fn.match(/<div class="dh"><b>([^<]+)<\/b><span>([^<]+)<\/span>/);
   const note = fn.match(/<p class="note-s">([^<]+)<\/p>/);
   const secs = [];
-  for (const m of fn.matchAll(/\$\{sec\('(\w+)','([^']*)',([\s\S]*?)\)\}\n/g)) {
+  for (const m of fn.matchAll(/\$\{sec\('(\w+)',\s*'([^']*)',\s*([\s\S]*?)\)\}\n/g)) {
     const [, key, head, body] = m;
-    const rows = [...body.matchAll(/ln\('([^']*)','([^']*)'\)/g)].map((r) => ({ label: L(r[1]), value: L(r[2]) }));
+    const rows = [...body.matchAll(/ln\('([^']*)',\s*'([^']*)'\)/g)].map((r) => ({ label: L(r[1]), value: L(r[2]) }));
     secs.push({ key, head: head ? L(head) : null, total: /'tot'\s*$/.test(body), rows });
   }
   if (!dh || !note || secs.length !== STOPS.length) problems.push(`slipDoc: ${secs.length} sections for ${STOPS.length} tour stops`);
