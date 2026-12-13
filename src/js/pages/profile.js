@@ -49,37 +49,46 @@ function profilePage() {
  }).join('')}</ul>
  ${saved.length ? `<div class="sech"><h2>רילס ששמרת</h2></div>${saved.map((r) => `<button class="rowlink" data-reelgo="${r.id}"><span>${r.title}</span>${CHEV}</button>`).join('')}` : ''}
  ${STORE.mem ? `<p class="flagline">${SV(FLAG.warn, 2.2)}הדפדפן הזה לא מאפשר שמירה. ההתקדמות תישמר רק עד שהדף ייסגר.</p>` : ''}
- <div class="setl">
-  <div class="setr"><span>שפה</span><div class="seg2" role="radiogroup" aria-label="שפה">${[
-    ['he', 'עברית'],
-    ['en', 'English'],
-  ]
-    .map(
-      ([k, t]) =>
-        `<button role="radio" aria-checked="${(S.lang || 'he') === k}" data-lang="${k}" lang="${k}">${t}</button>`,
-    )
-    .join('')}</div></div>
-  <div class="setr"><span>תצוגה</span><div class="seg2" role="radiogroup" aria-label="תצוגה">${[
-    ['dark', 'כהה'],
-    ['light', 'בהירה'],
-  ]
-    .map(
-      ([k, t]) =>
-        `<button role="radio" aria-checked="${(S.theme || 'dark') === k}" data-theme-set="${k}">${t}</button>`,
-    )
-    .join('')}</div></div>
-  <button class="setr" role="switch" aria-checked="${!!S.big}" data-bigt="1"><span>טקסט גדול<small>לקריאה נוחה יותר</small></span><span class="sw" aria-hidden="true"></span></button>
- </div>
- <a class="rowlink" href="#a11y"><span>הצהרת נגישות</span>${CHEV}</a>
- <a class="rowlink" href="#privacy"><span>פרטיות ומקורות המידע</span>${CHEV}</a>
+ <h2 class="lbl" id="setH">הגדרות ונגישות</h2>
+ <h3 class="slbl" id="setLang">שפה</h3>
+ <div class="segd" role="radiogroup" aria-labelledby="setLang">${[
+   ['he', 'עברית'],
+   ['en', 'English'],
+ ]
+   .map(
+     ([k, t]) =>
+       `<button role="radio" aria-checked="${(S.lang || 'he') === k}" data-lang="${k}" lang="${k}">${t}</button>`,
+   )
+   .join('')}</div>
+ <h3 class="slbl" id="setTheme">מראה</h3>
+ <div class="segd" role="radiogroup" aria-labelledby="setTheme">${[
+   ['dark', 'כהה'],
+   ['light', 'בהיר'],
+ ]
+   .map(
+     ([k, t]) =>
+       `<button role="radio" aria-checked="${(S.theme || 'dark') === k}" data-theme-set="${k}">${t}</button>`,
+   )
+   .join('')}</div>
+ <h3 class="slbl" id="setSize">גודל טקסט</h3>
+ <div class="tsize" role="radiogroup" aria-labelledby="setSize">${[
+   [0, 'טקסט רגיל'],
+   [1, 'טקסט גדול'],
+ ]
+   .map(
+     ([k, t]) =>
+       `<button role="radio" class="s${k}" aria-checked="${!!S.big === !!k}" aria-label="${t}" data-bigset="${k}">א</button>`,
+   )
+   .join('')}<span>ככה ייראה הטקסט</span></div>
  ${backupHTML()}
  <button class="rowlink" data-reset="1" style="color:var(--bad)"><span>איפוס התקדמות</span></button>
+ <p class="privl">${IC.lock}<span>הכול נשמר רק במכשיר שלך. <a href="#privacy">פרטיות ומקורות המידע</a> · <a href="#a11y">הצהרת נגישות</a></span></p>
  <p class="disc">נטו · גרסה 2.0 · התוכן נבדק לאחרונה בדצמבר 2026</p>`;
 }
 app.addEventListener('click', (e) => {
-  const bt = e.target.closest('[data-bigt]');
+  const bt = e.target.closest('[data-bigset]');
   if (bt) {
-    S.big = !S.big;
+    S.big = bt.dataset.bigset === '1';
     save();
     header();
     profilePage();

@@ -71,7 +71,7 @@ function reelsPage() {
    (r, i) => `<article class="reel" data-r="${r.id}" aria-label="${r.title}">
   <video playsinline preload="${i ? 'metadata' : 'auto'}" poster="${r.poster}" src="${r.src}"></video>
   <button class="rtap" data-rtap="1" aria-label="הפעלה או עצירה"><span class="rpl">${RSV(RI.play, 1)}</span></button>
-  <div class="rtop"><span></span><button class="rbtn rmute" data-rmute="1" aria-label="השתקה" aria-pressed="${!!S.rmute}">${RSV(S.rmute ? RI.mute : RI.vol)}</button></div>
+  <div class="rtop"><span class="rlab">רילס · דקה ביום</span><button class="rbtn rmute" data-rmute="1" aria-label="השתקה" aria-pressed="${!!S.rmute}">${RSV(S.rmute ? RI.mute : RI.vol)}</button></div>
   <div class="ract">
    <button class="rbtn" data-rlike="${r.id}" aria-pressed="${!!S.rl[r.id]}" aria-label="אהבתי">${RSV(RI.heart, S.rl[r.id])}<span>אהבתי</span></button>
    <button class="rbtn" data-rsave="${r.id}" aria-pressed="${!!S.rs[r.id]}" aria-label="שמירה">${RSV(RI.save, S.rs[r.id])}<span>שמירה</span></button>
@@ -84,7 +84,7 @@ function reelsPage() {
   <div class="rquiz" hidden></div>
  </article>`,
  ).join('')}
- <article class="reel rnext"><div class="rnx"><div class="rnxi">${RSV('M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z')}</div><h2>רילס חדש כל יום</h2><p>הרילס הבא יעלה מחר. בינתיים, אפשר להמשיך ללמוד.</p><a class="rgo" href="#">לשיעור הבא שלי</a></div></article>
+ <article class="reel rnext"><div class="rguil" aria-hidden="true">${guil(9, false)}</div><div class="rnx"><div class="rnxi">${RSV('M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z')}</div><h2>רילס חדש כל יום</h2><p>הרילס הבא יעלה מחר. בינתיים, אפשר להמשיך ללמוד.</p><a class="rgo" href="#">לשיעור הבא שלי</a></div></article>
  </div>`;
   const fit = () => {
     const tb = $('tabbar');
