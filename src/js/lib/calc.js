@@ -38,3 +38,15 @@ function legalAge(g, by) {
   if (by === 1961) return 62 + 8 / 12;
   return Math.min(65, 63 + (by - 1962) * 0.25);
 }
+// Tax-refund window for a salaried employee: the RATES.refundYears.v tax years before this one.
+// The oldest of them can be claimed only until Dec 31 of the current year; soon = in its last two months.
+// now: a Date.
+function refundWindow(now) {
+  const y = now.getFullYear(),
+    back = RATES.refundYears.v,
+    years = [];
+  for (let i = back; i >= 1; i--) years.push(y - i);
+  const today = new Date(y, now.getMonth(), now.getDate()),
+    daysLeft = Math.round((new Date(y, 11, 31) - today) / 864e5);
+  return { years, oldest: years[0], lastDay: `31.12.${y}`, daysLeft, soon: daysLeft <= 60 };
+}

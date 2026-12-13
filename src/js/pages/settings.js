@@ -63,9 +63,11 @@ const rateTxt = (k, r) =>
     ? r.v.map((x) => Math.round(x[1] * 100) + '%').join(' · ')
     : Array.isArray(r.v)
       ? r.v.map((x) => Math.round(x * 100) + '%').join(' · ')
-      : r.f === '%'
-        ? (r.v < 1 ? +(r.v * 100).toFixed(1) : r.v) + '%'
-        : (Number.isInteger(r.v) ? nf0(r.v) : nf(r.v)) + ' ₪';
+      : r.f === 'n'
+        ? String(r.v)
+        : r.f === '%'
+          ? (r.v < 1 ? +(r.v * 100).toFixed(1) : r.v) + '%'
+          : (Number.isInteger(r.v) ? nf0(r.v) : nf(r.v)) + ' ₪';
 function privacyPage() {
   app.innerHTML = `${backBtn('settings', 'הגדרות')}<h1 class="ptitle">פרטיות ומקורות המידע</h1><div class="prose">
  <h2>הנתונים שלך</h2><p>אין הרשמה ואין שרת. ההתקדמות, הגיל וההגדרות נשמרים רק בדפדפן במכשיר שלך. תלוש שמעלים נקרא במכשיר בלבד ולא נשלח לשום מקום.</p><p>כששואלים את נטו בצ'אט, השאלה נשלחת למודל AI כדי לקבל תשובה. אל תכתבו שם מספרי זהות, חשבון או סיסמאות.</p>

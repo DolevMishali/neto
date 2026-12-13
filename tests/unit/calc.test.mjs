@@ -4,9 +4,9 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { loadApp } from './load.mjs';
 
-const { RATES, incomeTax, fv, payment, legalAge } = loadApp(
+const { RATES, incomeTax, fv, payment, legalAge, refundWindow } = loadApp(
   ['lib/rates.js', 'lib/calc.js'],
-  ['RATES', 'incomeTax', 'fv', 'payment', 'legalAge'],
+  ['RATES', 'incomeTax', 'fv', 'payment', 'legalAge', 'refundWindow'],
 );
 const near = (actual, expected, eps = 0.01) =>
   assert.ok(Math.abs(actual - expected) <= eps, `expected ${expected}, got ${actual}`);
@@ -108,5 +108,29 @@ describe('legalAge (retirement age by sex and birth year)', () => {
       assert.ok(legalAge('f', by) >= prev);
       prev = legalAge('f', by);
     }
+  });
+});
+
+describe('refundWindow (tax refund: 6 tax years back)', () => {
+  it('in December 2026 the open years are 2020-2025 and 2020 is closing', () => {
+    const w = refundWindow(new Date(2026, 11, 13));
+    assert.deepEqual([...w.years], [2020, 2021, 2022, 2023, 2024, 2025]);
+    assert.equal(w.oldest, 2020);
+    assert.equal(w.lastDay, '31.12.2026');
+    assert.equal(w.daysLeft, 18);
+    assert.equal(w.soon, true);
+  });
+  it('counts down to zero on the last day, whatever the time of day', () => {
+    assert.equal(refundWindow(new Date(2026, 11, 30, 23, 59)).daysLeft, 1);
+    assert.equal(refundWindow(new Date(2026, 11, 31, 0, 1)).daysLeft, 0);
+    assert.equal(refundWindow(new Date(2026, 11, 31, 23, 59)).daysLeft, 0);
+  });
+  it('rolls over in January and is not "soon" until November', () => {
+    const w = refundWindow(new Date(2027, 0, 1));
+    assert.equal(w.oldest, 2021);
+    assert.equal(w.years.at(-1), 2026);
+    assert.equal(w.soon, false);
+    assert.equal(refundWindow(new Date(2027, 9, 31)).soon, false);
+    assert.equal(refundWindow(new Date(2027, 10, 1)).soon, true);
   });
 });

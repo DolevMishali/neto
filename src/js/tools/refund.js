@@ -9,8 +9,18 @@ const RFQ = [
   'שירתתי במילואים 30 ימים ומעלה בשנה',
   'הפקדתי לפנסיה באופן עצמאי, או תרמתי לעמותה מוכרת',
 ];
+// "N days left" for the closing tax year, shared with the home-page banner
+const rfDaysTxt = (n) => (n === 0 ? 'היום הוא היום האחרון' : n === 1 ? 'נשאר יום אחד' : `נשארו ${n} ימים`);
+// the open tax years; the oldest is marked when it is about to close
+function rfYears() {
+  const W = refundWindow(new Date());
+  return `<section class="tbox rfy" aria-labelledby="rfyH"><h2 id="rfyH">אפשר לבקש החזר על השנים</h2>
+ <div class="rfyl">${W.years.map((y) => `<span${W.soon && y === W.oldest ? ' class="exp"' : ''}>${y}</span>`).join('')}</div>
+ ${W.soon ? flag('warn', `<b>שנת המס ${W.oldest} נסגרת ב-${W.lastDay}.</b> ${rfDaysTxt(W.daysLeft)} לבקש עליה החזר. אחרי זה הכסף נשאר אצל המדינה.`) : ''}</section>`;
+}
 function refundPage() {
   app.innerHTML = `${backBtn('tools', 'כלים')}<div class="ph" style="padding-top:8px"><div><h1>מגיע לי החזר מס?</h1><p>סמנו מה קרה לך בשנים האחרונות</p></div></div>
+ ${rfYears()}
  ${RFQ.map((q, i) => `<button class="tgl" role="switch" aria-checked="${RF[i]}" data-rf="${i}"><span>${q}</span><span class="sw" aria-hidden="true"></span></button>`).join('')}
  <div id="rfRes" aria-live="polite"></div>`;
   rfRes();
