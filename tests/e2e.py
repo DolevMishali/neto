@@ -214,6 +214,31 @@ def check_two_tabs(browser, lang, check):
     ctx.close()
 
 
+def check_artifact_download(browser, lang, check):
+    """Inside the Claude artifact frame a backup goes through claude.use('downloads');
+    without that capability it falls back to copying the text."""
+    for granted in (True, False):
+        ctx = browser.new_context()
+        ctx.grant_permissions(['clipboard-read', 'clipboard-write'])
+        ctx.add_init_script(
+            "window.claude = { use: (n) => Promise.resolve(n === 'downloads' && %s ? "
+            "{ save: (r) => { window.__saved = r.filename + ':' + r.data.length; return Promise.resolve({ status: 'saved' }); } }"
+            " : null) };" % ('true' if granted else 'false'))
+        page = ctx.new_page()
+        seed(page, profile(lang))
+        page.evaluate("() => { location.hash = 'profile' }")
+        page.wait_for_timeout(300)
+        page.click('[data-backup]')
+        page.wait_for_timeout(300)
+        if granted:
+            saved = page.evaluate('window.__saved || ""')
+            check(saved.startswith('neto-backup-') and saved.endswith(tuple('0123456789')), f'artifact: backup not saved through the capability: {saved!r}')
+        else:
+            text = page.evaluate('navigator.clipboard.readText()')
+            check('"app":"neto"' in text, 'artifact without downloads: backup was not copied instead')
+        ctx.close()
+
+
 def run(lang):
     OUT.mkdir(parents=True, exist_ok=True)
     check = Check()
@@ -234,6 +259,7 @@ def run(lang):
         check_pages(page, lang, check)
         check_tool_answers(page, check)
         check_backup(browser, lang, check)
+        check_artifact_download(browser, lang, check)
         check_two_tabs(browser, lang, check)
         browser.close()
 

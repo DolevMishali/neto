@@ -151,8 +151,27 @@ function toast(msg) {
 }
 // save text as a file (calendar reminder, backup). Returns false where downloads are not possible
 // (the Android app's WebView has no download handler), so the caller can offer another way.
-function download(name, text, type) {
+// Inside the Claude artifact frame the page cannot download by itself: files go through the
+// platform's "downloads" capability (declared on the artifact). dlCap: its namespace, or null.
+const inArtifact = () => !!(window.claude && typeof window.claude.use === 'function');
+let dlCap = null;
+if (inArtifact())
+  window.claude.use('downloads').then(
+    (d) => (dlCap = d),
+    () => (dlCap = null),
+  );
+// Offer a file. Returns false when this view cannot save files (the caller shows another way);
+// done() runs once the file was saved, fail() when the save failed for a reason other than "no".
+function download(name, text, type, done, fail) {
   if (document.documentElement.classList.contains('app-native')) return false;
+  if (inArtifact()) {
+    if (!dlCap) return false;
+    dlCap.save({ filename: name, data: text }).then(
+      () => done && done(),
+      (e) => e && e.code !== 'declined' && fail && fail(),
+    );
+    return true;
+  }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([text], { type }));
   a.download = name;
@@ -160,6 +179,7 @@ function download(name, text, type) {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  if (done) done();
   return true;
 }
 // after a re-render, put focus back on the element that opened something (or its re-rendered twin)
