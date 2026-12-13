@@ -162,3 +162,62 @@ describe('Israel date for deadlines', () => {
     assert.equal(L.refundWindow(b).oldest, 2021); // 2020 has closed: no reminder for it
   });
 });
+
+describe('extra payslip lines', () => {
+  const X = loadApp(
+    ['lib/rates.js', 'lib/calc.js', 'lib/ledger.js'],
+    ['extraEffect', 'slipRebuild', 'globalCheck', 'penCheck'],
+  );
+  it('a payment outside the gross adds to the bank; inside it, nothing', () => {
+    assert.equal(X.extraEffect({ kind: 'pay', amount: 100, inGross: false }), 100);
+    assert.equal(X.extraEffect({ kind: 'pay', amount: 100, inGross: true }), 0);
+  });
+  it('a benefit value inside the gross is not money: it comes off', () => {
+    assert.equal(X.extraEffect({ kind: 'benefit', amount: 300, inGross: true }), -300);
+    assert.equal(X.extraEffect({ kind: 'benefit', amount: 300, inGross: false }), 0);
+  });
+  it('unclear, unknown inclusion or an empty amount: unknown, never 0', () => {
+    assert.equal(X.extraEffect({ kind: 'unclear', amount: 50 }), null);
+    assert.equal(X.extraEffect({ kind: 'pay', amount: 50, inGross: null }), null);
+    assert.equal(X.extraEffect({ kind: 'ded', amount: null }), null);
+  });
+  it('rebuilds the net: 8,152.88 + 100 refund - 50 committee fee = 8,202.88', () => {
+    const r = X.slipRebuild(8152.88, [
+      { kind: 'pay', amount: 100, inGross: false },
+      { kind: 'ded', amount: 50 },
+    ]);
+    assert.equal(r.net, 8202.88);
+    assert.equal(r.blockers.length, 0);
+  });
+  it('an unclear line keeps the total open and is listed', () => {
+    const r = X.slipRebuild(8152.88, [{ label: 'ש.נ.', kind: 'unclear', amount: 50 }]);
+    assert.equal(r.net, null);
+    assert.equal(r.blockers[0].label, 'ש.נ.');
+  });
+  it('global included in 15,000; payslip 12,000 + 3,000: matched', () => {
+    const g = X.globalCheck(15000, 3000, true, 12000, 3000);
+    assert.equal(g.state, 'matched');
+    assert.equal(g.exp.base, 12000);
+  });
+  it('global included in 15,000 but the payslip has 15,000 + 3,000: a 3,000 difference (entered twice?)', () => {
+    const g = X.globalCheck(15000, 3000, true, 15000, 3000);
+    assert.equal(g.state, 'difference');
+    assert.equal(g.delta, 3000);
+  });
+  it('inclusion not known: no verdict', () => {
+    assert.equal(X.globalCheck(15000, 3000, null, 12000, 3000).state, 'unknown');
+  });
+  it('pension 720 on an insured 12,000 at an agreed 6%: matched', () => {
+    const p = X.penCheck(720, 12000, 0.06);
+    assert.equal(p.state, 'matched');
+    assert.equal(p.rate, 0.06);
+  });
+  it('pension 720 when 15,000 is insured at 6% (900): 180 less', () => {
+    const p = X.penCheck(720, 15000, 0.06);
+    assert.equal(p.state, 'difference');
+    assert.equal(p.delta, -180);
+  });
+  it('no insured salary: cannot check', () => {
+    assert.equal(X.penCheck(720, null, 0.06).state, 'missing');
+  });
+});

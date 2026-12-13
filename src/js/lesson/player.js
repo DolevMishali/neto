@@ -90,11 +90,14 @@ $('askL').addEventListener('click', (e) => {
   f.click();
   f.remove();
 });
-function openLesson(id, obj) {
+// preview: opened from a tool's "why does this happen?"; a lesson that is still locked in the
+// learning path plays, but finishing it records no progress and no points
+function openLesson(id, obj, preview) {
   const l = obj || ALL.find((x) => x.id === id);
-  if (!l || !isOpen(l)) return;
+  if (!l || (!isOpen(l) && !preview)) return;
   L = {
     l,
+    preview: !isOpen(l),
     steps: l.steps.map((s, i) => ({ ...s, _k: s._k || l.id + ':' + i })),
     i: 0,
     sel: null,

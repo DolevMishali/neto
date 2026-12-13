@@ -47,7 +47,9 @@ function slipPage() {
     <p class="hint">שדה שלא מופיע בתלוש אפשר להשאיר ריק. <button class="linkbtn" id="slipSample">מילוי מספרים לדוגמה</button></p>
     <div class="fgrid">${FIELDS.map(([k, l]) => `<label class="fld"><span>${l}</span><input inputmode="decimal" autocomplete="off" data-f="${k}" value="${esc(SL.v[k] ?? '')}"></label>`).join('')}</div>
     <label class="chk"><input type="checkbox" id="slipAdult" ${SL.adult ? 'checked' : ''}> אני בן או בת 18 ומעלה</label>
+    ${slipTermsHTML()}
     <button class="big-btn" id="slipGo">בדיקה</button>
+    <button class="linkbtn slipclr" id="slipClear">מחיקת כל מה שהוזן</button>
   </section>
   <section id="slipRes"></section>`;
   if (SL.ran) slipResults();
@@ -57,6 +59,7 @@ function slipRead() {
   app.querySelectorAll('[data-f]').forEach((i) => (SL.v[i.dataset.f] = i.value.trim()));
   const a = $('slipAdult');
   if (a) SL.adult = a.checked;
+  slipXRead();
 }
 
 function slipAnalyze() {
@@ -92,19 +95,8 @@ function slipAnalyze() {
       'הברוטו כולל עוד רכיבים',
       `סכום התשלומים שהזנת הוא ${nf(pays)} ₪, והברוטו בתלוש ${nf(gross)} ₪. כנראה יש בתלוש רכיבים נוספים, כמו שווי או תוספות. שווה לעבור עליהם.`,
     ]);
+  // reported vs rebuilt net is shown in the summary box (slipRecBox), with the extra terms
   const rec = slipRecon(gross, [tax, bl, health, pen, hish, od], g('net'));
-  if (rec.diff)
-    C.push([
-      'warn',
-      'הנטו לא מסתדר עם הניכויים',
-      `נטו בתלוש: ${nf(net)} ₪. ברוטו פחות הניכויים שהזנת: ${nf(rec.rebuilt)} ₪. ${rec.diff < 0 ? `בתלוש נכנס לבנק ${nf(-rec.diff)} ₪ פחות. כנראה יש ניכוי שלא הזנת (למשל ועד, ארוחות או מקדמה).` : `בתלוש נכנס לבנק ${nf(rec.diff)} ₪ יותר. כנראה יש תשלום שלא הזנת, כמו החזר הוצאות.`}`,
-    ]);
-  else if (rec.diff === 0)
-    C.push([
-      'ok',
-      'החשבון מסתדר',
-      `ברוטו ${nf(gross)} ₪ פחות ניכויים ${nf(ded)} ₪ = נטו ${nf(net)} ₪. זו בדיקה של החשבון בלבד: היא לא מאשרת שכל ניכוי חושב נכון.`,
-    ]);
   const AVG = RATES.avgWage.v,
     pb = base != null ? Math.min(base, AVG) : null;
   if (pen === 0)
@@ -197,6 +189,10 @@ function slipAnalyze() {
     sav = pen + hish,
     other = Math.max(0, gross - (net ?? 0) - mand - sav);
   return {
+    netRep: g('net'),
+    recRebuilt: rec.rebuilt,
+    baseRep: base,
+    penRep: g('pen'),
     gross,
     net: net ?? 0,
     mand,
@@ -232,7 +228,7 @@ function slipResults() {
     ['אחר', R.other, 'var(--mute)'],
   ].filter((s) => s[1] > 0.5);
   const tot = seg.reduce((a, s) => a + s[1], 0) || 1;
-  box.innerHTML = `<div class="tbox"><h2>לאן הלך הברוטו שלך</h2>
+  box.innerHTML = `${slipRecBox(R)}<div class="tbox"><h2>לאן הלך הברוטו שלך</h2>
    <div class="split" role="img" aria-label="${seg.map((s) => s[0] + ' ' + Math.round((100 * s[1]) / tot) + '%').join(', ')}">${seg.map((s) => `<i style="width:${(100 * s[1]) / tot}%;background:${s[2]}"></i>`).join('')}</div>
    <ul class="legend">${seg.map((s) => `<li><i style="background:${s[2]}"></i>${s[0]}<b>${nf(s[1])} ₪</b><span>${Math.round((100 * s[1]) / tot)}%</span></li>`).join('')}</ul></div>
   <div class="tbox"><h2>מה מצאנו</h2><ul class="checks">${R.C.map(([k, t, b]) => `<li class="${k}"><i>${IC[k]}</i><div><b>${t}</b><p>${b}</p></div></li>`).join('')}</ul>

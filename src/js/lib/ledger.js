@@ -64,3 +64,45 @@ function cardMatch(purchases, charge) {
 // Overdraft interest for a balance held a number of days, simple interest on a day basis (e.g. 365).
 const overdraftCost = (balance, annualRate, days, basis = 365) =>
   Math.round(((Math.abs(balance) * annualRate * days) / basis) * 100) / 100;
+
+// Extra payslip lines the user adds (lines not entered in the main fields) and their effect on
+// the money that reaches the bank. kind: pay | benefit | ded | info | unclear. inGross (pay and
+// benefit only): whether the amount is already inside the gross entered: true / false / null.
+// Returns the signed effect, or null when it cannot be known yet.
+function extraEffect(x) {
+  if (x.amount == null) return null;
+  if (x.kind === 'pay') return x.inGross == null ? null : x.inGross ? 0 : x.amount;
+  if (x.kind === 'benefit') return x.inGross == null ? null : x.inGross ? -x.amount : 0;
+  if (x.kind === 'ded') return -x.amount;
+  if (x.kind === 'info') return 0;
+  return null; // unclear: stays visible and blocks the rebuilt total
+}
+// Rebuilt net from the main fields (rebuilt) plus the extra lines; null while any line is unknown.
+function slipRebuild(rebuilt, extras) {
+  const eff = extras.map(extraEffect),
+    blockers = extras.filter((_, i) => eff[i] == null);
+  return { net: blockers.length ? null : ledgerSum([rebuilt, ...eff]), eff, blockers };
+}
+
+// Agreed pay with global overtime vs the payslip's base and overtime lines.
+// state: unknown (inclusion not known) · missing (no payslip base) · matched · difference.
+// delta = payslip cash (base + overtime) - agreed cash.
+function globalCheck(agreed, global, includes, slipBase, slipOt) {
+  if (agreed == null || global == null) return { state: 'missing', need: 'agreed' };
+  if (includes == null) return { state: 'unknown' };
+  if (slipBase == null) return { state: 'missing', need: 'base', exp: splitPay(agreed, global, includes) };
+  const exp = splitPay(agreed, global, includes),
+    delta = ledgerSum([slipBase, slipOt || 0, -exp.cash]);
+  return { state: delta ? 'difference' : 'matched', exp, delta };
+}
+
+// Employee pension deduction vs the insured salary and the agreed employee rate (a fraction).
+// state: missing (no insured salary) · rate (no agreed rate: only the actual rate) · matched · difference.
+function penCheck(pen, insured, agreedRate) {
+  const rate = rateOf(pen, insured);
+  if (rate == null) return { state: 'missing' };
+  if (agreedRate == null) return { state: 'rate', rate };
+  const exp = Math.round(insured * agreedRate * 100) / 100,
+    delta = ledgerSum([pen, -exp]);
+  return { state: delta ? 'difference' : 'matched', rate, exp, delta };
+}
