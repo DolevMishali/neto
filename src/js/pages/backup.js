@@ -22,13 +22,16 @@ const backupHTML = () =>
 
 app.addEventListener('click', (e) => {
   if (e.target.closest('[data-backup]')) {
-    const t = backupText();
-    if (download(`neto-backup-${day()}.json`, t, 'application/json')) toast('הגיבוי נשמר בהורדות');
-    else
-      navigator.clipboard
-        ?.writeText(t)
-        .then(() => toast('הגיבוי הועתק. הדביקו אותו בפתק או בהודעה לעצמכם.'))
-        .catch(() => toast('לא הצלחנו לשמור את הגיבוי כאן'));
+    const t = backupText(),
+      copy = () =>
+        navigator.clipboard
+          ?.writeText(t)
+          .then(() => toast('הגיבוי הועתק. הדביקו אותו בפתק או בהודעה לעצמכם.'))
+          .catch(() => toast('לא הצלחנו לשמור את הגיבוי כאן'));
+    if (
+      !download(`neto-backup-${day()}.json`, t, 'application/json', () => toast('הגיבוי נשמר בהורדות'), copy)
+    )
+      copy();
     return;
   }
   if (e.target.closest('[data-restore]')) {
