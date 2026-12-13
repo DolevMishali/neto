@@ -36,7 +36,7 @@ const SL = { v: {}, adult: true, ran: false, msg: '', prev: '' };
 
 function slipPage() {
   app.innerHTML = `${backBtn('', 'בית')}
-  <div class="band" style="--c:var(--work)"><h1>בדיקת התלוש שלי</h1><p>מעלים תלוש או מזינים את המספרים, ועוברים עליו יחד.</p></div>
+  <div class="ph" style="padding-top:8px"><div><h1>בדיקת התלוש שלי</h1><p>מעלים תלוש או מזינים את המספרים, ועוברים עליו יחד.</p></div></div>
   <div class="priv"><i>${IC.lock}</i><p><b>הקובץ נשאר אצלך.</b> הכול מעובד בדפדפן במכשיר שלך. שום דבר לא נשלח לשרת, ושום דבר לא נשמר כשסוגרים את הדף.</p></div>
   <section class="tbox"><h2>1. העלאת תלוש <small>(לא חובה)</small></h2>
     <label class="drop" for="slipFile"><i>${IC.up}</i><b>בחירת קובץ PDF או תמונה</b><span>PDF מהמעסיק עובד הכי טוב</span></label>
@@ -241,13 +241,17 @@ function slipResults() {
     ['אחר', R.other, 'var(--mute)'],
   ].filter((s) => s[1] > 0.5);
   const tot = seg.reduce((a, s) => a + s[1], 0) || 1;
-  box.innerHTML = `${slipRecBox(R)}<div class="tbox"><h2>לאן הלך הברוטו שלך</h2>
-   <div class="split" role="img" aria-label="${seg.map((s) => s[0] + ' ' + Math.round((100 * s[1]) / tot) + '%').join(', ')}">${seg.map((s) => `<i style="width:${(100 * s[1]) / tot}%;background:${s[2]}"></i>`).join('')}</div>
-   <ul class="legend">${seg.map((s) => `<li><i style="background:${s[2]}"></i>${s[0]}<b>${nf(s[1])} ₪</b><span>${Math.round((100 * s[1]) / tot)}%</span></li>`).join('')}</ul></div>
+  const nOk = R.C.filter((c) => c[0] === 'ok').length,
+    nWarn = R.C.filter((c) => c[0] === 'warn' || c[0] === 'bad').length;
+  box.innerHTML = `<div class="slipsum"><span><b class="num ok">${nOk}</b><small>בדיקות בלי הערה</small></span><i aria-hidden="true"></i><span><b class="num wn">${nWarn}</b><small>שווה לבדוק</small></span></div>
   <div class="tbox"><h2>מה מצאנו</h2><ul class="checks">${R.C.map(([k, t, b]) => `<li class="${k}"><i>${IC[k]}</i><div><b>${t}</b><p>${b}</p></div></li>`).join('')}</ul>
    <p class="note-s">בדיקה אוטומטית כללית לפי הכללים של 2026. היא לא מחליפה בדיקה של מחלקת השכר או ייעוץ.</p>
    ${srcLine('minWage', 'minWageHour', 'creditPoint', 'avgWage', 'blLow', 'blEmpLow', 'blEmpFull')}
-   <button class="big-btn" id="slipTour" style="margin-top:14px">סיור בתלוש שלי</button></div>`;
+   <button class="big-btn" id="slipTour" style="margin-top:14px">סיור בתלוש שלי</button></div>
+  ${slipRecBox(R)}<div class="tbox"><h2>לאן הלך הברוטו שלך</h2>
+   <div class="split" role="img" aria-label="${seg.map((s) => s[0] + ' ' + Math.round((100 * s[1]) / tot) + '%').join(', ')}">${seg.map((s) => `<i style="width:${(100 * s[1]) / tot}%;background:${s[2]}"></i>`).join('')}</div>
+   <ul class="legend">${seg.map((s) => `<li><i style="background:${s[2]}"></i>${s[0]}<b>${nf(s[1])} ₪</b><span>${Math.round((100 * s[1]) / tot)}%</span></li>`).join('')}</ul></div>
+`;
 }
 
 function mineLesson() {

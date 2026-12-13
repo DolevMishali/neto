@@ -36,13 +36,10 @@ function scRes() {
     n = r.signs.filter((x) => x !== 'link').length;
   const head =
     r.level === 'bad'
-      ? flag(
-          'bad',
-          `<b>${n === 1 ? 'נמצא סימן אזהרה אחד' : `נמצאו ${n} סימני אזהרה`}.</b> כנראה שזו הונאה: לא לוחצים ולא משיבים.`,
-        )
+      ? `<div class="scsum"><span class="num" aria-hidden="true">${n}</span><p><b>${n === 1 ? 'נמצא סימן אזהרה אחד' : `נמצאו ${n} סימני אזהרה`}. כנראה הונאה.</b><span>לא לוחצים על הקישור ולא משיבים.</span></p></div>`
       : flag('warn', `<b>לא מצאנו סימני אזהרה מוכרים.</b> זה לא אומר שההודעה בטוחה.`);
   el.innerHTML = `${head}
- ${r.signs.length ? `<ul class="steps scl">${r.signs.map((x) => `<li>${SCAM_TXT[x]}</li>`).join('')}</ul>` : ''}
+ ${r.signs.length ? `<ol class="scl">${(n ? r.signs.filter((x) => x !== 'link') : r.signs).map((x) => `<li>${SCAM_TXT[x]}</li>`).join('')}</ol>` : ''}
  ${r.links.length ? `<p class="lbl">הקישורים בהודעה (לא ללחוץ): <span dir="ltr">${r.links.map(esc).join(', ')}</span></p>` : ''}`;
 }
 let scT = 0;

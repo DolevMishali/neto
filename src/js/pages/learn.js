@@ -1,23 +1,50 @@
 // Page: learn (catalogue, search, category, topic).
 /* ===== learn ===== */
-let LQ = '';
+let LQ = '',
+  LF = 'all'; // catalogue filter: all | rec | on
+// filter tabs for the catalogue (all, recommended for this user, started but not finished)
+function lfTabs() {
+  const tabs = [
+    ['all', 'הכול'],
+    ['rec', S.age ? `מומלץ לגיל ${S.age}` : 'מומלץ לך'],
+    ['on', 'בתהליך'],
+  ];
+  return `<div class="ftabs" role="tablist" aria-label="סינון תחומים">${tabs
+    .map(([k, t]) => `<button role="tab" aria-selected="${LF === k}" data-lf="${k}">${t}</button>`)
+    .join('')}</div>`;
+}
 function learnPage() {
   const n = CATS.reduce((a, c) => a + c.topics.reduce((b, t) => b + TOPICS[t].lessons.length, 0), 0);
   app.innerHTML = `<div class="ph"><div><h1>ללמוד</h1></div><small>${CATS.length} תחומים · ${n} שיעורים</small></div>
  <label class="searchbox"><span class="sr">חיפוש שיעור, מושג או כלי</span>${SV('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-3.5-3.5', 2.2)}<input id="lq" type="search" autocomplete="off" value="${esc(LQ)}" placeholder="שיעור, מושג או כלי. למשל: טאבו"></label>
+ <div id="lftabs">${LQ.trim() ? '' : lfTabs()}</div>
  <div id="lres"></div>`;
   learnRes();
 }
 function learnRes() {
   const el = $('lres');
   if (!el) return;
-  const q = LQ.trim();
+  const q = LQ.trim(),
+    ft = $('lftabs');
+  if (ft) ft.innerHTML = q ? '' : lfTabs();
   if (!q) {
-    const mn = Object.keys(S.miss || {}).length;
-    el.innerHTML = `<div class="stack">${catsOrdered()
-      .map((c) => {
-        const ls = c.topics.flatMap((t) => TOPICS[t].lessons),
-          d = ls.filter((l) => S.done[l.id] != null).length;
+    const mn = Object.keys(S.miss || {}).length,
+      rec = recTopics(),
+      cats = catsOrdered()
+        .map((c) => {
+          const ls = c.topics.flatMap((t) => TOPICS[t].lessons);
+          return { c, ls, d: ls.filter((l) => S.done[l.id] != null).length };
+        })
+        .filter(
+          ({ c, ls, d }) =>
+            LF === 'all' || (LF === 'rec' ? c.topics.some((t) => rec.includes(t)) : d > 0 && d < ls.length),
+        );
+    const empty =
+      LF === 'on'
+        ? 'עוד אין תחום בתהליך. כשמתחילים שיעור, התחום יופיע כאן.'
+        : 'אין המלצות כרגע. אפשר לעדכן גיל ותחומי עניין בפרופיל.';
+    el.innerHTML = `${cats.length ? '' : `<p class="lempty" role="status">${empty}</p>`}<div class="stack">${cats
+      .map(({ c, ls, d }) => {
         return noteHTML({
           tag: 'button',
           cls: 'catn',
@@ -64,6 +91,14 @@ function learnRes() {
     )
     .join('')}</div>`;
 }
+app.addEventListener('click', (e) => {
+  const f = e.target.closest('[data-lf]');
+  if (!f) return;
+  LF = f.dataset.lf;
+  learnRes();
+  const b = app.querySelector(`[data-lf="${LF}"]`);
+  if (b) b.focus();
+});
 app.addEventListener('input', (e) => {
   if (e.target.id !== 'lq') return;
   LQ = e.target.value;

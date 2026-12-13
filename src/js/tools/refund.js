@@ -12,12 +12,25 @@ const RFQ = [
 const rfDaysTxt = (n) => (n === 0 ? 'היום הוא היום האחרון' : n === 1 ? 'נשאר יום אחד' : `נשארו ${n} ימים`);
 // the open tax years; the oldest is marked when it is about to close
 function rfYears() {
-  const W = refundWindow(ilToday());
-  return `<section class="tbox rfy" aria-labelledby="rfyH"><h2 id="rfyH">אפשר לבקש החזר על השנים</h2>
- <div class="rfyl">${W.years.map((y) => `<span${W.soon && y === W.oldest ? ' class="exp"' : ''}>${y}</span>`).join('')}</div>
- ${W.soon ? flag('warn', `<b>שנת המס ${W.oldest} נסגרת ב-${W.lastDay}.</b> ${rfDaysTxt(W.daysLeft)} לבקש עליה החזר. אחרי זה הכסף נשאר אצל המדינה.`) : ''}
- <a class="rowlink" href="#tool-rguide"><span>מעקב לפי שנה: מה לאסוף ומה כבר הגשתי</span>${CHEV}</a>
- <button class="rowlink rfcal" data-rfcal="1"><span>הוספת התאריך האחרון ליומן</span>${CHEV}</button></section>`;
+  const W = refundWindow(ilToday()),
+    st = rgState();
+  return `<section class="rfy" aria-labelledby="rfyH"><h2 class="lbl" id="rfyH">אפשר לבקש החזר על השנים</h2>
+ ${W.soon ? `<div class="rfcount"><span class="num" aria-hidden="true">${W.daysLeft}</span><p><b>${rfDaysTxt(W.daysLeft)} לבקש החזר על ${W.oldest}.</b> אחרי ${W.lastDay} הכסף נשאר אצל המדינה.</p></div>` : ''}
+ <div class="ytix">${W.years
+   .map((y) => {
+     const p = rgPlan(st[y]),
+       closing = W.soon && y === W.oldest,
+       sub =
+         p.e == null
+           ? 'עוד לא נבדקה'
+           : p.noWork
+             ? 'לא עבדתי בשנה הזאת'
+             : `נאספו ${p.got} מתוך ${p.docs.length} מסמכים`;
+     return `<a class="ytk${closing ? ' exp' : ''}" href="#tool-rguide" data-rgopen="${y}"><span class="num yr">${y}</span><span class="yb"><b>${closing ? `נסגרת ב-${W.lastDay}` : `פתוחה עד 31.12.${y + RATES.refundYears.v}`}</b><small>${sub}</small></span><span class="ychip s${p.s}">${RG_STATUS[p.s]}</span></a>`;
+   })
+   .join('')}</div>
+ <button class="rowlink rfcal" data-rfcal="1"><span>הוספת התאריך האחרון ליומן</span>${CHEV}</button></section>
+ <h2 class="lbl">מה קרה לך בשנים האחרונות?</h2>`;
 }
 // answers, kept in S.rf so they survive a reload (one bool per RFQ item)
 function rfState() {
@@ -26,7 +39,7 @@ function rfState() {
   return S.rf;
 }
 function refundPage() {
-  app.innerHTML = `${backBtn('tools', 'כלים')}<div class="ph" style="padding-top:8px"><div><h1>מגיע לי החזר מס?</h1><p>סמנו מה קרה לך בשנים האחרונות</p></div></div>
+  app.innerHTML = `${backBtn('tools', 'כלים')}<div class="ph" style="padding-top:8px"><div><h1>מגיע לי החזר מס?</h1><p>אפשר לבקש החזר על ${RATES.refundYears.v} השנים האחרונות. כל שנה נסגרת בסוף השנה השישית.</p></div></div>
  ${rfYears()}
  ${RFQ.map((q, i) => `<button class="tgl" role="switch" aria-checked="${rfState()[i]}" data-rf="${i}"><span>${q}</span><span class="sw" aria-hidden="true"></span></button>`).join('')}
  <div id="rfRes" aria-live="polite"></div>`;
@@ -54,6 +67,8 @@ function rfRes() {
  <p class="disc">בדיקה כללית לצורכי לימוד. הזכאות בפועל נקבעת לפי הנתונים המלאים שלך.</p>`;
 }
 app.addEventListener('click', (e) => {
+  const o = e.target.closest('[data-rgopen]');
+  if (o) rgOpen = +o.dataset.rgopen; // the tracker opens on the year that was tapped
   const b = e.target.closest('[data-rf]');
   if (!b) return;
   const i = +b.dataset.rf;
