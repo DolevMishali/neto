@@ -50,7 +50,6 @@ function learnRes() {
           cls: 'catn',
           attrs: `data-cat="${c.id}"`,
           cat: c.id,
-          ring: false,
           title: c.name,
           sub: c.sub,
           val: ls.length,

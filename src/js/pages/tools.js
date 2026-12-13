@@ -20,10 +20,10 @@ const TGROUPS = [
 function toolsPage() {
   const mn = Object.keys(S.miss || {}).length,
     T = Object.fromEntries(TOOLS().map((x) => [x[0], x]));
-  const tile = (href, cat, seed, k, t, s) =>
-    `<a class="note tilen" href="${href}" style="--n:${noteOf(cat).n}">${guil(seed, false)}<span class="nk"><span>${k}</span></span><b class="ntt">${t}</b><span class="ns">${s}</span></a>`;
+  const tile = (href, cat, k, t, s) =>
+    `<a class="note tilen" href="${href}" style="--n:${noteOf(cat).n}"><span class="nk"><span>${k}</span></span><b class="ntt">${t}</b><span class="ns">${s}</span></a>`;
   app.innerHTML = `<div class="ph"><div><h1>כלים</h1><p>המספרים שלך, בלי ז'רגון. הכול נשאר בטלפון.</p></div></div>
- <div class="tiles">${tile('#tool-money', 'save', 6, '2 דקות', 'הכסף שלי על השולחן', 'כן ולא, ומה שווה לבדוק')}${tile('#tool-slip', 'work', 3, 'מעלים או מקלידים', 'בדיקת התלוש שלי', 'עוברים ביחד שורה שורה')}</div>
+ <div class="tiles">${tile('#tool-money', 'save', '2 דקות', 'הכסף שלי על השולחן', 'כן ולא, ומה שווה לבדוק')}${tile('#tool-slip', 'work', 'מעלים או מקלידים', 'בדיקת התלוש שלי', 'עוברים ביחד שורה שורה')}</div>
  ${TGROUPS.map(
    ([g, ids]) =>
      `<h2 class="lbl">${g}</h2><div class="lines">${ids

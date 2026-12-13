@@ -3,7 +3,6 @@
 // the wordmark: "Neto" in English mode; in Hebrew the brand, written with escapes so the build
 // does not treat it as the word "net" and translate it
 const BRAND = () => (document.documentElement.lang === 'en' ? 'Neto' : 'נטו');
-const LOGO_S = `<svg class="lg" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#F5B400"/><path d="M30 94V26l30 34 30 34V26" fill="none" stroke="#0E1020" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 // one line of "what changed": label and value straight from RATES, with when it applies
 const newsRow = (k) =>
   `<div class="kv"><span>${RATES[k].t}<small>${RATES[k].eff}</small></span><b>${rateTxt(k, RATES[k])}</b></div>`;
@@ -21,7 +20,7 @@ function home() {
   const gd = goalDone(),
     due = dueKeys().length,
     W = refundWindow(ilToday());
-  app.innerHTML = `<div class="topbar"><span class="brand">${LOGO_S}<span aria-hidden="true">${BRAND()}</span></span>
+  app.innerHTML = `<div class="topbar"><span class="brand">${LOGO}<span aria-hidden="true">${BRAND()}</span></span>
   <span class="tstat"><span class="streakc${gd ? ' goal' : ''}" role="img" aria-label="${S.streak} ימי רצף. ${gd ? 'היעד היומי הושלם' : 'היעד היומי: שיעור אחד'}">${SV('M12 22c4 0 7-2.8 7-7 0-4.6-4.2-7.2-5-12-2.6 2-4.5 4.8-4.5 7.6C8 9.4 7 8.3 6.6 7 5.6 8.6 5 10.6 5 13c0 5 3 9 7 9z', 2)}<b>${S.streak}</b></span><i aria-hidden="true"></i><span><b class="xpn">${S.xp}</b> נק׳</span></span></div>
  <div class="ph"><div><small>${greet()}</small><h1>מה לומדים היום?</h1></div></div>
  ${
@@ -81,6 +80,7 @@ function home() {
   <a class="srcs" href="#privacy">כל המספרים והמקורות שלהם</a>
  </section>
  <p class="disc">מידע כללי לצורכי לימוד, נכון לדצמבר 2026. זה לא ייעוץ פיננסי, פנסיוני או משפטי.</p>`;
+  logoMotion(app);
 }
 // hide the tax-refund deadline banner for this tax year
 app.addEventListener('click', (e) => {
