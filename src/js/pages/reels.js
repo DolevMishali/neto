@@ -84,7 +84,7 @@ function reelsPage() {
   <div class="rquiz" hidden></div>
  </article>`,
  ).join('')}
- <article class="reel rnext"><div class="rguil" aria-hidden="true">${guil(9, false)}</div><div class="rnx"><div class="rnxi">${RSV('M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z')}</div><h2>רילס חדש כל יום</h2><p>הרילס הבא יעלה מחר. בינתיים, אפשר להמשיך ללמוד.</p><a class="rgo" href="#">לשיעור הבא שלי</a></div></article>
+ <article class="reel rnext"><div class="rnx"><div class="rnxi">${RSV('M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z')}</div><h2>רילס חדש כל יום</h2><p>הרילס הבא יעלה מחר. בינתיים, אפשר להמשיך ללמוד.</p><a class="rgo" href="#">לשיעור הבא שלי</a></div></article>
  </div>`;
   const fit = () => {
     const tb = $('tabbar');
