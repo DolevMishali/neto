@@ -674,6 +674,17 @@ export const CONTENT: ContentBundle = {
        "peek": false
       }
      ]
+    },
+    {
+     "id": "payslip-3",
+     "i": 3,
+     "name": {
+      "he": "למה גילום של 200 לא הספיק?",
+      "en": "Why wasn't a ₪200 gross-up enough?"
+     },
+     "min": 5,
+     "qs": 3,
+     "steps": null
     }
    ]
   },
@@ -719,8 +730,8 @@ export const CONTENT: ContentBundle = {
       "he": "איך מחושב המס",
       "en": "How tax is calculated"
      },
-     "min": 3,
-     "qs": 3,
+     "min": 5,
+     "qs": 5,
      "steps": null
     },
     {
@@ -732,6 +743,28 @@ export const CONTENT: ContentBundle = {
      },
      "min": 3,
      "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "tax-2",
+     "i": 2,
+     "name": {
+      "he": "האם העלאה מורידה את השכר?",
+      "en": "Does a raise lower your pay?"
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "tax-3",
+     "i": 3,
+     "name": {
+      "he": "נקודות שלא מנוצלות",
+      "en": "Points that go unused"
+     },
+     "min": 6,
+     "qs": 5,
      "steps": null
     }
    ]
@@ -796,8 +829,8 @@ export const CONTENT: ContentBundle = {
       "he": "מה מגיע לך מהיום הראשון",
       "en": "What you're entitled to from day one"
      },
-     "min": 4,
-     "qs": 4,
+     "min": 6,
+     "qs": 7,
      "steps": null
     }
    ]
@@ -872,6 +905,17 @@ export const CONTENT: ContentBundle = {
      "name": {
       "he": "מתי יוצאים לפנסיה?",
       "en": "When should you retire?"
+     },
+     "min": 5,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "pension-3",
+     "i": 3,
+     "name": {
+      "he": "אותה משכורת, הפקדה שונה",
+      "en": "Same salary, different deposit"
      },
      "min": 4,
      "qs": 3,
@@ -1014,8 +1058,8 @@ export const CONTENT: ContentBundle = {
       "he": "מתפטרים או מפוטרים",
       "en": "Resigning or being fired"
      },
-     "min": 4,
-     "qs": 4,
+     "min": 5,
+     "qs": 5,
      "steps": null
     }
    ]
@@ -1688,8 +1732,19 @@ export const CONTENT: ContentBundle = {
       "he": "50/30/20 בשפה פשוטה",
       "en": "50/30/20 in plain language"
      },
-     "min": 3,
-     "qs": 2,
+     "min": 5,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "budget-1",
+     "i": 1,
+     "name": {
+      "he": "שילמתי פעמיים?",
+      "en": "Did I pay twice?"
+     },
+     "min": 4,
+     "qs": 3,
      "steps": null
     }
    ]
@@ -1714,8 +1769,19 @@ export const CONTENT: ContentBundle = {
       "he": "המינוס הוא הלוואה",
       "en": "An overdraft is a loan"
      },
-     "min": 3,
-     "qs": 2,
+     "min": 5,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "bank-1",
+     "i": 1,
+     "name": {
+      "he": "כמה עלו עשרה ימים?",
+      "en": "What did ten days cost?"
+     },
+     "min": 5,
+     "qs": 4,
      "steps": null
     }
    ]

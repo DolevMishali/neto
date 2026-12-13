@@ -38,6 +38,11 @@ function trackDay() {
 }
 
 function finish() {
+  if (L.preview) {
+    closeLesson();
+    toast('זו הייתה הצצה לשיעור. הנקודות נצברות כשמגיעים אליו לפי הסדר.');
+    return;
+  }
   const l = L.l,
     score = L.qs ? Math.round((100 * (L.qs - L.firstWrong.size)) / L.qs) : 100;
   const first = S.done[l.id] == null;

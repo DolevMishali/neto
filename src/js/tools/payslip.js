@@ -47,7 +47,9 @@ function slipPage() {
     <p class="hint">שדה שלא מופיע בתלוש אפשר להשאיר ריק. <button class="linkbtn" id="slipSample">מילוי מספרים לדוגמה</button></p>
     <div class="fgrid">${FIELDS.map(([k, l]) => `<label class="fld"><span>${l}</span><input inputmode="decimal" autocomplete="off" data-f="${k}" value="${esc(SL.v[k] ?? '')}"></label>`).join('')}</div>
     <label class="chk"><input type="checkbox" id="slipAdult" ${SL.adult ? 'checked' : ''}> אני בן או בת 18 ומעלה</label>
+    ${slipTermsHTML()}
     <button class="big-btn" id="slipGo">בדיקה</button>
+    <button class="linkbtn slipclr" id="slipClear">מחיקת כל מה שהוזן</button>
   </section>
   <section id="slipRes"></section>`;
   if (SL.ran) slipResults();
@@ -57,6 +59,7 @@ function slipRead() {
   app.querySelectorAll('[data-f]').forEach((i) => (SL.v[i.dataset.f] = i.value.trim()));
   const a = $('slipAdult');
   if (a) SL.adult = a.checked;
+  slipXRead();
 }
 
 function slipAnalyze() {
@@ -75,8 +78,8 @@ function slipAnalyze() {
     hish = g('hish') || 0,
     od = g('otherDed') || 0;
   let net = g('net');
-  const ded = tax + bl + health + pen + hish + od;
-  if (net == null && gross != null) net = gross - ded;
+  const ded = ledgerSum([tax, bl, health, pen, hish, od]);
+  if (net == null && gross != null) net = ledgerSum([gross, -ded]);
   const pts = g('points'),
     scope = g('scope'),
     hours = g('hours');
@@ -92,15 +95,8 @@ function slipAnalyze() {
       'הברוטו כולל עוד רכיבים',
       `סכום התשלומים שהזנת הוא ${nf(pays)} ₪, והברוטו בתלוש ${nf(gross)} ₪. כנראה יש בתלוש רכיבים נוספים, כמו שווי או תוספות. שווה לעבור עליהם.`,
     ]);
-  if (g('net') != null && Math.abs(gross - ded - net) > 1) {
-    const d = gross - ded - net;
-    C.push([
-      'warn',
-      'הנטו לא מסתדר עם הניכויים',
-      `ברוטו פחות הניכויים שהזנת יוצא ${nf(gross - ded)} ₪, אבל בתלוש הנטו ${nf(net)} ₪. ההפרש הוא ${nf(Math.abs(d))} ₪. ${d > 0 ? 'כנראה יש ניכוי שלא הזנת (למשל ועד, ארוחות או מקדמה).' : 'כנראה יש תשלום שלא הזנת.'}`,
-    ]);
-  } else if (g('net') != null)
-    C.push(['ok', 'החשבון מסתדר', `ברוטו ${nf(gross)} ₪ פחות ניכויים ${nf(ded)} ₪ = נטו ${nf(net)} ₪.`]);
+  // reported vs rebuilt net is shown in the summary box (slipRecBox), with the extra terms
+  const rec = slipRecon(gross, [tax, bl, health, pen, hish, od], g('net'));
   const AVG = RATES.avgWage.v,
     pb = base != null ? Math.min(base, AVG) : null;
   if (pen === 0)
@@ -120,8 +116,8 @@ function slipAnalyze() {
     else if (r <= 0.075)
       C.push([
         'ok',
-        'ההפרשה לפנסיה תקינה',
-        `חלק העובד הוא כ-${(r * 100).toFixed(1)}% משכר הבסיס, כמו שצריך. המעסיק מוסיף לפחות עוד 12.5%, כלומר כ-${nf(pb * 0.125)} ₪ בחודש.`,
+        'חלק העובד בפנסיה בטווח המקובל',
+        `חלק העובד הוא כ-${(r * 100).toFixed(1)}% משכר הבסיס. אם השכר המבוטח הוא ${nf(pb)} ₪ ושיעור המעסיק הכולל (תגמולים ופיצויים) הוא 12.5%, המעסיק מפקיד ${nf(pb * 0.125)} ₪. בתלוש אין שדה לבסיס המבוטח, אז כדי לבדוק מה הופקד בפועל צריך את הדוח מהקרן.`,
       ]);
     else
       C.push([
@@ -129,6 +125,19 @@ function slipAnalyze() {
         'הפרשה לפנסיה גבוהה מהמינימום',
         `חלק העובד הוא ${(r * 100).toFixed(1)}% משכר הבסיס. אולי בחרת להפריש יותר, או שמפרישים גם מרכיבים נוספים. זה טוב לחיסכון שלך.`,
       ]);
+  }
+  if (SL.adult && (g('bl') != null || g('health') != null)) {
+    // an estimate under stated assumptions, never a verdict on the deduction
+    const e = blEmployee(gross),
+      near = (a, b) => a == null || Math.abs(a - b) <= 1;
+    const same = near(g('bl'), e.bl) && near(g('health'), e.health);
+    C.push([
+      'info',
+      same
+        ? 'ביטוח לאומי ובריאות: קרוב לחישוב לפי השיעורים'
+        : 'ביטוח לאומי ובריאות: שונה מהחישוב לפי השיעורים',
+      `אם כל הברוטו (${nf(gross)} ₪) חייב בדמי ביטוח, יש לך מעסיק אחד ואת/ה בגיל 18 עד גיל הפרישה, חלק העובד יוצא בערך ${nf(e.bl)} ₪ ביטוח לאומי ו-${nf(e.health)} ₪ ביטוח בריאות. בתלוש: ${g('bl') != null ? nf(bl) : '?'} ₪ ו-${g('health') != null ? nf(health) : '?'} ₪.${same ? '' : ` פער יכול לנבוע מרכיבים שלא חייבים בדמי ביטוח, מעבודה אצל כמה מעסיקים (אז אפשר לבקש תיאום דמי ביטוח) או מגיל אחר. זה לא אומר שיש טעות, אבל שווה לשאול את מחלקת השכר. ${L('ביטוח לאומי: מתי צריך תיאום דמי ביטוח', SRC.btlTeum)}`}`,
+    ]);
   }
   if (SL.adult && base != null) {
     if (hours) {
@@ -174,7 +183,7 @@ function slipAnalyze() {
       C.push([
         'ok',
         `${pts} נקודות זיכוי`,
-        `הן חוסכות לך ${nf(pts * RATES.creditPoint.v)} ₪ מס בחודש. סיימת תואר, נולד ילד או שירתת במילואים? ייתכן שמגיעות לך עוד.`,
+        `השווי המרבי שלהן הוא ${nf(pts * RATES.creditPoint.v)} ₪ בחודש. הן מפחיתות רק מס שהיה אמור לרדת, לא יותר ממנו: ${tax > 0 ? 'נוכה מס החודש, אז כנראה השווי נוצל במלואו.' : 'לא נוכה מס החודש, אז ייתכן שחלק מהשווי לא נוצל.'} סיימת תואר, נולד ילד או שירתת במילואים? ייתכן שמגיעות לך עוד.`,
       ]);
   }
   if (hish > 0 && base)
@@ -193,6 +202,10 @@ function slipAnalyze() {
     sav = pen + hish,
     other = Math.max(0, gross - (net ?? 0) - mand - sav);
   return {
+    netRep: g('net'),
+    recRebuilt: rec.rebuilt,
+    baseRep: base,
+    penRep: g('pen'),
     gross,
     net: net ?? 0,
     mand,
@@ -228,12 +241,12 @@ function slipResults() {
     ['אחר', R.other, 'var(--mute)'],
   ].filter((s) => s[1] > 0.5);
   const tot = seg.reduce((a, s) => a + s[1], 0) || 1;
-  box.innerHTML = `<div class="tbox"><h2>לאן הלך הברוטו שלך</h2>
+  box.innerHTML = `${slipRecBox(R)}<div class="tbox"><h2>לאן הלך הברוטו שלך</h2>
    <div class="split" role="img" aria-label="${seg.map((s) => s[0] + ' ' + Math.round((100 * s[1]) / tot) + '%').join(', ')}">${seg.map((s) => `<i style="width:${(100 * s[1]) / tot}%;background:${s[2]}"></i>`).join('')}</div>
    <ul class="legend">${seg.map((s) => `<li><i style="background:${s[2]}"></i>${s[0]}<b>${nf(s[1])} ₪</b><span>${Math.round((100 * s[1]) / tot)}%</span></li>`).join('')}</ul></div>
   <div class="tbox"><h2>מה מצאנו</h2><ul class="checks">${R.C.map(([k, t, b]) => `<li class="${k}"><i>${IC[k]}</i><div><b>${t}</b><p>${b}</p></div></li>`).join('')}</ul>
    <p class="note-s">בדיקה אוטומטית כללית לפי הכללים של 2026. היא לא מחליפה בדיקה של מחלקת השכר או ייעוץ.</p>
-   ${srcLine('minWage', 'minWageHour', 'creditPoint', 'avgWage')}
+   ${srcLine('minWage', 'minWageHour', 'creditPoint', 'avgWage', 'blLow', 'blEmpLow', 'blEmpFull')}
    <button class="big-btn" id="slipTour" style="margin-top:14px">סיור בתלוש שלי</button></div>`;
 }
 
@@ -270,7 +283,7 @@ function mineLesson() {
           ['מס בריאות', R.health],
         ]) +
         (R.pts
-          ? `<p class="note-s">${R.pts} נקודות זיכוי כבר הורידו מהמס ${nf(R.pts * RATES.creditPoint.v)} ₪.</p>`
+          ? `<p class="note-s">${R.pts} נקודות זיכוי שוות עד ${nf(R.pts * RATES.creditPoint.v)} ₪ בחודש. הן מורידות רק מס שהיה אמור לרדת, ולא יותר ממנו.</p>`
           : ''),
     ),
     C(

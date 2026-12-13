@@ -93,6 +93,19 @@ def check_onboarding(browser, lang, check):
     page.reload()
     page.wait_for_timeout(400)
     check(on_onboarding(page), 'fresh visitor should see onboarding')
+    # three steps; choosing both "employee" and "student" keeps both
+    page.click('[data-obage]')
+    page.click('[data-obnext]')
+    page.click('[data-obst="emp"]')
+    page.click('[data-obst="student"]')
+    page.click('[data-obnext]')
+    page.click('[data-obnext]')
+    page.wait_for_timeout(500)  # debounced save
+    page.reload()
+    page.wait_for_timeout(400)
+    st = stored(page).get('status')
+    check(sorted(st or []) == ['emp', 'student'], f'onboarding: combined status not kept: {st}')
+    check(not on_onboarding(page), 'onboarding: finished onboarding shows again after reload')
     seed(page, profile(lang))
     check(not on_onboarding(page), 'seeded profile should skip onboarding')
     page.close()
@@ -239,6 +252,49 @@ def check_artifact_download(browser, lang, check):
         ctx.close()
 
 
+def check_slip_terms(page, check):
+    """Payslip check, more terms: an unclear line keeps the rebuilt net open; classified as a
+    deduction it explains the gap; "why?" opens a locked lesson as a preview and coming back
+    keeps the input; "clear" removes it."""
+    page.evaluate("() => { location.hash = 'tool-slip' }")
+    page.wait_for_timeout(300)
+    page.click('#slipSample')
+    page.evaluate("() => { document.getElementById('slipX').open = true }")
+    page.click('[data-xadd]')
+    page.fill('[data-xl="0"] [data-xk="label"]', 'ועד')
+    page.fill('[data-xl="0"] [data-xk="amount"]', '50')
+    page.click('#slipGo')
+    page.wait_for_timeout(300)
+    kp = page.locator('.recbox .kpis b')
+    check(kp.count() == 3 and '8,152.88' in kp.nth(0).inner_text(), 'slip terms: reported net missing')
+    check(not any(ch.isdigit() for ch in kp.nth(1).inner_text()), 'slip terms: an unclear line should leave the rebuilt net unknown')
+    check(page.locator('#slipAsk').count() == 1, 'slip terms: no question for payroll about the unclear line')
+    page.select_option('[data-xl="0"] [data-xk="kind"]', 'ded')
+    page.click('#slipGo')
+    page.wait_for_timeout(300)
+    check('8,102.88' in kp.nth(1).inner_text() and '50' in kp.nth(2).inner_text(), f'slip terms: deduction not counted: {kp.nth(1).inner_text()} / {kp.nth(2).inner_text()}')
+    # the global split: 9,370.88 agreed including 370.88 global matches base 9,000 + overtime 370.88
+    page.fill('[data-x="agreed"]', '9370.88')
+    page.fill('[data-x="global"]', '370.88')
+    page.click('[data-xinc="1"]')
+    page.click('#slipGo')
+    page.wait_for_timeout(300)
+    check(page.locator('.recbox .tri').count() == 1, 'slip terms: split-pay box missing')
+    why = page.locator('.recbox [data-why]').first
+    lesson = why.get_attribute('data-why')
+    before = stored(page).get('xp')
+    why.click()
+    page.wait_for_timeout(300)
+    check(page.is_visible('#lesson'), f'slip terms: "why" did not open {lesson}')
+    page.evaluate('NETO.back()')
+    page.wait_for_timeout(300)
+    check(page.input_value('[data-f="gross"]') == '9820.88', 'slip terms: input lost after the lesson')
+    check(stored(page).get('xp') == before, 'slip terms: opening a lesson from the tool must not add points')
+    page.click('#slipClear')
+    page.wait_for_timeout(200)
+    check(page.input_value('[data-f="gross"]') == '' and page.locator('#slipRes *').count() == 0, 'slip terms: clear left data on the page')
+
+
 def run(lang):
     OUT.mkdir(parents=True, exist_ok=True)
     check = Check()
@@ -258,6 +314,7 @@ def run(lang):
             check_persistence(page, ids[0], check)
         check_pages(page, lang, check)
         check_tool_answers(page, check)
+        check_slip_terms(page, check)
         check_backup(browser, lang, check)
         check_artifact_download(browser, lang, check)
         check_two_tabs(browser, lang, check)

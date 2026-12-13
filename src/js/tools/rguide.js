@@ -5,7 +5,7 @@ const RG_EMP = ['לא עבדתי', 'מעסיק אחד', 'שני מעסיקים',
 let rgOpen = null; // the year whose card is open
 
 function rguidePage() {
-  const W = refundWindow(new Date()),
+  const W = refundWindow(ilToday()),
     st = rgState();
   if (!W.years.includes(rgOpen))
     rgOpen = W.soon ? W.oldest : (W.years.find((y) => rgYear(st[y]).s < 2) ?? W.years[0]);
@@ -24,7 +24,7 @@ function rguidePage() {
 function rgSum() {
   const el = $('rgSum');
   if (!el) return;
-  const W = refundWindow(new Date()),
+  const W = refundWindow(ilToday()),
     n = W.years.filter((y) => rgYear(rgState()[y]).s >= 2).length;
   el.innerHTML = n
     ? `<b>${n === 1 ? 'הוגשה שנה אחת' : `הוגשו ${n} שנים`}</b> מתוך ${W.years.length} שאפשר לבקש עליהן`
@@ -66,7 +66,7 @@ function rgRedraw(y, el) {
   const card = app.querySelector(`[data-rgy="${y}"]`);
   if (!card) return;
   rgOpen = y;
-  card.outerHTML = rgCard(y, refundWindow(new Date()));
+  card.outerHTML = rgCard(y, refundWindow(ilToday()));
   rgSum();
   focusBack(el);
 }

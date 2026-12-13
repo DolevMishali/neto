@@ -29,7 +29,7 @@ function txRes() {
     up = incomeTax(TX.g + 1000, TX.pts).tax - R.tax;
   $('txH').textContent = `מס הכנסה בחודש: ${nf0(R.tax)} ₪`;
   $('txK').innerHTML =
-    `<div><b>${nf0(R.before)} ₪</b><span>לפני נקודות זיכוי</span></div><div><b>${nf0(Math.round(R.before) - Math.round(R.tax))} ₪</b><span>חוסכות נקודות הזיכוי</span></div><div><b>${(R.avg * 100).toFixed(1)}%</b><span>שיעור המס הממוצע</span></div>`;
+    `<div><b>${nf0(R.before)} ₪</b><span>לפני נקודות זיכוי</span></div><div><b>${nf0(Math.round(R.before) - Math.round(R.tax))} ₪</b><span>${R.credit < R.avail - 0.005 ? `חוסכות נקודות הזיכוי, מתוך ${nf0(R.avail)} ₪ זמינים` : 'חוסכות נקודות הזיכוי'}</span></div><div><b>${(R.avg * 100).toFixed(1)}%</b><span>שיעור המס הממוצע</span></div>`;
   R.rows.forEach((r, i) => {
     const li = app.querySelector(`.brks [data-b="${i}"]`);
     if (!li) return;
