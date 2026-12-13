@@ -82,8 +82,8 @@ function calSheet(ev, file) {
     body: `<p>${ev.desc.split(',')[0]}. התזכורת תופיע שבוע לפני.</p><a class="rowlink" href="${gcalLink(ev)}" target="_blank" rel="noopener"><span>הוספה ל-Google Calendar</span>${CHEV}</a>`,
     ok: 'הורדת קובץ ליומן (ics)',
     onOk: () => {
-      if (!download(file, icsEvent(ev), 'text/calendar;charset=utf-8'))
-        toast('כאן אי אפשר להוריד קבצים. אפשר להוסיף דרך Google Calendar.');
+      const no = () => toast('כאן אי אפשר להוריד קבצים. אפשר להוסיף דרך Google Calendar.');
+      if (!download(file, icsEvent(ev), 'text/calendar;charset=utf-8', null, no)) no();
     },
   });
 }
