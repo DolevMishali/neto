@@ -87,6 +87,7 @@ function mgRes() {
   ${fl.join('')}</div>
  <div class="tbox"><h2>מה עוד לקחת בחשבון</h2><p class="hint" style="margin:0">החישוב לפי ריבית קבועה אחת. משכנתא אמיתית בנויה מכמה מסלולים, ובמסלול פריים או צמוד ההחזר יכול להשתנות. מעבר להון העצמי צריך גם כסף לעורך דין, שמאי, מס רכישה (אם יש) ומעבר דירה.</p></div>
  <a class="rowlink" href="#topic-mortgage"><span>שיעור: משכנתא, מסלולים וסיכונים</span>${CHEV}</a>
+ ${srcLine('mortgageAvg', 'ltv')}
  <p class="disc">הערכה לצורכי לימוד. ההצעה בפועל נקבעת בבנק.</p>`;
   countUp(el);
 }

@@ -15,6 +15,7 @@ app.addEventListener('click', (e) => {
     save();
     header();
     profilePage();
+    focusBack(t);
     return;
   }
   const rg = e.target.closest('[data-reelgo]');
@@ -29,7 +30,7 @@ app.addEventListener('click', (e) => {
       title: 'לאפס את ההתקדמות?',
       danger: true,
       ok: 'כן, לאפס',
-      body: '<p><b>יימחקו:</b> שיעורים שהושלמו, נקודות, רצף, הישגים ושאלות לחזרה.</p><p><b>יישארו:</b> השפה, התצוגה, הפרטים מההיכרות והרילס ששמרת.</p><p>אי אפשר לבטל את זה.</p>',
+      body: '<p><b>יימחקו:</b> שיעורים שהושלמו, נקודות, רצף, הישגים, שאלות לחזרה והתשובות שסימנת בכלים.</p><p><b>יישארו:</b> השפה, התצוגה, הפרטים מההיכרות והרילס ששמרת.</p><p>אי אפשר לבטל את זה.</p>',
       onOk: () => {
         S.done = {};
         S.xp = 0;
@@ -39,6 +40,11 @@ app.addEventListener('click', (e) => {
         S.mdue = {};
         S.ach = {};
         S.days = [];
+        S.rf = [];
+        S.ev = [];
+        S.mq = [];
+        S.mt = {};
+        S.rg = {};
         save(true);
         profilePage();
         toast('ההתקדמות אופסה');
@@ -58,16 +64,6 @@ function a11yPage() {
  <h2>מה עוד לא מושלם</h2><p>תרשימים במחשבונים מוצגים גם כטקסט, אבל לא כטבלה מלאה. קובצי PDF של תלושים שמעלים תלויים במבנה הקובץ.</p>
  <h2>נתקלתם בבעיה?</h2><p>ספרו לנו מה ניסיתם לעשות ובאיזה מכשיר, ונטפל בזה.</p></div>`;
 }
-const rateTxt = (k, r) =>
-  k === 'tax'
-    ? r.v.map((x) => Math.round(x[1] * 100) + '%').join(' · ')
-    : Array.isArray(r.v)
-      ? r.v.map((x) => Math.round(x * 100) + '%').join(' · ')
-      : r.f === 'n'
-        ? String(r.v)
-        : r.f === '%'
-          ? (r.v < 1 ? +(r.v * 100).toFixed(1) : r.v) + '%'
-          : (Number.isInteger(r.v) ? nf0(r.v) : nf(r.v)) + ' ₪';
 function privacyPage() {
   app.innerHTML = `${backBtn('settings', 'הגדרות')}<h1 class="ptitle">פרטיות ומקורות המידע</h1><div class="prose">
  <h2>הנתונים שלך</h2><p>אין הרשמה ואין שרת. ההתקדמות, הגיל וההגדרות נשמרים רק בדפדפן במכשיר שלך. תלוש שמעלים נקרא במכשיר בלבד ולא נשלח לשום מקום.</p><p>כששואלים את נטו בצ'אט, השאלה נשלחת למודל AI כדי לקבל תשובה. אל תכתבו שם מספרי זהות, חשבון או סיסמאות.</p>

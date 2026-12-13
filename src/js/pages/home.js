@@ -1,5 +1,8 @@
 // Page: home.
 /* ===== home ===== */
+// one row of the "what changed" box, straight from RATES (value, and when it applies)
+const newsRow = (k) =>
+  `<div class="kv"><span>${RATES[k].t}<small>${RATES[k].eff}</small></span><b>${rateTxt(k, RATES[k])}</b></div>`;
 function home() {
   const next = recNext();
   const T = next && TOPICS[next.topic],
@@ -27,6 +30,7 @@ function home() {
   </button>`
      : `<div class="hero2"><span class="pill">סיימת הכול</span><h2>כל השיעורים הושלמו</h2><p>שיעורים חדשים בדרך. בינתיים אפשר לחזור על כל שיעור.</p></div>`
  }
+ ${!(S.mq && S.mq.length) ? `<a class="rowlink rvdue" href="#tool-money"><span class="ic">${SV(TI.refund, 2.2)}</span><span style="flex:1"><b>הכסף שלי על השולחן</b><small>שתי דקות, ורואים מה שווה לבדוק</small></span>${CHEV}</a>` : ''}
  ${due ? `<button class="rowlink rvdue" data-review="1"><span class="ic">${SV(TI.review, 2.2)}</span><span style="flex:1"><b>חזרה חכמה</b><small>${due === 1 ? 'שאלה אחת מחכה' : due + ' שאלות מחכות'} לחזרה היום</small></span>${CHEV}</button>` : ''}
  ${askHTML()}
  ${
@@ -42,10 +46,11 @@ function home() {
      : ''
  }
  <section class="news" aria-labelledby="newsH"><div class="nh"><span class="badge">חדש</span><h2 id="newsH">מה השתנה ב-2026</h2></div>
-  <div class="kv"><span>שכר מינימום (מאפריל)</span><b>6,443.85 ₪</b></div>
-  <div class="kv"><span>מדרגת המס של 20% הורחבה עד</span><b>כ-19,000 ₪</b></div>
-  <div class="kv"><span>פטור ממס על קצבת פנסיה</span><b>57.5%</b></div>
-  <div class="kv"><span>ריבית הפריים (דצמבר)</span><b>4.75%</b></div>
+  ${newsRow('minWage')}
+  <div class="kv"><span>מדרגת המס של ${Math.round(RATES.tax.v[2][1] * 100)}% חלה עד<small>${RATES.tax.eff}</small></span><b>כ-${nf0(RATES.tax.v[2][0])} ₪</b></div>
+  ${newsRow('pensionExempt')}
+  ${newsRow('prime')}
+  <a class="srcs" href="#privacy">כל המספרים והמקורות שלהם</a>
  </section>
  <p class="disc">מידע כללי לצורכי לימוד, נכון לדצמבר 2026. זה לא ייעוץ פיננסי, פנסיוני או משפטי.</p>`;
 }
@@ -56,4 +61,5 @@ app.addEventListener('click', (e) => {
   S.rfHide = +b.dataset.rfhide;
   save();
   home();
+  focusBack();
 });

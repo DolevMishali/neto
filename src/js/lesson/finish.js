@@ -15,6 +15,7 @@ const TOOLFOR = {
   lifeev: 'rights',
   newjob: 'jobq',
   leaving: 'rights',
+  scams: 'scam',
 };
 function confetti() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return '';

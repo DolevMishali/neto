@@ -66,12 +66,12 @@ function reelsPage() {
   S.rs = S.rs || {};
   S.rw = S.rw || {};
   document.body.classList.add('reelm');
-  app.innerHTML = `<div class="reels" id="reels" role="feed" aria-label="רילס">
+  app.innerHTML = `<h1 class="sr">רילס</h1><div class="reels" id="reels" role="feed" aria-label="רילס">
  ${REELS.map(
    (r, i) => `<article class="reel" data-r="${r.id}" aria-label="${r.title}">
   <video playsinline preload="${i ? 'metadata' : 'auto'}" poster="${r.poster}" src="${r.src}"></video>
   <button class="rtap" data-rtap="1" aria-label="הפעלה או עצירה"><span class="rpl">${RSV(RI.play, 1)}</span></button>
-  <div class="rtop"><span></span><button class="rbtn rmute" data-rmute="1" aria-label="השתקה">${RSV(S.rmute ? RI.mute : RI.vol)}</button></div>
+  <div class="rtop"><span></span><button class="rbtn rmute" data-rmute="1" aria-label="השתקה" aria-pressed="${!!S.rmute}">${RSV(S.rmute ? RI.mute : RI.vol)}</button></div>
   <div class="ract">
    <button class="rbtn" data-rlike="${r.id}" aria-pressed="${!!S.rl[r.id]}" aria-label="אהבתי">${RSV(RI.heart, S.rl[r.id])}<span>אהבתי</span></button>
    <button class="rbtn" data-rsave="${r.id}" aria-pressed="${!!S.rs[r.id]}" aria-label="שמירה">${RSV(RI.save, S.rs[r.id])}<span>שמירה</span></button>
@@ -168,7 +168,10 @@ function reelSound(el) {
   el.classList.remove('needsnd');
   v.muted = false;
   v.play().catch(() => {});
-  app.querySelectorAll('[data-rmute]').forEach((b) => (b.innerHTML = RSV(RI.vol)));
+  app.querySelectorAll('[data-rmute]').forEach((b) => {
+    b.innerHTML = RSV(RI.vol);
+    b.setAttribute('aria-pressed', 'false');
+  });
   reelPrime();
 }
 function reelEnd(el) {
@@ -217,7 +220,10 @@ app.addEventListener('click', (e) => {
       RPRIMED = false;
       reelPrime();
     }
-    app.querySelectorAll('[data-rmute]').forEach((b) => (b.innerHTML = RSV(S.rmute ? RI.mute : RI.vol)));
+    app.querySelectorAll('[data-rmute]').forEach((b) => {
+      b.innerHTML = RSV(S.rmute ? RI.mute : RI.vol);
+      b.setAttribute('aria-pressed', String(!!S.rmute));
+    });
     return;
   }
   if (t.closest('[data-rlike]')) {

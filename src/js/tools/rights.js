@@ -80,16 +80,18 @@ const EVTS = [
     'pension',
   ],
 ];
-let EV = [];
+// chosen life events, kept in S.ev so they survive a reload (unknown ids are dropped)
+const evState = () => (S.ev = Array.isArray(S.ev) ? S.ev.filter((k) => EVTS.some((x) => x[0] === k)) : []);
 function rightsPage() {
   app.innerHTML = `${backBtn('tools', 'כלים')}<div class="ph" style="padding-top:8px"><div><h1>מה מגיע לי?</h1><p>בחרו מה קרה לך, ונראה לאילו זכויות כדאי לבדוק זכאות</p></div></div>
- <div class="evts">${EVTS.map(([k, t]) => `<button class="ichip" aria-pressed="${EV.includes(k)}" data-ev="${k}">${t}</button>`).join('')}</div>
+ <div class="evts">${EVTS.map(([k, t]) => `<button class="ichip" aria-pressed="${evState().includes(k)}" data-ev="${k}">${t}</button>`).join('')}</div>
  <div id="evRes" aria-live="polite"></div>`;
   evRes();
 }
 function evRes() {
   const el = $('evRes');
   if (!el) return;
+  const EV = evState();
   if (!EV.length) {
     el.innerHTML = `<p class="hint">אפשר לבחור כמה מצבים.</p>`;
     return;
@@ -106,7 +108,9 @@ app.addEventListener('click', (e) => {
   const b = e.target.closest('[data-ev]');
   if (!b) return;
   const k = b.dataset.ev;
-  EV = EV.includes(k) ? EV.filter((x) => x !== k) : [...EV, k];
-  b.setAttribute('aria-pressed', EV.includes(k));
+  const ev = evState();
+  S.ev = ev.includes(k) ? ev.filter((x) => x !== k) : [...ev, k];
+  b.setAttribute('aria-pressed', S.ev.includes(k));
+  save();
   evRes();
 });

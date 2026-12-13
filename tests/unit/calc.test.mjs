@@ -13,7 +13,10 @@ const near = (actual, expected, eps = 0.01) =>
 
 describe('incomeTax (monthly, 2026 brackets)', () => {
   it('uses the 2026 bracket table and credit point', () => {
-    assert.deepEqual(JSON.parse(JSON.stringify(RATES.tax.v.slice(0, 2))), [[7010, 0.1], [10060, 0.14]]);
+    assert.deepEqual(JSON.parse(JSON.stringify(RATES.tax.v.slice(0, 2))), [
+      [7010, 0.1],
+      [10060, 0.14],
+    ]);
     assert.equal(RATES.creditPoint.v, 242);
   });
   it('taxes bracket by bracket, then subtracts credit points', () => {
@@ -36,8 +39,14 @@ describe('incomeTax (monthly, 2026 brackets)', () => {
   });
   it('rows add up to the tax before credits', () => {
     const r = incomeTax(30000, 0);
-    near(r.rows.reduce((s, x) => s + x.tax, 0), r.before);
-    near(r.rows.reduce((s, x) => s + x.inB, 0), 30000);
+    near(
+      r.rows.reduce((s, x) => s + x.tax, 0),
+      r.before,
+    );
+    near(
+      r.rows.reduce((s, x) => s + x.inB, 0),
+      30000,
+    );
   });
   it('top marginal rate includes the 3% surtax', () => {
     assert.equal(incomeTax(70000, 2.25).marg, 0.5);
@@ -63,7 +72,8 @@ describe('fv (monthly compounding)', () => {
     near(fv(1000, 0, 0.12, 1), 1000 * 1.01 ** 12); // 1,126.83
   });
   it('matches the annuity formula for monthly deposits', () => {
-    const mr = 0.06 / 12, n = 240;
+    const mr = 0.06 / 12,
+      n = 240;
     near(fv(0, 500, 0.06, 20), (500 * ((1 + mr) ** n - 1)) / mr); // ~231,020.45
   });
 });
@@ -81,7 +91,10 @@ describe('payment (fixed monthly loan payment)', () => {
     assert.equal(payment(1000, 0.004, 0), 0);
   });
   it('pays the loan off exactly', () => {
-    const loan = 800_000, mr = 0.053 / 12, n = 300, p = payment(loan, mr, n);
+    const loan = 800_000,
+      mr = 0.053 / 12,
+      n = 300,
+      p = payment(loan, mr, n);
     let b = loan;
     for (let i = 0; i < n; i++) b = b * (1 + mr) - p;
     near(b, 0, 1e-4);

@@ -23,6 +23,11 @@ function sanitize(v) {
     streak: num,
     opens: num,
     rfHide: num,
+    rf: Array.isArray,
+    ev: Array.isArray,
+    mq: Array.isArray,
+    mt: obj,
+    rg: obj,
     days: Array.isArray,
     last: (x) => typeof x === 'string',
   };

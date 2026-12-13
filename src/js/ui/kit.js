@@ -149,3 +149,29 @@ function toast(msg) {
   clearTimeout(t._h);
   t._h = setTimeout(() => t.classList.remove('on'), 2600);
 }
+// save text as a file (calendar reminder, backup). Returns false where downloads are not possible
+// (the Android app's WebView has no download handler), so the caller can offer another way.
+function download(name, text, type) {
+  if (document.documentElement.classList.contains('app-native')) return false;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  return true;
+}
+// after a re-render, put focus back on the element that opened something (or its re-rendered twin)
+function focusBack(el) {
+  let t = el && el !== document.body && el.isConnected ? el : null;
+  if (!t && el && el !== document.body) {
+    const attr = [...el.attributes].find((a) => a.name.startsWith('data-'));
+    if (attr) t = app.querySelector(`[${attr.name}="${CSS.escape(attr.value)}"]`);
+  }
+  if (!t) {
+    t = app.querySelector('h1');
+    if (t) t.tabIndex = -1;
+  }
+  t?.focus({ preventScroll: true });
+}

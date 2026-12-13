@@ -109,6 +109,9 @@ function openLesson(id, obj) {
     (TOPICS[l.topic].lessons.length > 1
       ? ' · ' + (TOPICS[l.topic].lessons.indexOf(l) + 1) + '/' + TOPICS[l.topic].lessons.length
       : '');
+  // modal: what is behind the lesson cannot be reached by Tab or a screen reader
+  lessonOpener = document.activeElement;
+  [app, $('tabbar')].forEach((e) => e && (e.inert = true));
   lesson.hidden = false;
   document.body.style.overflow = 'hidden';
   document.body.classList.add('notab');
@@ -121,9 +124,13 @@ function closeLesson() {
   document.body.classList.remove('notab');
   lesson.classList.remove('noTap');
   document.body.style.overflow = '';
+  [app, $('tabbar')].forEach((e) => e && (e.inert = false));
   L = null;
   route();
+  focusBack(lessonOpener);
 }
+// the element that opened the lesson, to return focus to on close
+let lessonOpener = null;
 
 function step() {
   const s = L.steps[L.i];

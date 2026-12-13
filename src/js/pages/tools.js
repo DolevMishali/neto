@@ -9,10 +9,12 @@ const TOOLS = () => [
   ['invest', 'במה לחסוך?', 'סכום, זמן, ומה מתאים', 'var(--save)', 0],
   ['compound', 'ריבית דריבית', 'סליידרים וגרף לפי שנים', 'var(--save)', 1],
   ['tax', 'מדרגות מס הכנסה', 'כמה מס על כל שקל', 'var(--work)', 1],
+  ['scam', 'בדיקת הודעה חשודה', 'מדביקים SMS ורואים סימני אזהרה', 'var(--daily)', 1],
 ];
 function toolsPage() {
   const mn = Object.keys(S.miss || {}).length;
   app.innerHTML = `<div class="ph"><div><h1>כלים</h1><p>המספרים שלך, בלי ז'רגון</p></div></div>
+ <a class="feat" href="#tool-money"><span class="fi">${SV(TI.refund, 2.2)}</span><span style="flex:1"><b>הכסף שלי על השולחן</b><span>שתי דקות של כן ולא, ורשימה של מה שווה לבדוק</span></span>${CHEV}</a>
  <a class="feat" href="#tool-slip"><span class="fi">${SV(TI.slip, 2.2)}</span><span style="flex:1"><b>בדיקת התלוש שלי</b><span>מעלים או מקלידים, ועוברים ביחד</span></span>${CHEV}</a>
  <div class="tgrid">${TOOLS()
    .map(

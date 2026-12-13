@@ -24,7 +24,7 @@ CHROME = '/opt/pw-browsers/chromium'  # preinstalled in cloud sessions; otherwis
 # route -> CSS selector that only that page renders (besides a non-empty <h1>)
 PAGES = {
     '': '#app .ph', '#learn': '#app .ph', '#tools': '#app .ph', '#profile': '#app .ph',
-    '#reels': '#app .reel', '#tool-refund': '#app h1', '#tool-mortgage': '#app input',
+    '#reels': '#app .reel', '#tool-refund': '#app h1', '#tool-money': '#app [data-mq]', '#tool-rguide': '#app [data-rgy]', '#tool-scam': '#app #scText', '#tool-mortgage': '#app input',
     '#tool-budget': '#app input', '#tool-rights': '#app h1', '#tool-slip': '#app input',
     '#tool-invest': '#app button', '#tool-compound': '#app input', '#tool-tax': '#app h1',
     '#tool-retire': '#app input', '#tool-jobq': '#app input', '#tool-gloss': '#app h1',
@@ -124,6 +124,74 @@ def check_persistence(page, lesson_id, check):
     check(lesson_id in stored(page).get('done', {}), f'lesson {lesson_id}: progress lost after reload')
 
 
+def check_tool_answers(page, check):
+    """Answers in the refund and rights tools survive a reload."""
+    page.evaluate("() => { location.hash = 'tool-refund' }")
+    page.wait_for_timeout(300)
+    page.click('[data-rf="1"]')
+    page.evaluate("() => { location.hash = 'tool-rights' }")
+    page.wait_for_timeout(300)
+    page.click('[data-ev]')
+    page.wait_for_timeout(500)  # debounced save
+    page.reload()
+    page.wait_for_timeout(400)
+    s = stored(page)
+    check(s.get('rf', [None, None])[1] is True, 'refund tool: answer lost after reload')
+    check(len(s.get('ev', [])) == 1, 'rights tool: chosen event lost after reload')
+    page.evaluate("() => { location.hash = 'tool-refund' }")
+    page.wait_for_timeout(300)
+    check(page.get_attribute('[data-rf="1"]', 'aria-checked') == 'true', 'refund tool: saved answer not shown')
+    # refund tracker: employers, a document and the status of the oldest open year survive a reload
+    page.evaluate("() => { location.hash = 'tool-rguide' }")
+    page.wait_for_timeout(300)
+    y = page.get_attribute('[data-rgy]', 'data-rgy')
+    page.evaluate(f"() => document.querySelector('[data-rgy=\"{y}\"]').open = true")
+    warns = lambda: page.locator(f'[data-rgy="{y}"] .flag.warn').count()  # noqa: E731
+    page.click(f'[data-rge="{y}:1"]')
+    before = warns()
+    page.click(f'[data-rge="{y}:2"]')
+    check(warns() == before + 1, 'refund tracker: no debt warning for two employers')
+    page.click(f'[data-rgg="{y}:106"]')
+    page.click(f'[data-rgs="{y}:2"]')
+    page.wait_for_timeout(500)  # debounced save
+    page.reload()
+    page.wait_for_timeout(400)
+    g = (stored(page).get('rg') or {}).get(y, {})
+    check(g.get('e') == 2 and g.get('s') == 2 and g.get('g', {}).get('106') == 1, f'refund tracker: year {y} lost after reload: {g}')
+    page.evaluate(f"() => document.querySelector('[data-rgy=\"{y}\"]').open = true")
+    check(page.get_attribute(f'[data-rgs="{y}:2"]', 'aria-checked') == 'true', 'refund tracker: saved status not shown')
+
+
+def check_backup(browser, lang, check):
+    """Back up, reset, restore from the pasted backup: progress comes back."""
+    ctx = browser.new_context(accept_downloads=True)
+    page = ctx.new_page()
+    seed(page, {**profile(lang), 'done': {'tax-0': 1}, 'xp': 30})
+    page.evaluate("() => { location.hash = 'profile' }")
+    page.wait_for_timeout(300)
+    with page.expect_download() as d:
+        page.click('[data-backup]')
+    text = pathlib.Path(d.value.path()).read_text(encoding='utf-8')
+    page.click('[data-reset]')
+    page.click('[data-shok]')
+    page.wait_for_timeout(400)
+    if not check('tax-0' not in stored(page).get('done', {}), 'backup: reset did not clear progress'):
+        ctx.close()
+        return
+    page.click('[data-restore]')
+    page.fill('#bkText', text)
+    page.click('[data-shok]')
+    page.wait_for_timeout(400)
+    s = stored(page)
+    check('tax-0' in s.get('done', {}) and s.get('xp') == 30, 'backup: restore did not bring progress back')
+    page.click('[data-restore]')
+    page.fill('#bkText', '{"not": "a backup"}')
+    page.click('[data-shok]')
+    page.wait_for_timeout(300)
+    check('tax-0' in stored(page).get('done', {}), 'backup: a bad backup changed the progress')
+    ctx.close()
+
+
 def check_two_tabs(browser, lang, check):
     """Tab B finishes a lesson; tab A, holding an older copy with a pending save, must not erase it."""
     ctx = browser.new_context()
@@ -164,6 +232,8 @@ def run(lang):
         if ids:
             check_persistence(page, ids[0], check)
         check_pages(page, lang, check)
+        check_tool_answers(page, check)
+        check_backup(browser, lang, check)
         check_two_tabs(browser, lang, check)
         browser.close()
 

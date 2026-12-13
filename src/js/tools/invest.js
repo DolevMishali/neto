@@ -18,10 +18,10 @@ function investPage() {
   <section class="tbox"><div class="fgrid">
     <label class="fld"><span>סכום חד-פעמי (₪)</span><input inputmode="numeric" data-ivn="lump" value="${esc(IV.lump)}"></label>
     <label class="fld"><span>הפקדה חודשית (₪)</span><input inputmode="numeric" data-ivn="month" value="${esc(IV.month)}"></label></div>
-    <h3 class="qh">לכמה זמן?</h3>${seg('h', H, IV.h)}
-    <h3 class="qh">ייתכן שתצטרך את הכסף לפני הזמן?</h3>${seg('early', ['לא', 'כן, ייתכן'], IV.early)}
-    <h3 class="qh">ירידות זמניות בדרך?</h3>${seg('risk', RISK, IV.risk)}
-    <h3 class="qh">המצב שלך</h3>${seg('st', ST, IV.st)}
+    <h2 class="qh">לכמה זמן?</h2>${seg('h', H, IV.h)}
+    <h2 class="qh">ייתכן שתצטרך את הכסף לפני הזמן?</h2>${seg('early', ['לא', 'כן, ייתכן'], IV.early)}
+    <h2 class="qh">ירידות זמניות בדרך?</h2>${seg('risk', RISK, IV.risk)}
+    <h2 class="qh">המצב שלך</h2>${seg('st', ST, IV.st)}
   </section><section id="ivRes"></section>`;
   ivResults();
 }
@@ -57,12 +57,12 @@ function ivRecs() {
     if (st === 2 && !early && h === 3)
       R.push([
         'קרן השתלמות לעצמאים',
-        'הפקדה של עד 20,566 ₪ בשנה פטורה ממס רווחי הון, וחלק ממנה מוכר כהוצאה. הכסף נעול 6 שנים.',
+        `הפקדה של עד ${nf0(RATES.studySelfCap.v)} ₪ בשנה פטורה ממס רווחי הון, וחלק ממנה מוכר כהוצאה. הכסף נעול 6 שנים.`,
         'study',
       ]);
     R.push([
       `גמל להשקעה, מסלול ${track}`,
-      `נזילה בכל זמן, אפשר להחליף מסלול בלי מס באותו רגע, ומשיכה כקצבה מגיל 60 פטורה ממס רווחי הון. תקרת הפקדה: 83,641 ₪ בשנה.`,
+      `נזילה בכל זמן, אפשר להחליף מסלול בלי מס באותו רגע, ומשיכה כקצבה מגיל 60 פטורה ממס רווחי הון. תקרת הפקדה: ${nf0(RATES.gemelCap.v)} ₪ בשנה.`,
       'gemel',
     ]);
     if (h === 3)
@@ -83,7 +83,6 @@ function ivRecs() {
     notes.push('לפני השקעה לטווח ארוך, כדאי שתהיה לך קרן חירום נזילה של כמה חודשי הוצאות.');
   return { R, notes, lump, mo, years: H[h][1] };
 }
-const nf0 = (n) => Math.round(n).toLocaleString('he-IL');
 function ivResults() {
   const box = $('ivRes');
   if (!box) return;
@@ -102,6 +101,7 @@ function ivResults() {
    <div class="fig" id="ivFig" role="img" aria-label="גרף צמיחה בשלושה תרחישים"></div>
    <ul class="legend"><li><i style="background:var(--mute)"></i>הפקדת<b>${nf0(dep)} ₪</b><span></span></li>${sc.map(([r, n, c]) => `<li><i style="background:${c}"></i>${n}<b>${nf0(fv(lump, mo, r, years))} ₪</b><span></span></li>`).join('')}</ul>
    <p class="note-s">הציר התחתון: שנים מהיום. אפשר להזיז את האצבע על הגרף. תרחישי תשואה שנתית אחרי דמי ניהול, להמחשה בלבד. זו לא תחזית ולא המלצה. השקעות יכולות גם לרדת.</p></div>
+  ${srcLine('studySelfCap', 'gemelCap')}
   <p class="disc">זה כלי לימודי שמציג התאמה כללית בין טווח לסוגי מוצרים. הוא לא ייעוץ השקעות, שבישראל דורש רישיון ובחינה של המצב האישי שלך.</p>`;
   if (oldFig) $('ivFig').replaceWith(oldFig); // keep the same chart element so a change animates instead of redrawing from scratch
   const ys = [...Array(years + 1).keys()];

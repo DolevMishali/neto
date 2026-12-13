@@ -66,15 +66,18 @@ function profilePage() {
  </div>
  <a class="rowlink" href="#a11y"><span>הצהרת נגישות</span>${CHEV}</a>
  <a class="rowlink" href="#privacy"><span>פרטיות ומקורות המידע</span>${CHEV}</a>
+ ${backupHTML()}
  <button class="rowlink" data-reset="1" style="color:var(--bad)"><span>איפוס התקדמות</span></button>
  <p class="disc">נטו · גרסה 2.0 · התוכן נבדק לאחרונה בדצמבר 2026</p>`;
 }
 app.addEventListener('click', (e) => {
-  if (e.target.closest('[data-bigt]')) {
+  const bt = e.target.closest('[data-bigt]');
+  if (bt) {
     S.big = !S.big;
     save();
     header();
     profilePage();
+    focusBack(bt);
     return;
   }
   if (e.target.closest('[data-obedit]')) {

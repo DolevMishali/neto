@@ -33,11 +33,6 @@ const SAMPLE = {
   hours: 182,
 };
 const SL = { v: {}, adult: true, ran: false, msg: '', prev: '' };
-const num = (x) => {
-  if (x == null || x === '') return null;
-  const n = parseFloat(String(x).replace(/[,\s₪]/g, ''));
-  return isFinite(n) ? n : null;
-};
 
 function slipPage() {
   app.innerHTML = `${backBtn('', 'בית')}
@@ -87,7 +82,8 @@ function slipAnalyze() {
     hours = g('hours');
   const C = [];
   const L = (t, u) => `<a href="${u}" target="_blank" rel="noopener">${t} ${FW}</a>`;
-  if (gross == null) {
+  if (!gross) {
+    // also 0: every share of gross below would divide by zero
     return { err: 'צריך לפחות שכר יסוד או ברוטו כדי לבדוק.' };
   }
   if (base != null && g('gross') != null && Math.abs(pays - gross) > 1)
@@ -105,7 +101,7 @@ function slipAnalyze() {
     ]);
   } else if (g('net') != null)
     C.push(['ok', 'החשבון מסתדר', `ברוטו ${nf(gross)} ₪ פחות ניכויים ${nf(ded)} ₪ = נטו ${nf(net)} ₪.`]);
-  const AVG = 13769,
+  const AVG = RATES.avgWage.v,
     pb = base != null ? Math.min(base, AVG) : null;
   if (pen === 0)
     C.push([
@@ -138,13 +134,17 @@ function slipAnalyze() {
     if (hours) {
       const h = base / hours;
       C.push(
-        h < 35.4
+        h < RATES.minWageHour.v
           ? [
               'warn',
               'שכר שעתי מתחת למינימום',
-              `שכר הבסיס לשעה יוצא ${nf(h)} ₪, ושכר המינימום מאפריל 2026 הוא 35.40 ₪. כדאי לבדוק. ${L('כל זכות: שכר מינימום', KZ('שכר מינימום'))}`,
+              `שכר הבסיס לשעה יוצא ${nf(h)} ₪, ושכר המינימום לשעה הוא ${nf(RATES.minWageHour.v)} ₪. כדאי לבדוק. ${L('כל זכות: שכר מינימום', KZ('שכר מינימום'))}`,
             ]
-          : ['ok', 'מעל שכר המינימום', `שכר הבסיס לשעה יוצא ${nf(h)} ₪, מעל המינימום של 35.40 ₪.`],
+          : [
+              'ok',
+              'מעל שכר המינימום',
+              `שכר הבסיס לשעה יוצא ${nf(h)} ₪, מעל המינימום של ${nf(RATES.minWageHour.v)} ₪.`,
+            ],
       );
     } else if (scope) {
       const full = base / (scope / 100);
@@ -153,9 +153,13 @@ function slipAnalyze() {
           ? [
               'warn',
               'שכר מתחת למינימום',
-              `במשרה מלאה זה היה ${nf(full)} ₪, פחות משכר המינימום (6,443.85 ₪). כדאי לבדוק. ${L('כל זכות: שכר מינימום', KZ('שכר מינימום'))}`,
+              `במשרה מלאה זה היה ${nf(full)} ₪, פחות משכר המינימום (${nf(RATES.minWage.v)} ₪). כדאי לבדוק. ${L('כל זכות: שכר מינימום', KZ('שכר מינימום'))}`,
             ]
-          : ['ok', 'מעל שכר המינימום', `ביחס להיקף המשרה, השכר מעל המינימום החודשי (6,443.85 ₪).`],
+          : [
+              'ok',
+              'מעל שכר המינימום',
+              `ביחס להיקף המשרה, השכר מעל המינימום החודשי (${nf(RATES.minWage.v)} ₪).`,
+            ],
       );
     }
   }
@@ -229,6 +233,7 @@ function slipResults() {
    <ul class="legend">${seg.map((s) => `<li><i style="background:${s[2]}"></i>${s[0]}<b>${nf(s[1])} ₪</b><span>${Math.round((100 * s[1]) / tot)}%</span></li>`).join('')}</ul></div>
   <div class="tbox"><h2>מה מצאנו</h2><ul class="checks">${R.C.map(([k, t, b]) => `<li class="${k}"><i>${IC[k]}</i><div><b>${t}</b><p>${b}</p></div></li>`).join('')}</ul>
    <p class="note-s">בדיקה אוטומטית כללית לפי הכללים של 2026. היא לא מחליפה בדיקה של מחלקת השכר או ייעוץ.</p>
+   ${srcLine('minWage', 'minWageHour', 'creditPoint', 'avgWage')}
    <button class="big-btn" id="slipTour" style="margin-top:14px">סיור בתלוש שלי</button></div>`;
 }
 

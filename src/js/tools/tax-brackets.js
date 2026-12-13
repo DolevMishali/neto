@@ -17,7 +17,7 @@ function taxPage() {
    <ul class="brks">${R.rows.map((r, i) => `<li data-b="${i}"><span class="bt"><b>${Math.round(r.r * 100)}%</b><span>${brkTxt(r)}</span></span><span class="bb"><i></i></span><span class="bv"></span></li>`).join('')}</ul>
    <p class="hint" id="txM"></p>
    <p class="note-s">רק מס הכנסה, בלי ביטוח לאומי ומס בריאות, ובלי זיכויים נוספים כמו הזיכוי על הפקדה לפנסיה. ${RATES.tax.note}</p>
-   <p class="note-s">מקור: <a href="${RATES.tax.url}" target="_blank" rel="noopener">${RATES.tax.src}</a>. בתוקף ${RATES.tax.eff}. <a href="#privacy">כל המספרים ומקורותיהם</a></p></section>
+   ${srcLine('tax')}</section>
   <a class="rowlink" href="#topic-tax"><span>לשיעור על מס הכנסה</span>${CHEV}</a>
   <a class="rowlink" href="#tool-refund"><span>מגיע לי החזר מס?</span>${CHEV}</a>
   <p class="disc">מידע כללי, נכון לדצמבר 2026. לא ייעוץ מס.</p>`;
@@ -29,7 +29,7 @@ function txRes() {
     up = incomeTax(TX.g + 1000, TX.pts).tax - R.tax;
   $('txH').textContent = `מס הכנסה בחודש: ${nf0(R.tax)} ₪`;
   $('txK').innerHTML =
-    `<div><b>${nf0(R.before)} ₪</b><span>לפני נקודות זיכוי</span></div><div><b>${nf0(R.credit)} ₪</b><span>חוסכות נקודות הזיכוי</span></div><div><b>${(R.avg * 100).toFixed(1)}%</b><span>שיעור המס הממוצע</span></div>`;
+    `<div><b>${nf0(R.before)} ₪</b><span>לפני נקודות זיכוי</span></div><div><b>${nf0(Math.round(R.before) - Math.round(R.tax))} ₪</b><span>חוסכות נקודות הזיכוי</span></div><div><b>${(R.avg * 100).toFixed(1)}%</b><span>שיעור המס הממוצע</span></div>`;
   R.rows.forEach((r, i) => {
     const li = app.querySelector(`.brks [data-b="${i}"]`);
     if (!li) return;
@@ -58,4 +58,8 @@ app.addEventListener('input', (e) => {
   }
   cancelAnimationFrame(txF);
   txF = requestAnimationFrame(txRes);
+});
+// show the value the maths used (clamped to 0..20) once the field is left
+app.addEventListener('change', (e) => {
+  if (e.target.dataset && e.target.dataset.tx === 'pts') e.target.value = TX.pts;
 });
