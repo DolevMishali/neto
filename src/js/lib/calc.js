@@ -75,6 +75,17 @@ const agorot = (x) => Math.round(x * 100);
 // Payslip arithmetic check: rebuild net from gross and the deductions entered (all in shekels).
 // diff = reported net - rebuilt net (null when no net was reported). Only the arithmetic:
 // it says nothing about whether each deduction is right.
+// Employee national insurance and health insurance for one month, for an employee aged 18 to
+// retirement age with one employer: the reduced rate up to RATES.blLow, the full rate up to
+// RATES.blMax, nothing above. w = wages subject to contributions. Amounts rounded to agorot.
+function blEmployee(w) {
+  const low = Math.min(Math.max(w, 0), RATES.blLow.v),
+    full = Math.max(0, Math.min(w, RATES.blMax.v) - RATES.blLow.v);
+  const [nl, hl] = RATES.blEmpLow.v,
+    [nf2, hf] = RATES.blEmpFull.v;
+  return { bl: agorot(low * nl + full * nf2) / 100, health: agorot(low * hl + full * hf) / 100 };
+}
+
 function slipRecon(gross, deds, net) {
   const rebuilt = agorot(gross) - deds.reduce((a, d) => a + agorot(+d || 0), 0);
   return { rebuilt: rebuilt / 100, diff: net == null ? null : (agorot(net) - rebuilt) / 100 };

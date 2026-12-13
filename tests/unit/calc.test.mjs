@@ -147,3 +147,21 @@ describe('refundWindow (tax refund: 6 tax years back)', () => {
     assert.equal(refundWindow(new Date(2027, 10, 1)).soon, true);
   });
 });
+
+describe('blEmployee (Bituach Leumi rates for salaried employees, 2026)', () => {
+  const { blEmployee } = loadApp(['lib/rates.js', 'lib/calc.js'], ['blEmployee']);
+  it('below the reduced-rate threshold: 1.04% and 3.23%', () => {
+    // 5,000 x 1.04% = 52.00; 5,000 x 3.23% = 161.50
+    assert.deepEqual({ ...blEmployee(5000) }, { bl: 52, health: 161.5 });
+  });
+  it('above the threshold: the part over 7,703 at 7% and 5.17%', () => {
+    // 7,703 x 1.04% = 80.1112; 2,297 x 7% = 160.79 -> 240.90
+    // 7,703 x 3.23% = 248.8069; 2,297 x 5.17% = 118.7549 -> 367.56
+    assert.deepEqual({ ...blEmployee(10000) }, { bl: 240.9, health: 367.56 });
+  });
+  it('nothing above the maximum insurable income of 51,910', () => {
+    assert.deepEqual({ ...blEmployee(80000) }, { ...blEmployee(51910) });
+    // 7,703 x 1.04% + 44,207 x 7% = 80.1112 + 3,094.49 = 3,174.60
+    assert.equal(blEmployee(51910).bl, 3174.6);
+  });
+});

@@ -21,7 +21,7 @@ const rateTxt = (k, r) =>
   k === 'tax'
     ? r.v.map((x) => Math.round(x[1] * 100) + '%').join(' · ')
     : Array.isArray(r.v)
-      ? r.v.map((x) => Math.round(x * 100) + '%').join(' · ')
+      ? r.v.map((x) => +(x * 100).toFixed(2) + '%').join(' · ')
       : r.f === 'n'
         ? String(r.v)
         : r.f === '%'

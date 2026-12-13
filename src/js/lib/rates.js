@@ -8,6 +8,13 @@ const SRC = {
   btl: 'https://www.btl.gov.il',
   boi: 'https://www.boi.org.il',
   kz: 'https://www.kolzchut.org.il',
+  // Tax Authority monthly deductions booklet for 2026 (January 2026, updated April 2026), checked December 2026
+  taxBook:
+    'https://www.gov.il/BlobFolder/generalpage/income-tax-monthly-deductions-booklet/he/generalInformation_income-tax-monthly-deductions-booklet_monthly-deductions-booklet-2026.pdf',
+  // Bituach Leumi rates for salaried employees and the contribution-coordination page, checked December 2026
+  btlRates:
+    'https://www.btl.gov.il/Insurance/Rates/Pages/%D7%9C%D7%A2%D7%95%D7%91%D7%93%D7%99%D7%9D%20%D7%A9%D7%9B%D7%99%D7%A8%D7%99%D7%9D.aspx',
+  btlTeum: 'https://www.btl.gov.il/Insurance/Teum/Pages/mizakay.aspx',
 };
 const RATES = {
   tax: {
@@ -22,9 +29,9 @@ const RATES = {
     ],
     t: 'מדרגות מס הכנסה על הכנסה מעבודה (לחודש)',
     src: 'רשות המסים',
-    url: SRC.tax,
+    url: SRC.taxBook,
     eff: 'מ-1.1.2026',
-    note: 'אחרי ריווח המדרגות של 2026. מעל 60,130 ₪ כולל מס יסף של 3%. לחישוב רשמי: לוח העזר של רשות המסים.',
+    note: 'לפי לוח הניכויים לשנת 2026 (עדכון אפריל 2026). מעל 60,130 ₪ כולל מס יסף של 3%.',
   },
   refundYears: {
     v: 6,
@@ -40,7 +47,7 @@ const RATES = {
     t: 'שווי נקודת זיכוי (לחודש)',
     f: '₪',
     src: 'רשות המסים',
-    url: SRC.tax,
+    url: SRC.taxBook,
     eff: '2026',
   },
   minWage: {
@@ -72,7 +79,7 @@ const RATES = {
     t: 'תקרת הפקדה לקרן השתלמות לעצמאים, פטורה ממס רווחי הון (לשנה)',
     f: '₪',
     src: 'רשות המסים',
-    url: SRC.tax,
+    url: SRC.taxBook,
     eff: '2026',
   },
   blSenior: {
@@ -96,7 +103,7 @@ const RATES = {
     t: 'פטור ממס על קצבת פנסיה',
     f: '%',
     src: 'רשות המסים',
-    url: SRC.tax,
+    url: SRC.taxBook,
     eff: '2026',
   },
   pensionCap: {
@@ -104,7 +111,7 @@ const RATES = {
     t: 'תקרת הקצבה המזכה בפטור (לחודש)',
     f: '₪',
     src: 'רשות המסים',
-    url: SRC.tax,
+    url: SRC.taxBook,
     eff: '2026',
   },
   gemelCap: {
@@ -114,6 +121,38 @@ const RATES = {
     src: 'רשות המסים',
     url: SRC.tax,
     eff: '2026',
+  },
+  blLow: {
+    v: 7703,
+    t: 'ביטוח לאומי ובריאות: עד כאן השכר בשיעור המופחת (לחודש)',
+    f: '₪',
+    src: 'ביטוח לאומי',
+    url: SRC.btlRates,
+    eff: 'מ-1.1.2026',
+  },
+  blMax: {
+    v: 51910,
+    t: 'ביטוח לאומי ובריאות: ההכנסה המרבית שחייבת בדמי ביטוח (לחודש)',
+    f: '₪',
+    src: 'ביטוח לאומי',
+    url: SRC.btlRates,
+    eff: 'מ-1.1.2026',
+  },
+  blEmpLow: {
+    v: [0.0104, 0.0323],
+    t: 'חלק העובד בשיעור המופחת: ביטוח לאומי · בריאות',
+    src: 'ביטוח לאומי',
+    url: SRC.btlRates,
+    eff: 'מ-1.1.2025',
+    note: 'לשכירים מגיל 18 עד גיל הפרישה. לפני גיל 18 ואחרי גיל הפרישה השיעורים אחרים.',
+  },
+  blEmpFull: {
+    v: [0.07, 0.0517],
+    t: 'חלק העובד בשיעור המלא: ביטוח לאומי · בריאות',
+    src: 'ביטוח לאומי',
+    url: SRC.btlRates,
+    eff: 'מ-1.2.2025',
+    note: 'על החלק שמעל השיעור המופחת ועד ההכנסה המרבית.',
   },
   ltv: {
     v: [0.75, 0.7, 0.5],

@@ -126,6 +126,19 @@ function slipAnalyze() {
         `חלק העובד הוא ${(r * 100).toFixed(1)}% משכר הבסיס. אולי בחרת להפריש יותר, או שמפרישים גם מרכיבים נוספים. זה טוב לחיסכון שלך.`,
       ]);
   }
+  if (SL.adult && (g('bl') != null || g('health') != null)) {
+    // an estimate under stated assumptions, never a verdict on the deduction
+    const e = blEmployee(gross),
+      near = (a, b) => a == null || Math.abs(a - b) <= 1;
+    const same = near(g('bl'), e.bl) && near(g('health'), e.health);
+    C.push([
+      'info',
+      same
+        ? 'ביטוח לאומי ובריאות: קרוב לחישוב לפי השיעורים'
+        : 'ביטוח לאומי ובריאות: שונה מהחישוב לפי השיעורים',
+      `אם כל הברוטו (${nf(gross)} ₪) חייב בדמי ביטוח, יש לך מעסיק אחד ואת/ה בגיל 18 עד גיל הפרישה, חלק העובד יוצא בערך ${nf(e.bl)} ₪ ביטוח לאומי ו-${nf(e.health)} ₪ ביטוח בריאות. בתלוש: ${g('bl') != null ? nf(bl) : '?'} ₪ ו-${g('health') != null ? nf(health) : '?'} ₪.${same ? '' : ` פער יכול לנבוע מרכיבים שלא חייבים בדמי ביטוח, מעבודה אצל כמה מעסיקים (אז אפשר לבקש תיאום דמי ביטוח) או מגיל אחר. זה לא אומר שיש טעות, אבל שווה לשאול את מחלקת השכר. ${L('ביטוח לאומי: מתי צריך תיאום דמי ביטוח', SRC.btlTeum)}`}`,
+    ]);
+  }
   if (SL.adult && base != null) {
     if (hours) {
       const h = base / hours;
@@ -233,7 +246,7 @@ function slipResults() {
    <ul class="legend">${seg.map((s) => `<li><i style="background:${s[2]}"></i>${s[0]}<b>${nf(s[1])} ₪</b><span>${Math.round((100 * s[1]) / tot)}%</span></li>`).join('')}</ul></div>
   <div class="tbox"><h2>מה מצאנו</h2><ul class="checks">${R.C.map(([k, t, b]) => `<li class="${k}"><i>${IC[k]}</i><div><b>${t}</b><p>${b}</p></div></li>`).join('')}</ul>
    <p class="note-s">בדיקה אוטומטית כללית לפי הכללים של 2026. היא לא מחליפה בדיקה של מחלקת השכר או ייעוץ.</p>
-   ${srcLine('minWage', 'minWageHour', 'creditPoint', 'avgWage')}
+   ${srcLine('minWage', 'minWageHour', 'creditPoint', 'avgWage', 'blLow', 'blEmpLow', 'blEmpFull')}
    <button class="big-btn" id="slipTour" style="margin-top:14px">סיור בתלוש שלי</button></div>`;
 }
 
