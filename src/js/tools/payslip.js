@@ -233,6 +233,7 @@ function slipResults() {
    <ul class="legend">${seg.map((s) => `<li><i style="background:${s[2]}"></i>${s[0]}<b>${nf(s[1])} ₪</b><span>${Math.round((100 * s[1]) / tot)}%</span></li>`).join('')}</ul></div>
   <div class="tbox"><h2>מה מצאנו</h2><ul class="checks">${R.C.map(([k, t, b]) => `<li class="${k}"><i>${IC[k]}</i><div><b>${t}</b><p>${b}</p></div></li>`).join('')}</ul>
    <p class="note-s">בדיקה אוטומטית כללית לפי הכללים של 2026. היא לא מחליפה בדיקה של מחלקת השכר או ייעוץ.</p>
+   ${srcLine('minWage', 'minWageHour', 'creditPoint', 'avgWage')}
    <button class="big-btn" id="slipTour" style="margin-top:14px">סיור בתלוש שלי</button></div>`;
 }
 

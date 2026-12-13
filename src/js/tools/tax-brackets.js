@@ -17,7 +17,7 @@ function taxPage() {
    <ul class="brks">${R.rows.map((r, i) => `<li data-b="${i}"><span class="bt"><b>${Math.round(r.r * 100)}%</b><span>${brkTxt(r)}</span></span><span class="bb"><i></i></span><span class="bv"></span></li>`).join('')}</ul>
    <p class="hint" id="txM"></p>
    <p class="note-s">רק מס הכנסה, בלי ביטוח לאומי ומס בריאות, ובלי זיכויים נוספים כמו הזיכוי על הפקדה לפנסיה. ${RATES.tax.note}</p>
-   <p class="note-s">מקור: <a href="${RATES.tax.url}" target="_blank" rel="noopener">${RATES.tax.src}</a>. בתוקף ${RATES.tax.eff}. <a href="#privacy">כל המספרים ומקורותיהם</a></p></section>
+   ${srcLine('tax')}</section>
   <a class="rowlink" href="#topic-tax"><span>לשיעור על מס הכנסה</span>${CHEV}</a>
   <a class="rowlink" href="#tool-refund"><span>מגיע לי החזר מס?</span>${CHEV}</a>
   <p class="disc">מידע כללי, נכון לדצמבר 2026. לא ייעוץ מס.</p>`;

@@ -27,6 +27,19 @@ const rateTxt = (k, r) =>
         : r.f === '%'
           ? (r.v < 1 ? +(r.v * 100).toFixed(1) : r.v) + '%'
           : (Number.isInteger(r.v) ? nf0(r.v) : nf(r.v)) + ' ₪';
+// "as of / source" line under a tool result: each source of the RATES entries used, with their dates, plus the full list
+const srcLine = (...ks) => {
+  const by = new Map();
+  for (const r of ks.map((k) => RATES[k]).filter(Boolean)) {
+    const e = by.get(r.src) || by.set(r.src, { url: r.url, eff: [] }).get(r.src);
+    if (r.eff !== 'קבוע' && !e.eff.includes(r.eff)) e.eff.push(r.eff);
+  }
+  const parts = [...by].map(
+    ([src, e]) =>
+      `<a href="${e.url}" target="_blank" rel="noopener">${src}</a>${e.eff.length ? ` (${e.eff.join(', ')})` : ''}`,
+  );
+  return `<p class="note-s srcln">נכון לדצמבר 2026 · מקורות: ${parts.join(' · ')} · <a href="#privacy">כל המספרים ומקורותיהם</a></p>`;
+};
 // parse a typed or extracted number ("12,500 ₪" -> 12500); null when empty or not a number
 const numRaw = (x) => {
   if (x == null || x === '') return null;

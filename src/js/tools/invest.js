@@ -101,6 +101,7 @@ function ivResults() {
    <div class="fig" id="ivFig" role="img" aria-label="גרף צמיחה בשלושה תרחישים"></div>
    <ul class="legend"><li><i style="background:var(--mute)"></i>הפקדת<b>${nf0(dep)} ₪</b><span></span></li>${sc.map(([r, n, c]) => `<li><i style="background:${c}"></i>${n}<b>${nf0(fv(lump, mo, r, years))} ₪</b><span></span></li>`).join('')}</ul>
    <p class="note-s">הציר התחתון: שנים מהיום. אפשר להזיז את האצבע על הגרף. תרחישי תשואה שנתית אחרי דמי ניהול, להמחשה בלבד. זו לא תחזית ולא המלצה. השקעות יכולות גם לרדת.</p></div>
+  ${srcLine('studySelfCap', 'gemelCap')}
   <p class="disc">זה כלי לימודי שמציג התאמה כללית בין טווח לסוגי מוצרים. הוא לא ייעוץ השקעות, שבישראל דורש רישיון ובחינה של המצב האישי שלך.</p>`;
   if (oldFig) $('ivFig').replaceWith(oldFig); // keep the same chart element so a change animates instead of redrawing from scratch
   const ys = [...Array(years + 1).keys()];

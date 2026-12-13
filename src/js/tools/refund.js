@@ -49,6 +49,7 @@ function rfRes() {
      : ''
  }
  <a class="rowlink" href="#topic-tax"><span>שיעור: מס הכנסה בשפה פשוטה</span>${CHEV}</a>
+ ${srcLine('refundYears')}
  <p class="disc">בדיקה כללית לצורכי לימוד. הזכאות בפועל נקבעת לפי הנתונים המלאים שלך.</p>`;
 }
 app.addEventListener('click', (e) => {
