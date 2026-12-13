@@ -17,7 +17,7 @@ function moneyPage() {
 function mqRes() {
   const el = $('mqRes');
   if (!el) return;
-  const ops = moneyOpps(mqState(), new Date()),
+  const ops = moneyOpps(mqState(), ilToday()),
     mt = mtState();
   $('mqSum').innerHTML = ops.length
     ? `<b>${ops.length === 1 ? 'דבר אחד ששווה לבדוק' : `${ops.length} דברים ששווה לבדוק`}</b>`

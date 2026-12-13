@@ -75,8 +75,8 @@ function slipAnalyze() {
     hish = g('hish') || 0,
     od = g('otherDed') || 0;
   let net = g('net');
-  const ded = tax + bl + health + pen + hish + od;
-  if (net == null && gross != null) net = gross - ded;
+  const ded = ledgerSum([tax, bl, health, pen, hish, od]);
+  if (net == null && gross != null) net = ledgerSum([gross, -ded]);
   const pts = g('points'),
     scope = g('scope'),
     hours = g('hours');
@@ -92,15 +92,19 @@ function slipAnalyze() {
       'הברוטו כולל עוד רכיבים',
       `סכום התשלומים שהזנת הוא ${nf(pays)} ₪, והברוטו בתלוש ${nf(gross)} ₪. כנראה יש בתלוש רכיבים נוספים, כמו שווי או תוספות. שווה לעבור עליהם.`,
     ]);
-  if (g('net') != null && Math.abs(gross - ded - net) > 1) {
-    const d = gross - ded - net;
+  const rec = slipRecon(gross, [tax, bl, health, pen, hish, od], g('net'));
+  if (rec.diff)
     C.push([
       'warn',
       'הנטו לא מסתדר עם הניכויים',
-      `ברוטו פחות הניכויים שהזנת יוצא ${nf(gross - ded)} ₪, אבל בתלוש הנטו ${nf(net)} ₪. ההפרש הוא ${nf(Math.abs(d))} ₪. ${d > 0 ? 'כנראה יש ניכוי שלא הזנת (למשל ועד, ארוחות או מקדמה).' : 'כנראה יש תשלום שלא הזנת.'}`,
+      `נטו בתלוש: ${nf(net)} ₪. ברוטו פחות הניכויים שהזנת: ${nf(rec.rebuilt)} ₪. ${rec.diff < 0 ? `בתלוש נכנס לבנק ${nf(-rec.diff)} ₪ פחות. כנראה יש ניכוי שלא הזנת (למשל ועד, ארוחות או מקדמה).` : `בתלוש נכנס לבנק ${nf(rec.diff)} ₪ יותר. כנראה יש תשלום שלא הזנת, כמו החזר הוצאות.`}`,
     ]);
-  } else if (g('net') != null)
-    C.push(['ok', 'החשבון מסתדר', `ברוטו ${nf(gross)} ₪ פחות ניכויים ${nf(ded)} ₪ = נטו ${nf(net)} ₪.`]);
+  else if (rec.diff === 0)
+    C.push([
+      'ok',
+      'החשבון מסתדר',
+      `ברוטו ${nf(gross)} ₪ פחות ניכויים ${nf(ded)} ₪ = נטו ${nf(net)} ₪. זו בדיקה של החשבון בלבד: היא לא מאשרת שכל ניכוי חושב נכון.`,
+    ]);
   const AVG = RATES.avgWage.v,
     pb = base != null ? Math.min(base, AVG) : null;
   if (pen === 0)
@@ -120,8 +124,8 @@ function slipAnalyze() {
     else if (r <= 0.075)
       C.push([
         'ok',
-        'ההפרשה לפנסיה תקינה',
-        `חלק העובד הוא כ-${(r * 100).toFixed(1)}% משכר הבסיס, כמו שצריך. המעסיק מוסיף לפחות עוד 12.5%, כלומר כ-${nf(pb * 0.125)} ₪ בחודש.`,
+        'חלק העובד בפנסיה בטווח המקובל',
+        `חלק העובד הוא כ-${(r * 100).toFixed(1)}% משכר הבסיס. אם השכר המבוטח הוא ${nf(pb)} ₪ ושיעור המעסיק הכולל (תגמולים ופיצויים) הוא 12.5%, המעסיק מפקיד ${nf(pb * 0.125)} ₪. בתלוש אין שדה לבסיס המבוטח, אז כדי לבדוק מה הופקד בפועל צריך את הדוח מהקרן.`,
       ]);
     else
       C.push([
@@ -174,7 +178,7 @@ function slipAnalyze() {
       C.push([
         'ok',
         `${pts} נקודות זיכוי`,
-        `הן חוסכות לך ${nf(pts * RATES.creditPoint.v)} ₪ מס בחודש. סיימת תואר, נולד ילד או שירתת במילואים? ייתכן שמגיעות לך עוד.`,
+        `השווי המרבי שלהן הוא ${nf(pts * RATES.creditPoint.v)} ₪ בחודש. הן מפחיתות רק מס שהיה אמור לרדת, לא יותר ממנו: ${tax > 0 ? 'נוכה מס החודש, אז כנראה השווי נוצל במלואו.' : 'לא נוכה מס החודש, אז ייתכן שחלק מהשווי לא נוצל.'} סיימת תואר, נולד ילד או שירתת במילואים? ייתכן שמגיעות לך עוד.`,
       ]);
   }
   if (hish > 0 && base)
@@ -270,7 +274,7 @@ function mineLesson() {
           ['מס בריאות', R.health],
         ]) +
         (R.pts
-          ? `<p class="note-s">${R.pts} נקודות זיכוי כבר הורידו מהמס ${nf(R.pts * RATES.creditPoint.v)} ₪.</p>`
+          ? `<p class="note-s">${R.pts} נקודות זיכוי שוות עד ${nf(R.pts * RATES.creditPoint.v)} ₪ בחודש. הן מורידות רק מס שהיה אמור לרדת, ולא יותר ממנו.</p>`
           : ''),
     ),
     C(

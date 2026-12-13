@@ -14,9 +14,11 @@ function incomeTax(gross, pts) {
     if (g > prev) marg = r;
     prev = top;
   }
-  const credit = Math.min(before, Math.max(0, +pts || 0) * RATES.creditPoint.v),
+  // credit points only reduce tax that exists: avail is their full value, credit the part used
+  const avail = Math.max(0, +pts || 0) * RATES.creditPoint.v,
+    credit = Math.min(before, avail),
     tax = before - credit;
-  return { g, rows, before, credit, tax, marg, avg: g ? tax / g : 0 };
+  return { g, rows, before, avail, credit, tax, marg, avg: g ? tax / g : 0 };
 }
 // future value: lump sum plus a monthly deposit, compounded monthly at annual rate r, for y years
 function fv(l, m, r, y) {
@@ -38,6 +40,23 @@ function legalAge(g, by) {
   if (by === 1961) return 62 + 8 / 12;
   return Math.min(65, 63 + (by - 1962) * 0.25);
 }
+// Today's date in Israel (Asia/Jerusalem) as a local midnight Date: tax deadlines are Israeli dates,
+// so a phone set to another time zone must not see a year close early or late. d: the current instant.
+function ilToday(d = new Date()) {
+  try {
+    const p = {};
+    for (const x of new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Jerusalem',
+      year: 'numeric',
+      month: 'numeric',
+      day: 'numeric',
+    }).formatToParts(d))
+      p[x.type] = +x.value;
+    return new Date(p.year, p.month - 1, p.day);
+  } catch {
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  }
+}
 // Tax-refund window for a salaried employee: the RATES.refundYears.v tax years before this one.
 // The oldest of them can be claimed only until Dec 31 of the current year; soon = in its last two months.
 // now: a Date.
@@ -49,4 +68,32 @@ function refundWindow(now) {
   const today = new Date(y, now.getMonth(), now.getDate()),
     daysLeft = Math.round((new Date(y, 11, 31) - today) / 864e5);
   return { years, oldest: years[0], lastDay: `31.12.${y}`, daysLeft, soon: daysLeft <= 60 };
+}
+
+// Money as integer agorot, so sums of shekel amounts with agorot do not drift (9,820.88 - 1,668).
+const agorot = (x) => Math.round(x * 100);
+// Payslip arithmetic check: rebuild net from gross and the deductions entered (all in shekels).
+// diff = reported net - rebuilt net (null when no net was reported). Only the arithmetic:
+// it says nothing about whether each deduction is right.
+function slipRecon(gross, deds, net) {
+  const rebuilt = agorot(gross) - deds.reduce((a, d) => a + agorot(+d || 0), 0);
+  return { rebuilt: rebuilt / 100, diff: net == null ? null : (agorot(net) - rebuilt) / 100 };
+}
+// Learning model only (not Israeli tax rules): a benefit worth v is taxed at one flat rate r,
+// and so is the cash gross-up g paid to cover it. The net change is g - r * (v + g).
+// Finds the smallest g in agorot that brings the net change to >= 0, limited by cap (null = none).
+// Returns { need, paid, gap }: the full gross-up needed, what the cap allows, and the loss left.
+function grossUpFlat(v, r, cap = null) {
+  if (!(v >= 0) || !(r >= 0 && r < 1)) return null;
+  const V = agorot(v),
+    change = (G) => G - r * (V + G); // in agorot; increases with G because r < 1
+  let lo = 0,
+    hi = Math.ceil((r * V) / (1 - r)) + 1;
+  while (lo < hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (change(mid) >= -1e-9) hi = mid;
+    else lo = mid + 1;
+  }
+  const paid = cap == null ? lo : Math.min(lo, agorot(cap));
+  return { need: lo / 100, paid: paid / 100, gap: Math.round(Math.max(0, -change(paid))) / 100 };
 }

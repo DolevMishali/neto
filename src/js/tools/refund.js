@@ -12,7 +12,7 @@ const RFQ = [
 const rfDaysTxt = (n) => (n === 0 ? 'היום הוא היום האחרון' : n === 1 ? 'נשאר יום אחד' : `נשארו ${n} ימים`);
 // the open tax years; the oldest is marked when it is about to close
 function rfYears() {
-  const W = refundWindow(new Date());
+  const W = refundWindow(ilToday());
   return `<section class="tbox rfy" aria-labelledby="rfyH"><h2 id="rfyH">אפשר לבקש החזר על השנים</h2>
  <div class="rfyl">${W.years.map((y) => `<span${W.soon && y === W.oldest ? ' class="exp"' : ''}>${y}</span>`).join('')}</div>
  ${W.soon ? flag('warn', `<b>שנת המס ${W.oldest} נסגרת ב-${W.lastDay}.</b> ${rfDaysTxt(W.daysLeft)} לבקש עליה החזר. אחרי זה הכסף נשאר אצל המדינה.`) : ''}
@@ -66,13 +66,13 @@ app.addEventListener('click', (e) => {
 });
 // calendar reminder for the last day to claim the oldest open tax year
 function rfCalEvent() {
-  const W = refundWindow(new Date());
+  const W = refundWindow(ilToday());
   return {
     uid: 'neto-refund-' + W.oldest,
     title: `החזר מס על ${W.oldest}: היום האחרון לבקש`,
     desc: `אפשר לבקש החזר מס על שנת ${W.oldest} עד ה-${W.lastDay}, בחינם, באזור האישי באתר רשות המסים. מה צריך: טופס 106 מכל מעסיק באותה שנה.`,
     url: KZ('החזר מס הכנסה לשכירים'),
-    date: new Date(new Date().getFullYear(), 11, 31),
+    date: new Date(ilToday().getFullYear(), 11, 31),
   };
 }
 // calendar sheet: Google Calendar link, or an .ics download where files can be saved
