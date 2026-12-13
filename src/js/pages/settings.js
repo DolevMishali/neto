@@ -44,6 +44,7 @@ app.addEventListener('click', (e) => {
         S.ev = [];
         S.mq = [];
         S.mt = {};
+        S.rg = {};
         save(true);
         profilePage();
         toast('ההתקדמות אופסה');

@@ -16,6 +16,7 @@ function rfYears() {
   return `<section class="tbox rfy" aria-labelledby="rfyH"><h2 id="rfyH">אפשר לבקש החזר על השנים</h2>
  <div class="rfyl">${W.years.map((y) => `<span${W.soon && y === W.oldest ? ' class="exp"' : ''}>${y}</span>`).join('')}</div>
  ${W.soon ? flag('warn', `<b>שנת המס ${W.oldest} נסגרת ב-${W.lastDay}.</b> ${rfDaysTxt(W.daysLeft)} לבקש עליה החזר. אחרי זה הכסף נשאר אצל המדינה.`) : ''}
+ <a class="rowlink" href="#tool-rguide"><span>מעקב לפי שנה: מה לאסוף ומה כבר הגשתי</span>${CHEV}</a>
  <button class="rowlink rfcal" data-rfcal="1"><span>הוספת התאריך האחרון ליומן</span>${CHEV}</button></section>`;
 }
 // answers, kept in S.rf so they survive a reload (one bool per RFQ item)
@@ -74,18 +75,20 @@ function rfCalEvent() {
     date: new Date(new Date().getFullYear(), 11, 31),
   };
 }
-app.addEventListener('click', (e) => {
-  if (!e.target.closest('[data-rfcal]')) return;
-  const ev = rfCalEvent();
+// calendar sheet: Google Calendar link, or an .ics download where files can be saved
+function calSheet(ev, file) {
   sheet({
     title: 'תזכורת ביומן',
     body: `<p>${ev.desc.split(',')[0]}. התזכורת תופיע שבוע לפני.</p><a class="rowlink" href="${gcalLink(ev)}" target="_blank" rel="noopener"><span>הוספה ל-Google Calendar</span>${CHEV}</a>`,
     ok: 'הורדת קובץ ליומן (ics)',
     onOk: () => {
-      if (
-        !download(`neto-refund-${ev.uid.split('-').pop()}.ics`, icsEvent(ev), 'text/calendar;charset=utf-8')
-      )
+      if (!download(file, icsEvent(ev), 'text/calendar;charset=utf-8'))
         toast('כאן אי אפשר להוריד קבצים. אפשר להוסיף דרך Google Calendar.');
     },
   });
+}
+app.addEventListener('click', (e) => {
+  if (!e.target.closest('[data-rfcal]')) return;
+  const ev = rfCalEvent();
+  calSheet(ev, `neto-refund-${ev.uid.split('-').pop()}.ics`);
 });

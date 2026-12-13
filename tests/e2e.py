@@ -24,7 +24,7 @@ CHROME = '/opt/pw-browsers/chromium'  # preinstalled in cloud sessions; otherwis
 # route -> CSS selector that only that page renders (besides a non-empty <h1>)
 PAGES = {
     '': '#app .ph', '#learn': '#app .ph', '#tools': '#app .ph', '#profile': '#app .ph',
-    '#reels': '#app .reel', '#tool-refund': '#app h1', '#tool-money': '#app [data-mq]', '#tool-scam': '#app #scText', '#tool-mortgage': '#app input',
+    '#reels': '#app .reel', '#tool-refund': '#app h1', '#tool-money': '#app [data-mq]', '#tool-rguide': '#app [data-rgy]', '#tool-scam': '#app #scText', '#tool-mortgage': '#app input',
     '#tool-budget': '#app input', '#tool-rights': '#app h1', '#tool-slip': '#app input',
     '#tool-invest': '#app button', '#tool-compound': '#app input', '#tool-tax': '#app h1',
     '#tool-retire': '#app input', '#tool-jobq': '#app input', '#tool-gloss': '#app h1',
@@ -141,6 +141,25 @@ def check_tool_answers(page, check):
     page.evaluate("() => { location.hash = 'tool-refund' }")
     page.wait_for_timeout(300)
     check(page.get_attribute('[data-rf="1"]', 'aria-checked') == 'true', 'refund tool: saved answer not shown')
+    # refund tracker: employers, a document and the status of the oldest open year survive a reload
+    page.evaluate("() => { location.hash = 'tool-rguide' }")
+    page.wait_for_timeout(300)
+    y = page.get_attribute('[data-rgy]', 'data-rgy')
+    page.evaluate(f"() => document.querySelector('[data-rgy=\"{y}\"]').open = true")
+    warns = lambda: page.locator(f'[data-rgy="{y}"] .flag.warn').count()  # noqa: E731
+    page.click(f'[data-rge="{y}:1"]')
+    before = warns()
+    page.click(f'[data-rge="{y}:2"]')
+    check(warns() == before + 1, 'refund tracker: no debt warning for two employers')
+    page.click(f'[data-rgg="{y}:106"]')
+    page.click(f'[data-rgs="{y}:2"]')
+    page.wait_for_timeout(500)  # debounced save
+    page.reload()
+    page.wait_for_timeout(400)
+    g = (stored(page).get('rg') or {}).get(y, {})
+    check(g.get('e') == 2 and g.get('s') == 2 and g.get('g', {}).get('106') == 1, f'refund tracker: year {y} lost after reload: {g}')
+    page.evaluate(f"() => document.querySelector('[data-rgy=\"{y}\"]').open = true")
+    check(page.get_attribute(f'[data-rgs="{y}:2"]', 'aria-checked') == 'true', 'refund tracker: saved status not shown')
 
 
 def check_backup(browser, lang, check):
