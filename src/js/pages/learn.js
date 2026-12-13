@@ -2,7 +2,8 @@
 /* ===== learn ===== */
 let LQ = '';
 function learnPage() {
-  app.innerHTML = `<div class="ph"><div><h1>ללמוד</h1></div></div>
+  const n = CATS.reduce((a, c) => a + c.topics.reduce((b, t) => b + TOPICS[t].lessons.length, 0), 0);
+  app.innerHTML = `<div class="ph"><div><h1>ללמוד</h1></div><small>${CATS.length} תחומים · ${n} שיעורים</small></div>
  <label class="searchbox"><span class="sr">חיפוש שיעור, מושג או כלי</span>${SV('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-3.5-3.5', 2.2)}<input id="lq" type="search" autocomplete="off" value="${esc(LQ)}" placeholder="שיעור, מושג או כלי. למשל: טאבו"></label>
  <div id="lres"></div>`;
   learnRes();
@@ -13,11 +14,22 @@ function learnRes() {
   const q = LQ.trim();
   if (!q) {
     const mn = Object.keys(S.miss || {}).length;
-    el.innerHTML = `<div class="catl">${catsOrdered()
+    el.innerHTML = `<div class="stack">${catsOrdered()
       .map((c) => {
         const ls = c.topics.flatMap((t) => TOPICS[t].lessons),
           d = ls.filter((l) => S.done[l.id] != null).length;
-        return `<button class="catc" style="--c:${c.c}" data-cat="${c.id}"><span class="ic">${SV(CATI[c.id])}</span><span class="tx"><span class="t1"><b>${c.name}</b><small>${d} מ-${ls.length}</small></span><span class="sub">${c.sub}</span><span class="pbar" aria-hidden="true"><i style="width:${Math.round((100 * d) / ls.length)}%"></i></span></span></button>`;
+        return noteHTML({
+          tag: 'button',
+          cls: 'catn',
+          attrs: `data-cat="${c.id}"`,
+          cat: c.id,
+          ring: false,
+          title: c.name,
+          sub: c.sub,
+          val: ls.length,
+          unit: 'שיעורים',
+          extra: `<span class="nf"><span dir="ltr">NT ${noteOf(c.id).sn}</span><i aria-hidden="true"></i><span>${d} מתוך ${ls.length}</span></span>`,
+        });
       })
       .join('')}</div>
   ${mn ? `<button class="rowlink" data-review="1" style="margin-top:12px"><span>חזרה על טעויות · ${mn} שאלות</span>${CHEV}</button>` : ''}`;

@@ -22,24 +22,30 @@ function profilePage() {
   const lv = level(),
     got = ACH.filter((a) => S.ach[a[0]]).length,
     saved = REELS.filter((r) => S.rs && S.rs[r.id]);
-  app.innerHTML = `<div class="ph"><div><h1>פרופיל</h1></div></div>
- <div class="card pcard"><span class="pav">${SV('M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c1.5-4 4.5-6 8-6s6.5 2 8 6', 2.2)}</span><span class="tx"><b>${profLine() || 'עוד לא סיפרת עלייך'}</b><span>${ints.length ? ints.slice(0, 3).join(', ') : 'ההמלצות מותאמות לפי הגיל, המצב והתחומים'}</span></span><button class="smallbtn" data-obedit="1">עריכה</button></div>
- <div class="card" style="margin-top:14px">
-  <div class="k3" style="text-align:center"><div style="background:none;padding:0"><b style="color:var(--home)">${S.streak}</b><span>ימי רצף</span></div><div style="background:none;padding:0"><b>${n}/${ALL.length}</b><span>שיעורים</span></div><div style="background:none;padding:0"><b style="color:var(--link)">${S.xp}</b><span>נקודות</span></div></div>
-  <div class="week" role="img" aria-label="פעילות השבוע: ${act} מתוך 7 ימים">${wk
-    .map((w) => {
-      const on = days.includes(w.k);
-      return `<span><i class="${on ? (w.t ? 'td' : 'on') : ''}" style="height:${on ? (w.t ? 60 : 40) : 6}px"></i><em>${w.l}</em></span>`;
-    })
-    .join('')}</div>
- </div>
- <div class="card lvcard"><div class="t1"><b>רמה ${lv.n}</b><span>עוד ${lv.need - lv.into} נקודות לרמה ${lv.n + 1}</span></div>
-  <span class="lvbar" role="progressbar" aria-label="התקדמות לרמה הבאה" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${lv.pct}" style="--from:0;--to:${lv.pct / 100}"><i></i></span>
-  <p class="goalr${goalDone() ? ' on' : ''}">${SV(goalDone() ? 'M5 12l5 5 9-10' : 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', 2.4)}${goalDone() ? 'היעד היומי הושלם: שיעור אחד היום' : 'היעד היומי: שיעור אחד. עוד לא היום'}</p></div>
- <div class="sech"><h2>הישגים</h2><span class="mut">${got} מתוך ${ACH.length}</span></div>
- <ul class="achs">${ACH.map(([id, t, d]) => {
+  app.innerHTML = `<div class="ph"><div><h1>פרופיל</h1><p>${profLine() || 'עוד לא סיפרת עלייך'}</p></div><button class="smallbtn" data-obedit="1">עריכה</button></div>
+ ${ints.length ? `<p class="mut">${ints.slice(0, 3).join(', ')}</p>` : ''}
+ ${noteHTML({
+   cat: 'rights',
+   cls: 'lvn',
+   k1: 'הרמה שלך',
+   k2: 'NT LV ' + pad2(lv.n),
+   title: `רמה ${lv.n}`,
+   sub: `עוד ${lv.need - lv.into} נקודות לרמה ${lv.n + 1}`,
+   val: lv.n,
+   extra: `<span class="lvbar" role="progressbar" aria-label="התקדמות לרמה הבאה" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${lv.pct}" style="--from:0;--to:${lv.pct / 100}"><i></i></span>`,
+ })}
+ <div class="stats3"><div><b class="num y">${S.xp}</b><span>נקודות</span></div><div><b class="num" dir="ltr">${n}/${ALL.length}</b><span>שיעורים</span></div><div><b class="num f">${S.streak}</b><span>ימי רצף</span></div></div>
+ <div class="week" role="img" aria-label="פעילות השבוע: ${act} מתוך 7 ימים">${wk
+   .map((w) => {
+     const on = days.includes(w.k);
+     return `<span><i class="${on ? (w.t ? 'td' : 'on') : ''}" style="height:${on ? (w.t ? 40 : 28) : 4}px"></i><em>${w.l}</em></span>`;
+   })
+   .join('')}</div>
+ <p class="goalr${goalDone() ? ' on' : ''}">${SV(goalDone() ? 'M5 12l5 5 9-10' : 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', 2.4)}${goalDone() ? 'היעד היומי הושלם: שיעור אחד היום' : 'היעד היומי: שיעור אחד. עוד לא היום'}</p>
+ <h2 class="lbl">חותמות · ${got} מתוך ${ACH.length}</h2>
+ <ul class="achs">${ACH.map(([id, t, d], i) => {
    const on = S.ach && S.ach[id];
-   return `<li class="ach${on ? ' on' : ''}"><span class="ai" aria-hidden="true">${SV(on ? 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8z' : 'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z', 2)}</span><b>${t}</b><small>${d}</small><span class="sr">${on ? 'הושג' : 'עוד לא הושג'}</span></li>`;
+   return `<li class="ach${on ? ' on' : ''}" style="--r:${i % 2 ? 6 : -8}deg"><span class="ai" aria-hidden="true">${on ? i + 1 : SV('M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z', 2)}</span><b>${t}</b><small>${d}</small><span class="sr">${on ? 'הושג' : 'עוד לא הושג'}</span></li>`;
  }).join('')}</ul>
  ${saved.length ? `<div class="sech"><h2>רילס ששמרת</h2></div>${saved.map((r) => `<button class="rowlink" data-reelgo="${r.id}"><span>${r.title}</span>${CHEV}</button>`).join('')}` : ''}
  ${STORE.mem ? `<p class="flagline">${SV(FLAG.warn, 2.2)}הדפדפן הזה לא מאפשר שמירה. ההתקדמות תישמר רק עד שהדף ייסגר.</p>` : ''}

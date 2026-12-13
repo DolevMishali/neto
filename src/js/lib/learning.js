@@ -51,7 +51,7 @@ function cat(id) {
   const gi = c.groups ? (S.hm != null ? S.hm : ageP()?.hm || 0) : 0,
     list = sortByAge(c.groups ? c.groups[gi][1] : c.topics);
   app.innerHTML = `${backBtn('learn', 'ללמוד')}
-  <div class="band" style="--c:${c.c}"><h1>${c.name}</h1><p>${c.sub}</p></div>
+  ${noteHTML({ cat: c.id, h: 'h1', title: c.name, sub: c.sub, val: c.topics.length, unit: 'נושאים', k1: 'תחום', k2: 'NT ' + noteOf(c.id).sn })}
   ${c.groups ? `<div class="segc big" role="tablist" aria-label="שכירות או קנייה">${c.groups.map((g, i) => `<button role="tab" aria-selected="${i === gi}" aria-checked="${i === gi}" data-hm="${i}">${g[0]}</button>`).join('')}</div>` : ''}
   ${c.tool === 'invest' ? `<a class="tool wide" href="#tool-invest" style="--c:var(--save)"><i>${IC.calc}</i><b>מחשבון: מה מתאים לי?</b><span>כמה כסף, לכמה זמן, ומה המוצרים שמתאימים בדרך כלל</span></a>` : ''}
   <div class="topics">${list
@@ -59,7 +59,7 @@ function cat(id) {
       const T = TOPICS[t],
         d = topicDone(t);
       return `
-    <button class="topic" style="--c:${c.c}" data-href="topic-${t}">
+    <button class="topic" style="--c:${c.c};--n:${noteOf(c.id).n}" data-href="topic-${t}">
       <span class="dot" aria-hidden="true">${i + 1}</span>
       <span><b>${T.name}</b><span>${T.desc} · ${T.lessons.length} ${T.lessons.length > 1 ? 'שיעורים' : 'שיעור'}</span></span>
       <span class="pct">${d}/${T.lessons.length}</span>
@@ -85,22 +85,23 @@ function topic(t) {
   const T = TOPICS[t];
   if (!T) return home();
   const c = T.cat,
-    off = [0, -60, -80, -30, 40, 70];
+    ti = c.topics.indexOf(t) + 1;
   const cur = T.lessons.find((l) => S.done[l.id] == null);
   const ms = topicDone(t) ? mastery(t) : null;
   app.innerHTML = `<button class="back" data-href="cat-${c.id}">${BK} ${c.name}</button>
-  <div class="band" style="--c:${c.c}"><h1>${T.name}</h1><p>${T.desc}</p></div>
+  ${noteHTML({ cat: c.id, seed: noteOf(c.id).seed + 2, h: 'h1', title: T.name, sub: T.desc, val: `${topicDone(t)}/${T.lessons.length}`, k1: `${c.name} · נושא ${ti}`, k2: `NT ${noteOf(c.id).sn} · ${pad2(ti)}` })}
   ${ms != null ? `<div class="mast" style="--c:${c.c}"><div class="t1"><b>שליטה בנושא</b><b dir="ltr"><span data-count="${ms}" data-suf="%">0%</span></b></div><span class="pbar" role="progressbar" aria-label="שליטה בנושא" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${ms}"><i style="width:${ms}%"></i></span><small>לפי הציון הטוב ביותר בכל שיעור, פחות 5 על כל שאלה שמחכה לחזרה</small></div>` : ''}
   ${T.tool === 'slip' ? `<a class="tool wide" href="#tool-slip" style="--c:var(--work)"><i>${IC.up}</i><b>יש לך תלוש? נעבור עליו יחד</b><span>מעלים או מזינים מספרים ומקבלים בדיקה</span></a>` : T.tool === 'jobq' ? `<a class="tool wide" href="#tool-jobq" style="--c:var(--home)"><i>${IC.list}</i><b>רשימת שאלות למעסיק</b><span>10 שאלות לשאול לפני שחותמים</span></a>` : T.tool && TL2[T.tool] ? `<a class="feat" href="#tool-${T.tool}"><span class="fi">${SV(TI[T.tool], 2.2)}</span><span style="flex:1"><b>${TL2[T.tool][0]}</b><span>${TL2[T.tool][1]}</span></span>${CHEV}</a>` : T.tool === 'retire' ? `<a class="tool wide" href="#tool-retire" style="--c:var(--save)"><i>${IC.calc}</i><b>מחשבון פרישה: מתי לצאת לפנסיה?</b><span>גיל מול קצבה, קצבת אזרח ותיק, והמלצה לפי המספרים שלך</span></a>` : ''}
   ${t === 'scams' ? `<a class="feat" href="#tool-scam"><span class="fi">${SV(TI.scam, 2.2)}</span><span style="flex:1"><b>כלי: בדיקת הודעה חשודה</b><span>מדביקים הודעה ורואים סימני אזהרה</span></span>${CHEV}</a>` : ''}
   ${t === 'compound' || t === 'tax' ? `<a class="feat" href="#tool-${t}"><span class="fi">${SV(TI[t], 2.2)}</span><span style="flex:1"><b>${t === 'tax' ? 'כלי: מדרגות מס הכנסה' : 'כלי: ריבית דריבית'}</b><span>${t === 'tax' ? 'מזיזים את השכר ורואים כמה מס על כל מדרגה' : 'מזיזים סליידרים ורואים את החיסכון גדל'}</span></span>${CHEV}</a>` : ''}
+  <h2 class="lbl">השיעורים</h2>
   <div class="path">${T.lessons
     .map((l, i) => {
       const done = S.done[l.id] != null,
         open = isOpen(l);
       const cls = !open ? 'lock' : l === cur ? 'cur' : '';
-      return `<button class="node ${cls}" style="--c:${c.c};transform:translateX(${off[i % off.length]}px)" ${open ? `data-go="${l.id}"` : 'aria-disabled="true"'} aria-label="שיעור ${i + 1}: ${l.name}${done ? ' — הושלם' : !open ? ' — נעול' : ''}">
-      <span class="c" aria-hidden="true">${done ? '✓' : !open ? '<svg width="26" height="26" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>' : i + 1}</span><b>${l.name}</b><span>${l.min} דקות${done ? ' · ' + S.done[l.id] + '%' : ''}</span></button>`;
+      return `<button class="node ${cls}${done ? ' dn' : ''}" style="--c:${c.c}" ${open ? `data-go="${l.id}"` : 'aria-disabled="true"'} aria-label="שיעור ${i + 1}: ${l.name}${done ? ' — הושלם' : !open ? ' — נעול' : ''}">
+      <span class="c" aria-hidden="true">${done ? '✓' : !open ? '<svg width="26" height="26" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>' : i + 1}</span><span class="nt2"><b>${l.name}</b><span>${l.min} דקות${done ? ' · ' + S.done[l.id] + '%' : !open ? ' · נפתח אחרי השיעור הקודם' : ''}</span></span>${l === cur && open ? '<span class="startp" aria-hidden="true">להתחיל</span>' : ''}</button>`;
     })
     .join('')}</div>
   ${T.kz.length ? `<div class="kz"><h2>להעמיק: מה מגיע לי לפי כל זכות</h2>${T.kz.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n} ${FW}</a>`).join('')}</div>` : ''}
