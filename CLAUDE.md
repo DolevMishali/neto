@@ -29,7 +29,7 @@ reels/                Reel production pipeline (animated HTML -> MP4 + ElevenLab
 android/              Java WebView wrapper (Gradle, AGP 8.7, compileSdk/targetSdk 35, minSdk 24)
 tests/e2e.py          Playwright: runs every lesson + opens every page, HE and EN
 tests/unit/           Unit tests for the pure calculators (node:test, no dependencies)
-design/               Claude Design canvases (*.dc.html). V2* = current design reference
+design/               Claude Design canvases (*.dc.html). V2* = earlier reference. Current design: the Claude Design artifact "נטו 2027 · עיצוב מחדש" (page "עיצוב מחדש מלא · שטר")
 brand/                Logo (animated SVG + GIF)
 scripts/              build.sh · test.sh · apk.sh
 ```
@@ -60,6 +60,7 @@ Also: `npm run lint` (ESLint, incl. src/js), `npm run format` (Prettier, src/js;
   - `KZ(query)` / `KZP(page)` build Kol Zchut links (their arguments are NOT translated)
 - **Personalization:** `recTopics()` = interests (`INTS`) → status (`STATUS`) → age profile (`AGEP`).
 - **Lesson player:** `openLesson / step / check / finish / closeLesson`; stories-style segments (`segDraw`), tap zones + swipe (`lessonNav`), haptics (`buzz`), confetti finish screen with related tool (`TOOLFOR`).
+- **Design (2027, "shtar" / banknote):** vault background, Rubik for text, Karantina (`.num`, `--num`) only for big numbers, one yellow per screen, lists as thin lines (`.lrow`, `.trow`, `.lines`), and a banknote (`noteHTML()` + `guil(seed)` in `ui/note.js`, colours `--n-work/home/save/daily/teen/rights`) only for what matters. The CSS layer is at the end of `styles.css`. Karantina and Rubik 600 are bundled for the APK in `android/.../www/fonts`.
 - **Themes:** `html[data-theme=dark|light]` with explicit CSS variables (`--bg --soft --line --ink --mute --xp --work --save --home --daily --rights --teen --link ...`). Don't use `light-dark()` — the Claude artifact host overrides it.
 - **Native bridge (APK only):** `html.app-native` class; `window.NetoNative.setTheme(theme)` recolors system bars; CSS vars `--sat`/`--sab` carry status/nav-bar insets (px) from Android; back button calls `NETO.back()`.
 

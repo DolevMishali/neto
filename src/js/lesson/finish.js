@@ -28,6 +28,9 @@ function confetti() {
   }
   return `<div class="conf" aria-hidden="true">${h}</div>`;
 }
+// the finish stamp: points earned, inside a ring like a bank stamp (decorative ring text)
+const stamp = (gain) =>
+  `<svg class="stamp" viewBox="0 0 230 230" role="img" aria-label="${gain} נקודות"><defs><path id="stRing" d="M115 115m-86 0a86 86 0 1 1 172 0a86 86 0 1 1-172 0"/></defs><circle cx="115" cy="115" r="108" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="115" cy="115" r="98" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="115" cy="115" r="74" fill="currentColor"/><text font-size="11" letter-spacing="3" fill="currentColor" direction="ltr" aria-hidden="true"><textPath href="#stRing">NETO · LESSON COMPLETE · NETO · LESSON COMPLETE ·</textPath></text><text x="115" y="122" text-anchor="middle" direction="ltr" class="sv">+${gain}</text><text x="115" y="150" text-anchor="middle" class="su">נקודות</text></svg>`;
 function trackDay() {
   const t = day();
   S.days = S.days || [];
@@ -84,13 +87,13 @@ function finish() {
           : tl === 'jobq'
             ? ['jobq', '10 שאלות לפני עבודה חדשה', 'מה לשאול לפני שחותמים']
             : null));
-  box.innerHTML = `<div class="done2">${confetti()}<div class="badge2">${SV('M5 12l5 5 9-10', 3)}</div><small>השיעור הושלם</small><h2>${l.name}</h2>
-  <div class="k3"><div><b style="color:var(--xp)" dir="ltr">+<span data-count="${gain}">0</span></b><span>נקודות</span></div><div><b style="color:var(--ok)"><span data-count="${score}" data-suf="%">0%</span></b><span>דיוק</span></div><div><b style="color:var(--home)">${S.streak}</b><span>ימי רצף</span></div></div>
+  box.innerHTML = `<div class="done2">${confetti()}${stamp(gain)}<small>השיעור הושלם</small><h2>${l.name}</h2>
+  <div class="stats3"><div><b class="num" dir="ltr">${L.qs ? `${L.qs - L.firstWrong.size}/${L.qs}` : '—'}</b><span>תשובות נכונות בפעם הראשונה</span></div><div><b class="num"><span data-count="${score}" data-suf="%">0%</span></b><span>דיוק</span></div><div><b class="num f">${S.streak}</b><span>ימי רצף</span></div></div>
   <div class="lvrow"><span>רמה ${lv1.n}</span><span class="lvbar" role="progressbar" aria-label="התקדמות לרמה הבאה" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${lv1.pct}" style="--from:${lvFrom};--to:${lv1.pct / 100}"><i></i></span></div>
   ${wins.length ? `<ul class="wins">${wins.map(([k, w], i) => `<li class="w-${k}" style="--i:${i}">${SV(k === 'lv' ? 'M12 19V5M5 12l7-7 7 7' : k === 'goal' ? 'M5 12l5 5 9-10' : 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8z', 2.4)}${w}</li>`).join('')}</ul>` : ''}
   ${score < 60 && !/^(review|mine)/.test(l.id) ? `<p class="hint">השאלות שהיו קשות נשמרו לחזרה חכמה. אפשר לחזור עליהן כבר היום.</p>` : ''}
   ${tt ? `<a class="nextt" href="#tool-${tt[0]}" data-closeto="1"><span class="ic" style="color:var(--save)">${SV(TI[tt[0]])}</span><span style="flex:1"><small>נסו את זה על המספרים שלכם</small><b style="display:block">${tt[1]}</b></span>${CHEV}</a>` : ''}
-  ${nx ? `<p class="hint" style="margin-top:14px">הבא בתור: <b>${nx.name}</b></p>` : ''}</div>`;
+  ${nx ? `<div class="nextr"><i style="background:${noteOf(TOPICS[nx.topic].cat.id).n}" aria-hidden="true"></i><span><small>הבא בתור</small><b>${nx.name}</b></span><span class="mut">${nx.min} דק׳</span></div>` : ''}</div>`;
   countUp(box);
   act.textContent = nx ? 'לשיעור הבא' : 'סיום';
   act.disabled = false;
