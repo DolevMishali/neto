@@ -730,8 +730,8 @@ export const CONTENT: ContentBundle = {
       "he": "איך מחושב המס",
       "en": "How tax is calculated"
      },
-     "min": 3,
-     "qs": 3,
+     "min": 5,
+     "qs": 5,
      "steps": null
     },
     {
@@ -763,8 +763,8 @@ export const CONTENT: ContentBundle = {
       "he": "נקודות שלא מנוצלות",
       "en": "Points that go unused"
      },
-     "min": 4,
-     "qs": 3,
+     "min": 6,
+     "qs": 5,
      "steps": null
     }
    ]
@@ -829,8 +829,8 @@ export const CONTENT: ContentBundle = {
       "he": "מה מגיע לך מהיום הראשון",
       "en": "What you're entitled to from day one"
      },
-     "min": 4,
-     "qs": 4,
+     "min": 6,
+     "qs": 7,
      "steps": null
     }
    ]
@@ -906,8 +906,8 @@ export const CONTENT: ContentBundle = {
       "he": "מתי יוצאים לפנסיה?",
       "en": "When should you retire?"
      },
-     "min": 4,
-     "qs": 3,
+     "min": 5,
+     "qs": 4,
      "steps": null
     },
     {
@@ -1058,8 +1058,8 @@ export const CONTENT: ContentBundle = {
       "he": "מתפטרים או מפוטרים",
       "en": "Resigning or being fired"
      },
-     "min": 4,
-     "qs": 4,
+     "min": 5,
+     "qs": 5,
      "steps": null
     }
    ]
@@ -1732,8 +1732,8 @@ export const CONTENT: ContentBundle = {
       "he": "50/30/20 בשפה פשוטה",
       "en": "50/30/20 in plain language"
      },
-     "min": 3,
-     "qs": 2,
+     "min": 5,
+     "qs": 4,
      "steps": null
     },
     {
@@ -1769,8 +1769,8 @@ export const CONTENT: ContentBundle = {
       "he": "המינוס הוא הלוואה",
       "en": "An overdraft is a loan"
      },
-     "min": 3,
-     "qs": 2,
+     "min": 5,
+     "qs": 4,
      "steps": null
     },
     {
@@ -1780,8 +1780,8 @@ export const CONTENT: ContentBundle = {
       "he": "כמה עלו עשרה ימים?",
       "en": "What did ten days cost?"
      },
-     "min": 4,
-     "qs": 3,
+     "min": 5,
+     "qs": 4,
      "steps": null
     }
    ]
