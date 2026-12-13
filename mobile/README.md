@@ -13,9 +13,9 @@ Stack: Expo SDK 58.1 · React Native 0.88 · React 19.3 · TypeScript 6 · Expo 
 
 | | Count |
 |---|---|
-| Lessons in the catalogue (synced from the web) | **44** (33 topics, 6 categories) |
+| Lessons in the catalogue (synced from the web) | **50** (33 topics, 6 categories) |
 | Lessons playable in the app | **3**: `payslip-0` סיור בתלוש, `payslip-1` ניכויי חובה, `payslip-2` נקודות זיכוי וטופס 101 |
-| Engine-compatible but not migrated yet | 40 |
+| Engine-compatible but not migrated yet | 46 |
 | Need a new step type first | 1: `kaspit-1` "מה מתאים למה" (comparison table `cmp`) |
 
 The other 41 lessons appear in "ללמוד" under "בקרוב באפליקציה" with the text status "בקרוב".

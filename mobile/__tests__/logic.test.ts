@@ -40,7 +40,7 @@ describe('content sync', () => {
     expect(slipTour.name.he).toBe('סיור בתלוש');
     expect(slipTour.steps!.map((s) => s.t)).toEqual(['c', 'tour', 'c', 'q', 'q', 'q', 'q', 'q']);
     expect(CONTENT.slip.sections.map((s) => s.key)).toEqual(CONTENT.tourStops.map((s) => s.key));
-    expect(ALL).toHaveLength(44);
+    expect(ALL).toHaveLength(50);
   });
   it('has English for every slip tour string', () => {
     const missing: string[] = [];

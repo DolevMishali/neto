@@ -49,8 +49,8 @@ describe('content sync', () => {
   it('has the full catalogue and exactly 3 playable lessons', () => {
     expect(CONTENT.cats).toHaveLength(6);
     expect(CONTENT.order).toHaveLength(33);
-    expect(ALL).toHaveLength(44);
-    expect(new Set(ALL.map((l) => l.id)).size).toBe(44);
+    expect(ALL).toHaveLength(50);
+    expect(new Set(ALL.map((l) => l.id)).size).toBe(50);
     expect(ALL.filter((l) => l.steps).map((l) => l.id)).toEqual(PAYSLIP);
     expect(CONTENT.migrated).toEqual(PAYSLIP);
   });
