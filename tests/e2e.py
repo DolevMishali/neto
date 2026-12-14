@@ -5,6 +5,7 @@ usage: python3 tests/e2e.py he|en|ar|ru|am        screenshots -> tests/out/
 Checks:
   onboarding   a fresh visitor sees onboarding; a seeded profile skips it
   pages        every route renders its own page (title, not onboarding), with a screenshot
+  fresh        the "new" and "coming soon" tags show on the tools page and the payslip upload
   lessons      every lesson can be played to the end
   persistence  a finished lesson survives a reload
   two tabs     progress saved in one tab is not overwritten by another tab's older copy
@@ -13,6 +14,7 @@ Checks:
   axe          accessibility (WCAG 2.1 A/AA) on the main screens with axe-core, when
                node_modules/axe-core is installed; serious and critical findings fail
 """
+import datetime
 import os
 import pathlib
 import sys
@@ -129,6 +131,18 @@ def check_pages(page, lang, check):
             h1 = page.evaluate("document.querySelector('#app h1')?.textContent.trim() || ''")
             check(bool(h1), f'{name}: empty <h1>')
         page.screenshot(path=str(OUT / f'{lang}_{name}.png'), full_page=True)
+
+
+def check_fresh(page, check):
+    """the "new" and "coming soon" tags (src/js/ui/fresh.js) show where they should"""
+    page.goto(URL + '#tools')
+    page.wait_for_timeout(400)
+    new = page.locator('#app .ntag:not(.soon)').count()
+    if datetime.date.today().isoformat() <= '2027-01-31':
+        check(new == 3, f'fresh: {new} "new" tags on the tools page, expected 3')
+    page.goto(URL + '#tool-slip')
+    page.wait_for_timeout(400)
+    check(page.locator('#app .drop .ntag.soon').count() == 1, 'fresh: no "coming soon" tag on the photo upload')
 
 
 def check_lessons(page, check):
@@ -379,6 +393,7 @@ def run(lang):
         if ids:
             check_persistence(page, ids[0], check)
         check_pages(page, lang, check)
+        check_fresh(page, check)
         check_language(page, lang, check)
         check_axe(page, lang, check)
         check_tool_answers(page, check)

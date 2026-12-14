@@ -1096,3 +1096,7 @@ html[dir=ltr] .msg.me{border-radius:16px 16px 16px 4px}
 .rnext{background:var(--xp);color:#1a1400;isolation:isolate}
 .rnext .rnx{color:#1a1400}
 .rnext .rgo{background:#0e1020;color:#f2f3f8}
+/* "new" / "coming soon" tags (ui/fresh.js); #app so the page's own span rules do not override them */
+#app .ntag{display:inline-block;margin-inline-start:4px;padding:1px 7px;border-radius:999px;font-size:.7rem;font-weight:800;letter-spacing:0;line-height:1.5;vertical-align:middle;white-space:nowrap;background:#f5b400;color:#1a1400}
+#app .ntag.soon{background:transparent;color:var(--ink);border:1px solid var(--line)}
+#app .drop .soonl{display:block;margin-top:6px;font-size:.82rem;color:var(--ink)}
