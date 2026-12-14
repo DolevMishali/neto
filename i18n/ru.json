@@ -2325,5 +2325,6 @@
 "שיעור ": "Урок ",
 "<span class=\"nf\"><span>הושלמו</span><i aria-hidden=\"true\"></i><span>": "<span class=\"nf\"><span>Пройдено</span><i aria-hidden=\"true\"></i><span>",
 "נושא ": "Тема ",
-"תחום ": "Раздел "
+"תחום ": "Раздел ",
+" נקודות": " баллов"
 }

@@ -36,7 +36,7 @@ function profilePage() {
    cat: 'rights',
    cls: 'lvn',
    k1: 'הרמה שלך',
-   k2: 'NT LV ' + pad2(lv.n),
+   k2: `${lv.into} מתוך ${lv.need} נקודות`,
    title: `רמה ${lv.n}`,
    sub: `עוד ${lv.need - lv.into} נקודות לרמה ${lv.n + 1}`,
    val: lv.n,
