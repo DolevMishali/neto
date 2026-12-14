@@ -340,19 +340,25 @@ def check_axe(page, lang, check):
         return
     src = AXE.read_text(encoding='utf-8')
     seen = {}
+    # the entry animation fades content in; measure colours as they end up, not halfway through the fade
+    page.emulate_media(reduced_motion='reduce')
     for route in AXE_PAGES:
         page.goto(URL + route)
         page.wait_for_timeout(300)
         page.add_script_tag(content=src)
         res = page.evaluate("""() => axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } })
-          .then(r => r.violations.map(v => ({ id: v.id, impact: v.impact, n: v.nodes.length, t: v.nodes[0] && v.nodes[0].target.join(' ') })))""")
+          .then(r => r.violations.map(v => ({ id: v.id, impact: v.impact, n: v.nodes.length, t: v.nodes[0] && v.nodes[0].target.join(' '),
+            d: v.nodes.slice(0, 6).map(n => { const c = (n.any[0] || {}).data || {}; return n.target.join(' ') + (c.contrastRatio ? ` ${c.fgColor} on ${c.bgColor} = ${c.contrastRatio}` : '') }) })))""")
         for v in res:
+            for d in v['d']:
+                print(f"{lang}: axe {v['id']} {route or '#home'}: {d}")
             seen.setdefault((v['id'], v['impact']), []).append(f"{route or '#home'} x{v['n']} {v['t']}")
     for (rule, impact), where in sorted(seen.items()):
         print(f'{lang}: axe {impact} {rule}: {"; ".join(where[:3])}')
         check(impact not in ('serious', 'critical'), f'axe {impact}: {rule} on {", ".join(w.split()[0] for w in where)}')
     if not seen:
         print(f'{lang}: axe found nothing on {len(AXE_PAGES)} screens')
+    page.emulate_media(reduced_motion='no-preference')
 
 
 def run(lang):
