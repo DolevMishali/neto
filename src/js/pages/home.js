@@ -12,8 +12,7 @@ const lrow = (attrs, ic, tile, t, s) =>
 function home() {
   const next = recNext();
   const T = next && TOPICS[next.topic],
-    pos = next ? T.lessons.indexOf(next) : 0,
-    ci = next ? CATS.indexOf(T.cat) : 0;
+    pos = next ? T.lessons.indexOf(next) : 0;
   const recs = recTopics()
     .filter((t) => !next || t !== next.topic)
     .slice(0, 6);
@@ -36,10 +35,10 @@ function home() {
          attrs: `data-go="${next.id}"`,
          cat: T.cat.id,
          k1: `${topicDone(next.topic) ? 'להמשיך מאיפה שעצרת' : 'השיעור הבא'} · ${T.cat.name}`,
-         k2: `NT ${pad2(ci + 1)}${pad2(pos + 1)} 2026`,
+         k2: `שיעור ${pos + 1} מתוך ${T.lessons.length}`,
          h: 'h2',
          title: next.name,
-         sub: `${T.name} · שיעור ${pos + 1} מתוך ${T.lessons.length}<br><span class="why">${whyTopic(next.topic)}</span>`,
+         sub: `${T.name}<br><span class="why">${whyTopic(next.topic)}</span>`,
          val: next.min,
          unit: 'דק׳',
          extra: `<span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${document.dir === 'rtl' ? 'M17 5v14L6 12z' : 'M7 5v14l11-7z'}"/></svg>${topicDone(next.topic) ? 'המשך' : 'בוא נתחיל'}</span>`,

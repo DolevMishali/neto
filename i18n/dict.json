@@ -1378,7 +1378,6 @@
 "צהריים טובים": "Good afternoon",
 "ערב טוב": "Good evening",
 "להמשיך מאיפה שעצרת": "Pick up where you left off",
-" · שיעור ": " · Lesson ",
 "בוא נתחיל": "Let's start",
 "מומלץ לגיל ": "Recommended for age ",
 "מומלץ בשבילך": "Recommended for you",
@@ -2221,7 +2220,6 @@
 "שלוש: העברה לחיסכון, חיוב הכרטיס שמסלק קניות שכבר נספרו, והעברה בין חשבונות. התשובה 1 שוכחת את חיוב הכרטיס או את ההעברה, והתשובה 5 מכניסה גם הוצאות קבועות.": "Three: the transfer to savings, the card charge that pays off purchases already counted, and the transfer between accounts. The answer 1 forgets the card charge or the transfer, and the answer 5 also includes fixed expenses.",
 "תיאום מס מסדר גם את ביטוח לאומי": "Tax coordination also sorts out Bituach Leumi",
 "תיאום מס נעשה ברשות המסים, ותיאום דמי ביטוח בביטוח לאומי. כל אחד בודק דבר אחר. תלוש מכל עבודה לבד לא מתאם כלום.": "Tax coordination is done with the Tax Authority, and contribution coordination with Bituach Leumi. Each checks something different. A payslip from each job doesn't coordinate anything by itself.",
-" · נושא ": " · Topic ",
 " · נפתח אחרי השיעור הקודם": " · opens after the previous lesson",
 " דק׳</span></div>": " min</span></div>",
 " לחזרה היום": " for review today",
@@ -2323,5 +2321,10 @@
 "עוד אין תחום בתהליך. כשמתחילים שיעור, התחום יופיע כאן.": "No area in progress yet. Once you start a lesson, its area shows up here.",
 "עוד לא נבדקה": "Not checked yet",
 "עונים על השאלות, והרשימה תופיע כאן.": "Answer the questions, and the list will show up here.",
-"פתוחה עד 31.12.": "Open until 31.12."
+"פתוחה עד 31.12.": "Open until 31.12.",
+"שיעור ": "Lesson ",
+"<span class=\"nf\"><span>הושלמו</span><i aria-hidden=\"true\"></i><span>": "<span class=\"nf\"><span>Done</span><i aria-hidden=\"true\"></i><span>",
+"נושא ": "Topic ",
+"תחום ": "Area ",
+" נקודות": " points"
 }
