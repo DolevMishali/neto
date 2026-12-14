@@ -892,8 +892,8 @@ html[dir=ltr] svg.chev{transform:scaleX(-1)}
 .catn .ntt{font-size:1.2rem}
 .catn .ns{font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .catn .nv b{font-size:2.25rem}
-.catn .nv small{font-size:.7rem;opacity:.85}
-.catn .nf{display:flex;align-items:center;gap:10px;font-size:.7rem;letter-spacing:.12em;opacity:.9}
+.catn .nv small{font-size:.7rem}
+.catn .nf{display:flex;align-items:center;gap:10px;font-size:.7rem;letter-spacing:.12em}
 .catn .nf i{flex:1;height:1px;background:rgba(255,255,255,.35)}
 /* category and topic */
 .topics{gap:0}
