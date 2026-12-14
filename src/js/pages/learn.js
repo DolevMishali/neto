@@ -54,7 +54,7 @@ function learnRes() {
           sub: c.sub,
           val: ls.length,
           unit: 'שיעורים',
-          extra: `<span class="nf"><span dir="ltr">NT ${noteOf(c.id).sn}</span><i aria-hidden="true"></i><span>${d} מתוך ${ls.length}</span></span>`,
+          extra: `<span class="nf"><span>הושלמו</span><i aria-hidden="true"></i><span>${d} מתוך ${ls.length}</span></span>`,
         });
       })
       .join('')}</div>
