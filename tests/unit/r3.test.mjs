@@ -24,9 +24,9 @@ const L = loadApp(
 const plain = (x) => JSON.parse(JSON.stringify(x));
 
 describe('payslip arithmetic', () => {
-  it('site sample: 9,820.88 - (361+195+347+540+225 = 1,668) = 8,152.88, difference 0', () => {
-    assert.deepEqual(plain(L.slipRecon(9820.88, [361, 195, 347, 540, 225], 8152.88)), {
-      rebuilt: 8152.88,
+  it('site sample: 9,820.88 - (361+228.36+358.30+540+225 = 1,712.66) = 8,108.22, difference 0', () => {
+    assert.deepEqual(plain(L.slipRecon(9820.88, [361, 228.36, 358.3, 540, 225], 8108.22)), {
+      rebuilt: 8108.22,
       diff: 0,
     });
   });

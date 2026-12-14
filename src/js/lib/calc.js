@@ -70,7 +70,7 @@ function refundWindow(now) {
   return { years, oldest: years[0], lastDay: `31.12.${y}`, daysLeft, soon: daysLeft <= 60 };
 }
 
-// Money as integer agorot, so sums of shekel amounts with agorot do not drift (9,820.88 - 1,668).
+// Money as integer agorot, so sums of shekel amounts with agorot do not drift (9,820.88 - 1,712.66).
 const agorot = (x) => Math.round(x * 100);
 // Payslip arithmetic check: rebuild net from gross and the deductions entered (all in shekels).
 // diff = reported net - rebuilt net (null when no net was reported). Only the arithmetic:
