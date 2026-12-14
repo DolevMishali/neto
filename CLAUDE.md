@@ -17,7 +17,7 @@ src/js/               The app script, split by area (Hebrew only). Load order = 
   tools/              One file per calculator/tool page
   lesson/             Lesson player, finish screen, sample payslip doc + tour, review
   app/                router.js (route()), boot.js (window.NETO, startup)
-i18n/                 Build step that produces the HE+EN app
+i18n/                 Build step that produces the app in Hebrew, English, Arabic, Russian and Amharic
   build.py            src/ -> dist/index.html (inlines local CSS, extracts Hebrew strings, swaps in _t(id))
   srcload.py          Reads src/index.html with local CSS inlined and src/js files joined into one script (used by build + extract)
   jstok.py            JS tokenizer used by build.py
@@ -70,6 +70,9 @@ Also: `npm run lint` (ESLint, incl. src/js), `npm run format` (Prettier, src/js;
 - The Hebrew text itself is the key (gettext style), so editing Hebrew orphans its translation. Every build reports dictionary problems: `MISSING` (no English yet; falls back to Hebrew → add `"hebrew": "English"` to `i18n/dict.json`, exact key including surrounding HTML/whitespace in template chunks), `UNUSED` (stale; `python i18n/build.py --prune` removes them), `NUMBERS` (the English has different numbers than the Hebrew — fix the translation, money figures must match; write "million shekels" rather than "₪1 million") and `TAGS` (different HTML tags). CI runs `python i18n/build.py --strict`, which fails on any of them. Rebuild until clean.
 - The brand `נטו` in markup is special-cased to "Neto" (elsewhere `נטו` means "net").
 - English mode sets `dir=ltr`; use logical CSS (`inset-inline-*`, `margin-inline-*`) and check chevrons/arrows flip.
+- More languages: `i18n/<code>.json` (same Hebrew keys as `dict.json`) for each code in `EXTRA` in `build.py` (now `ar`, `ru`, `am`). The build checks each one like `dict.json` (output under `[code]`; `--prune` prunes them too). `RTL` in `build.py` lists right-to-left languages (`he`, `ar`); every other language gets `dir=ltr`. To add a language: add its json, its code to `EXTRA` (and `RTL` if needed), its name to the language picker in `pages/profile.js`, its date locale to `DATE_LOC` there, a font rule in `styles.css` if the script needs one, and a CI e2e run.
+- Arabic uses Noto Sans Arabic and Amharic Noto Sans Ethiopic (loaded in `src/index.html`, applied by `html[lang=..]` rules in `styles.css`).
+- `tests/e2e.py <lang>` also checks `lang`/`dir`, reports Hebrew letters left on screen, and runs axe-core (WCAG 2.1 A/AA) on the main screens when `node_modules/axe-core` is installed; serious and critical findings fail. CI installs axe-core for this.
 
 ## Content accuracy (money + law = trust)
 
