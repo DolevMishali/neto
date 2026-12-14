@@ -100,7 +100,7 @@ function topic(t) {
       const done = S.done[l.id] != null,
         open = isOpen(l);
       const cls = !open ? 'lock' : l === cur ? 'cur' : '';
-      return `<button class="node ${cls}${done ? ' dn' : ''}" style="--c:${c.c}" ${open ? `data-go="${l.id}"` : 'aria-disabled="true"'} aria-label="שיעור ${i + 1}: ${l.name}${done ? ' — הושלם' : !open ? ' — נעול' : ''}">
+      return `<button class="node ${cls}${done ? ' dn' : ''}" style="--c:${c.c}" ${open ? `data-go="${l.id}"` : 'aria-disabled="true"'}>
       <span class="c" aria-hidden="true">${done ? '✓' : !open ? '<svg width="26" height="26" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>' : i + 1}</span><span class="nt2"><b>${l.name}</b><span>${l.min} דקות${done ? ' · ' + S.done[l.id] + '%' : !open ? ' · נפתח אחרי השיעור הקודם' : ''}</span></span>${l === cur && open ? '<span class="startp" aria-hidden="true">להתחיל</span>' : ''}</button>`;
     })
     .join('')}</div>

@@ -1,8 +1,8 @@
 // Page: home.
 /* ===== home ===== */
-// the wordmark: "Neto" in English mode; in Hebrew the brand, written with escapes so the build
+// the wordmark: "Neto" in every language but Hebrew; in Hebrew the brand, written with escapes so the build
 // does not treat it as the word "net" and translate it
-const BRAND = () => (document.documentElement.lang === 'en' ? 'Neto' : 'נטו');
+const BRAND = () => (document.documentElement.lang !== 'he' ? 'Neto' : 'נטו');
 // one line of "what changed": label and value straight from RATES, with when it applies
 const newsRow = (k) =>
   `<div class="kv"><span>${RATES[k].t}<small>${RATES[k].eff}</small></span><b>${rateTxt(k, RATES[k])}</b></div>`;

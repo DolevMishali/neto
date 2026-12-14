@@ -12,13 +12,21 @@ from srcload import load
 SRC=os.path.join(ROOT,'src','index.html');OUT=os.path.join(ROOT,'dist','index.html')
 s=load(ROOT)
 D=json.load(open(os.path.join(HERE,'dict.json'),encoding='utf-8'))
-ids={};HE=[];EN=[];missing=[]
+# More languages: i18n/<code>.json, keyed by the same Hebrew source text as dict.json (English).
+# RTL holds the right-to-left ones; every other language is laid out left to right.
+EXTRA=['ar','ru','am'];RTL={'he','ar'}
+XD={c:json.load(open(os.path.join(HERE,c+'.json'),encoding='utf-8')) for c in EXTRA if os.path.exists(os.path.join(HERE,c+'.json'))}
+ids={};HE=[];EN=[];XT={c:[] for c in XD};missing=[]
 def gid(v):
     if v not in ids:
         ids[v]=len(HE);HE.append(v)
         if v not in D:missing.append(v)
         EN.append(D.get(v,v))
+        for c in XD:XT[c].append(XD[c].get(v,v))
     return ids[v]
+def brand(i):
+    HE[i]='נטו';EN[i]='Neto'
+    for c in XD:XT[c][i]='Neto'
 def unesc_str(raw):
     body=raw[1:-1]
     return re.sub(r'\\(u\{?[0-9a-fA-F]+\}?|.)',lambda m:{'n':'\n','t':'\t'}.get(m.group(1),m.group(1)) if not m.group(1).startswith('u') else chr(int(m.group(1)[1:].strip('{}'),16)),body)
@@ -55,7 +63,7 @@ for p in parts:
         if not HEB.search(t0):return '>'+t0+'<'
         k=t0.strip()
         if k=='נטו':
-            i=gid('נטו\u2060');EN[i]='Neto';HE[i]='נטו'
+            i=gid('נטו\u2060');brand(i)
         else:i=gid(k)
         return '>'+t0.replace(k,'{{%d}}'%i)+'<'
     p=re.sub(r'>([^<]+)<',tx,p)
@@ -63,7 +71,7 @@ for p in parts:
         v=m.group(2)
         if not HEB.search(v):return m.group(0)
         if v=='נטו':
-            i=gid('נטו\u2060');EN[i]='Neto';HE[i]='נטו'
+            i=gid('נטו\u2060');brand(i)
         else:i=gid(v)
         return m.group(1)+'="{{%d}}"'%i
     p=re.sub(r'(\w[\w-]*)="([^"]*)"',ta,p)
@@ -78,12 +86,24 @@ if '--prune' in sys.argv and problems['unused']:
     with open(os.path.join(HERE,'dict.json'),'w',encoding='utf-8',newline='\n') as f:f.write(json.dumps(keep,ensure_ascii=False,indent=0)+'\n')
     print('pruned',len(D)-len(keep),'unused entries');problems['unused']=[]
 n_problems=dictcheck.report(problems)
+for c in XD:
+    pc=dictcheck.check(XD[c],used)
+    if '--prune' in sys.argv and pc['unused']:
+        keep={k:v for k,v in XD[c].items() if k in set(used)}
+        with open(os.path.join(HERE,c+'.json'),'w',encoding='utf-8',newline='\n') as f:f.write(json.dumps(keep,ensure_ascii=False,indent=0)+'\n')
+        print(c+': pruned',len(XD[c])-len(keep),'unused entries');pc['unused']=[]
+    if any(pc.values()):print('['+c+']')
+    n_problems+=dictcheck.report(pc)
 def J(x):return json.dumps(x,ensure_ascii=False).replace('</','<\\/')
-boot=f'''const LANG=(()=>{{try{{const v=JSON.parse(localStorage.getItem('shekel-v1')||'{{}}');return v.lang==='en'?'en':'he'}}catch(e){{return 'he'}}}})();
-const I18N={{he:{J(HE)},en:{J(EN)}}};
+LANGS=['he','en']+list(XD)
+TABLES=''.join(f',{c}:{J(XT[c])}' for c in XD)
+boot=f'''const LANGS={J(LANGS)},RTL_LANGS={J(sorted(RTL))};
+const LANG=(()=>{{try{{const v=JSON.parse(localStorage.getItem('shekel-v1')||'{{}}');return LANGS.includes(v.lang)?v.lang:'he'}}catch(e){{return 'he'}}}})();
+const RTL=RTL_LANGS.includes(LANG);
+const I18N={{he:{J(HE)},en:{J(EN)}{TABLES}}};
 const _t=i=>I18N[LANG][i];
-const BK=LANG==='he'?'→':'←',FW=LANG==='he'?'←':'→';
-document.documentElement.lang=LANG;document.documentElement.dir=LANG==='he'?'rtl':'ltr';document.title=_t({tid});
+const BK=RTL?'→':'←',FW=RTL?'←':'→';
+document.documentElement.lang=LANG;document.documentElement.dir=RTL?'rtl':'ltr';document.title=_t({tid});
 document.body.insertAdjacentHTML('afterbegin',document.getElementById('shellT').innerHTML.replace(/\\{{\\{{(\\d+)\\}}\\}}/g,(m,i)=>_t(+i)));
 '''
 body='<body>\n'+''.join(styles)+'\n<template id="shellT">'+''.join(shell)+'</template>\n'

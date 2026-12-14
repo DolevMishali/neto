@@ -819,7 +819,7 @@ html[dir=ltr] .split i{transform-origin:0 50%}
 /* ===== 2027 redesign: "shtar" (banknote) =====
    Vault background, ink text, one yellow per screen. Lists are thin lines, not cards; a banknote
    (flat colour + serial + face value) only for what matters. Six notes, one per area. */
-:root,html[data-theme=dark],html[data-theme=light]{--n-work:#3f5bd8;--n-home:#c8571f;--n-save:#1d8657;--n-daily:#0b7f84;--n-teen:#946800;--n-rights:#7a4ed4;--num:Rubik,"Segoe UI",Arial,sans-serif;--card-r:16px}
+:root,html[data-theme=dark],html[data-theme=light]{--n-work:#3f5bd8;--n-home:#b5501c;--n-save:#1d8657;--n-daily:#0b7f84;--n-teen:#946800;--n-rights:#7a4ed4;--num:Rubik,"Segoe UI",Arial,sans-serif;--card-r:16px}
 html[data-theme=dark]{--bg:#0e1020!important;--soft:#15182a!important;--line:#23263d!important;--ink:#f2f3f8!important;--mute:#b3b8cc!important;--mute2:#9ca2ba;--surf2:#15182a;--tile:#1f2342;--navbg:#0b0d1a;--fire:#ff8a5b;--yink:#f5b400}
 html[data-theme=light]{--mute2:#5d6378;--tile:#eceef6;--fire:#b4501c;--yink:#8a5f00}
 .num{font-family:var(--num);font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
@@ -836,12 +836,12 @@ html[dir=ltr] svg.chev{transform:scaleX(-1)}
 .sech h2.lbl{margin:0;font-size:.8125rem;font-weight:500;color:var(--mute2)}
 /* banknote */
 .note{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:10px;width:100%;padding:16px 18px;border-radius:18px;background:var(--n);color:#fff;border:0;text-align:start;text-decoration:none;font:inherit}
-.note .nk{display:flex;justify-content:space-between;gap:8px;font-size:.66rem;letter-spacing:.12em;color:rgba(255,255,255,.86)}
+.note .nk{display:flex;justify-content:space-between;gap:8px;font-size:.66rem;letter-spacing:.12em;color:#fff}
 .note .nb{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .note .nt{display:flex;flex-direction:column;gap:4px;min-width:0}
 .note .ntt{display:block;margin:0;font-size:1.75rem;font-weight:700;letter-spacing:-.01em;line-height:1.1;color:#fff}
 .note h1.ntt{font-size:1.875rem}
-.note .ns{font-size:.875rem;line-height:1.4;color:rgba(255,255,255,.9)}
+.note .ns{font-size:.875rem;line-height:1.4;color:#fff}
 .note .why{font-size:.78rem;opacity:.85}
 .note .nv{display:flex;align-items:baseline;gap:3px;flex:none}
 .note .nv b{font-family:var(--num);font-size:2.75rem;font-weight:800;line-height:1;letter-spacing:-.03em}
@@ -892,8 +892,8 @@ html[dir=ltr] svg.chev{transform:scaleX(-1)}
 .catn .ntt{font-size:1.2rem}
 .catn .ns{font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .catn .nv b{font-size:2.25rem}
-.catn .nv small{font-size:.7rem;opacity:.85}
-.catn .nf{display:flex;align-items:center;gap:10px;font-size:.7rem;letter-spacing:.12em;opacity:.9}
+.catn .nv small{font-size:.7rem}
+.catn .nf{display:flex;align-items:center;gap:10px;font-size:.7rem;letter-spacing:.12em}
 .catn .nf i{flex:1;height:1px;background:rgba(255,255,255,.35)}
 /* category and topic */
 .topics{gap:0}
@@ -952,6 +952,10 @@ html[dir=ltr] svg.chev{transform:scaleX(-1)}
 /* finish */
 .done2 .stamp{display:block;width:200px;height:200px;margin:6px auto 16px;color:#f5b400;transform:rotate(-8deg);animation:pop .6s cubic-bezier(.2,1.5,.4,1) both}
 .stamp text{font-family:Rubik,"Segoe UI",Arial,sans-serif}
+html[lang=ar] body,html[lang=ar] .stamp text{font-family:"Noto Sans Arabic",Rubik,"Segoe UI",Arial,sans-serif}
+html[lang=am] body,html[lang=am] .stamp text{font-family:"Noto Sans Ethiopic",Rubik,"Segoe UI",Arial,sans-serif}
+/* letter-spacing breaks the joined letters of Arabic script */
+html[lang=ar] *{letter-spacing:normal!important}
 .stamp .sv{font-family:var(--num);font-size:52px;font-weight:800;letter-spacing:-.03em;fill:#1a1400}
 .stamp .su{font-size:14px;font-weight:700;fill:#1a1400}
 .done2 small{color:var(--mute);font-weight:400}
@@ -1014,6 +1018,7 @@ html[dir=ltr] svg.chev{transform:scaleX(-1)}
 .segd{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px;border-radius:12px;background:var(--soft)}
 .segd button{min-height:44px;border:0;border-radius:9px;background:transparent;color:var(--mute);font:inherit;font-size:.875rem}
 .segd button[aria-checked=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.segd[aria-labelledby=setLang]{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(5.5rem,1fr))}
 .tsize{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--soft)}
 .tsize button{width:44px;height:44px;flex:none;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:600}
 .tsize button.s0{font-size:14px}

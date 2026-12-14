@@ -6,7 +6,7 @@
     "build": "python i18n/build.py && node scripts/copy-public.mjs",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "test:e2e": "python tests/e2e.py he && python tests/e2e.py en",
+    "test:e2e": "python tests/e2e.py he && python tests/e2e.py en && python tests/e2e.py ar && python tests/e2e.py ru && python tests/e2e.py am",
     "test:unit": "node --test \"tests/unit/*.test.mjs\"",
     "format": "prettier --write \"src/js/**/*.js\"",
     "format:check": "prettier --check \"src/js/**/*.js\""
