@@ -2326,5 +2326,8 @@
 "<span class=\"nf\"><span>הושלמו</span><i aria-hidden=\"true\"></i><span>": "<span class=\"nf\"><span>Done</span><i aria-hidden=\"true\"></i><span>",
 "נושא ": "Topic ",
 "תחום ": "Area ",
-" נקודות": " points"
+" נקודות": " points",
+"חדש": "New",
+"בקרוב": "Coming soon",
+"זיהוי אוטומטי של המספרים מתמונה": "Automatic reading of the numbers from a photo"
 }
