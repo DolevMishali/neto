@@ -271,8 +271,8 @@ export const CONTENT: ContentBundle = {
       {
        "t": "q",
        "q": {
-        "he": "ברוטו 9,820.88 ₪ ונטו 8,152.88 ₪. לאן הלכו 1,668 ₪?",
-        "en": "Gross ₪9,820.88 and net ₪8,152.88. Where did ₪1,668 go?"
+        "he": "ברוטו 9,820.88 ₪ ונטו 8,108.22 ₪. לאן הלכו 1,712.66 ₪?",
+        "en": "Gross ₪9,820.88 and net ₪8,108.22. Where did ₪1,712.66 go?"
        },
        "o": [
         {
@@ -2762,7 +2762,7 @@ export const CONTENT: ContentBundle = {
        "en": "National Insurance"
       },
       "value": {
-       "he": "195.00",
+       "he": "228.36",
        "en": null
       }
      },
@@ -2772,7 +2772,7 @@ export const CONTENT: ContentBundle = {
        "en": "Health tax"
       },
       "value": {
-       "he": "347.00",
+       "he": "358.30",
        "en": null
       }
      }
@@ -2889,7 +2889,7 @@ export const CONTENT: ContentBundle = {
        "en": "Total deductions"
       },
       "value": {
-       "he": "1,668.00",
+       "he": "1,712.66",
        "en": null
       }
      },
@@ -2899,7 +2899,7 @@ export const CONTENT: ContentBundle = {
        "en": "Net pay"
       },
       "value": {
-       "he": "8,152.88 ₪",
+       "he": "8,108.22 ₪",
        "en": null
       }
      }

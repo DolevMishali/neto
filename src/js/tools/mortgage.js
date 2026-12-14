@@ -28,7 +28,7 @@ function mortgagePage() {
   )
     .replace(/data-iv="[^"]*" /g, '')
     .replace(/data-v=/g, 'data-mgy=')}</div>
- </div><p class="hint">הריבית הממוצעת על משכנתאות חדשות הייתה כ-5.3% באוקטובר 2026, לפי בנק ישראל. הריבית שלך תלויה בבנק, בתמהיל ובאחוז המימון.</p></section>
+ </div><p class="hint">הריבית הממוצעת על משכנתאות חדשות הייתה כ-4.4% באוקטובר 2026, לפי בנק ישראל. הריבית שלך תלויה בבנק, בתמהיל ובאחוז המימון.</p></section>
  <div id="mgRes" aria-live="polite"></div>`;
   mgRes();
 }

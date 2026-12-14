@@ -49,7 +49,7 @@ function rgCard(y, W) {
    p.noWork
      ? ''
      : `<h3 id="rgr${y}">מה היה בשנה הזאת?</h3>
- <div class="ichips" role="group" aria-labelledby="rgr${y}">${RG_REASONS.map(([k, t]) => `<button class="ichip" aria-pressed="${p.r.includes(k)}" data-rgr="${y}:${k}">${t}</button>`).join('')}</div>
+ <div class="ichips" role="group" aria-labelledby="rgr${y}">${RG_REASONS.filter(([k]) => k !== 'reserve' || +y >= 2026).map(([k, t]) => `<button class="ichip" aria-pressed="${p.r.includes(k)}" data-rgr="${y}:${k}">${t}</button>`).join('')}</div>
  <h3>מה לאסוף</h3><ul class="rgdocs">${p.docs.map((d) => `<li>${btn('rgdoc', `data-rgg="${y}:${d.k}"`, d.got, d.t, 'checkbox')}</li>`).join('')}</ul>
  <p class="lbl">${p.got === p.docs.length ? 'כל המסמכים נאספו' : `נאספו ${p.got} מתוך ${p.docs.length} מסמכים`}</p>
  ${p.debt ? flag('warn', '<b>ייתכן שיתברר חוב ולא החזר.</b> בשנה עם כמה מעסיקים בלי תיאום מס, כדאי לבדוק קודם בסימולטור באתר רשות המסים.') : ''}
