@@ -1,6 +1,6 @@
 """End-to-end checks for the built web app (dist/index.html). Fails on any JS error.
 
-usage: python3 tests/e2e.py he|en        screenshots -> tests/out/
+usage: python3 tests/e2e.py he|en|ar|ru|am        screenshots -> tests/out/
 
 Checks:
   onboarding   a fresh visitor sees onboarding; a seeded profile skips it
@@ -8,6 +8,10 @@ Checks:
   lessons      every lesson can be played to the end
   persistence  a finished lesson survives a reload
   two tabs     progress saved in one tab is not overwritten by another tab's older copy
+  language     the page has the language's lang and direction (rtl for he and ar), and how much
+               Hebrew is left on screen in other languages
+  axe          accessibility (WCAG 2.1 A/AA) on the main screens with axe-core, when
+               node_modules/axe-core is installed; serious and critical findings fail
 """
 import os
 import pathlib
@@ -31,6 +35,9 @@ PAGES = {
     '#cat-teen': '#app .topic', '#topic-tax': '#app .node', '#a11y': '#app .prose', '#privacy': '#app .prose',
 }
 NO_H1 = {'#reels'}
+RTL = {'he', 'ar'}
+AXE = ROOT / 'node_modules' / 'axe-core' / 'axe.min.js'
+AXE_PAGES = ['', '#learn', '#tools', '#profile', '#tool-slip', '#tool-rights', '#topic-tax']
 
 
 class Check:
@@ -305,6 +312,49 @@ def check_slip_terms(page, check):
     check(page.input_value('[data-f="gross"]') == '' and page.locator('#slipRes *').count() == 0, 'slip terms: clear left data on the page')
 
 
+def check_language(page, lang, check):
+    """lang and dir on <html>; Hebrew letters left on screen in another language are reported."""
+    page.goto(URL)
+    page.wait_for_timeout(300)
+    got = page.evaluate('[document.documentElement.lang, document.documentElement.dir]')
+    check(got == [lang, 'rtl' if lang in RTL else 'ltr'], f'language: html lang/dir is {got}')
+    if lang == 'he':
+        return
+    left = {}
+    for route in PAGES:
+        page.goto(URL + route)
+        page.wait_for_timeout(250)
+        # text marked lang="he" (the language picker's own name) is Hebrew on purpose
+        n = page.evaluate("""() => { const w = document.createTreeWalker(document.getElementById('app'), NodeFilter.SHOW_TEXT);
+          let n = 0, t; while ((t = w.nextNode())) { if (t.parentElement.closest('[lang=he]')) continue;
+          n += (t.data.match(/[\\u0590-\\u05FF]/g) || []).length } return n }""")
+        if n:
+            left[route or '#home'] = n
+    print(f'{lang}: Hebrew letters left on screen: {left or "none"}')
+
+
+def check_axe(page, lang, check):
+    """axe-core on the main screens; serious and critical violations fail."""
+    if not AXE.exists():
+        print(f'{lang}: axe skipped (npm install axe-core to run it)')
+        return
+    src = AXE.read_text(encoding='utf-8')
+    seen = {}
+    for route in AXE_PAGES:
+        page.goto(URL + route)
+        page.wait_for_timeout(300)
+        page.add_script_tag(content=src)
+        res = page.evaluate("""() => axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } })
+          .then(r => r.violations.map(v => ({ id: v.id, impact: v.impact, n: v.nodes.length, t: v.nodes[0] && v.nodes[0].target.join(' ') })))""")
+        for v in res:
+            seen.setdefault((v['id'], v['impact']), []).append(f"{route or '#home'} x{v['n']} {v['t']}")
+    for (rule, impact), where in sorted(seen.items()):
+        print(f'{lang}: axe {impact} {rule}: {"; ".join(where[:3])}')
+        check(impact not in ('serious', 'critical'), f'axe {impact}: {rule} on {", ".join(w.split()[0] for w in where)}')
+    if not seen:
+        print(f'{lang}: axe found nothing on {len(AXE_PAGES)} screens')
+
+
 def run(lang):
     OUT.mkdir(parents=True, exist_ok=True)
     check = Check()
@@ -323,6 +373,8 @@ def run(lang):
         if ids:
             check_persistence(page, ids[0], check)
         check_pages(page, lang, check)
+        check_language(page, lang, check)
+        check_axe(page, lang, check)
         check_tool_answers(page, check)
         check_slip_terms(page, check)
         check_backup(browser, lang, check)

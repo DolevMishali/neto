@@ -1,4 +1,12 @@
 // Page: profile and settings.
+// weekday letters in the interface language, always Gregorian with Western digits
+const DATE_LOC = {
+  he: 'he-IL',
+  en: 'en-GB',
+  ar: 'ar-u-nu-latn',
+  ru: 'ru-RU',
+  am: 'am-ET-u-ca-gregory-nu-latn',
+};
 /* ===== profile ===== */
 function profilePage() {
   document.body.classList.remove('onb');
@@ -11,7 +19,7 @@ function profilePage() {
     d.setDate(d.getDate() - i);
     wk.push({
       k: day(d),
-      l: d.toLocaleDateString(document.documentElement.lang === 'en' ? 'en-GB' : 'he-IL', {
+      l: d.toLocaleDateString(DATE_LOC[document.documentElement.lang] || 'he-IL', {
         weekday: 'narrow',
       }),
       t: i === 0,
@@ -54,6 +62,9 @@ function profilePage() {
  <div class="segd" role="radiogroup" aria-labelledby="setLang">${[
    ['he', 'עברית'],
    ['en', 'English'],
+   ['ar', 'العربية'],
+   ['ru', 'Русский'],
+   ['am', 'አማርኛ'],
  ]
    .map(
      ([k, t]) =>
