@@ -18,6 +18,6 @@ function noteHTML(o) {
     tag = o.tag || 'div',
     h = o.h || 'b';
   return `<${tag} class="note${o.cls ? ' ' + o.cls : ''}" style="--n:${N.n}" ${o.attrs || ''}>
-  ${o.k1 || o.k2 ? `<span class="nk"><span>${o.k1 || ''}</span><span dir="ltr">${o.k2 || ''}</span></span>` : ''}
+  ${o.k1 || o.k2 ? `<span class="nk"><span>${o.k1 || ''}</span><span dir="auto">${o.k2 || ''}</span></span>` : ''}
   <span class="nb"><span class="nt"><${h} class="ntt">${o.title}</${h}>${o.sub ? `<span class="ns">${o.sub}</span>` : ''}</span>${o.val != null ? `<span class="nv"><b dir="ltr">${o.val}</b>${o.unit ? `<small>${o.unit}</small>` : ''}</span>` : ''}</span>${o.extra || ''}</${tag}>`;
 }

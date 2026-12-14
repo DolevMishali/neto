@@ -1378,7 +1378,6 @@
 "צהריים טובים": "Good afternoon",
 "ערב טוב": "Good evening",
 "להמשיך מאיפה שעצרת": "Pick up where you left off",
-" · שיעור ": " · Lesson ",
 "בוא נתחיל": "Let's start",
 "מומלץ לגיל ": "Recommended for age ",
 "מומלץ בשבילך": "Recommended for you",
@@ -2323,5 +2322,6 @@
 "עוד אין תחום בתהליך. כשמתחילים שיעור, התחום יופיע כאן.": "No area in progress yet. Once you start a lesson, its area shows up here.",
 "עוד לא נבדקה": "Not checked yet",
 "עונים על השאלות, והרשימה תופיע כאן.": "Answer the questions, and the list will show up here.",
-"פתוחה עד 31.12.": "Open until 31.12."
+"פתוחה עד 31.12.": "Open until 31.12.",
+"שיעור ": "Lesson "
 }
