@@ -35,6 +35,11 @@ function clsNext(l) {
   const nx = u.ls.slice(u.ls.indexOf(l.id) + 1).find((id) => st.done[id] == null);
   return nx ? clsLesson(nx) : null;
 }
+// back to the class-mode home screen: change the hash (hashchange redraws) or redraw when already there
+function clsHome() {
+  if (location.hash && location.hash !== '#') location.hash = '';
+  else route();
+}
 const clsDone = (st, u) => u.ls.filter((id) => st.done[id] != null).length;
 const clsPct = (st, u) => Math.round((100 * clsDone(st, u)) / u.ls.length);
 const clsRes = (st, u) => {
@@ -302,8 +307,7 @@ app.addEventListener('click', (e) => {
         s.st = null;
         s.role = null;
         save(true);
-        location.hash = '';
-        route();
+        clsHome();
       },
     });
   const t = e.target.closest('[data-clstest]');

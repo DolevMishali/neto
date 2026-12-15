@@ -86,8 +86,7 @@ async function clsLogin() {
   c.tu = clsUser(u);
   c.demo = false;
   save(true);
-  location.hash = '';
-  route();
+  clsHome();
 }
 // account tool: makes the line for TEACHERS. The password stays with the person who made it.
 function clsAdminPage() {
@@ -275,8 +274,7 @@ app.addEventListener('click', (e) => {
     c.tu = CLS_DEMO;
     c.demo = true;
     save(true);
-    location.hash = '';
-    return route();
+    return clsHome();
   }
   if (e.target.closest('[data-clslogout]')) {
     const c = clsS();
@@ -284,8 +282,7 @@ app.addEventListener('click', (e) => {
     c.tu = null;
     c.demo = false;
     save(true);
-    location.hash = '';
-    return route();
+    return clsHome();
   }
   if (e.target.closest('[data-clspw]')) {
     $('clsAP').value = clsPassword();
@@ -320,8 +317,7 @@ app.addEventListener('click', (e) => {
       onOk: () => {
         clsList().splice(+d.dataset.clsdel, 1);
         save(true);
-        location.hash = '';
-        route();
+        clsHome();
       },
     });
   const q = e.target.closest('[data-clsq]');

@@ -1144,7 +1144,7 @@ body.clsboard .wrap{max-width:1100px}
 .bq h2{font-size:clamp(1.2rem,2.6vw,1.9rem);margin:8px 0 14px}
 .bqo{padding-inline-start:26px;font-size:clamp(1rem,2.2vw,1.4rem);line-height:1.6}
 .bqo li.ok{color:var(--ok);font-weight:700}
-.bqo li.off{opacity:.45}
+.bqo li.off{color:var(--mute)}
 .bqe{margin-top:10px;font-size:1rem;color:var(--mute)}
 .empty{padding:20px;border-radius:18px;background:var(--soft);text-align:center}
 .empty p{margin:6px 0 0;color:var(--mute);font-size:.9rem}
