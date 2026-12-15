@@ -7,7 +7,8 @@ import vm from 'node:vm';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 
-export function loadApp(files, names) {
+// ctx: globals the files need besides the language built-ins (for example crypto, btoa).
+export function loadApp(files, names, ctx = {}) {
   const code = files.map((f) => fs.readFileSync(path.join(ROOT, 'src', 'js', f), 'utf8')).join('\n');
-  return vm.runInNewContext(`${code}\n;({${names.join(',')}})`, {}, { filename: files.join('+') });
+  return vm.runInNewContext(`${code}\n;({${names.join(',')}})`, ctx, { filename: files.join('+') });
 }

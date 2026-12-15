@@ -93,11 +93,12 @@ $('askL').addEventListener('click', (e) => {
 // preview: opened from a tool's "why does this happen?"; a lesson that is still locked in the
 // learning path plays, but finishing it records no progress and no points
 function openLesson(id, obj, preview) {
-  const l = obj || ALL.find((x) => x.id === id);
-  if (!l || (!isOpen(l) && !preview)) return;
+  const l = obj || ALL.find((x) => x.id === id),
+    open = l && (isOpen(l) || clsOpen(l) || !!l.ctest);
+  if (!l || (!open && !preview)) return;
   L = {
     l,
-    preview: !isOpen(l),
+    preview: !open,
     steps: l.steps.map((s, i) => ({ ...s, _k: s._k || l.id + ':' + i })),
     i: 0,
     sel: null,
@@ -234,7 +235,7 @@ function check() {
   if (!ok) {
     if (!s.retry) {
       L.firstWrong.add(s.q);
-      L.steps.push({ ...s, retry: true });
+      if (!L.l.ctest) L.steps.push({ ...s, retry: true }); // a unit test counts the first answer only
       if (!/^(mine|review)/.test(L.l.id) || rv) missAdd(s._k, rv);
     }
   } else if (rv) {
