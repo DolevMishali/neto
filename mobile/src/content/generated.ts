@@ -33,7 +33,12 @@ export const CONTENT: ContentBundle = {
     "selfemp",
     "yearly",
     "negotiate",
-    "lifeev"
+    "lifeev",
+    "pensionmgmt",
+    "benefits",
+    "leave",
+    "bizown",
+    "special"
    ]
   },
   {
@@ -50,7 +55,15 @@ export const CONTENT: ContentBundle = {
    "topics": [
     "compound",
     "gemel",
-    "kaspit"
+    "kaspit",
+    "deposits",
+    "savebasics",
+    "market",
+    "risk",
+    "costs",
+    "kids",
+    "risky",
+    "longterm"
    ]
   },
   {
@@ -68,11 +81,19 @@ export const CONTENT: ContentBundle = {
     "rent1",
     "guar",
     "rent2",
+    "rentaid",
     "buyproc",
     "mortgage",
     "buy",
     "newbuild",
-    "permits"
+    "permits",
+    "govhousing",
+    "arnona",
+    "homebills",
+    "homeins",
+    "condo",
+    "sell",
+    "rentout"
    ]
   },
   {
@@ -91,7 +112,14 @@ export const CONTENT: ContentBundle = {
     "bank",
     "credit",
     "scams",
-    "insurance"
+    "insurance",
+    "consumer",
+    "loans",
+    "bankfees",
+    "bills",
+    "abroad",
+    "couple",
+    "debt"
    ]
   },
   {
@@ -109,7 +137,13 @@ export const CONTENT: ContentBundle = {
     "youth",
     "pocket",
     "firstcard",
-    "car"
+    "car",
+    "firstjobs",
+    "gaming",
+    "digisafe",
+    "beforearmy",
+    "smartbuy",
+    "famtalk"
    ]
   },
   {
@@ -124,7 +158,16 @@ export const CONTENT: ContentBundle = {
    },
    "color": "rights",
    "topics": [
-    "kolzchut"
+    "kolzchut",
+    "btl",
+    "famrights",
+    "health",
+    "disability",
+    "seniors",
+    "young",
+    "olim",
+    "crisis",
+    "claim"
    ]
   }
  ],
@@ -141,27 +184,70 @@ export const CONTENT: ContentBundle = {
   "yearly",
   "negotiate",
   "lifeev",
+  "pensionmgmt",
+  "benefits",
+  "leave",
+  "bizown",
+  "special",
   "compound",
   "gemel",
   "kaspit",
+  "deposits",
+  "savebasics",
+  "market",
+  "risk",
+  "costs",
+  "kids",
+  "risky",
+  "longterm",
   "rent1",
   "guar",
   "rent2",
+  "rentaid",
   "buyproc",
   "mortgage",
   "buy",
   "newbuild",
   "permits",
+  "govhousing",
+  "arnona",
+  "homebills",
+  "homeins",
+  "condo",
+  "sell",
+  "rentout",
   "budget",
   "bank",
   "credit",
   "scams",
   "insurance",
+  "consumer",
+  "loans",
+  "bankfees",
+  "bills",
+  "abroad",
+  "couple",
+  "debt",
   "youth",
   "pocket",
   "firstcard",
   "car",
-  "kolzchut"
+  "firstjobs",
+  "gaming",
+  "digisafe",
+  "beforearmy",
+  "smartbuy",
+  "famtalk",
+  "kolzchut",
+  "btl",
+  "famrights",
+  "health",
+  "disability",
+  "seniors",
+  "young",
+  "olim",
+  "crisis",
+  "claim"
  ],
  "topics": {
   "payslip": {
@@ -685,6 +771,116 @@ export const CONTENT: ContentBundle = {
      "min": 5,
      "qs": 3,
      "steps": null
+    },
+    {
+     "id": "payslip-4",
+     "i": 4,
+     "name": {
+      "he": "מתי התלוש צריך להגיע?",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "payslip-5",
+     "i": 5,
+     "name": {
+      "he": "הפרטים בראש התלוש",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "payslip-6",
+     "i": 6,
+     "name": {
+      "he": "שכר יסוד, תוספות ושעות נוספות",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "payslip-7",
+     "i": 7,
+     "name": {
+      "he": "דמי הבראה בתלוש",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "payslip-8",
+     "i": 8,
+     "name": {
+      "he": "יתרת חופשה ומחלה בתלוש",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "payslip-9",
+     "i": 9,
+     "name": {
+      "he": "ברוטו למס מול ברוטו לפנסיה",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "payslip-10",
+     "i": 10,
+     "name": {
+      "he": "שורות הפנסיה בתלוש",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "payslip-11",
+     "i": 11,
+     "name": {
+      "he": "הסכומים המצטברים בתלוש",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "payslip-12",
+     "i": 12,
+     "name": {
+      "he": "מצאתם טעות בתלוש? ככה פועלים",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "payslip-13",
+     "i": 13,
+     "name": {
+      "he": "מברוטו לנטו: תרגיל על תלוש אחד",
+      "en": null
+     },
+     "min": 5,
+     "qs": 3,
+     "steps": null
     }
    ]
   },
@@ -766,6 +962,105 @@ export const CONTENT: ContentBundle = {
      "min": 6,
      "qs": 5,
      "steps": null
+    },
+    {
+     "id": "tax-4",
+     "i": 4,
+     "name": {
+      "he": "שתי עבודות? עושים תיאום מס",
+      "en": null
+     },
+     "min": 4,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "tax-5",
+     "i": 5,
+     "name": {
+      "he": "החלפתם עבודה באמצע השנה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "tax-6",
+     "i": 6,
+     "name": {
+      "he": "שחררתם מהצבא? יש לכם נקודות זיכוי",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "tax-7",
+     "i": 7,
+     "name": {
+      "he": "סיימתם תואר ראשון? נקודת זיכוי",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "tax-8",
+     "i": 8,
+     "name": {
+      "he": "גרים ביישוב מזכה? הנחה במס",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "tax-9",
+     "i": 9,
+     "name": {
+      "he": "תרמתם? חלק חוזר אליכם",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "tax-10",
+     "i": 10,
+     "name": {
+      "he": "הפנסיה שלכם מורידה לכם מס",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "tax-11",
+     "i": 11,
+     "name": {
+      "he": "ביטוח לאומי בשתי עבודות",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "tax-12",
+     "i": 12,
+     "name": {
+      "he": "רשימת דצמבר: מה לסדר לפני סוף שנת המס",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
     }
    ]
   },
@@ -831,6 +1126,61 @@ export const CONTENT: ContentBundle = {
      },
      "min": 6,
      "qs": 7,
+     "steps": null
+    },
+    {
+     "id": "newjob-2",
+     "i": 2,
+     "name": {
+      "he": "ההודעה על תנאי העבודה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "newjob-3",
+     "i": 3,
+     "name": {
+      "he": "יום ניסיון זה יום עבודה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "newjob-4",
+     "i": 4,
+     "name": {
+      "he": "שכר גלובלי: מה בודקים",
+      "en": null
+     },
+     "min": 4,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "newjob-5",
+     "i": 5,
+     "name": {
+      "he": "דמי נסיעה: כמה ומתי",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "newjob-6",
+     "i": 6,
+     "name": {
+      "he": "\"תעבוד/י אצלנו כפרילנסר\"",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
      "steps": null
     }
    ]
@@ -920,6 +1270,72 @@ export const CONTENT: ContentBundle = {
      "min": 4,
      "qs": 3,
      "steps": null
+    },
+    {
+     "id": "pension-4",
+     "i": 4,
+     "name": {
+      "he": "לא בחרתם קרן? קרן ברירת מחדל",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "pension-5",
+     "i": 5,
+     "name": {
+      "he": "מתי מתחילים להפריש לכם לפנסיה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "pension-6",
+     "i": 6,
+     "name": {
+      "he": "מחליפים עבודה: מה קורה לפנסיה?",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "pension-7",
+     "i": 7,
+     "name": {
+      "he": "פרישה: קצבה חודשית או סכום חד פעמי?",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "pension-8",
+     "i": 8,
+     "name": {
+      "he": "קיבוע זכויות: הטופס שחוסך מס בפנסיה",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "pension-9",
+     "i": 9,
+     "name": {
+      "he": "מהתלוש עד קרן הפנסיה: בודקים שהכסף הגיע",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
     }
    ]
   },
@@ -964,6 +1380,61 @@ export const CONTENT: ContentBundle = {
      },
      "min": 3,
      "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "study-2",
+     "i": 2,
+     "name": {
+      "he": "מתי הקרן נפתחת?",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "study-3",
+     "i": 3,
+     "name": {
+      "he": "הקרן נזילה. חייבים למשוך?",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "study-4",
+     "i": 4,
+     "name": {
+      "he": "שכר מעל התקרה של קרן השתלמות",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "study-5",
+     "i": 5,
+     "name": {
+      "he": "משיכה מוקדמת: כמה זה עולה?",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "study-6",
+     "i": 6,
+     "name": {
+      "he": "מעבירים קרן בלי לאבד ותק",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
      "steps": null
     }
    ]
@@ -1013,6 +1484,72 @@ export const CONTENT: ContentBundle = {
      "min": 3,
      "qs": 4,
      "steps": null
+    },
+    {
+     "id": "wage-1",
+     "i": 1,
+     "name": {
+      "he": "רושמים שעות, שומרים זכויות",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "wage-2",
+     "i": 2,
+     "name": {
+      "he": "הפסקות: מתי מגיע ומתי משלמים",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "wage-3",
+     "i": 3,
+     "name": {
+      "he": "שבת ויום המנוחה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "wage-4",
+     "i": 4,
+     "name": {
+      "he": "מה אסור להוריד מהשכר",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "wage-5",
+     "i": 5,
+     "name": {
+      "he": "טיפים: של מי הכסף",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "wage-6",
+     "i": 6,
+     "name": {
+      "he": "כמה שעות מותר לעבוד",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
     }
    ]
   },
@@ -1061,6 +1598,72 @@ export const CONTENT: ContentBundle = {
      "min": 5,
      "qs": 5,
      "steps": null
+    },
+    {
+     "id": "leaving-1",
+     "i": 1,
+     "name": {
+      "he": "הוזמנתם לשימוע",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "leaving-2",
+     "i": 2,
+     "name": {
+      "he": "כמה ימי הודעה מוקדמת",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "leaving-3",
+     "i": 3,
+     "name": {
+      "he": "איך מחשבים פיצויי פיטורים",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "leaving-4",
+     "i": 4,
+     "name": {
+      "he": "מתפטרים ובכל זאת מקבלים פיצויים",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "leaving-5",
+     "i": 5,
+     "name": {
+      "he": "מתי מפסידים פיצויים",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "leaving-6",
+     "i": 6,
+     "name": {
+      "he": "טופס 161 במבט אחד",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
     }
    ]
   },
@@ -1098,6 +1701,72 @@ export const CONTENT: ContentBundle = {
      "name": {
       "he": "נגמרה העבודה, מה עכשיו?",
       "en": "The job ended. Now what?"
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "unemp-1",
+     "i": 1,
+     "name": {
+      "he": "תקופת אכשרה: עבדתי מספיק?",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "unemp-2",
+     "i": 2,
+     "name": {
+      "he": "ימי המתנה והתפטרות",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "unemp-3",
+     "i": 3,
+     "name": {
+      "he": "כמה ימים ישלמו לי",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "unemp-4",
+     "i": 4,
+     "name": {
+      "he": "כמה כסף זה בערך",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "unemp-5",
+     "i": 5,
+     "name": {
+      "he": "התייצבות והצעת עבודה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "unemp-6",
+     "i": 6,
+     "name": {
+      "he": "עבודה חלקית והכשרה בזמן אבטלה",
+      "en": null
      },
      "min": 3,
      "qs": 3,
@@ -1143,6 +1812,50 @@ export const CONTENT: ContentBundle = {
      "min": 4,
      "qs": 3,
      "steps": null
+    },
+    {
+     "id": "selfemp-1",
+     "i": 1,
+     "name": {
+      "he": "עוסק פטור או עוסק מורשה",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "selfemp-2",
+     "i": 2,
+     "name": {
+      "he": "ביטוח לאומי לעצמאים",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "selfemp-3",
+     "i": 3,
+     "name": {
+      "he": "פנסיה חובה לעצמאים",
+      "en": "Mandatory pension for the self-employed"
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "selfemp-4",
+     "i": 4,
+     "name": {
+      "he": "שכיר/ה וגם עצמאי/ת",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
     }
    ]
   },
@@ -1184,6 +1897,83 @@ export const CONTENT: ContentBundle = {
      "min": 3,
      "qs": 2,
      "steps": null
+    },
+    {
+     "id": "yearly-1",
+     "i": 1,
+     "name": {
+      "he": "בודקים את טופס 106",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "yearly-2",
+     "i": 2,
+     "name": {
+      "he": "עזבתם עבודה? לא שוכחים את ה-106",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "yearly-3",
+     "i": 3,
+     "name": {
+      "he": "מגישים בקשה להחזר מס, צעד אחר צעד",
+      "en": null
+     },
+     "min": 4,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "yearly-4",
+     "i": 4,
+     "name": {
+      "he": "עבדתם רק חלק מהשנה?",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "yearly-5",
+     "i": 5,
+     "name": {
+      "he": "אחרי ההגשה: מתי הכסף מגיע?",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "yearly-6",
+     "i": 6,
+     "name": {
+      "he": "מתי שכיר צריך להגיש דוח שנתי?",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "yearly-7",
+     "i": 7,
+     "name": {
+      "he": "מענק עבודה: גם בלי לשלם מס",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
     }
    ]
   },
@@ -1209,6 +1999,61 @@ export const CONTENT: ContentBundle = {
      },
      "min": 3,
      "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "negotiate-1",
+     "i": 1,
+     "name": {
+      "he": "שיעורי בית: כמה משלמים בשוק?",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "negotiate-2",
+     "i": 2,
+     "name": {
+      "he": "ההצעה הראשונה: מה עונים?",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "negotiate-3",
+     "i": 3,
+     "name": {
+      "he": "שתי הצעות: איזו שווה יותר?",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "negotiate-4",
+     "i": 4,
+     "name": {
+      "he": "איך מבקשים העלאה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "negotiate-5",
+     "i": 5,
+     "name": {
+      "he": "שכר שווה: מה החוק אומר",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
      "steps": null
     }
    ]
@@ -1251,6 +2096,492 @@ export const CONTENT: ContentBundle = {
      "min": 3,
      "qs": 2,
      "steps": null
+    },
+    {
+     "id": "lifeev-1",
+     "i": 1,
+     "name": {
+      "he": "תגמולי מילואים: איך מחושב",
+      "en": null
+     },
+     "min": 4,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "lifeev-2",
+     "i": 2,
+     "name": {
+      "he": "חזרתם ממילואים: הגנה מפיטורים",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "lifeev-3",
+     "i": 3,
+     "name": {
+      "he": "ימי היעדרות של בן הזוג בלידה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "lifeev-4",
+     "i": 4,
+     "name": {
+      "he": "מתחלקים בחופשת הלידה",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "lifeev-5",
+     "i": 5,
+     "name": {
+      "he": "טיפולי פוריות והעבודה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    }
+   ]
+  },
+  "pensionmgmt": {
+   "id": "pensionmgmt",
+   "cat": "work",
+   "name": {
+    "he": "ניהול החיסכון הפנסיוני",
+    "en": null
+   },
+   "desc": {
+    "he": "איתור כספים, דמי ניהול, ניוד, מסלולים וביטוח",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "דמי ניהול חשבון ביטוח פנסיוני",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%A0%D7%99%D7%94%D7%95%D7%9C_%D7%97%D7%A9%D7%91%D7%95%D7%9F_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%A4%D7%A0%D7%A1%D7%99%D7%95%D7%A0%D7%99"
+    },
+    {
+     "label": {
+      "he": "מעבר בין גופים פנסיוניים ובין מכשירים פנסיוניים",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%A2%D7%91%D7%A8_%D7%91%D7%99%D7%9F_%D7%92%D7%95%D7%A4%D7%99%D7%9D_%D7%A4%D7%A0%D7%A1%D7%99%D7%95%D7%A0%D7%99%D7%99%D7%9D_%D7%95%D7%91%D7%99%D7%9F_%D7%9E%D7%9B%D7%A9%D7%99%D7%A8%D7%99%D7%9D_%D7%A4%D7%A0%D7%A1%D7%99%D7%95%D7%A0%D7%99%D7%99%D7%9D"
+    },
+    {
+     "label": {
+      "he": "כיסוי ביטוחי במסגרת הביטוח הפנסיוני",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%9B%D7%99%D7%A1%D7%95%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97%D7%99_%D7%91%D7%9E%D7%A1%D7%92%D7%A8%D7%AA_%D7%94%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%94%D7%A4%D7%A0%D7%A1%D7%99%D7%95%D7%A0%D7%99"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "pensionmgmt-0",
+     "i": 0,
+     "name": {
+      "he": "יש לכם כסף ששכחתם? בודקים בהר הכסף",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "pensionmgmt-1",
+     "i": 1,
+     "name": {
+      "he": "דמי ניהול: הכסף הקטן שמצטבר לגדול",
+      "en": null
+     },
+     "min": 4,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "pensionmgmt-2",
+     "i": 2,
+     "name": {
+      "he": "ניוד: מעבירים את החיסכון למקום אחר",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "pensionmgmt-3",
+     "i": 3,
+     "name": {
+      "he": "מסלול ההשקעה: מי בחר בשבילכם?",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "pensionmgmt-4",
+     "i": 4,
+     "name": {
+      "he": "הביטוח שבתוך הפנסיה: נכות ושארים",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    }
+   ]
+  },
+  "benefits": {
+   "id": "benefits",
+   "cat": "work",
+   "name": {
+    "he": "הטבות, שווי ואופציות",
+    "en": null
+   },
+   "desc": {
+    "he": "רכב, טלפון, אופציות ומה זה עושה למס",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "שווי שימוש ברכב הוא רכיב שכר",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%22%D7%A9%D7%95%D7%95%D7%99_%D7%A9%D7%99%D7%9E%D7%95%D7%A9_%D7%91%D7%A8%D7%9B%D7%91%22_%D7%94%D7%95%D7%90_%D7%A8%D7%9B%D7%99%D7%91_%D7%A9%D7%9B%D7%A8_%D7%94%D7%A0%D7%9C%D7%A7%D7%97_%D7%91%D7%97%D7%A9%D7%91%D7%95%D7%9F_%D7%91%D7%91%D7%97%D7%99%D7%A0%D7%AA_%D7%94%D7%96%D7%9B%D7%90%D7%95%D7%AA_%D7%9C%D7%A7%D7%A6%D7%91%D7%AA_%D7%96%D7%99%D7%A7%D7%A0%D7%94_%D7%90%D7%95_%D7%9C%D7%A7%D7%A6%D7%91%D7%AA_%D7%A0%D7%9B%D7%95%D7%AA_%D7%9B%D7%9C%D7%9C%D7%99%D7%AA"
+    },
+    {
+     "label": {
+      "he": "שכר שווה",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%A9%D7%9B%D7%A8_%D7%A9%D7%95%D7%95%D7%94"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "benefits-0",
+     "i": 0,
+     "name": {
+      "he": "מה זה \"שווי\" בתלוש?",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "benefits-1",
+     "i": 1,
+     "name": {
+      "he": "רכב צמוד: כמה הוא עולה לכם באמת?",
+      "en": null
+     },
+     "min": 4,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "benefits-2",
+     "i": 2,
+     "name": {
+      "he": "קיבלתם אופציות או מניות מהעבודה?",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    }
+   ]
+  },
+  "leave": {
+   "id": "leave",
+   "cat": "work",
+   "name": {
+    "he": "חופשה, מחלה והבראה",
+    "en": null
+   },
+   "desc": {
+    "he": "ימי חופשה, ימי מחלה, דמי הבראה וימי אבל",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "ימי מחלה",
+      "en": "Sick days"
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%99%D7%9E%D7%99_%D7%9E%D7%97%D7%9C%D7%94"
+    },
+    {
+     "label": {
+      "he": "דמי הבראה",
+      "en": "Recreation pay (dmei havra'a)"
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%94%D7%91%D7%A8%D7%90%D7%94"
+    },
+    {
+     "label": {
+      "he": "ימי אבל",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%99%D7%9E%D7%99_%D7%90%D7%91%D7%9C"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "leave-0",
+     "i": 0,
+     "name": {
+      "he": "כמה ימי חופשה מגיעים לי",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "leave-1",
+     "i": 1,
+     "name": {
+      "he": "ימי מחלה: צוברים ומשלמים",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "leave-2",
+     "i": 2,
+     "name": {
+      "he": "ילד חולה בבית",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "leave-3",
+     "i": 3,
+     "name": {
+      "he": "ימי אבל",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "leave-4",
+     "i": 4,
+     "name": {
+      "he": "ימי חופשה שלא ניצלתי",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    }
+   ]
+  },
+  "bizown": {
+   "id": "bizown",
+   "cat": "work",
+   "name": {
+    "he": "מנהלים עסק קטן",
+    "en": null
+   },
+   "desc": {
+    "he": "מע\"מ, מקדמות, הוצאות מוכרות וחשבוניות",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "עוסק פטור",
+      "en": "Exempt dealer (osek patur)"
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%A2%D7%95%D7%A1%D7%A7_%D7%A4%D7%98%D7%95%D7%A8"
+    },
+    {
+     "label": {
+      "he": "הגשת דוחות תקופתיים ותשלום מע\"מ",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%A9%D7%AA_%D7%93%D7%95%22%D7%97%D7%95%D7%AA_%D7%AA%D7%A7%D7%95%D7%A4%D7%AA%D7%99%D7%99%D7%9D_%D7%95%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%9E%D7%A1_%D7%A2%D7%A8%D7%9A_%D7%9E%D7%95%D7%A1%D7%A3"
+    },
+    {
+     "label": {
+      "he": "תשלום מקדמות של עסק עצמאי למס הכנסה",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%9E%D7%A7%D7%93%D7%9E%D7%95%D7%AA_%D7%A9%D7%9C_%D7%A2%D7%A1%D7%A7_%D7%A2%D7%A6%D7%9E%D7%90%D7%99_%D7%9C%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "bizown-0",
+     "i": 0,
+     "name": {
+      "he": "מע\"מ: הכסף שלא שלכם",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "bizown-1",
+     "i": 1,
+     "name": {
+      "he": "מקדמות מס הכנסה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "bizown-2",
+     "i": 2,
+     "name": {
+      "he": "הוצאות מוכרות",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "bizown-3",
+     "i": 3,
+     "name": {
+      "he": "חשבונית, קבלה ומה ההבדל",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "bizown-4",
+     "i": 4,
+     "name": {
+      "he": "מחזור של עסק קטן: מה נחשב מכירה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    }
+   ]
+  },
+  "special": {
+   "id": "special",
+   "cat": "work",
+   "name": {
+    "he": "מצבים מיוחדים בעבודה",
+    "en": null
+   },
+   "desc": {
+    "he": "כוח אדם, חל\"ת, אפליה והטרדה מינית",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "עובדי קבלן כוח אדם",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%A2%D7%95%D7%91%D7%93%D7%99_%D7%A7%D7%91%D7%9C%D7%9F_%D7%9B%D7%95%D7%97_%D7%90%D7%93%D7%9D"
+    },
+    {
+     "label": {
+      "he": "חופשה ללא תשלום",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%97%D7%95%D7%A4%D7%A9%D7%94_%D7%9C%D7%9C%D7%90_%D7%AA%D7%A9%D7%9C%D7%95%D7%9D"
+    },
+    {
+     "label": {
+      "he": "מדריך להתמודדות עם הטרדה מינית במסגרת העבודה",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_%D7%9C%D7%94%D7%AA%D7%9E%D7%95%D7%93%D7%93%D7%95%D7%AA_%D7%A2%D7%9D_%D7%94%D7%98%D7%A8%D7%93%D7%94_%D7%9E%D7%99%D7%A0%D7%99%D7%AA_%D7%91%D7%9E%D7%A1%D7%92%D7%A8%D7%AA_%D7%94%D7%A2%D7%91%D7%95%D7%93%D7%94"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "special-0",
+     "i": 0,
+     "name": {
+      "he": "עובדים דרך חברת כוח אדם",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "special-1",
+     "i": 1,
+     "name": {
+      "he": "הוציאו אותי לחל\"ת",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "special-2",
+     "i": 2,
+     "name": {
+      "he": "אפליה בקבלה לעבודה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "special-3",
+     "i": 3,
+     "name": {
+      "he": "הטרדה מינית בעבודה",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "special-4",
+     "i": 4,
+     "name": {
+      "he": "נפגעתם בעבודה: דמי פגיעה",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
     }
    ]
   },
@@ -1277,6 +2608,50 @@ export const CONTENT: ContentBundle = {
      "min": 3,
      "qs": 2,
      "steps": null
+    },
+    {
+     "id": "compound-1",
+     "i": 1,
+     "name": {
+      "he": "כלל ה-72: תוך כמה שנים הכסף מכפיל את עצמו",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "compound-2",
+     "i": 2,
+     "name": {
+      "he": "מי שמתחיל ראשון: 10 שנים מול 30 שנים",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "compound-3",
+     "i": 3,
+     "name": {
+      "he": "ריבית דריבית נגדך: כשהחוב גדל לבד",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "compound-4",
+     "i": 4,
+     "name": {
+      "he": "הפקדה קבועה: 500 ₪ בחודש לאורך שנים",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
     }
    ]
   },
@@ -1299,6 +2674,61 @@ export const CONTENT: ContentBundle = {
      "name": {
       "he": "מה זה ולמי זה מתאים",
       "en": "What it is and who it suits"
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "gemel-1",
+     "i": 1,
+     "name": {
+      "he": "משיכה מגמל להשקעה: מתי, כמה מס ומה לבדוק",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "gemel-2",
+     "i": 2,
+     "name": {
+      "he": "אחרי גיל 60: קצבה בלי מס",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "gemel-3",
+     "i": 3,
+     "name": {
+      "he": "דמי ניהול בגמל להשקעה: מה מותר ואיך מורידים",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "gemel-4",
+     "i": 4,
+     "name": {
+      "he": "עוברים קופה או מסלול בלי לשלם מס",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "gemel-5",
+     "i": 5,
+     "name": {
+      "he": "תקרה אחת לכל הקופות, ופתיחה בכל גיל",
+      "en": null
      },
      "min": 3,
      "qs": 3,
@@ -1340,6 +2770,704 @@ export const CONTENT: ContentBundle = {
      "min": 3,
      "qs": 3,
      "steps": null
+    },
+    {
+     "id": "kaspit-2",
+     "i": 2,
+     "name": {
+      "he": "קרן כספית מול פיקדון: איך משווים",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "kaspit-3",
+     "i": 3,
+     "name": {
+      "he": "מק\"ם: הלוואה קצרה לבנק ישראל",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "kaspit-4",
+     "i": 4,
+     "name": {
+      "he": "קונים קרן כספית, צעד אחר צעד",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    }
+   ]
+  },
+  "deposits": {
+   "id": "deposits",
+   "cat": "save",
+   "name": {
+    "he": "פיקדונות ותוכניות חיסכון",
+    "en": null
+   },
+   "desc": {
+    "he": "פיקדון בבנק, תחנות יציאה, הצמדה ומיקוח על ריבית",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "הטבת מס מגיל 60 על רווחי הון וריבית",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%94%D7%98%D7%91%D7%AA_%D7%9E%D7%A1_%D7%9E%D7%92%D7%99%D7%9C_60_%D7%A2%D7%9C_%D7%A8%D7%95%D7%95%D7%97%D7%99_%D7%94%D7%95%D7%9F_%D7%95%D7%A2%D7%9C_%D7%A8%D7%99%D7%91%D7%99%D7%AA_%D7%9E%D7%A4%D7%A7%D7%93%D7%95%D7%A0%D7%95%D7%AA_%D7%95%D7%9E%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%95%D7%AA_%D7%97%D7%99%D7%A1%D7%9B%D7%95%D7%9F"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "deposits-0",
+     "i": 0,
+     "name": {
+      "he": "פיקדון בבנק: ריבית קבועה, משתנה ותחנות יציאה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "deposits-1",
+     "i": 1,
+     "name": {
+      "he": "מתמקחים על הריבית בפיקדון",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "deposits-2",
+     "i": 2,
+     "name": {
+      "he": "צמוד מדד או שקלי? הריבית שאחרי האינפלציה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    }
+   ]
+  },
+  "savebasics": {
+   "id": "savebasics",
+   "cat": "save",
+   "name": {
+    "he": "יסודות החיסכון",
+    "en": null
+   },
+   "desc": {
+    "he": "קרן חירום, חיסכון למטרה, אינפלציה וריבית ריאלית",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "פעמונים",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%A4%D7%A2%D7%9E%D7%95%D7%A0%D7%99%D7%9D"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "savebasics-0",
+     "i": 0,
+     "name": {
+      "he": "קרן חירום: איפה שמים אותה ואיך בונים",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "savebasics-1",
+     "i": 1,
+     "name": {
+      "he": "ריבית ריאלית: מה נשאר אחרי האינפלציה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "savebasics-2",
+     "i": 2,
+     "name": {
+      "he": "יעד האינפלציה וריבית בנק ישראל: מה זה עושה לחיסכון שלך",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "savebasics-3",
+     "i": 3,
+     "name": {
+      "he": "חיסכון למטרה גדולה: רכב, חתונה, טיול",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "savebasics-4",
+     "i": 4,
+     "name": {
+      "he": "בונים הרגל: לחסוך גם כשקשה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    }
+   ]
+  },
+  "market": {
+   "id": "market",
+   "cat": "save",
+   "name": {
+    "he": "שוק ההון: היסודות",
+    "en": null
+   },
+   "desc": {
+    "he": "מניה, אג\"ח, מדד, קרן נאמנות, קרן מחקה וקרן סל",
+    "en": null
+   },
+   "kz": [],
+   "lessons": [
+    {
+     "id": "market-0",
+     "i": 0,
+     "name": {
+      "he": "מניה: חתיכה קטנה מחברה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "market-1",
+     "i": 1,
+     "name": {
+      "he": "אג\"ח: הלוואה שאתם נותנים",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "market-2",
+     "i": 2,
+     "name": {
+      "he": "מדד: סל שמודד את השוק",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "market-3",
+     "i": 3,
+     "name": {
+      "he": "קרן נאמנות: קופה משותפת של הרבה משקיעים",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "market-4",
+     "i": 4,
+     "name": {
+      "he": "קרן מחקה וקרן סל: לקנות את כל המדד",
+      "en": null
+     },
+     "min": 4,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "market-5",
+     "i": 5,
+     "name": {
+      "he": "ניהול אקטיבי מול פסיבי: מה משלמים ועל מה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "market-6",
+     "i": 6,
+     "name": {
+      "he": "לפני שבוחרים קרן: חמש בדיקות",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "market-7",
+     "i": 7,
+     "name": {
+      "he": "אג\"ח כשהריבית זזה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    }
+   ]
+  },
+  "risk": {
+   "id": "risk",
+   "cat": "save",
+   "name": {
+    "he": "סיכון ופיזור",
+    "en": null
+   },
+   "desc": {
+    "he": "סיכון ותשואה, פיזור, אופק השקעה, תנודתיות ותזמון",
+    "en": null
+   },
+   "kz": [],
+   "lessons": [
+    {
+     "id": "risk-0",
+     "i": 0,
+     "name": {
+      "he": "סיכון ותשואה הולכים יחד",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "risk-1",
+     "i": 1,
+     "name": {
+      "he": "פיזור: לא לשים הכול במקום אחד",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "risk-2",
+     "i": 2,
+     "name": {
+      "he": "אופק השקעה: מתי תצטרכו את הכסף?",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "risk-3",
+     "i": 3,
+     "name": {
+      "he": "תנודתיות: כמה ההשקעה קופצת",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "risk-4",
+     "i": 4,
+     "name": {
+      "he": "לא לנסות לתזמן את השוק",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "risk-5",
+     "i": 5,
+     "name": {
+      "he": "סיכון מטבע: כשהדולר זז",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "risk-6",
+     "i": 6,
+     "name": {
+      "he": "קנייה בסכום קבוע כל חודש",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    }
+   ]
+  },
+  "costs": {
+   "id": "costs",
+   "cat": "save",
+   "name": {
+    "he": "עלויות ומס בהשקעות",
+    "en": null
+   },
+   "desc": {
+    "he": "דמי ניהול, עמלות, דמי משמרת, מס רווחי הון וקיזוז הפסדים, ופתיחת חשבון מסחר",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "דמי ניהול בקופת גמל להשקעה",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%A0%D7%99%D7%94%D7%95%D7%9C_%D7%91%D7%A7%D7%95%D7%A4%D7%AA_%D7%92%D7%9E%D7%9C_%D7%9C%D7%94%D7%A9%D7%A7%D7%A2%D7%94"
+    },
+    {
+     "label": {
+      "he": "הטבת מס מגיל 60 על רווחי הון וריבית",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%94%D7%98%D7%91%D7%AA_%D7%9E%D7%A1_%D7%9E%D7%92%D7%99%D7%9C_60_%D7%A2%D7%9C_%D7%A8%D7%95%D7%95%D7%97%D7%99_%D7%94%D7%95%D7%9F_%D7%95%D7%A2%D7%9C_%D7%A8%D7%99%D7%91%D7%99%D7%AA_%D7%9E%D7%A4%D7%A7%D7%93%D7%95%D7%A0%D7%95%D7%AA_%D7%95%D7%9E%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%95%D7%AA_%D7%97%D7%99%D7%A1%D7%9B%D7%95%D7%9F"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "costs-0",
+     "i": 0,
+     "name": {
+      "he": "מה אוכל לכם את התשואה: מפת העלויות",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "costs-1",
+     "i": 1,
+     "name": {
+      "he": "מס רווחי הון: משלמים רק על הרווח, ורק כשמוכרים",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "costs-2",
+     "i": 2,
+     "name": {
+      "he": "קיזוז הפסדים: הפסד שמקטין את המס",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "costs-3",
+     "i": 3,
+     "name": {
+      "he": "בנק או בית השקעות: איפה פותחים חשבון מסחר",
+      "en": null
+     },
+     "min": 4,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "costs-4",
+     "i": 4,
+     "name": {
+      "he": "מגיל 60: מס מופחת על רווחי הון וריבית",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "costs-5",
+     "i": 5,
+     "name": {
+      "he": "כמה עולות קרנות בפועל: אקטיבי, מחקה, כספית",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "costs-6",
+     "i": 6,
+     "name": {
+      "he": "מחיר קנייה ומחיר מכירה בקרן סל",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    }
+   ]
+  },
+  "kids": {
+   "id": "kids",
+   "cat": "save",
+   "name": {
+    "he": "חיסכון לכל ילד",
+    "en": "Savings for Every Child"
+   },
+   "desc": {
+    "he": "בנק או קופת גמל, מסלולים, הפקדת הורים ומה קורה בגיל 18 ו-21",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "תוכנית חיסכון לכל ילד",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA_%22%D7%97%D7%99%D7%A1%D7%9B%D7%95%D7%9F_%D7%9C%D7%9B%D7%9C_%D7%99%D7%9C%D7%93%22"
+    },
+    {
+     "label": {
+      "he": "שינוי מסלול חיסכון בחיסכון לכל ילד",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%A9%D7%99%D7%A0%D7%95%D7%99_%D7%9E%D7%A1%D7%9C%D7%95%D7%9C_%D7%97%D7%99%D7%A1%D7%9B%D7%95%D7%9F_%D7%91%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA_%22%D7%97%D7%99%D7%A1%D7%9B%D7%95%D7%9F_%D7%9C%D7%9B%D7%9C_%D7%99%D7%9C%D7%93%22"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "kids-0",
+     "i": 0,
+     "name": {
+      "he": "חיסכון לכל ילד: לבחור מסלול ולהכפיל את ההפקדה",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "kids-1",
+     "i": 1,
+     "name": {
+      "he": "החלפת מסלול בחיסכון לכל ילד",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "kids-2",
+     "i": 2,
+     "name": {
+      "he": "בגיל 18 הכסף מחכה: למשוך או לחכות ל-21?",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    }
+   ]
+  },
+  "risky": {
+   "id": "risky",
+   "cat": "save",
+   "name": {
+    "he": "השקעות מסוכנות ומלכודות",
+    "en": null
+   },
+   "desc": {
+    "he": "קריפטו, מינוף, זירות סוחר, \"מומחים\" ברשת, ייעוץ מול שיווק ורישיון",
+    "en": null
+   },
+   "kz": [],
+   "lessons": [
+    {
+     "id": "risky-0",
+     "i": 0,
+     "name": {
+      "he": "\"מומחה\" בווטסאפ: איך עובדת הונאת המניות",
+      "en": null
+     },
+     "min": 4,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "risky-1",
+     "i": 1,
+     "name": {
+      "he": "יועץ, משווק או מנהל תיקים: מי הוא ומי משלם לו",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "risky-2",
+     "i": 2,
+     "name": {
+      "he": "בלי רישיון, בלי הגנה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "risky-3",
+     "i": 3,
+     "name": {
+      "he": "מינוף: תנועה קטנה, הפסד גדול",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "risky-4",
+     "i": 4,
+     "name": {
+      "he": "זירות סוחר ו-CFD: כשהצד השני הוא הזירה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "risky-5",
+     "i": 5,
+     "name": {
+      "he": "קריפטו: מה צריך לדעת לפני שקונים",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "risky-6",
+     "i": 6,
+     "name": {
+      "he": "מסחר יומי ו\"קורס שילמד אותך להתעשר\"",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    }
+   ]
+  },
+  "longterm": {
+   "id": "longterm",
+   "cat": "save",
+   "name": {
+    "he": "מוצרי חיסכון לטווח ארוך",
+    "en": null
+   },
+   "desc": {
+    "he": "פוליסת חיסכון, ניהול תיקים וקופה בניהול אישי, ואיך משווים",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "קופת גמל",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%A7%D7%95%D7%A4%D7%AA_%D7%92%D7%9E%D7%9C"
+    },
+    {
+     "label": {
+      "he": "קופת גמל להשקעה",
+      "en": "Investment provident fund (gemel lehashkaa)"
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%A7%D7%95%D7%A4%D7%AA_%D7%92%D7%9E%D7%9C_%D7%9C%D7%94%D7%A9%D7%A7%D7%A2%D7%94"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "longterm-0",
+     "i": 0,
+     "name": {
+      "he": "פוליסת חיסכון: מה זה ובמה היא שונה",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "longterm-1",
+     "i": 1,
+     "name": {
+      "he": "גמל להשקעה, פוליסה או קרן נאמנות: שלוש שאלות להשוואה",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "longterm-2",
+     "i": 2,
+     "name": {
+      "he": "ניהול תיקים: מישהו אחר מחליט בשבילך",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "longterm-3",
+     "i": 3,
+     "name": {
+      "he": "קופה בניהול אישי: כשאתם בוחרים את ההשקעות",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
     }
    ]
   },
@@ -1380,6 +3508,72 @@ export const CONTENT: ContentBundle = {
      },
      "min": 4,
      "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "rent1-1",
+     "i": 1,
+     "name": {
+      "he": "דירה ראויה למגורים",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "rent1-2",
+     "i": 2,
+     "name": {
+      "he": "דמי תיווך: מי משלם?",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "rent1-3",
+     "i": 3,
+     "name": {
+      "he": "מה חייב להיות כתוב בחוזה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "rent1-4",
+     "i": 4,
+     "name": {
+      "he": "מחפשים דירה בלי ליפול בעוקץ",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "rent1-5",
+     "i": 5,
+     "name": {
+      "he": "שותפים: אחד בשביל כולם",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "rent1-6",
+     "i": 6,
+     "name": {
+      "he": "פרוטוקול כניסה: מה שלא נכתב לא קיים",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
      "steps": null
     }
    ]
@@ -1429,6 +3623,28 @@ export const CONTENT: ContentBundle = {
      "min": 5,
      "qs": 5,
      "steps": null
+    },
+    {
+     "id": "guar-1",
+     "i": 1,
+     "name": {
+      "he": "כמה ערבות מותר לבקש",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "guar-2",
+     "i": 2,
+     "name": {
+      "he": "מתי מממשים ערבות ומתי מחזירים",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
     }
    ]
   },
@@ -1470,6 +3686,131 @@ export const CONTENT: ContentBundle = {
      "min": 3,
      "qs": 3,
      "steps": null
+    },
+    {
+     "id": "rent2-1",
+     "i": 1,
+     "name": {
+      "he": "תשלומים שאסור לגלגל עליכם",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "rent2-2",
+     "i": 2,
+     "name": {
+      "he": "משהו התקלקל: 30 ימים ו-3 ימים",
+      "en": null
+     },
+     "min": 4,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "rent2-3",
+     "i": 3,
+     "name": {
+      "he": "אופציה והעלאת שכר דירה",
+      "en": "Options and rent increases"
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "rent2-4",
+     "i": 4,
+     "name": {
+      "he": "רוצים לעזוב לפני הזמן",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "rent2-5",
+     "i": 5,
+     "name": {
+      "he": "סאבלט: להשכיר הלאה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "rent2-6",
+     "i": 6,
+     "name": {
+      "he": "פינוי: רק דרך בית משפט",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    }
+   ]
+  },
+  "rentaid": {
+   "id": "rentaid",
+   "cat": "home",
+   "name": {
+    "he": "סיוע בשכר דירה",
+    "en": "Rent assistance"
+   },
+   "desc": {
+    "he": "מי זכאי לסיוע ממשרד השיכון ואיך מקבלים אותו",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "סיוע בשכר דירה",
+      "en": "Rent assistance"
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%A1%D7%99%D7%95%D7%A2_%D7%91%D7%A9%D7%9B%D7%A8_%D7%93%D7%99%D7%A8%D7%94"
+    },
+    {
+     "label": {
+      "he": "זכאות לסיוע בשכר דירה",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%96%D7%9B%D7%90%D7%95%D7%AA_%D7%9C%D7%A1%D7%99%D7%95%D7%A2_%D7%91%D7%A9%D7%9B%D7%A8_%D7%93%D7%99%D7%A8%D7%94"
+    },
+    {
+     "label": {
+      "he": "קבלת סיוע בשכר דירה",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%A7%D7%91%D7%9C%D7%AA_%D7%A1%D7%99%D7%95%D7%A2_%D7%91%D7%A9%D7%9B%D7%A8_%D7%93%D7%99%D7%A8%D7%94"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "rentaid-0",
+     "i": 0,
+     "name": {
+      "he": "מי מקבל סיוע בשכר דירה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "rentaid-1",
+     "i": 1,
+     "name": {
+      "he": "מתעודת זכאות לכסף בחשבון",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
     }
    ]
   },
@@ -1503,6 +3844,83 @@ export const CONTENT: ContentBundle = {
      },
      "min": 4,
      "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "buyproc-1",
+     "i": 1,
+     "name": {
+      "he": "הון עצמי: כמה צריך בצד",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "buyproc-2",
+     "i": 2,
+     "name": {
+      "he": "מס רכישה: דירה יחידה או נוספת",
+      "en": null
+     },
+     "min": 4,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "buyproc-3",
+     "i": 3,
+     "name": {
+      "he": "משפרי דיור: הדירה הישנה והשעון",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "buyproc-4",
+     "i": 4,
+     "name": {
+      "he": "נסח טאבו: מה בודקים לפני שקונים",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "buyproc-5",
+     "i": 5,
+     "name": {
+      "he": "הערת אזהרה: מי שילם ראשון מוגן",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "buyproc-6",
+     "i": 6,
+     "name": {
+      "he": "מי בצוות: עורך דין, שמאי ומהנדס",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "buyproc-7",
+     "i": 7,
+     "name": {
+      "he": "החניה מהמודעה: בודקים במסמכי הבית המשותף",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
      "steps": null
     }
    ]
@@ -1556,6 +3974,127 @@ export const CONTENT: ContentBundle = {
      "min": 3,
      "qs": 3,
      "steps": null
+    },
+    {
+     "id": "mortgage-2",
+     "i": 2,
+     "name": {
+      "he": "פריים: הריבית שזזה עם בנק ישראל",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "mortgage-3",
+     "i": 3,
+     "name": {
+      "he": "ריבית קבועה או משתנה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "mortgage-4",
+     "i": 4,
+     "name": {
+      "he": "צמוד למדד או לא צמוד",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "mortgage-5",
+     "i": 5,
+     "name": {
+      "he": "שפיצר או קרן שווה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "mortgage-6",
+     "i": 6,
+     "name": {
+      "he": "עמלת פירעון מוקדם",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "mortgage-7",
+     "i": 7,
+     "name": {
+      "he": "אישור עקרוני והשוואת הצעות",
+      "en": null
+     },
+     "min": 4,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "mortgage-8",
+     "i": 8,
+     "name": {
+      "he": "מיחזור משכנתא",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "mortgage-9",
+     "i": 9,
+     "name": {
+      "he": "ביטוח משכנתא: חיים ומבנה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "mortgage-10",
+     "i": 10,
+     "name": {
+      "he": "כשקשה לשלם את המשכנתא",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "mortgage-11",
+     "i": 11,
+     "name": {
+      "he": "משכנתא לזכאים",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "mortgage-12",
+     "i": 12,
+     "name": {
+      "he": "השמאי העריך פחות: כמה הון עצמי חסר",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
     }
    ]
   },
@@ -1606,6 +4145,72 @@ export const CONTENT: ContentBundle = {
       "en": "Second-hand apartment"
      },
      "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "buy-2",
+     "i": 2,
+     "name": {
+      "he": "ערבות חוק מכר: הכסף שלכם מוגן",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "buy-3",
+     "i": 3,
+     "name": {
+      "he": "משלמים רק בשובר",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "buy-4",
+     "i": 4,
+     "name": {
+      "he": "המפרט: מה שלא כתוב לא יגיע",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "buy-5",
+     "i": 5,
+     "name": {
+      "he": "הדירה מתעכבת: פיצוי על איחור",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "buy-6",
+     "i": 6,
+     "name": {
+      "he": "יום המסירה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "buy-7",
+     "i": 7,
+     "name": {
+      "he": "בדק ואחריות: מי מתקן ועד מתי",
+      "en": null
+     },
+     "min": 4,
      "qs": 3,
      "steps": null
     }
@@ -1697,6 +4302,392 @@ export const CONTENT: ContentBundle = {
     }
    ]
   },
+  "govhousing": {
+   "id": "govhousing",
+   "cat": "home",
+   "name": {
+    "he": "דירה בהנחה",
+    "en": "Dira BeHanacha (discounted housing)"
+   },
+   "desc": {
+    "he": "מחיר למשתכן, מחיר מטרה: זכאות, הגרלה ומה מותר אחרי",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "דירה בהנחה (מחיר למשתכן)",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%93%D7%99%D7%A8%D7%94_%D7%91%D7%94%D7%A0%D7%97%D7%94_(%D7%9E%D7%97%D7%99%D7%A8_%D7%9C%D7%9E%D7%A9%D7%AA%D7%9B%D7%9F)"
+    },
+    {
+     "label": {
+      "he": "הוצאת אישור זכאות לתוכנית דירה בהנחה",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%94%D7%95%D7%A6%D7%90%D7%AA_%D7%90%D7%99%D7%A9%D7%95%D7%A8_%D7%96%D7%9B%D7%90%D7%95%D7%AA_%D7%9C%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA_%D7%93%D7%99%D7%A8%D7%94_%D7%91%D7%94%D7%A0%D7%97%D7%94_(%D7%9E%D7%97%D7%99%D7%A8_%D7%9C%D7%9E%D7%A9%D7%AA%D7%9B%D7%9F)"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "govhousing-0",
+     "i": 0,
+     "name": {
+      "he": "מי יכול להשתתף בדירה בהנחה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "govhousing-1",
+     "i": 1,
+     "name": {
+      "he": "מתעודת זכאות להגרלה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "govhousing-2",
+     "i": 2,
+     "name": {
+      "he": "דירה בהנחה: כסף ומגבלות",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    }
+   ]
+  },
+  "arnona": {
+   "id": "arnona",
+   "cat": "home",
+   "name": {
+    "he": "ארנונה",
+    "en": null
+   },
+   "desc": {
+    "he": "מי משלם, הנחות, ואיך מערערים על חיוב",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "ארנונה",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94"
+    },
+    {
+     "label": {
+      "he": "הנחה בארנונה לבעלי הכנסה נמוכה",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%97%D7%94_%D7%91%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9C%D7%91%D7%A2%D7%9C%D7%99_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%A0%D7%9E%D7%95%D7%9B%D7%94"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "arnona-0",
+     "i": 0,
+     "name": {
+      "he": "ארנונה: מה זה ומי משלם",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "arnona-1",
+     "i": 1,
+     "name": {
+      "he": "הנחה בארנונה לפי הכנסה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "arnona-2",
+     "i": 2,
+     "name": {
+      "he": "החיוב לא נכון? השגה וערר",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    }
+   ]
+  },
+  "homebills": {
+   "id": "homebills",
+   "cat": "home",
+   "name": {
+    "he": "חשבונות הבית",
+    "en": null
+   },
+   "desc": {
+    "he": "מים, חשמל וגז: מעבירים על שמכם ולא משלמים סתם",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "המדריך למעבר דירה (הבלוג של כל זכות)",
+      "en": null
+     },
+     "url": "https://blog.kolzchut.org.il/?p=3787"
+    },
+    {
+     "label": {
+      "he": "ארנונה",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "homebills-0",
+     "i": 0,
+     "name": {
+      "he": "נכנסים לדירה: החשבונות על שמכם",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "homebills-1",
+     "i": 1,
+     "name": {
+      "he": "ספק חשמל פרטי: מה משתנה ומה לא",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    }
+   ]
+  },
+  "homeins": {
+   "id": "homeins",
+   "cat": "home",
+   "name": {
+    "he": "ביטוח דירה",
+    "en": null
+   },
+   "desc": {
+    "he": "מבנה מול תכולה, רעידת אדמה ונזקי מלחמה",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "ביטוח דירה מפני נזקי רעידת אדמה",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%93%D7%99%D7%A8%D7%94_%D7%9E%D7%A4%D7%A0%D7%99_%D7%A0%D7%96%D7%A7%D7%99_%D7%A8%D7%A2%D7%99%D7%93%D7%AA_%D7%90%D7%93%D7%9E%D7%94"
+    },
+    {
+     "label": {
+      "he": "ביטוח רשות של חפצים ביתיים מפני נזקי מלחמה",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%A8%D7%A9%D7%95%D7%AA_%D7%A9%D7%9C_%D7%97%D7%A4%D7%A6%D7%99%D7%9D_%D7%91%D7%99%D7%AA%D7%99%D7%99%D7%9D_%D7%91%D7%A4%D7%A0%D7%99_%D7%A0%D7%96%D7%A7%D7%99_%D7%9E%D7%9C%D7%97%D7%9E%D7%94_%D7%90%D7%95_%D7%A4%D7%A2%D7%95%D7%9C%D7%95%D7%AA_%D7%90%D7%99%D7%91%D7%94"
+    },
+    {
+     "label": {
+      "he": "ביטוח משכנתא",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "homeins-0",
+     "i": 0,
+     "name": {
+      "he": "מבנה או תכולה: מה מבטחים",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "homeins-1",
+     "i": 1,
+     "name": {
+      "he": "רעידת אדמה ונזקי מלחמה",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    }
+   ]
+  },
+  "condo": {
+   "id": "condo",
+   "cat": "home",
+   "name": {
+    "he": "בית משותף וועד בית",
+    "en": null
+   },
+   "desc": {
+    "he": "תשלומי ועד, רכוש משותף ושיפוצים",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "תשלומי ועד בית",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9E%D7%99_%D7%95%D7%A2%D7%93_%D7%91%D7%99%D7%AA"
+    },
+    {
+     "label": {
+      "he": "שינויים ותיקונים יזומים בדירה בבית משותף",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%A9%D7%99%D7%A0%D7%95%D7%99%D7%99%D7%9D_%D7%95%D7%AA%D7%99%D7%A7%D7%95%D7%A0%D7%99%D7%9D_%D7%99%D7%96%D7%95%D7%9E%D7%99%D7%9D_%D7%91%D7%93%D7%99%D7%A8%D7%94_%D7%91%D7%91%D7%99%D7%AA_%D7%9E%D7%A9%D7%95%D7%AA%D7%A3"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "condo-0",
+     "i": 0,
+     "name": {
+      "he": "ועד בית: חובה, לא בקשה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "condo-1",
+     "i": 1,
+     "name": {
+      "he": "משפצים בבית משותף",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    }
+   ]
+  },
+  "sell": {
+   "id": "sell",
+   "cat": "home",
+   "name": {
+    "he": "מוכרים דירה",
+    "en": null
+   },
+   "desc": {
+    "he": "מס שבח ופטור לדירה יחידה",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "פטור ממס שבח במכירת דירה יחידה",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%9E%D7%A1_%D7%A9%D7%91%D7%97_%D7%91%D7%9E%D7%9B%D7%99%D7%A8%D7%AA_%D7%93%D7%99%D7%A8%D7%94_%D7%99%D7%97%D7%99%D7%93%D7%94"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "sell-0",
+     "i": 0,
+     "name": {
+      "he": "מס שבח ופטור לדירה יחידה",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "sell-1",
+     "i": 1,
+     "name": {
+      "he": "איך מחושב מס שבח",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    }
+   ]
+  },
+  "rentout": {
+   "id": "rentout",
+   "cat": "home",
+   "name": {
+    "he": "משכירים דירה",
+    "en": null
+   },
+   "desc": {
+    "he": "מס על הכנסה משכר דירה וחובות המשכיר",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "פטור ממס על הכנסה מהשכרת דירה למגורים",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%9E%D7%A1_%D7%A2%D7%9C_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%9E%D7%94%D7%A9%D7%9B%D7%A8%D7%AA_%D7%93%D7%99%D7%A8%D7%94_%D7%9C%D7%9E%D7%92%D7%95%D7%A8%D7%99%D7%9D"
+    },
+    {
+     "label": {
+      "he": "השכרת דירה ראויה למגורים",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%94%D7%A9%D7%9B%D7%A8%D7%AA_%D7%93%D7%99%D7%A8%D7%94_%D7%A8%D7%90%D7%95%D7%99%D7%94_%D7%9C%D7%9E%D7%92%D7%95%D7%A8%D7%99%D7%9D"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "rentout-0",
+     "i": 0,
+     "name": {
+      "he": "מס על שכר דירה: שלושה מסלולים",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "rentout-1",
+     "i": 1,
+     "name": {
+      "he": "משכירים דירה: מה החוק דורש מכם",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    }
+   ]
+  },
   "budget": {
    "id": "budget",
    "cat": "daily",
@@ -1746,6 +4737,61 @@ export const CONTENT: ContentBundle = {
      "min": 4,
      "qs": 3,
      "steps": null
+    },
+    {
+     "id": "budget-2",
+     "i": 2,
+     "name": {
+      "he": "ההוצאות שבאות פעם בשנה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "budget-3",
+     "i": 3,
+     "name": {
+      "he": "הכנסה שמשתנה מחודש לחודש",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "budget-4",
+     "i": 4,
+     "name": {
+      "he": "קרן חירום בשלבים",
+      "en": null
+     },
+     "min": 4,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "budget-5",
+     "i": 5,
+     "name": {
+      "he": "לחסוך לקנייה במקום לשלם בתשלומים",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "budget-6",
+     "i": 6,
+     "name": {
+      "he": "לוח תזרים: היום שבו הכסף נגמר",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
     }
    ]
   },
@@ -1783,6 +4829,61 @@ export const CONTENT: ContentBundle = {
      "min": 5,
      "qs": 4,
      "steps": null
+    },
+    {
+     "id": "bank-2",
+     "i": 2,
+     "name": {
+      "he": "מסגרת וחריגה: איפה עובר הקו",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "bank-3",
+     "i": 3,
+     "name": {
+      "he": "עומדים לעבור את המסגרת? מדברים לפני",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "bank-4",
+     "i": 4,
+     "name": {
+      "he": "מרווח ביטחון בעו\"ש",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "bank-5",
+     "i": 5,
+     "name": {
+      "he": "חשבון משותף או מיופה כוח",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "bank-6",
+     "i": 6,
+     "name": {
+      "he": "הבנק חייב לפתוח לכם חשבון",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
     }
    ]
   },
@@ -1809,6 +4910,61 @@ export const CONTENT: ContentBundle = {
      "min": 3,
      "qs": 2,
      "steps": null
+    },
+    {
+     "id": "credit-1",
+     "i": 1,
+     "name": {
+      "he": "קניתם בתשלומים, והמוצר לא הגיע",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "credit-2",
+     "i": 2,
+     "name": {
+      "he": "כרטיס בנקאי או חוץ-בנקאי",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "credit-3",
+     "i": 3,
+     "name": {
+      "he": "מבטלים או מחליפים כרטיס",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "credit-4",
+     "i": 4,
+     "name": {
+      "he": "כרטיס נטען: כמו מזומן בארנק",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "credit-5",
+     "i": 5,
+     "name": {
+      "he": "אשראי מתגלגל: כשמשלמים רק חלק",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
     }
    ]
   },
@@ -1834,6 +4990,72 @@ export const CONTENT: ContentBundle = {
      },
      "min": 3,
      "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "scams-1",
+     "i": 1,
+     "name": {
+      "he": "הודעה מהבנק? בודקים בעצמכם",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "scams-2",
+     "i": 2,
+     "name": {
+      "he": "החבילה שלכם מחכה: התחזות לדואר ולשליחויות",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "scams-3",
+     "i": 3,
+     "name": {
+      "he": "הטכנאי שמתקשר: השתלטות מרחוק",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "scams-4",
+     "i": 4,
+     "name": {
+      "he": "מישהו קרוב צריך כסף דחוף",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "scams-5",
+     "i": 5,
+     "name": {
+      "he": "גניבת זהות: כשמישהו פועל בשמכם",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "scams-6",
+     "i": 6,
+     "name": {
+      "he": "מנעול כפול לחשבונות שלכם",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
      "steps": null
     }
    ]
@@ -1868,6 +5090,593 @@ export const CONTENT: ContentBundle = {
      },
      "min": 3,
      "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "insurance-1",
+     "i": 1,
+     "name": {
+      "he": "ביטוח חיים: למי ומה בודקים",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "insurance-2",
+     "i": 2,
+     "name": {
+      "he": "ביטוח סיעודי: שלושה סוגים",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "insurance-3",
+     "i": 3,
+     "name": {
+      "he": "רוצים לבטל ביטוח בריאות?",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "insurance-4",
+     "i": 4,
+     "name": {
+      "he": "הצהרת בריאות: למה עונים בדיוק",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    }
+   ]
+  },
+  "consumer": {
+   "id": "consumer",
+   "cat": "daily",
+   "name": {
+    "he": "זכויות צרכן",
+    "en": null
+   },
+   "desc": {
+    "he": "ביטול עסקאות, טכנאים, תלונות ותביעה קטנה",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "ביטול עסקה שנעשתה באינטרנט או בטלפון",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%9C_%D7%A2%D7%A1%D7%A7%D7%94_%D7%A9%D7%A0%D7%A2%D7%A9%D7%AA%D7%94_%D7%91%D7%90%D7%99%D7%A0%D7%98%D7%A8%D7%A0%D7%98_%D7%90%D7%95_%D7%91%D7%98%D7%9C%D7%A4%D7%95%D7%9F"
+    },
+    {
+     "label": {
+      "he": "ביטול עסקה ברוכלות",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%9C_%D7%A2%D7%A1%D7%A7%D7%94_%D7%91%D7%A8%D7%95%D7%9B%D7%9C%D7%95%D7%AA"
+    },
+    {
+     "label": {
+      "he": "פיצוי בגין איחור טכנאי או איש שירות",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%A4%D7%99%D7%A6%D7%95%D7%99_%D7%91%D7%92%D7%99%D7%9F_%D7%90%D7%99%D7%97%D7%95%D7%A8_%D7%98%D7%9B%D7%A0%D7%90%D7%99_%D7%90%D7%95_%D7%90%D7%99%D7%A9_%D7%A9%D7%99%D7%A8%D7%95%D7%AA"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "consumer-0",
+     "i": 0,
+     "name": {
+      "he": "ביטלתם שירות שהזמנתם ברשת או בטלפון",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "consumer-1",
+     "i": 1,
+     "name": {
+      "he": "4 חודשים לבטל: אזרחים ותיקים, עולים ואנשים עם מוגבלות",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "consumer-2",
+     "i": 2,
+     "name": {
+      "he": "מוכר שהגיע הביתה: עסקה ברוכלות",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "consumer-3",
+     "i": 3,
+     "name": {
+      "he": "הטכנאי מאחר: מגיע לכם פיצוי",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "consumer-4",
+     "i": 4,
+     "name": {
+      "he": "קלקל בשנה הראשונה: אחריות ותיקון",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "consumer-5",
+     "i": 5,
+     "name": {
+      "he": "המחיר תפח בדרך: מתלוננים לרשות",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "consumer-6",
+     "i": 6,
+     "name": {
+      "he": "תביעה קטנה בלי עורך דין",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    }
+   ]
+  },
+  "loans": {
+   "id": "loans",
+   "cat": "daily",
+   "name": {
+    "he": "הלוואות",
+    "en": null
+   },
+   "desc": {
+    "he": "בנק או חוץ-בנקאי, ריבית, לוח סילוקין, פירעון מוקדם וערבות",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "הגדרת ערב יחיד",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%93%D7%A8%D7%AA_%D7%A2%D7%A8%D7%91_%D7%99%D7%97%D7%99%D7%93"
+    },
+    {
+     "label": {
+      "he": "הגדרת ערב מוגן",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%93%D7%A8%D7%AA_%D7%A2%D7%A8%D7%91_%D7%9E%D7%95%D7%92%D7%9F"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "loans-0",
+     "i": 0,
+     "name": {
+      "he": "הלוואה מהבנק או מחוץ לבנק",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "loans-1",
+     "i": 1,
+     "name": {
+      "he": "הלוואה בריבית קבועה או משתנה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "loans-2",
+     "i": 2,
+     "name": {
+      "he": "לוח סילוקין: לאן הולך כל תשלום",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "loans-3",
+     "i": 3,
+     "name": {
+      "he": "פירעון מוקדם: מה אפשר לגבות מכם",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "loans-4",
+     "i": 4,
+     "name": {
+      "he": "ערב להלוואה של מישהו אחר",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "loans-5",
+     "i": 5,
+     "name": {
+      "he": "איחוד הלוואות: מתי זה עוזר",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    }
+   ]
+  },
+  "bankfees": {
+   "id": "bankfees",
+   "cat": "daily",
+   "name": {
+    "he": "שירותי בנק ועמלות",
+    "en": null
+   },
+   "desc": {
+    "he": "תעריפון, מסלולי עמלות, מעבר בנק והרשאות לחיוב",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "מסלולי עמלות במחיר חודשי קבוע בחשבון עובר ושב בבנק",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%A1%D7%9C%D7%95%D7%9C%D7%99_%D7%A2%D7%9E%D7%9C%D7%95%D7%AA_%D7%91%D7%9E%D7%97%D7%99%D7%A8_%D7%97%D7%95%D7%93%D7%A9%D7%99_%D7%A7%D7%91%D7%95%D7%A2_%D7%91%D7%97%D7%A9%D7%91%D7%95%D7%9F_%D7%A2%D7%95%D7%91%D7%A8_%D7%95%D7%A9%D7%91_%D7%91%D7%91%D7%A0%D7%A7"
+    },
+    {
+     "label": {
+      "he": "מעבר בין בנקים באופן מקוון (ניוד)",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%A2%D7%91%D7%A8_%D7%91%D7%99%D7%9F_%D7%91%D7%A0%D7%A7%D7%99%D7%9D_%D7%91%D7%90%D7%95%D7%A4%D7%9F_%D7%9E%D7%A7%D7%95%D7%95%D7%9F_(%D7%A0%D7%99%D7%95%D7%93)"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "bankfees-0",
+     "i": 0,
+     "name": {
+      "he": "התעריפון: על מה הבנק גובה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "bankfees-1",
+     "i": 1,
+     "name": {
+      "he": "מסלול עמלות: לשלם סכום קבוע",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "bankfees-2",
+     "i": 2,
+     "name": {
+      "he": "עוברים בנק בלי לדרוך בסניף",
+      "en": null
+     },
+     "min": 4,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "bankfees-3",
+     "i": 3,
+     "name": {
+      "he": "הרשאה לחיוב: השליטה אצלכם",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "bankfees-4",
+     "i": 4,
+     "name": {
+      "he": "העברתם לחשבון הלא נכון",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    }
+   ]
+  },
+  "bills": {
+   "id": "bills",
+   "cat": "daily",
+   "name": {
+    "he": "חשבונות ומנויים",
+    "en": null
+   },
+   "desc": {
+    "he": "חשמל, מים, תקשורת וביטול התחייבויות",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "דיווח לתאגיד המים על מספר הנפשות המתגוררות בדירה",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%93%D7%99%D7%95%D7%95%D7%97_%D7%9C%D7%AA%D7%90%D7%92%D7%99%D7%93_%D7%94%D7%9E%D7%99%D7%9D_%D7%A2%D7%9C_%D7%9E%D7%A1%D7%A4%D7%A8_%D7%94%D7%A0%D7%A4%D7%A9%D7%95%D7%AA_%D7%94%D7%9E%D7%AA%D7%92%D7%95%D7%A8%D7%A8%D7%95%D7%AA_%D7%91%D7%93%D7%99%D7%A8%D7%94"
+    },
+    {
+     "label": {
+      "he": "ביטול עסקה מתמשכת",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%9C_%D7%A2%D7%A1%D7%A7%D7%94_%D7%9E%D7%AA%D7%9E%D7%A9%D7%9B%D7%AA"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "bills-0",
+     "i": 0,
+     "name": {
+      "he": "חשבון המים לפי מספר הנפשות",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "bills-1",
+     "i": 1,
+     "name": {
+      "he": "לבטל מנוי שוטף: אינטרנט, סלולר וחדר כושר",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "bills-2",
+     "i": 2,
+     "name": {
+      "he": "סוף המבצע: מה מגיע לכם לדעת",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    }
+   ]
+  },
+  "abroad": {
+   "id": "abroad",
+   "cat": "daily",
+   "name": {
+    "he": "כסף בחו\"ל",
+    "en": null
+   },
+   "desc": {
+    "he": "שער ועמלת המרה, מזומן בחו\"ל וביטוח נסיעות",
+    "en": null
+   },
+   "kz": [],
+   "lessons": [
+    {
+     "id": "abroad-0",
+     "i": 0,
+     "name": {
+      "he": "כמה עולה דולר בכרטיס",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "abroad-1",
+     "i": 1,
+     "name": {
+      "he": "מזומן מכספומט בחו\"ל",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "abroad-2",
+     "i": 2,
+     "name": {
+      "he": "כרטיס או מזומן בחופשה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "abroad-3",
+     "i": 3,
+     "name": {
+      "he": "ביטוח נסיעות: מה בבסיס ומה בתוספת",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    }
+   ]
+  },
+  "couple": {
+   "id": "couple",
+   "cat": "daily",
+   "name": {
+    "he": "כסף בזוג ובמשפחה",
+    "en": null
+   },
+   "desc": {
+    "he": "ניהול כסף משותף, הסכם ממון וידועים בציבור",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "הסכם יחסי ממון בין בני זוג נשואים",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%94%D7%A1%D7%9B%D7%9D_%D7%99%D7%97%D7%A1%D7%99_%D7%9E%D7%9E%D7%95%D7%9F_%D7%91%D7%99%D7%9F_%D7%91%D7%A0%D7%99_%D7%96%D7%95%D7%92_%D7%A0%D7%A9%D7%95%D7%90%D7%99%D7%9D"
+    },
+    {
+     "label": {
+      "he": "הסכם לחיים משותפים בין ידועים בציבור",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%94%D7%A1%D7%9B%D7%9D_%D7%9C%D7%97%D7%99%D7%99%D7%9D_%D7%9E%D7%A9%D7%95%D7%AA%D7%A4%D7%99%D7%9D_%D7%91%D7%99%D7%9F_%D7%99%D7%93%D7%95%D7%A2%D7%99%D7%9D_%D7%91%D7%A6%D7%99%D7%91%D7%95%D7%A8"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "couple-0",
+     "i": 0,
+     "name": {
+      "he": "כסף בזוג: שלוש דרכים לנהל",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "couple-1",
+     "i": 1,
+     "name": {
+      "he": "הסכם ממון: מה זה ולמה",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "couple-2",
+     "i": 2,
+     "name": {
+      "he": "גרים יחד בלי חתונה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    }
+   ]
+  },
+  "debt": {
+   "id": "debt",
+   "cat": "daily",
+   "name": {
+    "he": "חובות וגבייה",
+    "en": null
+   },
+   "desc": {
+    "he": "התנגדות לתביעה, טענת פרעתי והסדר חוב",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "התנגדות לתביעה על סכום קצוב בהוצאה לפועל",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%A0%D7%92%D7%93%D7%95%D7%AA_%D7%9C%D7%AA%D7%91%D7%99%D7%A2%D7%94_%D7%A2%D7%9C_%D7%A1%D7%9B%D7%95%D7%9D_%D7%A7%D7%A6%D7%95%D7%91_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
+    },
+    {
+     "label": {
+      "he": "טענת \"פרעתי\" של חייב בהוצאה לפועל",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%98%D7%A2%D7%A0%D7%AA_%22%D7%A4%D7%A8%D7%A2%D7%AA%D7%99%22_%D7%A9%D7%9C_%D7%97%D7%99%D7%99%D7%91_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "debt-0",
+     "i": 0,
+     "name": {
+      "he": "תביעה על סכום קצוב: 30 יום להתנגד",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "debt-1",
+     "i": 1,
+     "name": {
+      "he": "אבל כבר שילמתי: טענת פרעתי",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "debt-2",
+     "i": 2,
+     "name": {
+      "he": "קנס שלא שולם: מבקשים הסדר",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
      "steps": null
     }
    ]
@@ -1917,6 +5726,61 @@ export const CONTENT: ContentBundle = {
      "min": 3,
      "qs": 3,
      "steps": null
+    },
+    {
+     "id": "youth-1",
+     "i": 1,
+     "name": {
+      "he": "עבודות שאסור לנוער לעשות",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "youth-2",
+     "i": 2,
+     "name": {
+      "he": "לפני היום הראשון: אישור רפואי ומסמכים",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "youth-3",
+     "i": 3,
+     "name": {
+      "he": "הפסקות ושבת: הזמן שלא עובדים",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "youth-4",
+     "i": 4,
+     "name": {
+      "he": "חופשה בתשלום או 4% בסוף",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "youth-5",
+     "i": 5,
+     "name": {
+      "he": "מה אסור להוריד לכם מהמשכורת",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
     }
    ]
   },
@@ -1957,6 +5821,61 @@ export const CONTENT: ContentBundle = {
      },
      "min": 3,
      "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "pocket-1",
+     "i": 1,
+     "name": {
+      "he": "חשבון בנק משלי: מאיזה גיל?",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "pocket-2",
+     "i": 2,
+     "name": {
+      "he": "מינוס כבר בגיל הנוער?",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "pocket-3",
+     "i": 3,
+     "name": {
+      "he": "דמי כיס: איך לא לגמור באמצע החודש",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "pocket-4",
+     "i": 4,
+     "name": {
+      "he": "שלוש קופות: לבזבז, לחסוך, לתת",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "pocket-5",
+     "i": 5,
+     "name": {
+      "he": "ממטרה לתוכנית חיסכון",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
      "steps": null
     }
    ]
@@ -1999,6 +5918,50 @@ export const CONTENT: ContentBundle = {
      "min": 3,
      "qs": 2,
      "steps": null
+    },
+    {
+     "id": "firstcard-1",
+     "i": 1,
+     "name": {
+      "he": "כרטיס דביט לנוער: מה אפשר ומה לא",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "firstcard-2",
+     "i": 2,
+     "name": {
+      "he": "כרטיס אשראי מגיל 16",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "firstcard-3",
+     "i": 3,
+     "name": {
+      "he": "הקוד הסודי והכרטיס שנעלם",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "firstcard-4",
+     "i": 4,
+     "name": {
+      "he": "קונים באינטרנט עם הכרטיס",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
     }
    ]
   },
@@ -2039,6 +6002,469 @@ export const CONTENT: ContentBundle = {
      },
      "min": 3,
      "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "car-1",
+     "i": 1,
+     "name": {
+      "he": "כמה עולה רישיון נהיגה",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "car-2",
+     "i": 2,
+     "name": {
+      "he": "נהג חדש: חצי שנה עם מלווה",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "car-3",
+     "i": 3,
+     "name": {
+      "he": "קונים רכב משומש",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "car-4",
+     "i": 4,
+     "name": {
+      "he": "כמה עולה כל נסיעה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "car-5",
+     "i": 5,
+     "name": {
+      "he": "דוח תנועה: מה עושים איתו",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    }
+   ]
+  },
+  "firstjobs": {
+   "id": "firstjobs",
+   "cat": "teen",
+   "name": {
+    "he": "עבודה ראשונה",
+    "en": null
+   },
+   "desc": {
+    "he": "שמרטפות, קייטנות, חישוב שכר ומה עושים כשמשהו לא בסדר",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "זכותון נוער עובד",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%96%D7%9B%D7%95%D7%AA%D7%95%D7%9F_%D7%A0%D7%95%D7%A2%D7%A8_%D7%A2%D7%95%D7%91%D7%93"
+    },
+    {
+     "label": {
+      "he": "תשלום שכר לבני נוער",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%A9%D7%9B%D7%A8_%D7%9C%D7%91%D7%A0%D7%99_%D7%A0%D7%95%D7%A2%D7%A8"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "firstjobs-0",
+     "i": 0,
+     "name": {
+      "he": "מחפשים עבודה ראשונה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "firstjobs-1",
+     "i": 1,
+     "name": {
+      "he": "כמה ארוויח החודש?",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "firstjobs-2",
+     "i": 2,
+     "name": {
+      "he": "שמרטפות: מסכמים מראש",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "firstjobs-3",
+     "i": 3,
+     "name": {
+      "he": "קייטנה וחופש: גם ההכנות בתשלום",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "firstjobs-4",
+     "i": 4,
+     "name": {
+      "he": "שברתי משהו בעבודה. מי משלם?",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    }
+   ]
+  },
+  "gaming": {
+   "id": "gaming",
+   "cat": "teen",
+   "name": {
+    "he": "כסף במשחקים וברשת",
+    "en": null
+   },
+   "desc": {
+    "he": "מטבעות במשחק, תיבות הפתעה, קניות בטלפון ומשפיענים",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "כשרות משפטית",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%9B%D7%A9%D7%A8%D7%95%D7%AA_%D7%9E%D7%A9%D7%A4%D7%98%D7%99%D7%AA"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "gaming-0",
+     "i": 0,
+     "name": {
+      "he": "מטבעות במשחק: כמה זה בשקלים",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "gaming-1",
+     "i": 1,
+     "name": {
+      "he": "תיבות הפתעה: מזל או הימור?",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "gaming-2",
+     "i": 2,
+     "name": {
+      "he": "קנייה בטלפון של ההורים",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "gaming-3",
+     "i": 3,
+     "name": {
+      "he": "משפיענים, קודי הנחה ותוכן ממומן",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "gaming-4",
+     "i": 4,
+     "name": {
+      "he": "מסחר בסקינים וחשבונות: איפה נופלים",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    }
+   ]
+  },
+  "digisafe": {
+   "id": "digisafe",
+   "cat": "teen",
+   "name": {
+    "he": "ביטחון דיגיטלי וכסף",
+    "en": null
+   },
+   "desc": {
+    "he": "העברת כסף עבור אחרים, עבודות מפוקפקות, התחזות, סיסמאות ו-105",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "כל זכות נוער: דיווח על הטרדה או פגיעה ברשת",
+      "en": null
+     },
+     "url": "https://teen.kolzchut.org.il/he/%D7%96%D7%9B%D7%95%D7%AA:%D7%93%D7%99%D7%95%D7%95%D7%97_%D7%A2%D7%9C_%D7%94%D7%98%D7%A8%D7%93%D7%94_%D7%90%D7%95_%D7%A4%D7%92%D7%99%D7%A2%D7%94_%D7%91%D7%A8%D7%A9%D7%AA"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "digisafe-0",
+     "i": 0,
+     "name": {
+      "he": "\"רק תעביר דרך החשבון שלך\"",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "digisafe-1",
+     "i": 1,
+     "name": {
+      "he": "עבודה מהבית שנראית טובה מדי",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "digisafe-2",
+     "i": 2,
+     "name": {
+      "he": "מאיימים עליי ברשת או דורשים כסף",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    }
+   ]
+  },
+  "beforearmy": {
+   "id": "beforearmy",
+   "cat": "teen",
+   "name": {
+    "he": "לפני הצבא ובשירות",
+    "en": null
+   },
+   "desc": {
+    "he": "משכורת חייל, נסיעות חינם, חייל בודד ותכנון כסף בשירות",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "חיילים בודדים",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D_%D7%91%D7%95%D7%93%D7%93%D7%99%D7%9D"
+    },
+    {
+     "label": {
+      "he": "פטור מתשלום על נסיעה בתחבורה ציבורית לחיילים",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%9C%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D_%D7%91%D7%90%D7%95%D7%98%D7%95%D7%91%D7%95%D7%A1%D7%99%D7%9D"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "beforearmy-0",
+     "i": 0,
+     "name": {
+      "he": "המשכורת הראשונה במדים",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "beforearmy-1",
+     "i": 1,
+     "name": {
+      "he": "נוסעים חינם, חוסכים בגדול",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "beforearmy-2",
+     "i": 2,
+     "name": {
+      "he": "חייל בודד: מה מגיע ואיך מבקשים",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "beforearmy-3",
+     "i": 3,
+     "name": {
+      "he": "לתכנן את כסף השירות מראש",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    }
+   ]
+  },
+  "smartbuy": {
+   "id": "smartbuy",
+   "cat": "teen",
+   "name": {
+    "he": "צרכן חכם",
+    "en": null
+   },
+   "desc": {
+    "he": "מחיר ליחידה, מבצעי כמות והשוואת מחירים",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "חוק הגנת הצרכן",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%97%D7%95%D7%A7_%D7%94%D7%92%D7%A0%D7%AA_%D7%94%D7%A6%D7%A8%D7%9B%D7%9F"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "smartbuy-0",
+     "i": 0,
+     "name": {
+      "he": "איזו אריזה באמת זולה יותר?",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "smartbuy-1",
+     "i": 1,
+     "name": {
+      "he": "1+1 ומבצעי כמות: לחשב לפני",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "smartbuy-2",
+     "i": 2,
+     "name": {
+      "he": "משווים מחירים לפני קנייה גדולה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "smartbuy-3",
+     "i": 3,
+     "name": {
+      "he": "חבילת סלולר בלי הפתעות",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    }
+   ]
+  },
+  "famtalk": {
+   "id": "famtalk",
+   "cat": "teen",
+   "name": {
+    "he": "כסף ומשפחה",
+    "en": null
+   },
+   "desc": {
+    "he": "שיחה על כסף בבית, כסף מתנות והלוואות בין חברים",
+    "en": null
+   },
+   "kz": [],
+   "lessons": [
+    {
+     "id": "famtalk-0",
+     "i": 0,
+     "name": {
+      "he": "מדברים על כסף בבית",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "famtalk-1",
+     "i": 1,
+     "name": {
+      "he": "כסף מתנות: בר מצווה, בת מצווה ויום הולדת",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "famtalk-2",
+     "i": 2,
+     "name": {
+      "he": "להלוות לחבר בלי לאבד חבר",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
      "steps": null
     }
    ]
@@ -2084,6 +6510,900 @@ export const CONTENT: ContentBundle = {
      "name": {
       "he": "איך מוצאים זכויות",
       "en": "How to find your rights"
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "kolzchut-1",
+     "i": 1,
+     "name": {
+      "he": "מחפשים נכון בכל זכות",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "kolzchut-2",
+     "i": 2,
+     "name": {
+      "he": "מחשבוני הזכויות של ביטוח לאומי",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "kolzchut-3",
+     "i": 3,
+     "name": {
+      "he": "כמה זמן אחורה אפשר לקבל?",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "kolzchut-4",
+     "i": 4,
+     "name": {
+      "he": "התביעה נדחתה? הענקה מטעמי צדק",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "kolzchut-5",
+     "i": 5,
+     "name": {
+      "he": "זכויות לפי אירוע בחיים",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    }
+   ]
+  },
+  "btl": {
+   "id": "btl",
+   "cat": "rights",
+   "name": {
+    "he": "ביטוח לאומי",
+    "en": "National Insurance"
+   },
+   "desc": {
+    "he": "מי משלם, כמה, ומה קורה כשיש חוב",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "דמי ביטוח לאומי",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    },
+    {
+     "label": {
+      "he": "דמי ביטוח לאומי למי שלא עובד",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99_%D7%9C%D7%9E%D7%99_%D7%A9%D7%9C%D7%90_%D7%A2%D7%95%D7%91%D7%93"
+    },
+    {
+     "label": {
+      "he": "תשלום חוב לביטוח לאומי",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%97%D7%95%D7%91_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "btl-0",
+     "i": 0,
+     "name": {
+      "he": "ביטוח לאומי: מה זה ומי משלם",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "btl-1",
+     "i": 1,
+     "name": {
+      "he": "לא עובדים? עדיין משלמים",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "btl-2",
+     "i": 2,
+     "name": {
+      "he": "סטודנטים וביטוח לאומי",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "btl-3",
+     "i": 3,
+     "name": {
+      "he": "חוב בביטוח לאומי: למה לא לחכות",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "btl-4",
+     "i": 4,
+     "name": {
+      "he": "חוב ישן: התיישנות והפחתת קנסות",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "btl-5",
+     "i": 5,
+     "name": {
+      "he": "האזור האישי בביטוח לאומי",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    }
+   ]
+  },
+  "famrights": {
+   "id": "famrights",
+   "cat": "rights",
+   "name": {
+    "he": "משפחה וילדים",
+    "en": null
+   },
+   "desc": {
+    "he": "מענק לידה, קצבת ילדים, מעונות והורה יחיד",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "מדריך ליולדת",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_%D7%9C%D7%99%D7%95%D7%9C%D7%93%D7%AA"
+    },
+    {
+     "label": {
+      "he": "קצבת ילדים",
+      "en": "Child allowance"
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%A7%D7%A6%D7%91%D7%AA_%D7%99%D7%9C%D7%93%D7%99%D7%9D"
+    },
+    {
+     "label": {
+      "he": "מדריך מיצוי זכויות למשפחות שבראשן הורה עצמאי",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_%D7%9E%D7%99%D7%A6%D7%95%D7%99_%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA_%D7%9C%D7%9E%D7%A9%D7%A4%D7%97%D7%95%D7%AA_%D7%A9%D7%91%D7%A8%D7%90%D7%A9%D7%9F_%D7%94%D7%95%D7%A8%D7%94_%D7%A2%D7%A6%D7%9E%D7%90%D7%99_(%D7%9E%D7%A9%D7%A4%D7%97%D7%95%D7%AA_%D7%97%D7%93_%D7%94%D7%95%D7%A8%D7%99%D7%95%D7%AA)"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "famrights-0",
+     "i": 0,
+     "name": {
+      "he": "מענק לידה",
+      "en": "Birth grant"
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "famrights-1",
+     "i": 1,
+     "name": {
+      "he": "קצבת ילדים: איך זה עובד",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "famrights-2",
+     "i": 2,
+     "name": {
+      "he": "קצבת ילדים במצבים מיוחדים",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "famrights-3",
+     "i": 3,
+     "name": {
+      "he": "הנחה במעונות יום ומשפחתונים",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "famrights-4",
+     "i": 4,
+     "name": {
+      "he": "הורה יחיד: מה שווה לבדוק",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "famrights-5",
+     "i": 5,
+     "name": {
+      "he": "דמי לידה: איך מגישים ומה בודקים",
+      "en": null
+     },
+     "min": 3,
+     "qs": 4,
+     "steps": null
+    }
+   ]
+  },
+  "health": {
+   "id": "health",
+   "cat": "rights",
+   "name": {
+    "he": "בריאות",
+    "en": null
+   },
+   "desc": {
+    "he": "קופת חולים, סל הבריאות, תקרות תשלום ונפגעי עבודה",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "ביטוח בריאות",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA"
+    },
+    {
+     "label": {
+      "he": "מעבר בין קופות חולים",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%A2%D7%91%D7%A8_%D7%91%D7%99%D7%9F_%D7%A7%D7%95%D7%A4%D7%95%D7%AA_%D7%97%D7%95%D7%9C%D7%99%D7%9D"
+    },
+    {
+     "label": {
+      "he": "תקרת תשלום ברכישת תרופות לחולים כרוניים",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%AA%D7%A7%D7%A8%D7%AA_%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%91%D7%A8%D7%9B%D7%99%D7%A9%D7%AA_%D7%AA%D7%A8%D7%95%D7%A4%D7%95%D7%AA_%D7%9C%D7%97%D7%95%D7%9C%D7%99%D7%9D_%D7%9B%D7%A8%D7%95%D7%A0%D7%99%D7%99%D7%9D"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "health-0",
+     "i": 0,
+     "name": {
+      "he": "סל הבריאות: אותו סל בכל קופה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "health-1",
+     "i": 1,
+     "name": {
+      "he": "מעבר קופת חולים בלי להפסיד",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "health-2",
+     "i": 2,
+     "name": {
+      "he": "תקרת תשלום לחולים כרוניים",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "health-3",
+     "i": 3,
+     "name": {
+      "he": "זכויות מטופל: מידע וחוות דעת שנייה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "health-4",
+     "i": 4,
+     "name": {
+      "he": "טיפולי שיניים לילדים בסל",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    }
+   ]
+  },
+  "disability": {
+   "id": "disability",
+   "cat": "rights",
+   "name": {
+    "he": "נכות ומחלה",
+    "en": null
+   },
+   "desc": {
+    "he": "קצבת נכות, ניידות, נכות מעבודה, ילד נכה ופטור ממס",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "קצבת נכות כללית",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%A7%D7%A6%D7%91%D7%AA_%D7%A0%D7%9B%D7%95%D7%AA_%D7%9B%D7%9C%D7%9C%D7%99%D7%AA"
+    },
+    {
+     "label": {
+      "he": "מדריך לנפגעי עבודה",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_%D7%9C%D7%A0%D7%A4%D7%92%D7%A2%D7%99_%D7%A2%D7%91%D7%95%D7%93%D7%94"
+    },
+    {
+     "label": {
+      "he": "גמלת ילד נכה",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%92%D7%9E%D7%9C%D7%AA_%D7%99%D7%9C%D7%93_%D7%A0%D7%9B%D7%94"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "disability-0",
+     "i": 0,
+     "name": {
+      "he": "קצבת נכות כללית",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "disability-1",
+     "i": 1,
+     "name": {
+      "he": "גמלת ניידות",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "disability-2",
+     "i": 2,
+     "name": {
+      "he": "אחרי פגיעה בעבודה: נכות מעבודה",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "disability-3",
+     "i": 3,
+     "name": {
+      "he": "גמלת ילד נכה",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "disability-4",
+     "i": 4,
+     "name": {
+      "he": "פטור ממס הכנסה לאנשים עם נכות",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    }
+   ]
+  },
+  "seniors": {
+   "id": "seniors",
+   "cat": "rights",
+   "name": {
+    "he": "אזרחים ותיקים",
+    "en": null
+   },
+   "desc": {
+    "he": "קצבת זיקנה, השלמת הכנסה, הנחות וסיעוד",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "זכותון קצבת זיקנה",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%96%D7%9B%D7%95%D7%AA%D7%95%D7%9F_%D7%A7%D7%A6%D7%91%D7%AA_%D7%96%D7%99%D7%A7%D7%A0%D7%94"
+    },
+    {
+     "label": {
+      "he": "תנאי זכאות לגמלת סיעוד",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%AA%D7%A0%D7%90%D7%99_%D7%96%D7%9B%D7%90%D7%95%D7%AA_%D7%9C%D7%92%D7%9E%D7%9C%D7%AA_%D7%A1%D7%99%D7%A2%D7%95%D7%93"
+    },
+    {
+     "label": {
+      "he": "הנחה בארנונה לאזרחים ותיקים",
+      "en": "Municipal tax discount for senior citizens"
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%97%D7%94_%D7%91%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9C%D7%90%D7%96%D7%A8%D7%97%D7%99%D7%9D_%D7%95%D7%AA%D7%99%D7%A7%D7%99%D7%9D"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "seniors-0",
+     "i": 0,
+     "name": {
+      "he": "קצבת זיקנה: לא מחכים למכתב",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "seniors-1",
+     "i": 1,
+     "name": {
+      "he": "ממשיכים לעבוד אחרי גיל פרישה",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "seniors-2",
+     "i": 2,
+     "name": {
+      "he": "השלמת הכנסה: הקצבה שפותחת דלתות",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "seniors-3",
+     "i": 3,
+     "name": {
+      "he": "הנחות לאזרחים ותיקים",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "seniors-4",
+     "i": 4,
+     "name": {
+      "he": "גמלת סיעוד",
+      "en": null
+     },
+     "min": 4,
+     "qs": 4,
+     "steps": null
+    }
+   ]
+  },
+  "young": {
+   "id": "young",
+   "cat": "rights",
+   "name": {
+    "he": "סטודנטים ומשתחררים",
+    "en": null
+   },
+   "desc": {
+    "he": "הנחות, מילואים בזמן תואר, ומה מגיע אחרי צבא או שירות לאומי",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "הנחה לסטודנטים בתחבורה ציבורית",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%97%D7%94_%D7%9C%D7%A1%D7%98%D7%95%D7%93%D7%A0%D7%98%D7%99%D7%9D_%D7%91%D7%A0%D7%A1%D7%99%D7%A2%D7%94_%D7%91%D7%AA%D7%97%D7%91%D7%95%D7%A8%D7%94_%D7%A6%D7%99%D7%91%D7%95%D7%A8%D7%99%D7%AA"
+    },
+    {
+     "label": {
+      "he": "סטודנטים במילואים",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%A1%D7%98%D7%95%D7%93%D7%A0%D7%98%D7%99%D7%9D_%D7%91%D7%9E%D7%99%D7%9C%D7%95%D7%90%D7%99%D7%9D"
+    },
+    {
+     "label": {
+      "he": "נקודות זיכוי לחיילים משוחררים ומסיימי שירות לאומי-אזרחי",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA_%D7%96%D7%99%D7%9B%D7%95%D7%99_%D7%9E%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%9C%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D_%D7%9E%D7%A9%D7%95%D7%97%D7%A8%D7%A8%D7%99%D7%9D_%D7%95%D7%9E%D7%A1%D7%99%D7%99%D7%9E%D7%99_%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%90%D7%96%D7%A8%D7%97%D7%99"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "young-0",
+     "i": 0,
+     "name": {
+      "he": "סטודנטים בתחבורה הציבורית",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "young-1",
+     "i": 1,
+     "name": {
+      "he": "מילואים בזמן התואר",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "young-2",
+     "i": 2,
+     "name": {
+      "he": "מלגות: מס, פר\"ח ומה לבדוק",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "young-3",
+     "i": 3,
+     "name": {
+      "he": "דמי אבטלה בשנה הראשונה אחרי שחרור",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "young-4",
+     "i": 4,
+     "name": {
+      "he": "חייל בודד אחרי השחרור",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "young-5",
+     "i": 5,
+     "name": {
+      "he": "סיימתם שירות לאומי: מה מגיע",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    }
+   ]
+  },
+  "olim": {
+   "id": "olim",
+   "cat": "rights",
+   "name": {
+    "he": "עולים חדשים",
+    "en": null
+   },
+   "desc": {
+    "he": "סל קליטה, אולפן, מס ובריאות בשנים הראשונות",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "סל קליטה",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%A1%D7%9C_%D7%A7%D7%9C%D7%99%D7%98%D7%94"
+    },
+    {
+     "label": {
+      "he": "מימון לימודי השפה העברית באולפן לעולים חדשים",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%99%D7%9E%D7%95%D7%9F_%D7%9C%D7%99%D7%9E%D7%95%D7%93%D7%99_%D7%94%D7%A9%D7%A4%D7%94_%D7%94%D7%A2%D7%91%D7%A8%D7%99%D7%AA_%D7%91%D7%90%D7%95%D7%9C%D7%A4%D7%9F_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D"
+    },
+    {
+     "label": {
+      "he": "הטבות מס לעולים",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%94%D7%98%D7%91%D7%95%D7%AA_%D7%9E%D7%A1_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "olim-0",
+     "i": 0,
+     "name": {
+      "he": "סל קליטה: חצי השנה הראשונה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "olim-1",
+     "i": 1,
+     "name": {
+      "he": "אולפן בחינם",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "olim-2",
+     "i": 2,
+     "name": {
+      "he": "עולים ומס הכנסה",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "olim-3",
+     "i": 3,
+     "name": {
+      "he": "עולים, קופת חולים וביטוח לאומי",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    }
+   ]
+  },
+  "crisis": {
+   "id": "crisis",
+   "cat": "rights",
+   "name": {
+    "he": "הכנסה נמוכה ומשבר",
+    "en": null
+   },
+   "desc": {
+    "he": "הבטחת הכנסה, רווחה, מזונות ונפגעי איבה",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "מדריך לקבלת הבטחת הכנסה",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_%D7%9C%D7%A7%D7%91%D7%9C%D7%AA_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%94%D7%9B%D7%A0%D7%A1%D7%94"
+    },
+    {
+     "label": {
+      "he": "קצבת מזונות מהמוסד לביטוח לאומי",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%A7%D7%A6%D7%91%D7%AA_%D7%9E%D7%96%D7%95%D7%A0%D7%95%D7%AA_%D7%9E%D7%94%D7%9E%D7%95%D7%A1%D7%93_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    },
+    {
+     "label": {
+      "he": "מדריך מיצוי זכויות לנפגעי פעולות איבה ולבני משפחותיהם",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_%D7%9E%D7%99%D7%A6%D7%95%D7%99_%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA_%D7%9C%D7%A0%D7%A4%D7%92%D7%A2%D7%99_%D7%A4%D7%A2%D7%95%D7%9C%D7%95%D7%AA_%D7%90%D7%99%D7%91%D7%94_%D7%95%D7%9C%D7%91%D7%A0%D7%99_%D7%9E%D7%A9%D7%A4%D7%97%D7%95%D7%AA%D7%99%D7%94%D7%9D"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "crisis-0",
+     "i": 0,
+     "name": {
+      "he": "הבטחת הכנסה: רשת הביטחון",
+      "en": null
+     },
+     "min": 4,
+     "qs": 4,
+     "steps": null
+    },
+    {
+     "id": "crisis-1",
+     "i": 1,
+     "name": {
+      "he": "לשכת הרווחה: לא רק למקרים קיצוניים",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "crisis-2",
+     "i": 2,
+     "name": {
+      "he": "מזונות שלא משולמים: ביטוח לאומי",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "crisis-3",
+     "i": 3,
+     "name": {
+      "he": "נפגעי פעולות איבה",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    }
+   ]
+  },
+  "claim": {
+   "id": "claim",
+   "cat": "rights",
+   "name": {
+    "he": "איך תובעים ומערערים",
+    "en": null
+   },
+   "desc": {
+    "he": "מסמכים, ועדה רפואית, ערר, בית הדין לעבודה וסיוע משפטי",
+    "en": null
+   },
+   "kz": [
+    {
+     "label": {
+      "he": "מדריך כללי להגשת תביעות נכות מהמוסד לביטוח לאומי",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_%D7%9B%D7%9C%D7%9C%D7%99_%D7%9C%D7%94%D7%92%D7%A9%D7%AA_%D7%AA%D7%91%D7%99%D7%A2%D7%95%D7%AA_%D7%A0%D7%9B%D7%95%D7%AA_%D7%9E%D7%94%D7%9E%D7%95%D7%A1%D7%93_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    },
+    {
+     "label": {
+      "he": "סיוע משפטי בנושאי הביטוח הלאומי מטעם משרד המשפטים",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%A1%D7%99%D7%95%D7%A2_%D7%9E%D7%A9%D7%A4%D7%98%D7%99_%D7%91%D7%A0%D7%95%D7%A9%D7%90%D7%99_%D7%94%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%94%D7%9C%D7%90%D7%95%D7%9E%D7%99_%D7%9E%D7%98%D7%A2%D7%9D_%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%9E%D7%A9%D7%A4%D7%98%D7%99%D7%9D"
+    },
+    {
+     "label": {
+      "he": "ערעור על החלטת ועדה רפואית לעררים של המוסד לביטוח לאומי",
+      "en": null
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%A2%D7%A8%D7%A2%D7%95%D7%A8_%D7%A2%D7%9C_%D7%94%D7%97%D7%9C%D7%98%D7%AA_%D7%95%D7%A2%D7%93%D7%94_%D7%A8%D7%A4%D7%95%D7%90%D7%99%D7%AA_%D7%9C%D7%A2%D7%A8%D7%A8%D7%99%D7%9D_%D7%A9%D7%9C_%D7%94%D7%9E%D7%95%D7%A1%D7%93_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "claim-0",
+     "i": 0,
+     "name": {
+      "he": "תביעה טובה מתחילה במסמכים",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "claim-1",
+     "i": 1,
+     "name": {
+      "he": "מתכוננים לוועדה רפואית",
+      "en": null
+     },
+     "min": 3,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "claim-2",
+     "i": 2,
+     "name": {
+      "he": "לא מסכימים עם הוועדה: ערר",
+      "en": null
+     },
+     "min": 4,
+     "qs": 3,
+     "steps": null
+    },
+    {
+     "id": "claim-3",
+     "i": 3,
+     "name": {
+      "he": "בית הדין לעבודה: נגד החלטה של ביטוח לאומי",
+      "en": null
+     },
+     "min": 3,
+     "qs": 2,
+     "steps": null
+    },
+    {
+     "id": "claim-4",
+     "i": 4,
+     "name": {
+      "he": "סיוע משפטי חינם מול ביטוח לאומי",
+      "en": null
      },
      "min": 3,
      "qs": 3,

@@ -52,7 +52,7 @@ function cat(id) {
     list = sortByAge(c.groups ? c.groups[gi][1] : c.topics);
   app.innerHTML = `${backBtn('learn', 'ללמוד')}
   ${noteHTML({ cat: c.id, h: 'h1', title: c.name, sub: c.sub, val: c.topics.length, unit: 'נושאים', k1: 'תחום', k2: `תחום ${CATS.indexOf(c) + 1} מתוך ${CATS.length}` })}
-  ${c.groups ? `<div class="segc big" role="tablist" aria-label="שכירות או קנייה">${c.groups.map((g, i) => `<button role="tab" aria-selected="${i === gi}" aria-checked="${i === gi}" data-hm="${i}">${g[0]}</button>`).join('')}</div>` : ''}
+  ${c.groups ? `<div class="segc big" role="tablist" aria-label="מצב הדיור שלך">${c.groups.map((g, i) => `<button role="tab" aria-selected="${i === gi}" aria-checked="${i === gi}" data-hm="${i}">${g[0]}</button>`).join('')}</div>` : ''}
   ${c.tool === 'invest' ? `<a class="tool wide" href="#tool-invest" style="--c:var(--save)"><i>${IC.calc}</i><b>מחשבון: מה מתאים לי?</b><span>כמה כסף, לכמה זמן, ומה המוצרים שמתאימים בדרך כלל</span></a>` : ''}
   <div class="topics">${list
     .map((t, i) => {

@@ -18,15 +18,17 @@ const backBtn = (href, label) => `<button class="back" data-href="${href}">${BK}
 const nf0 = (n) => Math.round(n).toLocaleString('he-IL');
 // a RATES entry as display text: % for rates, ₪ for amounts, plain for counts
 const rateTxt = (k, r) =>
-  k === 'tax'
-    ? r.v.map((x) => Math.round(x[1] * 100) + '%').join(' · ')
-    : Array.isArray(r.v)
-      ? r.v.map((x) => +(x * 100).toFixed(2) + '%').join(' · ')
-      : r.f === 'n'
-        ? String(r.v)
-        : r.f === '%'
-          ? (r.v < 1 ? +(r.v * 100).toFixed(1) : r.v) + '%'
-          : (Number.isInteger(r.v) ? nf0(r.v) : nf(r.v)) + ' ₪';
+  typeof r.v === 'string'
+    ? r.v + (r.f === '₪' ? ' ₪' : '')
+    : k === 'tax'
+      ? r.v.map((x) => Math.round(x[1] * 100) + '%').join(' · ')
+      : Array.isArray(r.v)
+        ? r.v.map((x) => +(x * 100).toFixed(2) + '%').join(' · ')
+        : r.f === 'n'
+          ? String(r.v)
+          : r.f === '%'
+            ? (r.v < 1 ? +(r.v * 100).toFixed(1) : r.v) + '%'
+            : (Number.isInteger(r.v) ? nf0(r.v) : nf(r.v)) + ' ₪';
 // "as of / source" line under a tool result: each source of the RATES entries used, with their dates, plus the full list
 const srcLine = (...ks) => {
   const by = new Map();
