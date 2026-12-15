@@ -5,7 +5,17 @@
    Tags are added to the rendered page, so no existing text or translation key changes. */
 const NEW_UNTIL = '2027-01-31';
 // round-3 lessons (13.12.2026)
-const NEW_LESSONS = ['budget-1', 'bank-1', 'tax-2', 'tax-3', 'pension-3', 'payslip-3'];
+const NEW_LESSONS = new Set([
+  'budget-1',
+  'bank-1',
+  'tax-2',
+  'tax-3',
+  'pension-3',
+  'payslip-3',
+  // December 2026 lessons and topics carry nw: 1 in content/topics/*.js
+  ...ALL.filter((l) => l.nw).map((l) => l.id),
+]);
+const NEW_TOPICS = new Set(ORDER.filter((t) => TOPICS[t].nw));
 const NEW_AT = [
   'a[href="#tool-money"] .ntt',
   'a[href="#tool-money"] .lt > b',
@@ -14,7 +24,6 @@ const NEW_AT = [
   'a[href="#tool-rguide"] > b',
   '#setLang',
   'h2.bkh',
-  ...NEW_LESSONS.map((id) => `[data-go="${id}"] .nt2 > b`),
 ];
 const SOON_AT = [['label.drop[for="slipFile"]', 'זיהוי אוטומטי של המספרים מתמונה']];
 function freshTag(soon) {
@@ -22,7 +31,16 @@ function freshTag(soon) {
 }
 function markFresh() {
   if (day() <= NEW_UNTIL) {
-    for (const el of app.querySelectorAll(NEW_AT.join(','))) {
+    const els = [
+      ...app.querySelectorAll(NEW_AT.join(',')),
+      ...[...app.querySelectorAll('[data-go] .nt2 > b')].filter((b) =>
+        NEW_LESSONS.has(b.closest('[data-go]').dataset.go),
+      ),
+      ...[...app.querySelectorAll('.topic[data-href^="topic-"] b, .rc[data-href^="topic-"] > b')].filter(
+        (b) => NEW_TOPICS.has(b.closest('[data-href]').dataset.href.slice(6)),
+      ),
+    ];
+    for (const el of els) {
       if (!el.querySelector('.ntag')) el.insertAdjacentHTML('beforeend', ' ' + freshTag(false));
     }
   }
