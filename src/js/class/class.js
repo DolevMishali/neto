@@ -263,7 +263,7 @@ function clsTestFinish() {
   <div class="clsres ${pass ? 'ok' : 'no'}"><b class="num">${score}%</b><span>${pass ? 'עברת את המבחן' : `עוד לא עברת. צריך ${CLS_PASS}% כדי לעבור.`}</span></div>
   <div class="stats3"><div><b class="num" dir="ltr">${ok}/${qs.length}</b><span>תשובות נכונות</span></div><div><b class="num">${CLS_PASS}%</b><span>ציון מעבר</span></div><div><b class="num">${st ? st.tests[id].tries : 1}</b><span>ניסיונות</span></div></div>
   ${!pass && weak.length ? `<h3 class="slbl">כדאי לחזור על</h3><ul class="clsweak">${weak.map((w) => `<li>${clsLesson(w).name}</li>`).join('')}</ul><p class="hint">במבחן הבא יהיו שאלות אחרות.</p>` : ''}
-  ${st ? `<div class="rcode"><small>קוד התוצאה למורה</small><b class="num" dir="ltr">${clsShow(clsRes(st, u))}</b></div>` : ''}</div>`;
+  ${st ? `<div class="rcode"><small>קוד התוצאה למורה</small><b class="num" dir="ltr">${clsShow(clsRes(st, u))}</b><button class="linkbtn" data-clscopy="${clsShow(clsRes(st, u))}">העתקה</button></div>` : ''}</div>`;
   act.textContent = 'חזרה ליחידה';
   act.disabled = false;
   L.phase = 'end';

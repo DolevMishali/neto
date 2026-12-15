@@ -9785,5 +9785,6 @@
 "לא הצלחתי להעתיק. אפשר לסמן ולהעתיק ידנית.": "Couldn't copy. You can select the text and copy it yourself.",
 "למחוק את הכיתה?": "Delete the class?",
 "מחיקה": "Delete",
-"<p>הכיתה והתוצאות שהוקלדו יימחקו מהמכשיר הזה. תלמידים שכבר נכנסו לא יושפעו.</p>": "<p>The class and the results typed in will be deleted from this device. Students who already joined won't be affected.</p>"
+"<p>הכיתה והתוצאות שהוקלדו יימחקו מהמכשיר הזה. תלמידים שכבר נכנסו לא יושפעו.</p>": "<p>The class and the results typed in will be deleted from this device. Students who already joined won't be affected.</p>",
+"\">העתקה</button></div>": "\">Copy</button></div>"
 }
