@@ -777,7 +777,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "מתי התלוש צריך להגיע?",
-      "en": null
+      "en": "When should your payslip arrive?"
      },
      "min": 3,
      "qs": 3,
@@ -788,7 +788,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "הפרטים בראש התלוש",
-      "en": null
+      "en": "The details at the top of the payslip"
      },
      "min": 3,
      "qs": 3,
@@ -799,7 +799,7 @@ export const CONTENT: ContentBundle = {
      "i": 6,
      "name": {
       "he": "שכר יסוד, תוספות ושעות נוספות",
-      "en": null
+      "en": "Base salary, additions and overtime"
      },
      "min": 4,
      "qs": 3,
@@ -810,7 +810,7 @@ export const CONTENT: ContentBundle = {
      "i": 7,
      "name": {
       "he": "דמי הבראה בתלוש",
-      "en": null
+      "en": "Recreation pay on your payslip"
      },
      "min": 3,
      "qs": 4,
@@ -821,7 +821,7 @@ export const CONTENT: ContentBundle = {
      "i": 8,
      "name": {
       "he": "יתרת חופשה ומחלה בתלוש",
-      "en": null
+      "en": "Vacation and sick leave balance on your payslip"
      },
      "min": 3,
      "qs": 4,
@@ -832,7 +832,7 @@ export const CONTENT: ContentBundle = {
      "i": 9,
      "name": {
       "he": "ברוטו למס מול ברוטו לפנסיה",
-      "en": null
+      "en": "Gross for tax vs. gross for pension"
      },
      "min": 4,
      "qs": 3,
@@ -843,7 +843,7 @@ export const CONTENT: ContentBundle = {
      "i": 10,
      "name": {
       "he": "שורות הפנסיה בתלוש",
-      "en": null
+      "en": "The pension lines on your payslip"
      },
      "min": 4,
      "qs": 3,
@@ -854,7 +854,7 @@ export const CONTENT: ContentBundle = {
      "i": 11,
      "name": {
       "he": "הסכומים המצטברים בתלוש",
-      "en": null
+      "en": "The cumulative totals on your payslip"
      },
      "min": 3,
      "qs": 3,
@@ -865,7 +865,7 @@ export const CONTENT: ContentBundle = {
      "i": 12,
      "name": {
       "he": "מצאתם טעות בתלוש? ככה פועלים",
-      "en": null
+      "en": "Found a mistake on your payslip? Here's what to do"
      },
      "min": 3,
      "qs": 3,
@@ -876,7 +876,7 @@ export const CONTENT: ContentBundle = {
      "i": 13,
      "name": {
       "he": "מברוטו לנטו: תרגיל על תלוש אחד",
-      "en": null
+      "en": "From gross to net: an exercise on one payslip"
      },
      "min": 5,
      "qs": 3,
@@ -968,7 +968,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "שתי עבודות? עושים תיאום מס",
-      "en": null
+      "en": "Two jobs? Get tax coordination"
      },
      "min": 4,
      "qs": 4,
@@ -979,7 +979,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "החלפתם עבודה באמצע השנה",
-      "en": null
+      "en": "You changed jobs in the middle of the year"
      },
      "min": 3,
      "qs": 2,
@@ -990,7 +990,7 @@ export const CONTENT: ContentBundle = {
      "i": 6,
      "name": {
       "he": "שחררתם מהצבא? יש לכם נקודות זיכוי",
-      "en": null
+      "en": "Finished your army service? You have credit points"
      },
      "min": 3,
      "qs": 3,
@@ -1001,7 +1001,7 @@ export const CONTENT: ContentBundle = {
      "i": 7,
      "name": {
       "he": "סיימתם תואר ראשון? נקודת זיכוי",
-      "en": null
+      "en": "Finished a bachelor's degree? A credit point"
      },
      "min": 3,
      "qs": 3,
@@ -1012,7 +1012,7 @@ export const CONTENT: ContentBundle = {
      "i": 8,
      "name": {
       "he": "גרים ביישוב מזכה? הנחה במס",
-      "en": null
+      "en": "Live in a qualifying town? A tax discount"
      },
      "min": 3,
      "qs": 3,
@@ -1023,7 +1023,7 @@ export const CONTENT: ContentBundle = {
      "i": 9,
      "name": {
       "he": "תרמתם? חלק חוזר אליכם",
-      "en": null
+      "en": "Donated? Part of it comes back to you"
      },
      "min": 3,
      "qs": 3,
@@ -1034,7 +1034,7 @@ export const CONTENT: ContentBundle = {
      "i": 10,
      "name": {
       "he": "הפנסיה שלכם מורידה לכם מס",
-      "en": null
+      "en": "Your pension lowers your tax"
      },
      "min": 3,
      "qs": 3,
@@ -1045,7 +1045,7 @@ export const CONTENT: ContentBundle = {
      "i": 11,
      "name": {
       "he": "ביטוח לאומי בשתי עבודות",
-      "en": null
+      "en": "National Insurance with two jobs"
      },
      "min": 3,
      "qs": 4,
@@ -1056,7 +1056,7 @@ export const CONTENT: ContentBundle = {
      "i": 12,
      "name": {
       "he": "רשימת דצמבר: מה לסדר לפני סוף שנת המס",
-      "en": null
+      "en": "December checklist: what to sort out before the tax year ends"
      },
      "min": 4,
      "qs": 3,
@@ -1133,7 +1133,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "ההודעה על תנאי העבודה",
-      "en": null
+      "en": "The notice of employment terms"
      },
      "min": 3,
      "qs": 3,
@@ -1144,7 +1144,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "יום ניסיון זה יום עבודה",
-      "en": null
+      "en": "A trial day is a work day"
      },
      "min": 3,
      "qs": 3,
@@ -1155,7 +1155,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "שכר גלובלי: מה בודקים",
-      "en": null
+      "en": "Global pay: what to check"
      },
      "min": 4,
      "qs": 4,
@@ -1166,7 +1166,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "דמי נסיעה: כמה ומתי",
-      "en": null
+      "en": "Travel allowance: how much and when"
      },
      "min": 3,
      "qs": 4,
@@ -1177,7 +1177,7 @@ export const CONTENT: ContentBundle = {
      "i": 6,
      "name": {
       "he": "\"תעבוד/י אצלנו כפרילנסר\"",
-      "en": null
+      "en": "\"Work for us as a freelancer\""
      },
      "min": 3,
      "qs": 3,
@@ -1276,7 +1276,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "לא בחרתם קרן? קרן ברירת מחדל",
-      "en": null
+      "en": "Didn't choose a fund? A default fund"
      },
      "min": 3,
      "qs": 3,
@@ -1287,7 +1287,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "מתי מתחילים להפריש לכם לפנסיה",
-      "en": null
+      "en": "When your pension contributions start"
      },
      "min": 3,
      "qs": 3,
@@ -1298,7 +1298,7 @@ export const CONTENT: ContentBundle = {
      "i": 6,
      "name": {
       "he": "מחליפים עבודה: מה קורה לפנסיה?",
-      "en": null
+      "en": "Changing jobs: what happens to your pension?"
      },
      "min": 3,
      "qs": 3,
@@ -1309,7 +1309,7 @@ export const CONTENT: ContentBundle = {
      "i": 7,
      "name": {
       "he": "פרישה: קצבה חודשית או סכום חד פעמי?",
-      "en": null
+      "en": "Retirement: a monthly pension or a lump sum?"
      },
      "min": 4,
      "qs": 3,
@@ -1320,7 +1320,7 @@ export const CONTENT: ContentBundle = {
      "i": 8,
      "name": {
       "he": "קיבוע זכויות: הטופס שחוסך מס בפנסיה",
-      "en": null
+      "en": "Rights fixation: the form that saves you tax on your pension"
      },
      "min": 4,
      "qs": 3,
@@ -1331,7 +1331,7 @@ export const CONTENT: ContentBundle = {
      "i": 9,
      "name": {
       "he": "מהתלוש עד קרן הפנסיה: בודקים שהכסף הגיע",
-      "en": null
+      "en": "From payslip to pension fund: checking the money arrived"
      },
      "min": 3,
      "qs": 4,
@@ -1387,7 +1387,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "מתי הקרן נפתחת?",
-      "en": null
+      "en": "When does the fund become liquid?"
      },
      "min": 3,
      "qs": 3,
@@ -1398,7 +1398,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "הקרן נזילה. חייבים למשוך?",
-      "en": null
+      "en": "The fund is liquid. Do you have to withdraw?"
      },
      "min": 3,
      "qs": 3,
@@ -1409,7 +1409,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "שכר מעל התקרה של קרן השתלמות",
-      "en": null
+      "en": "Salary above the study fund cap"
      },
      "min": 4,
      "qs": 3,
@@ -1420,7 +1420,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "משיכה מוקדמת: כמה זה עולה?",
-      "en": null
+      "en": "Early withdrawal: how much does it cost?"
      },
      "min": 3,
      "qs": 2,
@@ -1431,7 +1431,7 @@ export const CONTENT: ContentBundle = {
      "i": 6,
      "name": {
       "he": "מעבירים קרן בלי לאבד ותק",
-      "en": null
+      "en": "Moving a fund without losing seniority"
      },
      "min": 3,
      "qs": 3,
@@ -1490,7 +1490,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "רושמים שעות, שומרים זכויות",
-      "en": null
+      "en": "Record your hours, protect your rights"
      },
      "min": 3,
      "qs": 4,
@@ -1501,7 +1501,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "הפסקות: מתי מגיע ומתי משלמים",
-      "en": null
+      "en": "Breaks: when you're entitled and when they're paid"
      },
      "min": 3,
      "qs": 3,
@@ -1512,7 +1512,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "שבת ויום המנוחה",
-      "en": null
+      "en": "Shabbat and the day of rest"
      },
      "min": 3,
      "qs": 3,
@@ -1523,7 +1523,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "מה אסור להוריד מהשכר",
-      "en": null
+      "en": "What can't be deducted from your pay"
      },
      "min": 4,
      "qs": 3,
@@ -1534,7 +1534,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "טיפים: של מי הכסף",
-      "en": null
+      "en": "Tips: whose money is it"
      },
      "min": 3,
      "qs": 3,
@@ -1545,7 +1545,7 @@ export const CONTENT: ContentBundle = {
      "i": 6,
      "name": {
       "he": "כמה שעות מותר לעבוד",
-      "en": null
+      "en": "How many hours you're allowed to work"
      },
      "min": 3,
      "qs": 3,
@@ -1604,7 +1604,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "הוזמנתם לשימוע",
-      "en": null
+      "en": "You've been called to a hearing"
      },
      "min": 4,
      "qs": 3,
@@ -1615,7 +1615,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "כמה ימי הודעה מוקדמת",
-      "en": null
+      "en": "How many days of advance notice"
      },
      "min": 4,
      "qs": 3,
@@ -1626,7 +1626,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "איך מחשבים פיצויי פיטורים",
-      "en": null
+      "en": "How severance pay is calculated"
      },
      "min": 4,
      "qs": 3,
@@ -1637,7 +1637,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "מתפטרים ובכל זאת מקבלים פיצויים",
-      "en": null
+      "en": "Resigning and still getting severance"
      },
      "min": 4,
      "qs": 3,
@@ -1648,7 +1648,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "מתי מפסידים פיצויים",
-      "en": null
+      "en": "When you lose severance"
      },
      "min": 3,
      "qs": 2,
@@ -1659,7 +1659,7 @@ export const CONTENT: ContentBundle = {
      "i": 6,
      "name": {
       "he": "טופס 161 במבט אחד",
-      "en": null
+      "en": "Form 161 at a glance"
      },
      "min": 3,
      "qs": 4,
@@ -1711,7 +1711,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "תקופת אכשרה: עבדתי מספיק?",
-      "en": null
+      "en": "Qualifying period: did I work enough?"
      },
      "min": 3,
      "qs": 3,
@@ -1722,7 +1722,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "ימי המתנה והתפטרות",
-      "en": null
+      "en": "Waiting days and resigning"
      },
      "min": 3,
      "qs": 3,
@@ -1733,7 +1733,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "כמה ימים ישלמו לי",
-      "en": null
+      "en": "How many days I'll be paid"
      },
      "min": 3,
      "qs": 3,
@@ -1744,7 +1744,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "כמה כסף זה בערך",
-      "en": null
+      "en": "Roughly how much money is it"
      },
      "min": 4,
      "qs": 3,
@@ -1755,7 +1755,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "התייצבות והצעת עבודה",
-      "en": null
+      "en": "Reporting in and job offers"
      },
      "min": 3,
      "qs": 4,
@@ -1766,7 +1766,7 @@ export const CONTENT: ContentBundle = {
      "i": 6,
      "name": {
       "he": "עבודה חלקית והכשרה בזמן אבטלה",
-      "en": null
+      "en": "Part-time work and training while unemployed"
      },
      "min": 3,
      "qs": 3,
@@ -1818,7 +1818,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "עוסק פטור או עוסק מורשה",
-      "en": null
+      "en": "Exempt dealer or licensed dealer"
      },
      "min": 4,
      "qs": 3,
@@ -1829,7 +1829,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "ביטוח לאומי לעצמאים",
-      "en": null
+      "en": "National Insurance for the self-employed"
      },
      "min": 4,
      "qs": 3,
@@ -1851,7 +1851,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "שכיר/ה וגם עצמאי/ת",
-      "en": null
+      "en": "Employee and self-employed"
      },
      "min": 4,
      "qs": 3,
@@ -1903,7 +1903,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "בודקים את טופס 106",
-      "en": null
+      "en": "Checking Form 106"
      },
      "min": 4,
      "qs": 3,
@@ -1914,7 +1914,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "עזבתם עבודה? לא שוכחים את ה-106",
-      "en": null
+      "en": "Left a job? Don't forget the 106"
      },
      "min": 3,
      "qs": 2,
@@ -1925,7 +1925,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "מגישים בקשה להחזר מס, צעד אחר צעד",
-      "en": null
+      "en": "Filing a tax refund claim, step by step"
      },
      "min": 4,
      "qs": 4,
@@ -1936,7 +1936,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "עבדתם רק חלק מהשנה?",
-      "en": null
+      "en": "Worked only part of the year?"
      },
      "min": 3,
      "qs": 2,
@@ -1947,7 +1947,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "אחרי ההגשה: מתי הכסף מגיע?",
-      "en": null
+      "en": "After filing: when does the money arrive?"
      },
      "min": 3,
      "qs": 2,
@@ -1958,7 +1958,7 @@ export const CONTENT: ContentBundle = {
      "i": 6,
      "name": {
       "he": "מתי שכיר צריך להגיש דוח שנתי?",
-      "en": null
+      "en": "When does an employee have to file an annual tax return?"
      },
      "min": 3,
      "qs": 2,
@@ -1969,7 +1969,7 @@ export const CONTENT: ContentBundle = {
      "i": 7,
      "name": {
       "he": "מענק עבודה: גם בלי לשלם מס",
-      "en": null
+      "en": "Work grant: even without paying tax"
      },
      "min": 3,
      "qs": 4,
@@ -2006,7 +2006,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "שיעורי בית: כמה משלמים בשוק?",
-      "en": null
+      "en": "Homework: what does the market pay?"
      },
      "min": 3,
      "qs": 2,
@@ -2017,7 +2017,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "ההצעה הראשונה: מה עונים?",
-      "en": null
+      "en": "The first offer: what do you answer?"
      },
      "min": 3,
      "qs": 3,
@@ -2028,7 +2028,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "שתי הצעות: איזו שווה יותר?",
-      "en": null
+      "en": "Two offers: which is worth more?"
      },
      "min": 4,
      "qs": 3,
@@ -2039,7 +2039,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "איך מבקשים העלאה",
-      "en": null
+      "en": "How to ask for a raise"
      },
      "min": 3,
      "qs": 3,
@@ -2050,7 +2050,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "שכר שווה: מה החוק אומר",
-      "en": null
+      "en": "Equal pay: what the law says"
      },
      "min": 3,
      "qs": 3,
@@ -2102,7 +2102,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "תגמולי מילואים: איך מחושב",
-      "en": null
+      "en": "Reserve duty compensation: how it's calculated"
      },
      "min": 4,
      "qs": 4,
@@ -2113,7 +2113,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "חזרתם ממילואים: הגנה מפיטורים",
-      "en": null
+      "en": "Back from reserve duty: protection from dismissal"
      },
      "min": 3,
      "qs": 3,
@@ -2124,7 +2124,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "ימי היעדרות של בן הזוג בלידה",
-      "en": null
+      "en": "Partner's days off for a birth"
      },
      "min": 3,
      "qs": 3,
@@ -2135,7 +2135,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "מתחלקים בחופשת הלידה",
-      "en": null
+      "en": "Sharing maternity leave"
      },
      "min": 4,
      "qs": 3,
@@ -2146,7 +2146,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "טיפולי פוריות והעבודה",
-      "en": null
+      "en": "Fertility treatments and work"
      },
      "min": 3,
      "qs": 3,
@@ -2159,31 +2159,31 @@ export const CONTENT: ContentBundle = {
    "cat": "work",
    "name": {
     "he": "ניהול החיסכון הפנסיוני",
-    "en": null
+    "en": "Managing your pension savings"
    },
    "desc": {
     "he": "איתור כספים, דמי ניהול, ניוד, מסלולים וביטוח",
-    "en": null
+    "en": "Finding money, management fees, transfers, tracks and insurance"
    },
    "kz": [
     {
      "label": {
       "he": "דמי ניהול חשבון ביטוח פנסיוני",
-      "en": null
+      "en": "Management fees on a pension insurance account"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%A0%D7%99%D7%94%D7%95%D7%9C_%D7%97%D7%A9%D7%91%D7%95%D7%9F_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%A4%D7%A0%D7%A1%D7%99%D7%95%D7%A0%D7%99"
     },
     {
      "label": {
       "he": "מעבר בין גופים פנסיוניים ובין מכשירים פנסיוניים",
-      "en": null
+      "en": "Moving between pension providers and between pension products"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%A2%D7%91%D7%A8_%D7%91%D7%99%D7%9F_%D7%92%D7%95%D7%A4%D7%99%D7%9D_%D7%A4%D7%A0%D7%A1%D7%99%D7%95%D7%A0%D7%99%D7%99%D7%9D_%D7%95%D7%91%D7%99%D7%9F_%D7%9E%D7%9B%D7%A9%D7%99%D7%A8%D7%99%D7%9D_%D7%A4%D7%A0%D7%A1%D7%99%D7%95%D7%A0%D7%99%D7%99%D7%9D"
     },
     {
      "label": {
       "he": "כיסוי ביטוחי במסגרת הביטוח הפנסיוני",
-      "en": null
+      "en": "Insurance coverage within pension insurance"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%9B%D7%99%D7%A1%D7%95%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97%D7%99_%D7%91%D7%9E%D7%A1%D7%92%D7%A8%D7%AA_%D7%94%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%94%D7%A4%D7%A0%D7%A1%D7%99%D7%95%D7%A0%D7%99"
     }
@@ -2194,7 +2194,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "יש לכם כסף ששכחתם? בודקים בהר הכסף",
-      "en": null
+      "en": "Got money you forgot about? Check Har HaKesef"
      },
      "min": 3,
      "qs": 4,
@@ -2205,7 +2205,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "דמי ניהול: הכסף הקטן שמצטבר לגדול",
-      "en": null
+      "en": "Management fees: small money that adds up to big"
      },
      "min": 4,
      "qs": 4,
@@ -2216,7 +2216,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "ניוד: מעבירים את החיסכון למקום אחר",
-      "en": null
+      "en": "Transferring: moving your savings somewhere else"
      },
      "min": 4,
      "qs": 3,
@@ -2227,7 +2227,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "מסלול ההשקעה: מי בחר בשבילכם?",
-      "en": null
+      "en": "Your investment track: who chose it for you?"
      },
      "min": 3,
      "qs": 3,
@@ -2238,7 +2238,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "הביטוח שבתוך הפנסיה: נכות ושארים",
-      "en": null
+      "en": "The insurance inside your pension: disability and survivors"
      },
      "min": 4,
      "qs": 3,
@@ -2251,24 +2251,24 @@ export const CONTENT: ContentBundle = {
    "cat": "work",
    "name": {
     "he": "הטבות, שווי ואופציות",
-    "en": null
+    "en": "Benefits, taxable value and options"
    },
    "desc": {
     "he": "רכב, טלפון, אופציות ומה זה עושה למס",
-    "en": null
+    "en": "Car, phone, options and what they do to your tax"
    },
    "kz": [
     {
      "label": {
       "he": "שווי שימוש ברכב הוא רכיב שכר",
-      "en": null
+      "en": "The value of using a company car is a pay component"
      },
      "url": "https://www.kolzchut.org.il/he/%22%D7%A9%D7%95%D7%95%D7%99_%D7%A9%D7%99%D7%9E%D7%95%D7%A9_%D7%91%D7%A8%D7%9B%D7%91%22_%D7%94%D7%95%D7%90_%D7%A8%D7%9B%D7%99%D7%91_%D7%A9%D7%9B%D7%A8_%D7%94%D7%A0%D7%9C%D7%A7%D7%97_%D7%91%D7%97%D7%A9%D7%91%D7%95%D7%9F_%D7%91%D7%91%D7%97%D7%99%D7%A0%D7%AA_%D7%94%D7%96%D7%9B%D7%90%D7%95%D7%AA_%D7%9C%D7%A7%D7%A6%D7%91%D7%AA_%D7%96%D7%99%D7%A7%D7%A0%D7%94_%D7%90%D7%95_%D7%9C%D7%A7%D7%A6%D7%91%D7%AA_%D7%A0%D7%9B%D7%95%D7%AA_%D7%9B%D7%9C%D7%9C%D7%99%D7%AA"
     },
     {
      "label": {
       "he": "שכר שווה",
-      "en": null
+      "en": "Equal pay"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%A9%D7%9B%D7%A8_%D7%A9%D7%95%D7%95%D7%94"
     }
@@ -2279,7 +2279,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "מה זה \"שווי\" בתלוש?",
-      "en": null
+      "en": "What is \"value\" (shovi) on your payslip?"
      },
      "min": 3,
      "qs": 2,
@@ -2290,7 +2290,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "רכב צמוד: כמה הוא עולה לכם באמת?",
-      "en": null
+      "en": "Company car: what does it really cost you?"
      },
      "min": 4,
      "qs": 4,
@@ -2301,7 +2301,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "קיבלתם אופציות או מניות מהעבודה?",
-      "en": null
+      "en": "Got options or shares from work?"
      },
      "min": 4,
      "qs": 3,
@@ -2314,11 +2314,11 @@ export const CONTENT: ContentBundle = {
    "cat": "work",
    "name": {
     "he": "חופשה, מחלה והבראה",
-    "en": null
+    "en": "Vacation, sick leave and recreation pay"
    },
    "desc": {
     "he": "ימי חופשה, ימי מחלה, דמי הבראה וימי אבל",
-    "en": null
+    "en": "Vacation days, sick days, recreation pay and bereavement days"
    },
    "kz": [
     {
@@ -2338,7 +2338,7 @@ export const CONTENT: ContentBundle = {
     {
      "label": {
       "he": "ימי אבל",
-      "en": null
+      "en": "Bereavement days"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%99%D7%9E%D7%99_%D7%90%D7%91%D7%9C"
     }
@@ -2349,7 +2349,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "כמה ימי חופשה מגיעים לי",
-      "en": null
+      "en": "How many vacation days am I entitled to"
      },
      "min": 4,
      "qs": 3,
@@ -2360,7 +2360,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "ימי מחלה: צוברים ומשלמים",
-      "en": null
+      "en": "Sick days: building up and getting paid"
      },
      "min": 3,
      "qs": 4,
@@ -2371,7 +2371,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "ילד חולה בבית",
-      "en": null
+      "en": "A sick child at home"
      },
      "min": 3,
      "qs": 3,
@@ -2382,7 +2382,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "ימי אבל",
-      "en": null
+      "en": "Bereavement days"
      },
      "min": 3,
      "qs": 3,
@@ -2393,7 +2393,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "ימי חופשה שלא ניצלתי",
-      "en": null
+      "en": "Vacation days I didn't use"
      },
      "min": 3,
      "qs": 3,
@@ -2406,11 +2406,11 @@ export const CONTENT: ContentBundle = {
    "cat": "work",
    "name": {
     "he": "מנהלים עסק קטן",
-    "en": null
+    "en": "Running a small business"
    },
    "desc": {
     "he": "מע\"מ, מקדמות, הוצאות מוכרות וחשבוניות",
-    "en": null
+    "en": "VAT, advance payments, recognized expenses and invoices"
    },
    "kz": [
     {
@@ -2423,14 +2423,14 @@ export const CONTENT: ContentBundle = {
     {
      "label": {
       "he": "הגשת דוחות תקופתיים ותשלום מע\"מ",
-      "en": null
+      "en": "Filing periodic reports and paying VAT"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%A9%D7%AA_%D7%93%D7%95%22%D7%97%D7%95%D7%AA_%D7%AA%D7%A7%D7%95%D7%A4%D7%AA%D7%99%D7%99%D7%9D_%D7%95%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%9E%D7%A1_%D7%A2%D7%A8%D7%9A_%D7%9E%D7%95%D7%A1%D7%A3"
     },
     {
      "label": {
       "he": "תשלום מקדמות של עסק עצמאי למס הכנסה",
-      "en": null
+      "en": "Advance income tax payments of a self-employed business"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%9E%D7%A7%D7%93%D7%9E%D7%95%D7%AA_%D7%A9%D7%9C_%D7%A2%D7%A1%D7%A7_%D7%A2%D7%A6%D7%9E%D7%90%D7%99_%D7%9C%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94"
     }
@@ -2441,7 +2441,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "מע\"מ: הכסף שלא שלכם",
-      "en": null
+      "en": "VAT: money that isn't yours"
      },
      "min": 4,
      "qs": 3,
@@ -2452,7 +2452,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "מקדמות מס הכנסה",
-      "en": null
+      "en": "Income tax advance payments"
      },
      "min": 3,
      "qs": 3,
@@ -2463,7 +2463,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "הוצאות מוכרות",
-      "en": null
+      "en": "Recognized expenses"
      },
      "min": 4,
      "qs": 3,
@@ -2474,7 +2474,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "חשבונית, קבלה ומה ההבדל",
-      "en": null
+      "en": "Invoice, receipt and what's the difference"
      },
      "min": 3,
      "qs": 3,
@@ -2485,7 +2485,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "מחזור של עסק קטן: מה נחשב מכירה",
-      "en": null
+      "en": "A small business's turnover: what counts as a sale"
      },
      "min": 3,
      "qs": 4,
@@ -2498,31 +2498,31 @@ export const CONTENT: ContentBundle = {
    "cat": "work",
    "name": {
     "he": "מצבים מיוחדים בעבודה",
-    "en": null
+    "en": "Special situations at work"
    },
    "desc": {
     "he": "כוח אדם, חל\"ת, אפליה והטרדה מינית",
-    "en": null
+    "en": "Staffing agencies, unpaid leave, discrimination and sexual harassment"
    },
    "kz": [
     {
      "label": {
       "he": "עובדי קבלן כוח אדם",
-      "en": null
+      "en": "Staffing agency workers"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%A2%D7%95%D7%91%D7%93%D7%99_%D7%A7%D7%91%D7%9C%D7%9F_%D7%9B%D7%95%D7%97_%D7%90%D7%93%D7%9D"
     },
     {
      "label": {
       "he": "חופשה ללא תשלום",
-      "en": null
+      "en": "Unpaid leave"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%97%D7%95%D7%A4%D7%A9%D7%94_%D7%9C%D7%9C%D7%90_%D7%AA%D7%A9%D7%9C%D7%95%D7%9D"
     },
     {
      "label": {
       "he": "מדריך להתמודדות עם הטרדה מינית במסגרת העבודה",
-      "en": null
+      "en": "A guide to dealing with sexual harassment at work"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_%D7%9C%D7%94%D7%AA%D7%9E%D7%95%D7%93%D7%93%D7%95%D7%AA_%D7%A2%D7%9D_%D7%94%D7%98%D7%A8%D7%93%D7%94_%D7%9E%D7%99%D7%A0%D7%99%D7%AA_%D7%91%D7%9E%D7%A1%D7%92%D7%A8%D7%AA_%D7%94%D7%A2%D7%91%D7%95%D7%93%D7%94"
     }
@@ -2533,7 +2533,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "עובדים דרך חברת כוח אדם",
-      "en": null
+      "en": "Working through a staffing agency"
      },
      "min": 3,
      "qs": 3,
@@ -2544,7 +2544,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "הוציאו אותי לחל\"ת",
-      "en": null
+      "en": "I was put on unpaid leave"
      },
      "min": 4,
      "qs": 3,
@@ -2555,7 +2555,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "אפליה בקבלה לעבודה",
-      "en": null
+      "en": "Discrimination in hiring"
      },
      "min": 3,
      "qs": 3,
@@ -2566,7 +2566,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "הטרדה מינית בעבודה",
-      "en": null
+      "en": "Sexual harassment at work"
      },
      "min": 4,
      "qs": 3,
@@ -2577,7 +2577,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "נפגעתם בעבודה: דמי פגיעה",
-      "en": null
+      "en": "Injured at work: injury allowance"
      },
      "min": 4,
      "qs": 3,
@@ -2614,7 +2614,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "כלל ה-72: תוך כמה שנים הכסף מכפיל את עצמו",
-      "en": null
+      "en": "The rule of 72: how many years until your money doubles"
      },
      "min": 3,
      "qs": 3,
@@ -2625,7 +2625,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "מי שמתחיל ראשון: 10 שנים מול 30 שנים",
-      "en": null
+      "en": "Whoever starts first: 10 years vs. 30 years"
      },
      "min": 4,
      "qs": 3,
@@ -2636,7 +2636,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "ריבית דריבית נגדך: כשהחוב גדל לבד",
-      "en": null
+      "en": "Compound interest against you: when debt grows on its own"
      },
      "min": 3,
      "qs": 3,
@@ -2647,7 +2647,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "הפקדה קבועה: 500 ₪ בחודש לאורך שנים",
-      "en": null
+      "en": "A regular deposit: ₪500 a month over years"
      },
      "min": 3,
      "qs": 3,
@@ -2684,7 +2684,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "משיכה מגמל להשקעה: מתי, כמה מס ומה לבדוק",
-      "en": null
+      "en": "Withdrawing from an investment provident fund: when, how much tax and what to check"
      },
      "min": 4,
      "qs": 3,
@@ -2695,7 +2695,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "אחרי גיל 60: קצבה בלי מס",
-      "en": null
+      "en": "After age 60: a pension with no tax"
      },
      "min": 4,
      "qs": 3,
@@ -2706,7 +2706,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "דמי ניהול בגמל להשקעה: מה מותר ואיך מורידים",
-      "en": null
+      "en": "Management fees in an investment provident fund: what's allowed and how to lower them"
      },
      "min": 3,
      "qs": 3,
@@ -2717,7 +2717,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "עוברים קופה או מסלול בלי לשלם מס",
-      "en": null
+      "en": "Switching funds or tracks without paying tax"
      },
      "min": 3,
      "qs": 3,
@@ -2728,7 +2728,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "תקרה אחת לכל הקופות, ופתיחה בכל גיל",
-      "en": null
+      "en": "One ceiling for all funds, and opening at any age"
      },
      "min": 3,
      "qs": 3,
@@ -2776,7 +2776,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "קרן כספית מול פיקדון: איך משווים",
-      "en": null
+      "en": "Money market fund vs. deposit: how to compare"
      },
      "min": 4,
      "qs": 3,
@@ -2787,7 +2787,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "מק\"ם: הלוואה קצרה לבנק ישראל",
-      "en": null
+      "en": "Makam: a short-term loan to the Bank of Israel"
      },
      "min": 3,
      "qs": 4,
@@ -2798,7 +2798,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "קונים קרן כספית, צעד אחר צעד",
-      "en": null
+      "en": "Buying a money market fund, step by step"
      },
      "min": 3,
      "qs": 3,
@@ -2811,17 +2811,17 @@ export const CONTENT: ContentBundle = {
    "cat": "save",
    "name": {
     "he": "פיקדונות ותוכניות חיסכון",
-    "en": null
+    "en": "Deposits and savings plans"
    },
    "desc": {
     "he": "פיקדון בבנק, תחנות יציאה, הצמדה ומיקוח על ריבית",
-    "en": null
+    "en": "Bank deposits, exit points, indexation and negotiating the interest rate"
    },
    "kz": [
     {
      "label": {
       "he": "הטבת מס מגיל 60 על רווחי הון וריבית",
-      "en": null
+      "en": "Tax benefit from age 60 on capital gains and interest"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%94%D7%98%D7%91%D7%AA_%D7%9E%D7%A1_%D7%9E%D7%92%D7%99%D7%9C_60_%D7%A2%D7%9C_%D7%A8%D7%95%D7%95%D7%97%D7%99_%D7%94%D7%95%D7%9F_%D7%95%D7%A2%D7%9C_%D7%A8%D7%99%D7%91%D7%99%D7%AA_%D7%9E%D7%A4%D7%A7%D7%93%D7%95%D7%A0%D7%95%D7%AA_%D7%95%D7%9E%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%95%D7%AA_%D7%97%D7%99%D7%A1%D7%9B%D7%95%D7%9F"
     }
@@ -2832,7 +2832,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "פיקדון בבנק: ריבית קבועה, משתנה ותחנות יציאה",
-      "en": null
+      "en": "Bank deposit: fixed rate, variable rate and exit points"
      },
      "min": 3,
      "qs": 4,
@@ -2843,7 +2843,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "מתמקחים על הריבית בפיקדון",
-      "en": null
+      "en": "Negotiating the interest on a deposit"
      },
      "min": 3,
      "qs": 3,
@@ -2854,7 +2854,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "צמוד מדד או שקלי? הריבית שאחרי האינפלציה",
-      "en": null
+      "en": "Index-linked or shekel? The interest after inflation"
      },
      "min": 3,
      "qs": 2,
@@ -2867,17 +2867,17 @@ export const CONTENT: ContentBundle = {
    "cat": "save",
    "name": {
     "he": "יסודות החיסכון",
-    "en": null
+    "en": "Savings basics"
    },
    "desc": {
     "he": "קרן חירום, חיסכון למטרה, אינפלציה וריבית ריאלית",
-    "en": null
+    "en": "Emergency fund, saving for a goal, inflation and real interest"
    },
    "kz": [
     {
      "label": {
       "he": "פעמונים",
-      "en": null
+      "en": "Paamonim"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%A4%D7%A2%D7%9E%D7%95%D7%A0%D7%99%D7%9D"
     }
@@ -2888,7 +2888,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "קרן חירום: איפה שמים אותה ואיך בונים",
-      "en": null
+      "en": "Emergency fund: where to keep it and how to build it"
      },
      "min": 3,
      "qs": 3,
@@ -2899,7 +2899,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "ריבית ריאלית: מה נשאר אחרי האינפלציה",
-      "en": null
+      "en": "Real interest: what's left after inflation"
      },
      "min": 3,
      "qs": 3,
@@ -2910,7 +2910,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "יעד האינפלציה וריבית בנק ישראל: מה זה עושה לחיסכון שלך",
-      "en": null
+      "en": "The inflation target and the Bank of Israel rate: what they do to your savings"
      },
      "min": 3,
      "qs": 3,
@@ -2921,7 +2921,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "חיסכון למטרה גדולה: רכב, חתונה, טיול",
-      "en": null
+      "en": "Saving for a big goal: a car, a wedding, a trip"
      },
      "min": 4,
      "qs": 3,
@@ -2932,7 +2932,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "בונים הרגל: לחסוך גם כשקשה",
-      "en": null
+      "en": "Building a habit: saving even when it's hard"
      },
      "min": 3,
      "qs": 2,
@@ -2945,11 +2945,11 @@ export const CONTENT: ContentBundle = {
    "cat": "save",
    "name": {
     "he": "שוק ההון: היסודות",
-    "en": null
+    "en": "The capital market: the basics"
    },
    "desc": {
     "he": "מניה, אג\"ח, מדד, קרן נאמנות, קרן מחקה וקרן סל",
-    "en": null
+    "en": "Stock, bond, index, mutual fund, index fund and ETF"
    },
    "kz": [],
    "lessons": [
@@ -2958,7 +2958,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "מניה: חתיכה קטנה מחברה",
-      "en": null
+      "en": "A stock: a small piece of a company"
      },
      "min": 3,
      "qs": 3,
@@ -2969,7 +2969,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "אג\"ח: הלוואה שאתם נותנים",
-      "en": null
+      "en": "Bonds: a loan you give"
      },
      "min": 4,
      "qs": 3,
@@ -2980,7 +2980,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "מדד: סל שמודד את השוק",
-      "en": null
+      "en": "Index: a basket that measures the market"
      },
      "min": 3,
      "qs": 3,
@@ -2991,7 +2991,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "קרן נאמנות: קופה משותפת של הרבה משקיעים",
-      "en": null
+      "en": "Mutual fund: a shared pot for many investors"
      },
      "min": 4,
      "qs": 3,
@@ -3002,7 +3002,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "קרן מחקה וקרן סל: לקנות את כל המדד",
-      "en": null
+      "en": "Index funds and ETFs: buying the whole index"
      },
      "min": 4,
      "qs": 4,
@@ -3013,7 +3013,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "ניהול אקטיבי מול פסיבי: מה משלמים ועל מה",
-      "en": null
+      "en": "Active vs. passive management: what you pay and for what"
      },
      "min": 3,
      "qs": 3,
@@ -3024,7 +3024,7 @@ export const CONTENT: ContentBundle = {
      "i": 6,
      "name": {
       "he": "לפני שבוחרים קרן: חמש בדיקות",
-      "en": null
+      "en": "Before you choose a fund: five checks"
      },
      "min": 4,
      "qs": 3,
@@ -3035,7 +3035,7 @@ export const CONTENT: ContentBundle = {
      "i": 7,
      "name": {
       "he": "אג\"ח כשהריבית זזה",
-      "en": null
+      "en": "Bonds when interest rates move"
      },
      "min": 3,
      "qs": 4,
@@ -3048,11 +3048,11 @@ export const CONTENT: ContentBundle = {
    "cat": "save",
    "name": {
     "he": "סיכון ופיזור",
-    "en": null
+    "en": "Risk and diversification"
    },
    "desc": {
     "he": "סיכון ותשואה, פיזור, אופק השקעה, תנודתיות ותזמון",
-    "en": null
+    "en": "Risk and return, diversification, investment horizon, volatility and timing"
    },
    "kz": [],
    "lessons": [
@@ -3061,7 +3061,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "סיכון ותשואה הולכים יחד",
-      "en": null
+      "en": "Risk and return go together"
      },
      "min": 3,
      "qs": 2,
@@ -3072,7 +3072,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "פיזור: לא לשים הכול במקום אחד",
-      "en": null
+      "en": "Diversification: don't put everything in one place"
      },
      "min": 3,
      "qs": 4,
@@ -3083,7 +3083,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "אופק השקעה: מתי תצטרכו את הכסף?",
-      "en": null
+      "en": "Investment horizon: when will you need the money?"
      },
      "min": 3,
      "qs": 2,
@@ -3094,7 +3094,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "תנודתיות: כמה ההשקעה קופצת",
-      "en": null
+      "en": "Volatility: how much the investment jumps around"
      },
      "min": 3,
      "qs": 2,
@@ -3105,7 +3105,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "לא לנסות לתזמן את השוק",
-      "en": null
+      "en": "Don't try to time the market"
      },
      "min": 3,
      "qs": 3,
@@ -3116,7 +3116,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "סיכון מטבע: כשהדולר זז",
-      "en": null
+      "en": "Currency risk: when the dollar moves"
      },
      "min": 3,
      "qs": 2,
@@ -3127,7 +3127,7 @@ export const CONTENT: ContentBundle = {
      "i": 6,
      "name": {
       "he": "קנייה בסכום קבוע כל חודש",
-      "en": null
+      "en": "Buying a fixed amount every month"
      },
      "min": 3,
      "qs": 4,
@@ -3140,24 +3140,24 @@ export const CONTENT: ContentBundle = {
    "cat": "save",
    "name": {
     "he": "עלויות ומס בהשקעות",
-    "en": null
+    "en": "Investment costs and tax"
    },
    "desc": {
     "he": "דמי ניהול, עמלות, דמי משמרת, מס רווחי הון וקיזוז הפסדים, ופתיחת חשבון מסחר",
-    "en": null
+    "en": "Management fees, commissions, custody fees, capital gains tax and offsetting losses, and opening a trading account"
    },
    "kz": [
     {
      "label": {
       "he": "דמי ניהול בקופת גמל להשקעה",
-      "en": null
+      "en": "Management fees in an investment provident fund"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%A0%D7%99%D7%94%D7%95%D7%9C_%D7%91%D7%A7%D7%95%D7%A4%D7%AA_%D7%92%D7%9E%D7%9C_%D7%9C%D7%94%D7%A9%D7%A7%D7%A2%D7%94"
     },
     {
      "label": {
       "he": "הטבת מס מגיל 60 על רווחי הון וריבית",
-      "en": null
+      "en": "Tax benefit from age 60 on capital gains and interest"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%94%D7%98%D7%91%D7%AA_%D7%9E%D7%A1_%D7%9E%D7%92%D7%99%D7%9C_60_%D7%A2%D7%9C_%D7%A8%D7%95%D7%95%D7%97%D7%99_%D7%94%D7%95%D7%9F_%D7%95%D7%A2%D7%9C_%D7%A8%D7%99%D7%91%D7%99%D7%AA_%D7%9E%D7%A4%D7%A7%D7%93%D7%95%D7%A0%D7%95%D7%AA_%D7%95%D7%9E%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%95%D7%AA_%D7%97%D7%99%D7%A1%D7%9B%D7%95%D7%9F"
     }
@@ -3168,7 +3168,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "מה אוכל לכם את התשואה: מפת העלויות",
-      "en": null
+      "en": "What eats your return: a map of the costs"
      },
      "min": 4,
      "qs": 3,
@@ -3179,7 +3179,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "מס רווחי הון: משלמים רק על הרווח, ורק כשמוכרים",
-      "en": null
+      "en": "Capital gains tax: you pay only on the profit, and only when you sell"
      },
      "min": 4,
      "qs": 3,
@@ -3190,7 +3190,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "קיזוז הפסדים: הפסד שמקטין את המס",
-      "en": null
+      "en": "Offsetting losses: a loss that lowers your tax"
      },
      "min": 3,
      "qs": 3,
@@ -3201,7 +3201,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "בנק או בית השקעות: איפה פותחים חשבון מסחר",
-      "en": null
+      "en": "Bank or investment house: where to open a trading account"
      },
      "min": 4,
      "qs": 4,
@@ -3212,7 +3212,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "מגיל 60: מס מופחת על רווחי הון וריבית",
-      "en": null
+      "en": "From age 60: reduced tax on capital gains and interest"
      },
      "min": 3,
      "qs": 2,
@@ -3223,7 +3223,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "כמה עולות קרנות בפועל: אקטיבי, מחקה, כספית",
-      "en": null
+      "en": "What funds really cost: active, index, money market"
      },
      "min": 3,
      "qs": 2,
@@ -3234,7 +3234,7 @@ export const CONTENT: ContentBundle = {
      "i": 6,
      "name": {
       "he": "מחיר קנייה ומחיר מכירה בקרן סל",
-      "en": null
+      "en": "Buy price and sell price in an ETF"
      },
      "min": 3,
      "qs": 4,
@@ -3251,20 +3251,20 @@ export const CONTENT: ContentBundle = {
    },
    "desc": {
     "he": "בנק או קופת גמל, מסלולים, הפקדת הורים ומה קורה בגיל 18 ו-21",
-    "en": null
+    "en": "Bank or provident fund, tracks, parents' deposits, and what happens at 18 and 21"
    },
    "kz": [
     {
      "label": {
       "he": "תוכנית חיסכון לכל ילד",
-      "en": null
+      "en": "Savings for Every Child plan"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA_%22%D7%97%D7%99%D7%A1%D7%9B%D7%95%D7%9F_%D7%9C%D7%9B%D7%9C_%D7%99%D7%9C%D7%93%22"
     },
     {
      "label": {
       "he": "שינוי מסלול חיסכון בחיסכון לכל ילד",
-      "en": null
+      "en": "Changing tracks in Savings for Every Child"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%A9%D7%99%D7%A0%D7%95%D7%99_%D7%9E%D7%A1%D7%9C%D7%95%D7%9C_%D7%97%D7%99%D7%A1%D7%9B%D7%95%D7%9F_%D7%91%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA_%22%D7%97%D7%99%D7%A1%D7%9B%D7%95%D7%9F_%D7%9C%D7%9B%D7%9C_%D7%99%D7%9C%D7%93%22"
     }
@@ -3275,7 +3275,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "חיסכון לכל ילד: לבחור מסלול ולהכפיל את ההפקדה",
-      "en": null
+      "en": "Savings for Every Child: choose a track and double the deposit"
      },
      "min": 4,
      "qs": 3,
@@ -3286,7 +3286,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "החלפת מסלול בחיסכון לכל ילד",
-      "en": null
+      "en": "Switching tracks in Savings for Every Child"
      },
      "min": 3,
      "qs": 2,
@@ -3297,7 +3297,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "בגיל 18 הכסף מחכה: למשוך או לחכות ל-21?",
-      "en": null
+      "en": "At 18 the money is waiting: withdraw or wait until 21?"
      },
      "min": 3,
      "qs": 3,
@@ -3310,11 +3310,11 @@ export const CONTENT: ContentBundle = {
    "cat": "save",
    "name": {
     "he": "השקעות מסוכנות ומלכודות",
-    "en": null
+    "en": "Risky investments and traps"
    },
    "desc": {
     "he": "קריפטו, מינוף, זירות סוחר, \"מומחים\" ברשת, ייעוץ מול שיווק ורישיון",
-    "en": null
+    "en": "Crypto, leverage, trading platforms, online \"experts\", advice vs. marketing, and licensing"
    },
    "kz": [],
    "lessons": [
@@ -3323,7 +3323,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "\"מומחה\" בווטסאפ: איך עובדת הונאת המניות",
-      "en": null
+      "en": "A WhatsApp \"expert\": how the stock scam works"
      },
      "min": 4,
      "qs": 4,
@@ -3334,7 +3334,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "יועץ, משווק או מנהל תיקים: מי הוא ומי משלם לו",
-      "en": null
+      "en": "Adviser, marketer or portfolio manager: who they are and who pays them"
      },
      "min": 4,
      "qs": 3,
@@ -3345,7 +3345,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "בלי רישיון, בלי הגנה",
-      "en": null
+      "en": "No licence, no protection"
      },
      "min": 3,
      "qs": 2,
@@ -3356,7 +3356,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "מינוף: תנועה קטנה, הפסד גדול",
-      "en": null
+      "en": "Leverage: a small move, a big loss"
      },
      "min": 4,
      "qs": 3,
@@ -3367,7 +3367,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "זירות סוחר ו-CFD: כשהצד השני הוא הזירה",
-      "en": null
+      "en": "Trading platforms and CFDs: when the other side is the platform"
      },
      "min": 3,
      "qs": 2,
@@ -3378,7 +3378,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "קריפטו: מה צריך לדעת לפני שקונים",
-      "en": null
+      "en": "Crypto: what to know before you buy"
      },
      "min": 4,
      "qs": 3,
@@ -3389,7 +3389,7 @@ export const CONTENT: ContentBundle = {
      "i": 6,
      "name": {
       "he": "מסחר יומי ו\"קורס שילמד אותך להתעשר\"",
-      "en": null
+      "en": "Day trading and the \"course that will make you rich\""
      },
      "min": 3,
      "qs": 2,
@@ -3402,17 +3402,17 @@ export const CONTENT: ContentBundle = {
    "cat": "save",
    "name": {
     "he": "מוצרי חיסכון לטווח ארוך",
-    "en": null
+    "en": "Long-term savings products"
    },
    "desc": {
     "he": "פוליסת חיסכון, ניהול תיקים וקופה בניהול אישי, ואיך משווים",
-    "en": null
+    "en": "Savings policies, portfolio management and self-directed funds, and how to compare them"
    },
    "kz": [
     {
      "label": {
       "he": "קופת גמל",
-      "en": null
+      "en": "Provident fund"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%A7%D7%95%D7%A4%D7%AA_%D7%92%D7%9E%D7%9C"
     },
@@ -3430,7 +3430,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "פוליסת חיסכון: מה זה ובמה היא שונה",
-      "en": null
+      "en": "Savings policy: what it is and how it's different"
      },
      "min": 4,
      "qs": 3,
@@ -3441,7 +3441,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "גמל להשקעה, פוליסה או קרן נאמנות: שלוש שאלות להשוואה",
-      "en": null
+      "en": "Investment provident fund, policy or mutual fund: three questions to compare"
      },
      "min": 4,
      "qs": 3,
@@ -3452,7 +3452,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "ניהול תיקים: מישהו אחר מחליט בשבילך",
-      "en": null
+      "en": "Portfolio management: someone else decides for you"
      },
      "min": 3,
      "qs": 2,
@@ -3463,7 +3463,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "קופה בניהול אישי: כשאתם בוחרים את ההשקעות",
-      "en": null
+      "en": "Self-directed fund: when you choose the investments"
      },
      "min": 3,
      "qs": 2,
@@ -3515,7 +3515,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "דירה ראויה למגורים",
-      "en": null
+      "en": "An apartment fit to live in"
      },
      "min": 3,
      "qs": 3,
@@ -3526,7 +3526,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "דמי תיווך: מי משלם?",
-      "en": null
+      "en": "Broker fees: who pays?"
      },
      "min": 3,
      "qs": 3,
@@ -3537,7 +3537,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "מה חייב להיות כתוב בחוזה",
-      "en": null
+      "en": "What the contract must say"
      },
      "min": 3,
      "qs": 3,
@@ -3548,7 +3548,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "מחפשים דירה בלי ליפול בעוקץ",
-      "en": null
+      "en": "Looking for an apartment without falling for a scam"
      },
      "min": 3,
      "qs": 3,
@@ -3559,7 +3559,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "שותפים: אחד בשביל כולם",
-      "en": null
+      "en": "Roommates: one for all"
      },
      "min": 3,
      "qs": 3,
@@ -3570,7 +3570,7 @@ export const CONTENT: ContentBundle = {
      "i": 6,
      "name": {
       "he": "פרוטוקול כניסה: מה שלא נכתב לא קיים",
-      "en": null
+      "en": "Move-in report: what isn't written down doesn't exist"
      },
      "min": 3,
      "qs": 4,
@@ -3629,7 +3629,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "כמה ערבות מותר לבקש",
-      "en": null
+      "en": "How much of a guarantee can be requested"
      },
      "min": 3,
      "qs": 4,
@@ -3640,7 +3640,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "מתי מממשים ערבות ומתי מחזירים",
-      "en": null
+      "en": "When a guarantee can be used and when it's returned"
      },
      "min": 3,
      "qs": 3,
@@ -3692,7 +3692,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "תשלומים שאסור לגלגל עליכם",
-      "en": null
+      "en": "Payments that can't be passed on to you"
      },
      "min": 3,
      "qs": 4,
@@ -3703,7 +3703,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "משהו התקלקל: 30 ימים ו-3 ימים",
-      "en": null
+      "en": "Something broke: 30 days and 3 days"
      },
      "min": 4,
      "qs": 4,
@@ -3725,7 +3725,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "רוצים לעזוב לפני הזמן",
-      "en": null
+      "en": "Want to leave early"
      },
      "min": 3,
      "qs": 3,
@@ -3736,7 +3736,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "סאבלט: להשכיר הלאה",
-      "en": null
+      "en": "Sublet: renting it on"
      },
      "min": 3,
      "qs": 3,
@@ -3747,7 +3747,7 @@ export const CONTENT: ContentBundle = {
      "i": 6,
      "name": {
       "he": "פינוי: רק דרך בית משפט",
-      "en": null
+      "en": "Eviction: only through a court"
      },
      "min": 3,
      "qs": 3,
@@ -3764,7 +3764,7 @@ export const CONTENT: ContentBundle = {
    },
    "desc": {
     "he": "מי זכאי לסיוע ממשרד השיכון ואיך מקבלים אותו",
-    "en": null
+    "en": "Who is eligible for help from the Ministry of Housing and how to get it"
    },
    "kz": [
     {
@@ -3777,14 +3777,14 @@ export const CONTENT: ContentBundle = {
     {
      "label": {
       "he": "זכאות לסיוע בשכר דירה",
-      "en": null
+      "en": "Eligibility for rent assistance"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%96%D7%9B%D7%90%D7%95%D7%AA_%D7%9C%D7%A1%D7%99%D7%95%D7%A2_%D7%91%D7%A9%D7%9B%D7%A8_%D7%93%D7%99%D7%A8%D7%94"
     },
     {
      "label": {
       "he": "קבלת סיוע בשכר דירה",
-      "en": null
+      "en": "Getting rent assistance"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%A7%D7%91%D7%9C%D7%AA_%D7%A1%D7%99%D7%95%D7%A2_%D7%91%D7%A9%D7%9B%D7%A8_%D7%93%D7%99%D7%A8%D7%94"
     }
@@ -3795,7 +3795,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "מי מקבל סיוע בשכר דירה",
-      "en": null
+      "en": "Who gets rent assistance"
      },
      "min": 3,
      "qs": 3,
@@ -3806,7 +3806,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "מתעודת זכאות לכסף בחשבון",
-      "en": null
+      "en": "From the certificate of eligibility to money in your account"
      },
      "min": 3,
      "qs": 4,
@@ -3851,7 +3851,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "הון עצמי: כמה צריך בצד",
-      "en": null
+      "en": "Equity: how much you need set aside"
      },
      "min": 4,
      "qs": 3,
@@ -3862,7 +3862,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "מס רכישה: דירה יחידה או נוספת",
-      "en": null
+      "en": "Purchase tax: a single home or an additional one"
      },
      "min": 4,
      "qs": 4,
@@ -3873,7 +3873,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "משפרי דיור: הדירה הישנה והשעון",
-      "en": null
+      "en": "Upgrading your home: the old home and the clock"
      },
      "min": 3,
      "qs": 3,
@@ -3884,7 +3884,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "נסח טאבו: מה בודקים לפני שקונים",
-      "en": null
+      "en": "Land registry extract: what to check before you buy"
      },
      "min": 3,
      "qs": 4,
@@ -3895,7 +3895,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "הערת אזהרה: מי שילם ראשון מוגן",
-      "en": null
+      "en": "Caveat: whoever is first is protected"
      },
      "min": 3,
      "qs": 3,
@@ -3906,7 +3906,7 @@ export const CONTENT: ContentBundle = {
      "i": 6,
      "name": {
       "he": "מי בצוות: עורך דין, שמאי ומהנדס",
-      "en": null
+      "en": "Who's on the team: a lawyer, an appraiser and an engineer"
      },
      "min": 3,
      "qs": 3,
@@ -3917,7 +3917,7 @@ export const CONTENT: ContentBundle = {
      "i": 7,
      "name": {
       "he": "החניה מהמודעה: בודקים במסמכי הבית המשותף",
-      "en": null
+      "en": "The parking spot from the ad: check the shared building documents"
      },
      "min": 3,
      "qs": 4,
@@ -3980,7 +3980,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "פריים: הריבית שזזה עם בנק ישראל",
-      "en": null
+      "en": "Prime: the rate that moves with the Bank of Israel"
      },
      "min": 3,
      "qs": 3,
@@ -3991,7 +3991,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "ריבית קבועה או משתנה",
-      "en": null
+      "en": "Fixed or variable rate"
      },
      "min": 3,
      "qs": 3,
@@ -4002,7 +4002,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "צמוד למדד או לא צמוד",
-      "en": null
+      "en": "Index-linked or not linked"
      },
      "min": 3,
      "qs": 3,
@@ -4013,7 +4013,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "שפיצר או קרן שווה",
-      "en": null
+      "en": "Spitzer or equal principal"
      },
      "min": 3,
      "qs": 3,
@@ -4024,7 +4024,7 @@ export const CONTENT: ContentBundle = {
      "i": 6,
      "name": {
       "he": "עמלת פירעון מוקדם",
-      "en": null
+      "en": "Early repayment fee"
      },
      "min": 4,
      "qs": 3,
@@ -4035,7 +4035,7 @@ export const CONTENT: ContentBundle = {
      "i": 7,
      "name": {
       "he": "אישור עקרוני והשוואת הצעות",
-      "en": null
+      "en": "Approval in principle and comparing offers"
      },
      "min": 4,
      "qs": 4,
@@ -4046,7 +4046,7 @@ export const CONTENT: ContentBundle = {
      "i": 8,
      "name": {
       "he": "מיחזור משכנתא",
-      "en": null
+      "en": "Refinancing a mortgage"
      },
      "min": 3,
      "qs": 4,
@@ -4057,7 +4057,7 @@ export const CONTENT: ContentBundle = {
      "i": 9,
      "name": {
       "he": "ביטוח משכנתא: חיים ומבנה",
-      "en": null
+      "en": "Mortgage insurance: life and property"
      },
      "min": 3,
      "qs": 3,
@@ -4068,7 +4068,7 @@ export const CONTENT: ContentBundle = {
      "i": 10,
      "name": {
       "he": "כשקשה לשלם את המשכנתא",
-      "en": null
+      "en": "When it's hard to pay the mortgage"
      },
      "min": 4,
      "qs": 3,
@@ -4079,7 +4079,7 @@ export const CONTENT: ContentBundle = {
      "i": 11,
      "name": {
       "he": "משכנתא לזכאים",
-      "en": null
+      "en": "Mortgage for eligible buyers"
      },
      "min": 3,
      "qs": 3,
@@ -4090,7 +4090,7 @@ export const CONTENT: ContentBundle = {
      "i": 12,
      "name": {
       "he": "השמאי העריך פחות: כמה הון עצמי חסר",
-      "en": null
+      "en": "The appraiser valued it lower: how much equity is missing"
      },
      "min": 3,
      "qs": 4,
@@ -4153,7 +4153,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "ערבות חוק מכר: הכסף שלכם מוגן",
-      "en": null
+      "en": "Sale of Apartments Law guarantee: your money is protected"
      },
      "min": 4,
      "qs": 3,
@@ -4164,7 +4164,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "משלמים רק בשובר",
-      "en": null
+      "en": "Pay only with a voucher"
      },
      "min": 3,
      "qs": 4,
@@ -4175,7 +4175,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "המפרט: מה שלא כתוב לא יגיע",
-      "en": null
+      "en": "The specification: what isn't written won't arrive"
      },
      "min": 3,
      "qs": 3,
@@ -4186,7 +4186,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "הדירה מתעכבת: פיצוי על איחור",
-      "en": null
+      "en": "The home is delayed: compensation for late delivery"
      },
      "min": 3,
      "qs": 3,
@@ -4197,7 +4197,7 @@ export const CONTENT: ContentBundle = {
      "i": 6,
      "name": {
       "he": "יום המסירה",
-      "en": null
+      "en": "Handover day"
      },
      "min": 3,
      "qs": 3,
@@ -4208,7 +4208,7 @@ export const CONTENT: ContentBundle = {
      "i": 7,
      "name": {
       "he": "בדק ואחריות: מי מתקן ועד מתי",
-      "en": null
+      "en": "Repair period and warranty: who fixes what and until when"
      },
      "min": 4,
      "qs": 3,
@@ -4311,20 +4311,20 @@ export const CONTENT: ContentBundle = {
    },
    "desc": {
     "he": "מחיר למשתכן, מחיר מטרה: זכאות, הגרלה ומה מותר אחרי",
-    "en": null
+    "en": "Mechir LaMishtaken, Mechir Matara: eligibility, the lottery and what's allowed afterwards"
    },
    "kz": [
     {
      "label": {
       "he": "דירה בהנחה (מחיר למשתכן)",
-      "en": null
+      "en": "Discounted apartment (Mechir LaMishtaken)"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%93%D7%99%D7%A8%D7%94_%D7%91%D7%94%D7%A0%D7%97%D7%94_(%D7%9E%D7%97%D7%99%D7%A8_%D7%9C%D7%9E%D7%A9%D7%AA%D7%9B%D7%9F)"
     },
     {
      "label": {
       "he": "הוצאת אישור זכאות לתוכנית דירה בהנחה",
-      "en": null
+      "en": "Getting an eligibility certificate for the Dira BeHanacha program"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%94%D7%95%D7%A6%D7%90%D7%AA_%D7%90%D7%99%D7%A9%D7%95%D7%A8_%D7%96%D7%9B%D7%90%D7%95%D7%AA_%D7%9C%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA_%D7%93%D7%99%D7%A8%D7%94_%D7%91%D7%94%D7%A0%D7%97%D7%94_(%D7%9E%D7%97%D7%99%D7%A8_%D7%9C%D7%9E%D7%A9%D7%AA%D7%9B%D7%9F)"
     }
@@ -4335,7 +4335,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "מי יכול להשתתף בדירה בהנחה",
-      "en": null
+      "en": "Who can take part in Dira BeHanacha"
      },
      "min": 3,
      "qs": 3,
@@ -4346,7 +4346,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "מתעודת זכאות להגרלה",
-      "en": null
+      "en": "From the eligibility certificate to the lottery"
      },
      "min": 3,
      "qs": 3,
@@ -4357,7 +4357,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "דירה בהנחה: כסף ומגבלות",
-      "en": null
+      "en": "Dira BeHanacha: money and restrictions"
      },
      "min": 3,
      "qs": 3,
@@ -4370,24 +4370,24 @@ export const CONTENT: ContentBundle = {
    "cat": "home",
    "name": {
     "he": "ארנונה",
-    "en": null
+    "en": "Arnona (municipal property tax)"
    },
    "desc": {
     "he": "מי משלם, הנחות, ואיך מערערים על חיוב",
-    "en": null
+    "en": "Who pays, discounts, and how to appeal a charge"
    },
    "kz": [
     {
      "label": {
       "he": "ארנונה",
-      "en": null
+      "en": "Arnona (municipal property tax)"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94"
     },
     {
      "label": {
       "he": "הנחה בארנונה לבעלי הכנסה נמוכה",
-      "en": null
+      "en": "A property tax discount for people with low income"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%97%D7%94_%D7%91%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9C%D7%91%D7%A2%D7%9C%D7%99_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%A0%D7%9E%D7%95%D7%9B%D7%94"
     }
@@ -4398,7 +4398,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "ארנונה: מה זה ומי משלם",
-      "en": null
+      "en": "Arnona: what it is and who pays"
      },
      "min": 3,
      "qs": 3,
@@ -4409,7 +4409,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "הנחה בארנונה לפי הכנסה",
-      "en": null
+      "en": "A property tax discount based on income"
      },
      "min": 3,
      "qs": 3,
@@ -4420,7 +4420,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "החיוב לא נכון? השגה וערר",
-      "en": null
+      "en": "Wrong charge? Objection and appeal"
      },
      "min": 3,
      "qs": 3,
@@ -4433,24 +4433,24 @@ export const CONTENT: ContentBundle = {
    "cat": "home",
    "name": {
     "he": "חשבונות הבית",
-    "en": null
+    "en": "Household bills"
    },
    "desc": {
     "he": "מים, חשמל וגז: מעבירים על שמכם ולא משלמים סתם",
-    "en": null
+    "en": "Water, electricity and gas: put them in your name and don't overpay"
    },
    "kz": [
     {
      "label": {
       "he": "המדריך למעבר דירה (הבלוג של כל זכות)",
-      "en": null
+      "en": "The guide to moving apartments (Kol Zchut blog)"
      },
      "url": "https://blog.kolzchut.org.il/?p=3787"
     },
     {
      "label": {
       "he": "ארנונה",
-      "en": null
+      "en": "Arnona (municipal property tax)"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94"
     }
@@ -4461,7 +4461,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "נכנסים לדירה: החשבונות על שמכם",
-      "en": null
+      "en": "Moving in: the bills in your name"
      },
      "min": 3,
      "qs": 3,
@@ -4472,7 +4472,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "ספק חשמל פרטי: מה משתנה ומה לא",
-      "en": null
+      "en": "Private electricity supplier: what changes and what doesn't"
      },
      "min": 3,
      "qs": 3,
@@ -4485,31 +4485,31 @@ export const CONTENT: ContentBundle = {
    "cat": "home",
    "name": {
     "he": "ביטוח דירה",
-    "en": null
+    "en": "Home insurance"
    },
    "desc": {
     "he": "מבנה מול תכולה, רעידת אדמה ונזקי מלחמה",
-    "en": null
+    "en": "Structure vs. contents, earthquakes and war damage"
    },
    "kz": [
     {
      "label": {
       "he": "ביטוח דירה מפני נזקי רעידת אדמה",
-      "en": null
+      "en": "Home insurance against earthquake damage"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%93%D7%99%D7%A8%D7%94_%D7%9E%D7%A4%D7%A0%D7%99_%D7%A0%D7%96%D7%A7%D7%99_%D7%A8%D7%A2%D7%99%D7%93%D7%AA_%D7%90%D7%93%D7%9E%D7%94"
     },
     {
      "label": {
       "he": "ביטוח רשות של חפצים ביתיים מפני נזקי מלחמה",
-      "en": null
+      "en": "Government insurance for household belongings against war damage"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%A8%D7%A9%D7%95%D7%AA_%D7%A9%D7%9C_%D7%97%D7%A4%D7%A6%D7%99%D7%9D_%D7%91%D7%99%D7%AA%D7%99%D7%99%D7%9D_%D7%91%D7%A4%D7%A0%D7%99_%D7%A0%D7%96%D7%A7%D7%99_%D7%9E%D7%9C%D7%97%D7%9E%D7%94_%D7%90%D7%95_%D7%A4%D7%A2%D7%95%D7%9C%D7%95%D7%AA_%D7%90%D7%99%D7%91%D7%94"
     },
     {
      "label": {
       "he": "ביטוח משכנתא",
-      "en": null
+      "en": "Mortgage insurance"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90"
     }
@@ -4520,7 +4520,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "מבנה או תכולה: מה מבטחים",
-      "en": null
+      "en": "Structure or contents: what you insure"
      },
      "min": 3,
      "qs": 3,
@@ -4531,7 +4531,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "רעידת אדמה ונזקי מלחמה",
-      "en": null
+      "en": "Earthquakes and war damage"
      },
      "min": 4,
      "qs": 3,
@@ -4544,24 +4544,24 @@ export const CONTENT: ContentBundle = {
    "cat": "home",
    "name": {
     "he": "בית משותף וועד בית",
-    "en": null
+    "en": "Shared building and building committee"
    },
    "desc": {
     "he": "תשלומי ועד, רכוש משותף ושיפוצים",
-    "en": null
+    "en": "Building committee fees, common property and renovations"
    },
    "kz": [
     {
      "label": {
       "he": "תשלומי ועד בית",
-      "en": null
+      "en": "Building committee fees"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9E%D7%99_%D7%95%D7%A2%D7%93_%D7%91%D7%99%D7%AA"
     },
     {
      "label": {
       "he": "שינויים ותיקונים יזומים בדירה בבית משותף",
-      "en": null
+      "en": "Planned changes and repairs to an apartment in a shared building"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%A9%D7%99%D7%A0%D7%95%D7%99%D7%99%D7%9D_%D7%95%D7%AA%D7%99%D7%A7%D7%95%D7%A0%D7%99%D7%9D_%D7%99%D7%96%D7%95%D7%9E%D7%99%D7%9D_%D7%91%D7%93%D7%99%D7%A8%D7%94_%D7%91%D7%91%D7%99%D7%AA_%D7%9E%D7%A9%D7%95%D7%AA%D7%A3"
     }
@@ -4572,7 +4572,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "ועד בית: חובה, לא בקשה",
-      "en": null
+      "en": "Building committee: a duty, not a request"
      },
      "min": 3,
      "qs": 3,
@@ -4583,7 +4583,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "משפצים בבית משותף",
-      "en": null
+      "en": "Renovating in a shared building"
      },
      "min": 3,
      "qs": 3,
@@ -4596,17 +4596,17 @@ export const CONTENT: ContentBundle = {
    "cat": "home",
    "name": {
     "he": "מוכרים דירה",
-    "en": null
+    "en": "Selling an apartment"
    },
    "desc": {
     "he": "מס שבח ופטור לדירה יחידה",
-    "en": null
+    "en": "Capital gains tax (mas shevach) and the single-apartment exemption"
    },
    "kz": [
     {
      "label": {
       "he": "פטור ממס שבח במכירת דירה יחידה",
-      "en": null
+      "en": "Exemption from capital gains tax when selling a single apartment"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%9E%D7%A1_%D7%A9%D7%91%D7%97_%D7%91%D7%9E%D7%9B%D7%99%D7%A8%D7%AA_%D7%93%D7%99%D7%A8%D7%94_%D7%99%D7%97%D7%99%D7%93%D7%94"
     }
@@ -4617,7 +4617,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "מס שבח ופטור לדירה יחידה",
-      "en": null
+      "en": "Capital gains tax (mas shevach) and the single-apartment exemption"
      },
      "min": 4,
      "qs": 3,
@@ -4628,7 +4628,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "איך מחושב מס שבח",
-      "en": null
+      "en": "How capital gains tax is calculated"
      },
      "min": 4,
      "qs": 3,
@@ -4641,24 +4641,24 @@ export const CONTENT: ContentBundle = {
    "cat": "home",
    "name": {
     "he": "משכירים דירה",
-    "en": null
+    "en": "Renting out an apartment"
    },
    "desc": {
     "he": "מס על הכנסה משכר דירה וחובות המשכיר",
-    "en": null
+    "en": "Tax on rental income and the landlord's duties"
    },
    "kz": [
     {
      "label": {
       "he": "פטור ממס על הכנסה מהשכרת דירה למגורים",
-      "en": null
+      "en": "Tax exemption on income from renting out a residential apartment"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%9E%D7%A1_%D7%A2%D7%9C_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%9E%D7%94%D7%A9%D7%9B%D7%A8%D7%AA_%D7%93%D7%99%D7%A8%D7%94_%D7%9C%D7%9E%D7%92%D7%95%D7%A8%D7%99%D7%9D"
     },
     {
      "label": {
       "he": "השכרת דירה ראויה למגורים",
-      "en": null
+      "en": "Renting out an apartment fit to live in"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%94%D7%A9%D7%9B%D7%A8%D7%AA_%D7%93%D7%99%D7%A8%D7%94_%D7%A8%D7%90%D7%95%D7%99%D7%94_%D7%9C%D7%9E%D7%92%D7%95%D7%A8%D7%99%D7%9D"
     }
@@ -4669,7 +4669,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "מס על שכר דירה: שלושה מסלולים",
-      "en": null
+      "en": "Tax on rent: three tracks"
      },
      "min": 4,
      "qs": 3,
@@ -4680,7 +4680,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "משכירים דירה: מה החוק דורש מכם",
-      "en": null
+      "en": "Renting out an apartment: what the law requires of you"
      },
      "min": 3,
      "qs": 3,
@@ -4743,7 +4743,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "ההוצאות שבאות פעם בשנה",
-      "en": null
+      "en": "Expenses that come once a year"
      },
      "min": 3,
      "qs": 3,
@@ -4754,7 +4754,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "הכנסה שמשתנה מחודש לחודש",
-      "en": null
+      "en": "Income that changes from month to month"
      },
      "min": 4,
      "qs": 3,
@@ -4765,7 +4765,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "קרן חירום בשלבים",
-      "en": null
+      "en": "An emergency fund in stages"
      },
      "min": 4,
      "qs": 4,
@@ -4776,7 +4776,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "לחסוך לקנייה במקום לשלם בתשלומים",
-      "en": null
+      "en": "Saving up for a purchase instead of paying in installments"
      },
      "min": 3,
      "qs": 3,
@@ -4787,7 +4787,7 @@ export const CONTENT: ContentBundle = {
      "i": 6,
      "name": {
       "he": "לוח תזרים: היום שבו הכסף נגמר",
-      "en": null
+      "en": "Cash-flow calendar: the day the money runs out"
      },
      "min": 3,
      "qs": 4,
@@ -4835,7 +4835,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "מסגרת וחריגה: איפה עובר הקו",
-      "en": null
+      "en": "Credit line and going over it: where the line is"
      },
      "min": 3,
      "qs": 3,
@@ -4846,7 +4846,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "עומדים לעבור את המסגרת? מדברים לפני",
-      "en": null
+      "en": "About to go over your credit line? Talk to the bank first"
      },
      "min": 3,
      "qs": 3,
@@ -4857,7 +4857,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "מרווח ביטחון בעו\"ש",
-      "en": null
+      "en": "A safety margin in your current account"
      },
      "min": 3,
      "qs": 3,
@@ -4868,7 +4868,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "חשבון משותף או מיופה כוח",
-      "en": null
+      "en": "Joint account or power of attorney"
      },
      "min": 4,
      "qs": 3,
@@ -4879,7 +4879,7 @@ export const CONTENT: ContentBundle = {
      "i": 6,
      "name": {
       "he": "הבנק חייב לפתוח לכם חשבון",
-      "en": null
+      "en": "The bank has to open an account for you"
      },
      "min": 3,
      "qs": 3,
@@ -4916,7 +4916,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "קניתם בתשלומים, והמוצר לא הגיע",
-      "en": null
+      "en": "You bought in installments, and the product never arrived"
      },
      "min": 4,
      "qs": 3,
@@ -4927,7 +4927,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "כרטיס בנקאי או חוץ-בנקאי",
-      "en": null
+      "en": "Bank card or non-bank card"
      },
      "min": 3,
      "qs": 3,
@@ -4938,7 +4938,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "מבטלים או מחליפים כרטיס",
-      "en": null
+      "en": "Canceling or replacing a card"
      },
      "min": 3,
      "qs": 3,
@@ -4949,7 +4949,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "כרטיס נטען: כמו מזומן בארנק",
-      "en": null
+      "en": "Prepaid card: like cash in your wallet"
      },
      "min": 3,
      "qs": 3,
@@ -4960,7 +4960,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "אשראי מתגלגל: כשמשלמים רק חלק",
-      "en": null
+      "en": "Revolving credit: when you pay only part"
      },
      "min": 3,
      "qs": 4,
@@ -4997,7 +4997,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "הודעה מהבנק? בודקים בעצמכם",
-      "en": null
+      "en": "A message from the bank? Check for yourself"
      },
      "min": 3,
      "qs": 4,
@@ -5008,7 +5008,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "החבילה שלכם מחכה: התחזות לדואר ולשליחויות",
-      "en": null
+      "en": "Your parcel is waiting: posing as the post office and couriers"
      },
      "min": 3,
      "qs": 3,
@@ -5019,7 +5019,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "הטכנאי שמתקשר: השתלטות מרחוק",
-      "en": null
+      "en": "The technician who calls: remote takeover"
      },
      "min": 3,
      "qs": 3,
@@ -5030,7 +5030,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "מישהו קרוב צריך כסף דחוף",
-      "en": null
+      "en": "Someone close needs money urgently"
      },
      "min": 3,
      "qs": 3,
@@ -5041,7 +5041,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "גניבת זהות: כשמישהו פועל בשמכם",
-      "en": null
+      "en": "Identity theft: when someone acts in your name"
      },
      "min": 3,
      "qs": 3,
@@ -5052,7 +5052,7 @@ export const CONTENT: ContentBundle = {
      "i": 6,
      "name": {
       "he": "מנעול כפול לחשבונות שלכם",
-      "en": null
+      "en": "A double lock for your accounts"
      },
      "min": 3,
      "qs": 3,
@@ -5097,7 +5097,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "ביטוח חיים: למי ומה בודקים",
-      "en": null
+      "en": "Life insurance: who it's for and what to check"
      },
      "min": 4,
      "qs": 3,
@@ -5108,7 +5108,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "ביטוח סיעודי: שלושה סוגים",
-      "en": null
+      "en": "Long-term care insurance: three types"
      },
      "min": 4,
      "qs": 3,
@@ -5119,7 +5119,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "רוצים לבטל ביטוח בריאות?",
-      "en": null
+      "en": "Want to cancel your health insurance?"
      },
      "min": 3,
      "qs": 4,
@@ -5130,7 +5130,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "הצהרת בריאות: למה עונים בדיוק",
-      "en": null
+      "en": "Health declaration: why you answer precisely"
      },
      "min": 3,
      "qs": 3,
@@ -5143,31 +5143,31 @@ export const CONTENT: ContentBundle = {
    "cat": "daily",
    "name": {
     "he": "זכויות צרכן",
-    "en": null
+    "en": "Consumer rights"
    },
    "desc": {
     "he": "ביטול עסקאות, טכנאים, תלונות ותביעה קטנה",
-    "en": null
+    "en": "Cancelling deals, technicians, complaints and small claims"
    },
    "kz": [
     {
      "label": {
       "he": "ביטול עסקה שנעשתה באינטרנט או בטלפון",
-      "en": null
+      "en": "Cancelling a deal made online or by phone"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%9C_%D7%A2%D7%A1%D7%A7%D7%94_%D7%A9%D7%A0%D7%A2%D7%A9%D7%AA%D7%94_%D7%91%D7%90%D7%99%D7%A0%D7%98%D7%A8%D7%A0%D7%98_%D7%90%D7%95_%D7%91%D7%98%D7%9C%D7%A4%D7%95%D7%9F"
     },
     {
      "label": {
       "he": "ביטול עסקה ברוכלות",
-      "en": null
+      "en": "Cancelling a door-to-door sale"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%9C_%D7%A2%D7%A1%D7%A7%D7%94_%D7%91%D7%A8%D7%95%D7%9B%D7%9C%D7%95%D7%AA"
     },
     {
      "label": {
       "he": "פיצוי בגין איחור טכנאי או איש שירות",
-      "en": null
+      "en": "Compensation for a late technician or service person"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%A4%D7%99%D7%A6%D7%95%D7%99_%D7%91%D7%92%D7%99%D7%9F_%D7%90%D7%99%D7%97%D7%95%D7%A8_%D7%98%D7%9B%D7%A0%D7%90%D7%99_%D7%90%D7%95_%D7%90%D7%99%D7%A9_%D7%A9%D7%99%D7%A8%D7%95%D7%AA"
     }
@@ -5178,7 +5178,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "ביטלתם שירות שהזמנתם ברשת או בטלפון",
-      "en": null
+      "en": "You cancelled a service you ordered online or by phone"
      },
      "min": 4,
      "qs": 3,
@@ -5189,7 +5189,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "4 חודשים לבטל: אזרחים ותיקים, עולים ואנשים עם מוגבלות",
-      "en": null
+      "en": "4 months to cancel: senior citizens, new immigrants and people with disabilities"
      },
      "min": 3,
      "qs": 3,
@@ -5200,7 +5200,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "מוכר שהגיע הביתה: עסקה ברוכלות",
-      "en": null
+      "en": "A salesperson who came to your home: a door-to-door sale"
      },
      "min": 3,
      "qs": 3,
@@ -5211,7 +5211,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "הטכנאי מאחר: מגיע לכם פיצוי",
-      "en": null
+      "en": "The technician is late: you're owed compensation"
      },
      "min": 3,
      "qs": 3,
@@ -5222,7 +5222,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "קלקל בשנה הראשונה: אחריות ותיקון",
-      "en": null
+      "en": "Broke down in the first year: warranty and repair"
      },
      "min": 3,
      "qs": 3,
@@ -5233,7 +5233,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "המחיר תפח בדרך: מתלוננים לרשות",
-      "en": null
+      "en": "The price swelled along the way: complain to the Authority"
      },
      "min": 3,
      "qs": 3,
@@ -5244,7 +5244,7 @@ export const CONTENT: ContentBundle = {
      "i": 6,
      "name": {
       "he": "תביעה קטנה בלי עורך דין",
-      "en": null
+      "en": "A small claim without a lawyer"
      },
      "min": 4,
      "qs": 3,
@@ -5257,24 +5257,24 @@ export const CONTENT: ContentBundle = {
    "cat": "daily",
    "name": {
     "he": "הלוואות",
-    "en": null
+    "en": "Loans"
    },
    "desc": {
     "he": "בנק או חוץ-בנקאי, ריבית, לוח סילוקין, פירעון מוקדם וערבות",
-    "en": null
+    "en": "Bank or non-bank, interest, repayment schedule, early repayment and guarantees"
    },
    "kz": [
     {
      "label": {
       "he": "הגדרת ערב יחיד",
-      "en": null
+      "en": "Definition of an individual guarantor"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%93%D7%A8%D7%AA_%D7%A2%D7%A8%D7%91_%D7%99%D7%97%D7%99%D7%93"
     },
     {
      "label": {
       "he": "הגדרת ערב מוגן",
-      "en": null
+      "en": "Definition of a protected guarantor"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%93%D7%A8%D7%AA_%D7%A2%D7%A8%D7%91_%D7%9E%D7%95%D7%92%D7%9F"
     }
@@ -5285,7 +5285,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "הלוואה מהבנק או מחוץ לבנק",
-      "en": null
+      "en": "A loan from a bank or outside the bank"
      },
      "min": 3,
      "qs": 4,
@@ -5296,7 +5296,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "הלוואה בריבית קבועה או משתנה",
-      "en": null
+      "en": "A fixed or variable rate loan"
      },
      "min": 3,
      "qs": 3,
@@ -5307,7 +5307,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "לוח סילוקין: לאן הולך כל תשלום",
-      "en": null
+      "en": "Repayment schedule: where each payment goes"
      },
      "min": 4,
      "qs": 3,
@@ -5318,7 +5318,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "פירעון מוקדם: מה אפשר לגבות מכם",
-      "en": null
+      "en": "Early repayment: what you can be charged"
      },
      "min": 4,
      "qs": 3,
@@ -5329,7 +5329,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "ערב להלוואה של מישהו אחר",
-      "en": null
+      "en": "Guarantor for someone else's loan"
      },
      "min": 4,
      "qs": 3,
@@ -5340,7 +5340,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "איחוד הלוואות: מתי זה עוזר",
-      "en": null
+      "en": "Debt consolidation: when it helps"
      },
      "min": 4,
      "qs": 3,
@@ -5353,24 +5353,24 @@ export const CONTENT: ContentBundle = {
    "cat": "daily",
    "name": {
     "he": "שירותי בנק ועמלות",
-    "en": null
+    "en": "Bank services and fees"
    },
    "desc": {
     "he": "תעריפון, מסלולי עמלות, מעבר בנק והרשאות לחיוב",
-    "en": null
+    "en": "Fee schedule, fee tracks, switching banks and direct debit authorizations"
    },
    "kz": [
     {
      "label": {
       "he": "מסלולי עמלות במחיר חודשי קבוע בחשבון עובר ושב בבנק",
-      "en": null
+      "en": "Fixed monthly price fee tracks for a bank current account"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%A1%D7%9C%D7%95%D7%9C%D7%99_%D7%A2%D7%9E%D7%9C%D7%95%D7%AA_%D7%91%D7%9E%D7%97%D7%99%D7%A8_%D7%97%D7%95%D7%93%D7%A9%D7%99_%D7%A7%D7%91%D7%95%D7%A2_%D7%91%D7%97%D7%A9%D7%91%D7%95%D7%9F_%D7%A2%D7%95%D7%91%D7%A8_%D7%95%D7%A9%D7%91_%D7%91%D7%91%D7%A0%D7%A7"
     },
     {
      "label": {
       "he": "מעבר בין בנקים באופן מקוון (ניוד)",
-      "en": null
+      "en": "Switching banks online (account portability)"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%A2%D7%91%D7%A8_%D7%91%D7%99%D7%9F_%D7%91%D7%A0%D7%A7%D7%99%D7%9D_%D7%91%D7%90%D7%95%D7%A4%D7%9F_%D7%9E%D7%A7%D7%95%D7%95%D7%9F_(%D7%A0%D7%99%D7%95%D7%93)"
     }
@@ -5381,7 +5381,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "התעריפון: על מה הבנק גובה",
-      "en": null
+      "en": "The fee schedule: what the bank charges for"
      },
      "min": 3,
      "qs": 3,
@@ -5392,7 +5392,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "מסלול עמלות: לשלם סכום קבוע",
-      "en": null
+      "en": "Fee track: pay a fixed amount"
      },
      "min": 3,
      "qs": 4,
@@ -5403,7 +5403,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "עוברים בנק בלי לדרוך בסניף",
-      "en": null
+      "en": "Switch banks without setting foot in a branch"
      },
      "min": 4,
      "qs": 4,
@@ -5414,7 +5414,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "הרשאה לחיוב: השליטה אצלכם",
-      "en": null
+      "en": "Direct debit authorization: you're in control"
      },
      "min": 3,
      "qs": 3,
@@ -5425,7 +5425,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "העברתם לחשבון הלא נכון",
-      "en": null
+      "en": "You transferred to the wrong account"
      },
      "min": 3,
      "qs": 3,
@@ -5438,24 +5438,24 @@ export const CONTENT: ContentBundle = {
    "cat": "daily",
    "name": {
     "he": "חשבונות ומנויים",
-    "en": null
+    "en": "Bills and subscriptions"
    },
    "desc": {
     "he": "חשמל, מים, תקשורת וביטול התחייבויות",
-    "en": null
+    "en": "Electricity, water, communications and canceling commitments"
    },
    "kz": [
     {
      "label": {
       "he": "דיווח לתאגיד המים על מספר הנפשות המתגוררות בדירה",
-      "en": null
+      "en": "Reporting to the water corporation the number of people living in the home"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%93%D7%99%D7%95%D7%95%D7%97_%D7%9C%D7%AA%D7%90%D7%92%D7%99%D7%93_%D7%94%D7%9E%D7%99%D7%9D_%D7%A2%D7%9C_%D7%9E%D7%A1%D7%A4%D7%A8_%D7%94%D7%A0%D7%A4%D7%A9%D7%95%D7%AA_%D7%94%D7%9E%D7%AA%D7%92%D7%95%D7%A8%D7%A8%D7%95%D7%AA_%D7%91%D7%93%D7%99%D7%A8%D7%94"
     },
     {
      "label": {
       "he": "ביטול עסקה מתמשכת",
-      "en": null
+      "en": "Canceling an ongoing transaction"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%9C_%D7%A2%D7%A1%D7%A7%D7%94_%D7%9E%D7%AA%D7%9E%D7%A9%D7%9B%D7%AA"
     }
@@ -5466,7 +5466,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "חשבון המים לפי מספר הנפשות",
-      "en": null
+      "en": "The water bill by number of residents"
      },
      "min": 3,
      "qs": 3,
@@ -5477,7 +5477,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "לבטל מנוי שוטף: אינטרנט, סלולר וחדר כושר",
-      "en": null
+      "en": "Canceling an ongoing subscription: internet, mobile and gym"
      },
      "min": 4,
      "qs": 3,
@@ -5488,7 +5488,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "סוף המבצע: מה מגיע לכם לדעת",
-      "en": null
+      "en": "End of the promotion: what you have a right to know"
      },
      "min": 3,
      "qs": 3,
@@ -5501,11 +5501,11 @@ export const CONTENT: ContentBundle = {
    "cat": "daily",
    "name": {
     "he": "כסף בחו\"ל",
-    "en": null
+    "en": "Money abroad"
    },
    "desc": {
     "he": "שער ועמלת המרה, מזומן בחו\"ל וביטוח נסיעות",
-    "en": null
+    "en": "Exchange rate and conversion fee, cash abroad and travel insurance"
    },
    "kz": [],
    "lessons": [
@@ -5514,7 +5514,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "כמה עולה דולר בכרטיס",
-      "en": null
+      "en": "What a dollar costs on your card"
      },
      "min": 3,
      "qs": 4,
@@ -5525,7 +5525,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "מזומן מכספומט בחו\"ל",
-      "en": null
+      "en": "Cash from an ATM abroad"
      },
      "min": 3,
      "qs": 3,
@@ -5536,7 +5536,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "כרטיס או מזומן בחופשה",
-      "en": null
+      "en": "Card or cash on vacation"
      },
      "min": 3,
      "qs": 3,
@@ -5547,7 +5547,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "ביטוח נסיעות: מה בבסיס ומה בתוספת",
-      "en": null
+      "en": "Travel insurance: what's in the base and what's an add-on"
      },
      "min": 4,
      "qs": 3,
@@ -5560,24 +5560,24 @@ export const CONTENT: ContentBundle = {
    "cat": "daily",
    "name": {
     "he": "כסף בזוג ובמשפחה",
-    "en": null
+    "en": "Money as a couple and family"
    },
    "desc": {
     "he": "ניהול כסף משותף, הסכם ממון וידועים בציבור",
-    "en": null
+    "en": "Managing shared money, prenuptial agreements and common-law partners"
    },
    "kz": [
     {
      "label": {
       "he": "הסכם יחסי ממון בין בני זוג נשואים",
-      "en": null
+      "en": "Property relations agreement between married spouses"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%94%D7%A1%D7%9B%D7%9D_%D7%99%D7%97%D7%A1%D7%99_%D7%9E%D7%9E%D7%95%D7%9F_%D7%91%D7%99%D7%9F_%D7%91%D7%A0%D7%99_%D7%96%D7%95%D7%92_%D7%A0%D7%A9%D7%95%D7%90%D7%99%D7%9D"
     },
     {
      "label": {
       "he": "הסכם לחיים משותפים בין ידועים בציבור",
-      "en": null
+      "en": "Cohabitation agreement between common-law partners"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%94%D7%A1%D7%9B%D7%9D_%D7%9C%D7%97%D7%99%D7%99%D7%9D_%D7%9E%D7%A9%D7%95%D7%AA%D7%A4%D7%99%D7%9D_%D7%91%D7%99%D7%9F_%D7%99%D7%93%D7%95%D7%A2%D7%99%D7%9D_%D7%91%D7%A6%D7%99%D7%91%D7%95%D7%A8"
     }
@@ -5588,7 +5588,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "כסף בזוג: שלוש דרכים לנהל",
-      "en": null
+      "en": "Money as a couple: three ways to manage it"
      },
      "min": 4,
      "qs": 3,
@@ -5599,7 +5599,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "הסכם ממון: מה זה ולמה",
-      "en": null
+      "en": "Prenuptial agreement: what it is and why"
      },
      "min": 4,
      "qs": 3,
@@ -5610,7 +5610,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "גרים יחד בלי חתונה",
-      "en": null
+      "en": "Living together without marriage"
      },
      "min": 3,
      "qs": 3,
@@ -5623,24 +5623,24 @@ export const CONTENT: ContentBundle = {
    "cat": "daily",
    "name": {
     "he": "חובות וגבייה",
-    "en": null
+    "en": "Debts and collection"
    },
    "desc": {
     "he": "התנגדות לתביעה, טענת פרעתי והסדר חוב",
-    "en": null
+    "en": "Objecting to a claim, a \"paid\" claim and debt settlement"
    },
    "kz": [
     {
      "label": {
       "he": "התנגדות לתביעה על סכום קצוב בהוצאה לפועל",
-      "en": null
+      "en": "Objecting to a fixed-sum claim at the Enforcement Authority"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%A0%D7%92%D7%93%D7%95%D7%AA_%D7%9C%D7%AA%D7%91%D7%99%D7%A2%D7%94_%D7%A2%D7%9C_%D7%A1%D7%9B%D7%95%D7%9D_%D7%A7%D7%A6%D7%95%D7%91_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
     },
     {
      "label": {
       "he": "טענת \"פרעתי\" של חייב בהוצאה לפועל",
-      "en": null
+      "en": "A debtor's \"I already paid\" claim at the Enforcement Authority"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%98%D7%A2%D7%A0%D7%AA_%22%D7%A4%D7%A8%D7%A2%D7%AA%D7%99%22_%D7%A9%D7%9C_%D7%97%D7%99%D7%99%D7%91_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
     }
@@ -5651,7 +5651,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "תביעה על סכום קצוב: 30 יום להתנגד",
-      "en": null
+      "en": "Fixed-sum claim: 30 days to object"
      },
      "min": 4,
      "qs": 3,
@@ -5662,7 +5662,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "אבל כבר שילמתי: טענת פרעתי",
-      "en": null
+      "en": "But I already paid: the \"paid\" claim"
      },
      "min": 3,
      "qs": 3,
@@ -5673,7 +5673,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "קנס שלא שולם: מבקשים הסדר",
-      "en": null
+      "en": "An unpaid fine: asking for an arrangement"
      },
      "min": 3,
      "qs": 3,
@@ -5732,7 +5732,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "עבודות שאסור לנוער לעשות",
-      "en": null
+      "en": "Jobs teens aren't allowed to do"
      },
      "min": 3,
      "qs": 3,
@@ -5743,7 +5743,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "לפני היום הראשון: אישור רפואי ומסמכים",
-      "en": null
+      "en": "Before your first day: a medical certificate and documents"
      },
      "min": 3,
      "qs": 3,
@@ -5754,7 +5754,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "הפסקות ושבת: הזמן שלא עובדים",
-      "en": null
+      "en": "Breaks and Shabbat: the time you don't work"
      },
      "min": 3,
      "qs": 4,
@@ -5765,7 +5765,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "חופשה בתשלום או 4% בסוף",
-      "en": null
+      "en": "Paid vacation, or 4% at the end"
      },
      "min": 3,
      "qs": 3,
@@ -5776,7 +5776,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "מה אסור להוריד לכם מהמשכורת",
-      "en": null
+      "en": "What can't be deducted from your pay"
      },
      "min": 4,
      "qs": 3,
@@ -5828,7 +5828,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "חשבון בנק משלי: מאיזה גיל?",
-      "en": null
+      "en": "My own bank account: from what age?"
      },
      "min": 3,
      "qs": 3,
@@ -5839,7 +5839,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "מינוס כבר בגיל הנוער?",
-      "en": null
+      "en": "An overdraft already as a teen?"
      },
      "min": 3,
      "qs": 3,
@@ -5850,7 +5850,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "דמי כיס: איך לא לגמור באמצע החודש",
-      "en": null
+      "en": "Pocket money: how not to run out mid-month"
      },
      "min": 3,
      "qs": 3,
@@ -5861,7 +5861,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "שלוש קופות: לבזבז, לחסוך, לתת",
-      "en": null
+      "en": "Three jars: spend, save, give"
      },
      "min": 3,
      "qs": 3,
@@ -5872,7 +5872,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "ממטרה לתוכנית חיסכון",
-      "en": null
+      "en": "From a goal to a savings plan"
      },
      "min": 3,
      "qs": 4,
@@ -5924,7 +5924,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "כרטיס דביט לנוער: מה אפשר ומה לא",
-      "en": null
+      "en": "A teen debit card: what you can and can't do"
      },
      "min": 3,
      "qs": 4,
@@ -5935,7 +5935,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "כרטיס אשראי מגיל 16",
-      "en": null
+      "en": "A credit card from age 16"
      },
      "min": 3,
      "qs": 3,
@@ -5946,7 +5946,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "הקוד הסודי והכרטיס שנעלם",
-      "en": null
+      "en": "The PIN and the missing card"
      },
      "min": 3,
      "qs": 3,
@@ -5957,7 +5957,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "קונים באינטרנט עם הכרטיס",
-      "en": null
+      "en": "Shopping online with your card"
      },
      "min": 3,
      "qs": 3,
@@ -6009,7 +6009,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "כמה עולה רישיון נהיגה",
-      "en": null
+      "en": "How much a driving licence costs"
      },
      "min": 4,
      "qs": 3,
@@ -6020,7 +6020,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "נהג חדש: חצי שנה עם מלווה",
-      "en": null
+      "en": "New driver: six months with a supervisor"
      },
      "min": 4,
      "qs": 3,
@@ -6031,7 +6031,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "קונים רכב משומש",
-      "en": null
+      "en": "Buying a used car"
      },
      "min": 4,
      "qs": 3,
@@ -6042,7 +6042,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "כמה עולה כל נסיעה",
-      "en": null
+      "en": "How much each trip costs"
      },
      "min": 3,
      "qs": 3,
@@ -6053,7 +6053,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "דוח תנועה: מה עושים איתו",
-      "en": null
+      "en": "A traffic ticket: what to do with it"
      },
      "min": 3,
      "qs": 3,
@@ -6066,24 +6066,24 @@ export const CONTENT: ContentBundle = {
    "cat": "teen",
    "name": {
     "he": "עבודה ראשונה",
-    "en": null
+    "en": "First job"
    },
    "desc": {
     "he": "שמרטפות, קייטנות, חישוב שכר ומה עושים כשמשהו לא בסדר",
-    "en": null
+    "en": "Babysitting, day camps, working out your pay, and what to do when something's wrong"
    },
    "kz": [
     {
      "label": {
       "he": "זכותון נוער עובד",
-      "en": null
+      "en": "Working youth rights booklet"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%96%D7%9B%D7%95%D7%AA%D7%95%D7%9F_%D7%A0%D7%95%D7%A2%D7%A8_%D7%A2%D7%95%D7%91%D7%93"
     },
     {
      "label": {
       "he": "תשלום שכר לבני נוער",
-      "en": null
+      "en": "Paying wages to teens"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%A9%D7%9B%D7%A8_%D7%9C%D7%91%D7%A0%D7%99_%D7%A0%D7%95%D7%A2%D7%A8"
     }
@@ -6094,7 +6094,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "מחפשים עבודה ראשונה",
-      "en": null
+      "en": "Looking for a first job"
      },
      "min": 3,
      "qs": 3,
@@ -6105,7 +6105,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "כמה ארוויח החודש?",
-      "en": null
+      "en": "How much will I earn this month?"
      },
      "min": 4,
      "qs": 3,
@@ -6116,7 +6116,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "שמרטפות: מסכמים מראש",
-      "en": null
+      "en": "Babysitting: agree in advance"
      },
      "min": 3,
      "qs": 3,
@@ -6127,7 +6127,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "קייטנה וחופש: גם ההכנות בתשלום",
-      "en": null
+      "en": "Day camps and holidays: the preparation is paid too"
      },
      "min": 3,
      "qs": 4,
@@ -6138,7 +6138,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "שברתי משהו בעבודה. מי משלם?",
-      "en": null
+      "en": "I broke something at work. Who pays?"
      },
      "min": 3,
      "qs": 3,
@@ -6151,17 +6151,17 @@ export const CONTENT: ContentBundle = {
    "cat": "teen",
    "name": {
     "he": "כסף במשחקים וברשת",
-    "en": null
+    "en": "Money in games and online"
    },
    "desc": {
     "he": "מטבעות במשחק, תיבות הפתעה, קניות בטלפון ומשפיענים",
-    "en": null
+    "en": "In-game coins, loot boxes, phone purchases and influencers"
    },
    "kz": [
     {
      "label": {
       "he": "כשרות משפטית",
-      "en": null
+      "en": "Legal capacity"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%9B%D7%A9%D7%A8%D7%95%D7%AA_%D7%9E%D7%A9%D7%A4%D7%98%D7%99%D7%AA"
     }
@@ -6172,7 +6172,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "מטבעות במשחק: כמה זה בשקלים",
-      "en": null
+      "en": "In-game coins: how much is that in shekels"
      },
      "min": 3,
      "qs": 4,
@@ -6183,7 +6183,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "תיבות הפתעה: מזל או הימור?",
-      "en": null
+      "en": "Loot boxes: luck or gambling?"
      },
      "min": 4,
      "qs": 3,
@@ -6194,7 +6194,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "קנייה בטלפון של ההורים",
-      "en": null
+      "en": "Buying on your parents' phone"
      },
      "min": 3,
      "qs": 3,
@@ -6205,7 +6205,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "משפיענים, קודי הנחה ותוכן ממומן",
-      "en": null
+      "en": "Influencers, discount codes and sponsored content"
      },
      "min": 3,
      "qs": 3,
@@ -6216,7 +6216,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "מסחר בסקינים וחשבונות: איפה נופלים",
-      "en": null
+      "en": "Trading skins and accounts: where people get caught out"
      },
      "min": 3,
      "qs": 3,
@@ -6229,17 +6229,17 @@ export const CONTENT: ContentBundle = {
    "cat": "teen",
    "name": {
     "he": "ביטחון דיגיטלי וכסף",
-    "en": null
+    "en": "Digital safety and money"
    },
    "desc": {
     "he": "העברת כסף עבור אחרים, עבודות מפוקפקות, התחזות, סיסמאות ו-105",
-    "en": null
+    "en": "Moving money for others, shady jobs, impersonation, passwords and 105"
    },
    "kz": [
     {
      "label": {
       "he": "כל זכות נוער: דיווח על הטרדה או פגיעה ברשת",
-      "en": null
+      "en": "Kol Zchut for youth: reporting harassment or harm online"
      },
      "url": "https://teen.kolzchut.org.il/he/%D7%96%D7%9B%D7%95%D7%AA:%D7%93%D7%99%D7%95%D7%95%D7%97_%D7%A2%D7%9C_%D7%94%D7%98%D7%A8%D7%93%D7%94_%D7%90%D7%95_%D7%A4%D7%92%D7%99%D7%A2%D7%94_%D7%91%D7%A8%D7%A9%D7%AA"
     }
@@ -6250,7 +6250,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "\"רק תעביר דרך החשבון שלך\"",
-      "en": null
+      "en": "\"Just pass it through your account\""
      },
      "min": 4,
      "qs": 3,
@@ -6261,7 +6261,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "עבודה מהבית שנראית טובה מדי",
-      "en": null
+      "en": "Work from home that looks too good"
      },
      "min": 3,
      "qs": 3,
@@ -6272,7 +6272,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "מאיימים עליי ברשת או דורשים כסף",
-      "en": null
+      "en": "Someone online is threatening me or demanding money"
      },
      "min": 3,
      "qs": 3,
@@ -6285,24 +6285,24 @@ export const CONTENT: ContentBundle = {
    "cat": "teen",
    "name": {
     "he": "לפני הצבא ובשירות",
-    "en": null
+    "en": "Before the army and during service"
    },
    "desc": {
     "he": "משכורת חייל, נסיעות חינם, חייל בודד ותכנון כסף בשירות",
-    "en": null
+    "en": "Soldier's pay, free travel, lone soldiers and planning your money during service"
    },
    "kz": [
     {
      "label": {
       "he": "חיילים בודדים",
-      "en": null
+      "en": "Lone soldiers"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D_%D7%91%D7%95%D7%93%D7%93%D7%99%D7%9D"
     },
     {
      "label": {
       "he": "פטור מתשלום על נסיעה בתחבורה ציבורית לחיילים",
-      "en": null
+      "en": "Free public transport for soldiers"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%9C%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D_%D7%91%D7%90%D7%95%D7%98%D7%95%D7%91%D7%95%D7%A1%D7%99%D7%9D"
     }
@@ -6313,7 +6313,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "המשכורת הראשונה במדים",
-      "en": null
+      "en": "Your first paycheck in uniform"
      },
      "min": 3,
      "qs": 3,
@@ -6324,7 +6324,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "נוסעים חינם, חוסכים בגדול",
-      "en": null
+      "en": "Travel for free, save big"
      },
      "min": 3,
      "qs": 3,
@@ -6335,7 +6335,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "חייל בודד: מה מגיע ואיך מבקשים",
-      "en": null
+      "en": "Lone soldier: what you're entitled to and how to apply"
      },
      "min": 4,
      "qs": 3,
@@ -6346,7 +6346,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "לתכנן את כסף השירות מראש",
-      "en": null
+      "en": "Plan your service money in advance"
      },
      "min": 3,
      "qs": 3,
@@ -6359,17 +6359,17 @@ export const CONTENT: ContentBundle = {
    "cat": "teen",
    "name": {
     "he": "צרכן חכם",
-    "en": null
+    "en": "Smart shopper"
    },
    "desc": {
     "he": "מחיר ליחידה, מבצעי כמות והשוואת מחירים",
-    "en": null
+    "en": "Unit price, bulk deals and comparing prices"
    },
    "kz": [
     {
      "label": {
       "he": "חוק הגנת הצרכן",
-      "en": null
+      "en": "The Consumer Protection Law"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%97%D7%95%D7%A7_%D7%94%D7%92%D7%A0%D7%AA_%D7%94%D7%A6%D7%A8%D7%9B%D7%9F"
     }
@@ -6380,7 +6380,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "איזו אריזה באמת זולה יותר?",
-      "en": null
+      "en": "Which pack is really cheaper?"
      },
      "min": 3,
      "qs": 3,
@@ -6391,7 +6391,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "1+1 ומבצעי כמות: לחשב לפני",
-      "en": null
+      "en": "1+1 and bulk deals: do the maths first"
      },
      "min": 3,
      "qs": 3,
@@ -6402,7 +6402,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "משווים מחירים לפני קנייה גדולה",
-      "en": null
+      "en": "Compare prices before a big purchase"
      },
      "min": 3,
      "qs": 3,
@@ -6413,7 +6413,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "חבילת סלולר בלי הפתעות",
-      "en": null
+      "en": "A mobile plan with no surprises"
      },
      "min": 3,
      "qs": 4,
@@ -6426,11 +6426,11 @@ export const CONTENT: ContentBundle = {
    "cat": "teen",
    "name": {
     "he": "כסף ומשפחה",
-    "en": null
+    "en": "Money and family"
    },
    "desc": {
     "he": "שיחה על כסף בבית, כסף מתנות והלוואות בין חברים",
-    "en": null
+    "en": "Talking about money at home, gift money and loans between friends"
    },
    "kz": [],
    "lessons": [
@@ -6439,7 +6439,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "מדברים על כסף בבית",
-      "en": null
+      "en": "Talking about money at home"
      },
      "min": 3,
      "qs": 3,
@@ -6450,7 +6450,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "כסף מתנות: בר מצווה, בת מצווה ויום הולדת",
-      "en": null
+      "en": "Gift money: bar mitzvah, bat mitzvah and birthdays"
      },
      "min": 3,
      "qs": 3,
@@ -6461,7 +6461,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "להלוות לחבר בלי לאבד חבר",
-      "en": null
+      "en": "Lending to a friend without losing a friend"
      },
      "min": 3,
      "qs": 3,
@@ -6520,7 +6520,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "מחפשים נכון בכל זכות",
-      "en": null
+      "en": "Searching Kol Zchut the right way"
      },
      "min": 3,
      "qs": 3,
@@ -6531,7 +6531,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "מחשבוני הזכויות של ביטוח לאומי",
-      "en": null
+      "en": "National Insurance's rights calculators"
      },
      "min": 3,
      "qs": 3,
@@ -6542,7 +6542,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "כמה זמן אחורה אפשר לקבל?",
-      "en": null
+      "en": "How far back can you get paid?"
      },
      "min": 4,
      "qs": 3,
@@ -6553,7 +6553,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "התביעה נדחתה? הענקה מטעמי צדק",
-      "en": null
+      "en": "Claim rejected? A grant on grounds of fairness"
      },
      "min": 4,
      "qs": 3,
@@ -6564,7 +6564,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "זכויות לפי אירוע בחיים",
-      "en": null
+      "en": "Rights by life event"
      },
      "min": 3,
      "qs": 2,
@@ -6581,27 +6581,27 @@ export const CONTENT: ContentBundle = {
    },
    "desc": {
     "he": "מי משלם, כמה, ומה קורה כשיש חוב",
-    "en": null
+    "en": "Who pays, how much, and what happens when there's a debt"
    },
    "kz": [
     {
      "label": {
       "he": "דמי ביטוח לאומי",
-      "en": null
+      "en": "National Insurance contributions"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99"
     },
     {
      "label": {
       "he": "דמי ביטוח לאומי למי שלא עובד",
-      "en": null
+      "en": "National Insurance contributions for people who don't work"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99_%D7%9C%D7%9E%D7%99_%D7%A9%D7%9C%D7%90_%D7%A2%D7%95%D7%91%D7%93"
     },
     {
      "label": {
       "he": "תשלום חוב לביטוח לאומי",
-      "en": null
+      "en": "Paying a debt to National Insurance"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%97%D7%95%D7%91_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99"
     }
@@ -6612,7 +6612,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "ביטוח לאומי: מה זה ומי משלם",
-      "en": null
+      "en": "National Insurance: what it is and who pays"
      },
      "min": 3,
      "qs": 3,
@@ -6623,7 +6623,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "לא עובדים? עדיין משלמים",
-      "en": null
+      "en": "Not working? You still pay"
      },
      "min": 4,
      "qs": 3,
@@ -6634,7 +6634,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "סטודנטים וביטוח לאומי",
-      "en": null
+      "en": "Students and National Insurance"
      },
      "min": 3,
      "qs": 3,
@@ -6645,7 +6645,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "חוב בביטוח לאומי: למה לא לחכות",
-      "en": null
+      "en": "Debt to National Insurance: why not to wait"
      },
      "min": 4,
      "qs": 3,
@@ -6656,7 +6656,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "חוב ישן: התיישנות והפחתת קנסות",
-      "en": null
+      "en": "Old debt: limitation period and reduced fines"
      },
      "min": 3,
      "qs": 2,
@@ -6667,7 +6667,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "האזור האישי בביטוח לאומי",
-      "en": null
+      "en": "The National Insurance personal area"
      },
      "min": 3,
      "qs": 2,
@@ -6680,17 +6680,17 @@ export const CONTENT: ContentBundle = {
    "cat": "rights",
    "name": {
     "he": "משפחה וילדים",
-    "en": null
+    "en": "Family and children"
    },
    "desc": {
     "he": "מענק לידה, קצבת ילדים, מעונות והורה יחיד",
-    "en": null
+    "en": "Birth grant, child allowance, daycare and single parents"
    },
    "kz": [
     {
      "label": {
       "he": "מדריך ליולדת",
-      "en": null
+      "en": "Guide for new mothers"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_%D7%9C%D7%99%D7%95%D7%9C%D7%93%D7%AA"
     },
@@ -6704,7 +6704,7 @@ export const CONTENT: ContentBundle = {
     {
      "label": {
       "he": "מדריך מיצוי זכויות למשפחות שבראשן הורה עצמאי",
-      "en": null
+      "en": "Rights guide for single-parent families"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_%D7%9E%D7%99%D7%A6%D7%95%D7%99_%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA_%D7%9C%D7%9E%D7%A9%D7%A4%D7%97%D7%95%D7%AA_%D7%A9%D7%91%D7%A8%D7%90%D7%A9%D7%9F_%D7%94%D7%95%D7%A8%D7%94_%D7%A2%D7%A6%D7%9E%D7%90%D7%99_(%D7%9E%D7%A9%D7%A4%D7%97%D7%95%D7%AA_%D7%97%D7%93_%D7%94%D7%95%D7%A8%D7%99%D7%95%D7%AA)"
     }
@@ -6726,7 +6726,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "קצבת ילדים: איך זה עובד",
-      "en": null
+      "en": "Child allowance: how it works"
      },
      "min": 3,
      "qs": 3,
@@ -6737,7 +6737,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "קצבת ילדים במצבים מיוחדים",
-      "en": null
+      "en": "Child allowance in special situations"
      },
      "min": 3,
      "qs": 2,
@@ -6748,7 +6748,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "הנחה במעונות יום ומשפחתונים",
-      "en": null
+      "en": "Discounts at daycare centres and home daycares"
      },
      "min": 4,
      "qs": 3,
@@ -6759,7 +6759,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "הורה יחיד: מה שווה לבדוק",
-      "en": null
+      "en": "Single parent: what's worth checking"
      },
      "min": 4,
      "qs": 3,
@@ -6770,7 +6770,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "דמי לידה: איך מגישים ומה בודקים",
-      "en": null
+      "en": "Maternity pay: how to claim and what to check"
      },
      "min": 3,
      "qs": 4,
@@ -6783,31 +6783,31 @@ export const CONTENT: ContentBundle = {
    "cat": "rights",
    "name": {
     "he": "בריאות",
-    "en": null
+    "en": "Health"
    },
    "desc": {
     "he": "קופת חולים, סל הבריאות, תקרות תשלום ונפגעי עבודה",
-    "en": null
+    "en": "Health funds, the health basket, payment caps and work injuries"
    },
    "kz": [
     {
      "label": {
       "he": "ביטוח בריאות",
-      "en": null
+      "en": "Health insurance"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA"
     },
     {
      "label": {
       "he": "מעבר בין קופות חולים",
-      "en": null
+      "en": "Switching health funds"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%A2%D7%91%D7%A8_%D7%91%D7%99%D7%9F_%D7%A7%D7%95%D7%A4%D7%95%D7%AA_%D7%97%D7%95%D7%9C%D7%99%D7%9D"
     },
     {
      "label": {
       "he": "תקרת תשלום ברכישת תרופות לחולים כרוניים",
-      "en": null
+      "en": "Payment cap on medicines for the chronically ill"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%AA%D7%A7%D7%A8%D7%AA_%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%91%D7%A8%D7%9B%D7%99%D7%A9%D7%AA_%D7%AA%D7%A8%D7%95%D7%A4%D7%95%D7%AA_%D7%9C%D7%97%D7%95%D7%9C%D7%99%D7%9D_%D7%9B%D7%A8%D7%95%D7%A0%D7%99%D7%99%D7%9D"
     }
@@ -6818,7 +6818,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "סל הבריאות: אותו סל בכל קופה",
-      "en": null
+      "en": "The health basket: the same basket at every fund"
      },
      "min": 3,
      "qs": 3,
@@ -6829,7 +6829,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "מעבר קופת חולים בלי להפסיד",
-      "en": null
+      "en": "Switching health funds without losing out"
      },
      "min": 4,
      "qs": 3,
@@ -6840,7 +6840,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "תקרת תשלום לחולים כרוניים",
-      "en": null
+      "en": "Payment cap for the chronically ill"
      },
      "min": 3,
      "qs": 3,
@@ -6851,7 +6851,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "זכויות מטופל: מידע וחוות דעת שנייה",
-      "en": null
+      "en": "Patient rights: information and a second opinion"
      },
      "min": 3,
      "qs": 3,
@@ -6862,7 +6862,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "טיפולי שיניים לילדים בסל",
-      "en": null
+      "en": "Children's dental care in the basket"
      },
      "min": 3,
      "qs": 3,
@@ -6875,31 +6875,31 @@ export const CONTENT: ContentBundle = {
    "cat": "rights",
    "name": {
     "he": "נכות ומחלה",
-    "en": null
+    "en": "Disability and illness"
    },
    "desc": {
     "he": "קצבת נכות, ניידות, נכות מעבודה, ילד נכה ופטור ממס",
-    "en": null
+    "en": "Disability pension, mobility, work disability, disabled child and tax exemption"
    },
    "kz": [
     {
      "label": {
       "he": "קצבת נכות כללית",
-      "en": null
+      "en": "General disability pension"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%A7%D7%A6%D7%91%D7%AA_%D7%A0%D7%9B%D7%95%D7%AA_%D7%9B%D7%9C%D7%9C%D7%99%D7%AA"
     },
     {
      "label": {
       "he": "מדריך לנפגעי עבודה",
-      "en": null
+      "en": "Guide for people injured at work"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_%D7%9C%D7%A0%D7%A4%D7%92%D7%A2%D7%99_%D7%A2%D7%91%D7%95%D7%93%D7%94"
     },
     {
      "label": {
       "he": "גמלת ילד נכה",
-      "en": null
+      "en": "Disabled child benefit"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%92%D7%9E%D7%9C%D7%AA_%D7%99%D7%9C%D7%93_%D7%A0%D7%9B%D7%94"
     }
@@ -6910,7 +6910,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "קצבת נכות כללית",
-      "en": null
+      "en": "General disability pension"
      },
      "min": 4,
      "qs": 3,
@@ -6921,7 +6921,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "גמלת ניידות",
-      "en": null
+      "en": "Mobility benefit"
      },
      "min": 3,
      "qs": 2,
@@ -6932,7 +6932,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "אחרי פגיעה בעבודה: נכות מעבודה",
-      "en": null
+      "en": "After an injury at work: work disability"
      },
      "min": 4,
      "qs": 3,
@@ -6943,7 +6943,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "גמלת ילד נכה",
-      "en": null
+      "en": "Disabled child benefit"
      },
      "min": 4,
      "qs": 3,
@@ -6954,7 +6954,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "פטור ממס הכנסה לאנשים עם נכות",
-      "en": null
+      "en": "Income tax exemption for people with disabilities"
      },
      "min": 3,
      "qs": 3,
@@ -6967,24 +6967,24 @@ export const CONTENT: ContentBundle = {
    "cat": "rights",
    "name": {
     "he": "אזרחים ותיקים",
-    "en": null
+    "en": "Senior citizens"
    },
    "desc": {
     "he": "קצבת זיקנה, השלמת הכנסה, הנחות וסיעוד",
-    "en": null
+    "en": "Old-age pension, income supplement, discounts and long-term care"
    },
    "kz": [
     {
      "label": {
       "he": "זכותון קצבת זיקנה",
-      "en": null
+      "en": "Old-age pension rights booklet"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%96%D7%9B%D7%95%D7%AA%D7%95%D7%9F_%D7%A7%D7%A6%D7%91%D7%AA_%D7%96%D7%99%D7%A7%D7%A0%D7%94"
     },
     {
      "label": {
       "he": "תנאי זכאות לגמלת סיעוד",
-      "en": null
+      "en": "Eligibility conditions for long-term care benefit"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%AA%D7%A0%D7%90%D7%99_%D7%96%D7%9B%D7%90%D7%95%D7%AA_%D7%9C%D7%92%D7%9E%D7%9C%D7%AA_%D7%A1%D7%99%D7%A2%D7%95%D7%93"
     },
@@ -7002,7 +7002,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "קצבת זיקנה: לא מחכים למכתב",
-      "en": null
+      "en": "Old-age pension: don't wait for a letter"
      },
      "min": 3,
      "qs": 3,
@@ -7013,7 +7013,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "ממשיכים לעבוד אחרי גיל פרישה",
-      "en": null
+      "en": "Working past retirement age"
      },
      "min": 4,
      "qs": 3,
@@ -7024,7 +7024,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "השלמת הכנסה: הקצבה שפותחת דלתות",
-      "en": null
+      "en": "Income supplement: the benefit that opens doors"
      },
      "min": 3,
      "qs": 2,
@@ -7035,7 +7035,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "הנחות לאזרחים ותיקים",
-      "en": null
+      "en": "Discounts for senior citizens"
      },
      "min": 4,
      "qs": 3,
@@ -7046,7 +7046,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "גמלת סיעוד",
-      "en": null
+      "en": "Long-term care benefit"
      },
      "min": 4,
      "qs": 4,
@@ -7059,31 +7059,31 @@ export const CONTENT: ContentBundle = {
    "cat": "rights",
    "name": {
     "he": "סטודנטים ומשתחררים",
-    "en": null
+    "en": "Students and discharged soldiers"
    },
    "desc": {
     "he": "הנחות, מילואים בזמן תואר, ומה מגיע אחרי צבא או שירות לאומי",
-    "en": null
+    "en": "Discounts, reserve duty during a degree, and what you get after the army or national service"
    },
    "kz": [
     {
      "label": {
       "he": "הנחה לסטודנטים בתחבורה ציבורית",
-      "en": null
+      "en": "Student discount on public transport"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%97%D7%94_%D7%9C%D7%A1%D7%98%D7%95%D7%93%D7%A0%D7%98%D7%99%D7%9D_%D7%91%D7%A0%D7%A1%D7%99%D7%A2%D7%94_%D7%91%D7%AA%D7%97%D7%91%D7%95%D7%A8%D7%94_%D7%A6%D7%99%D7%91%D7%95%D7%A8%D7%99%D7%AA"
     },
     {
      "label": {
       "he": "סטודנטים במילואים",
-      "en": null
+      "en": "Students on reserve duty"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%A1%D7%98%D7%95%D7%93%D7%A0%D7%98%D7%99%D7%9D_%D7%91%D7%9E%D7%99%D7%9C%D7%95%D7%90%D7%99%D7%9D"
     },
     {
      "label": {
       "he": "נקודות זיכוי לחיילים משוחררים ומסיימי שירות לאומי-אזרחי",
-      "en": null
+      "en": "Credit points for discharged soldiers and national-civic service graduates"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA_%D7%96%D7%99%D7%9B%D7%95%D7%99_%D7%9E%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%9C%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D_%D7%9E%D7%A9%D7%95%D7%97%D7%A8%D7%A8%D7%99%D7%9D_%D7%95%D7%9E%D7%A1%D7%99%D7%99%D7%9E%D7%99_%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%90%D7%96%D7%A8%D7%97%D7%99"
     }
@@ -7094,7 +7094,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "סטודנטים בתחבורה הציבורית",
-      "en": null
+      "en": "Students on public transport"
      },
      "min": 3,
      "qs": 3,
@@ -7105,7 +7105,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "מילואים בזמן התואר",
-      "en": null
+      "en": "Reserve duty during your degree"
      },
      "min": 3,
      "qs": 3,
@@ -7116,7 +7116,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "מלגות: מס, פר\"ח ומה לבדוק",
-      "en": null
+      "en": "Scholarships: tax, Perach and what to check"
      },
      "min": 3,
      "qs": 2,
@@ -7127,7 +7127,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "דמי אבטלה בשנה הראשונה אחרי שחרור",
-      "en": null
+      "en": "Unemployment benefits in the first year after discharge"
      },
      "min": 4,
      "qs": 3,
@@ -7138,7 +7138,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "חייל בודד אחרי השחרור",
-      "en": null
+      "en": "Lone soldiers after discharge"
      },
      "min": 3,
      "qs": 2,
@@ -7149,7 +7149,7 @@ export const CONTENT: ContentBundle = {
      "i": 5,
      "name": {
       "he": "סיימתם שירות לאומי: מה מגיע",
-      "en": null
+      "en": "You finished national service: what you're entitled to"
      },
      "min": 3,
      "qs": 2,
@@ -7162,31 +7162,31 @@ export const CONTENT: ContentBundle = {
    "cat": "rights",
    "name": {
     "he": "עולים חדשים",
-    "en": null
+    "en": "New immigrants"
    },
    "desc": {
     "he": "סל קליטה, אולפן, מס ובריאות בשנים הראשונות",
-    "en": null
+    "en": "Absorption basket, ulpan, tax and health in the first years"
    },
    "kz": [
     {
      "label": {
       "he": "סל קליטה",
-      "en": null
+      "en": "Absorption basket"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%A1%D7%9C_%D7%A7%D7%9C%D7%99%D7%98%D7%94"
     },
     {
      "label": {
       "he": "מימון לימודי השפה העברית באולפן לעולים חדשים",
-      "en": null
+      "en": "Funding for Hebrew studies at an ulpan for new immigrants"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%99%D7%9E%D7%95%D7%9F_%D7%9C%D7%99%D7%9E%D7%95%D7%93%D7%99_%D7%94%D7%A9%D7%A4%D7%94_%D7%94%D7%A2%D7%91%D7%A8%D7%99%D7%AA_%D7%91%D7%90%D7%95%D7%9C%D7%A4%D7%9F_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D"
     },
     {
      "label": {
       "he": "הטבות מס לעולים",
-      "en": null
+      "en": "Tax benefits for immigrants"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%94%D7%98%D7%91%D7%95%D7%AA_%D7%9E%D7%A1_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D"
     }
@@ -7197,7 +7197,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "סל קליטה: חצי השנה הראשונה",
-      "en": null
+      "en": "Absorption basket: the first half year"
      },
      "min": 3,
      "qs": 3,
@@ -7208,7 +7208,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "אולפן בחינם",
-      "en": null
+      "en": "Free ulpan"
      },
      "min": 3,
      "qs": 2,
@@ -7219,7 +7219,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "עולים ומס הכנסה",
-      "en": null
+      "en": "Immigrants and income tax"
      },
      "min": 3,
      "qs": 2,
@@ -7230,7 +7230,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "עולים, קופת חולים וביטוח לאומי",
-      "en": null
+      "en": "Immigrants, HMOs and National Insurance"
      },
      "min": 3,
      "qs": 2,
@@ -7243,31 +7243,31 @@ export const CONTENT: ContentBundle = {
    "cat": "rights",
    "name": {
     "he": "הכנסה נמוכה ומשבר",
-    "en": null
+    "en": "Low income and crisis"
    },
    "desc": {
     "he": "הבטחת הכנסה, רווחה, מזונות ונפגעי איבה",
-    "en": null
+    "en": "Income support, welfare, child support and victims of hostile acts"
    },
    "kz": [
     {
      "label": {
       "he": "מדריך לקבלת הבטחת הכנסה",
-      "en": null
+      "en": "A guide to getting income support"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_%D7%9C%D7%A7%D7%91%D7%9C%D7%AA_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%94%D7%9B%D7%A0%D7%A1%D7%94"
     },
     {
      "label": {
       "he": "קצבת מזונות מהמוסד לביטוח לאומי",
-      "en": null
+      "en": "Child support payments from the National Insurance Institute"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%A7%D7%A6%D7%91%D7%AA_%D7%9E%D7%96%D7%95%D7%A0%D7%95%D7%AA_%D7%9E%D7%94%D7%9E%D7%95%D7%A1%D7%93_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99"
     },
     {
      "label": {
       "he": "מדריך מיצוי זכויות לנפגעי פעולות איבה ולבני משפחותיהם",
-      "en": null
+      "en": "A guide to claiming your rights for victims of hostile acts and their families"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_%D7%9E%D7%99%D7%A6%D7%95%D7%99_%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA_%D7%9C%D7%A0%D7%A4%D7%92%D7%A2%D7%99_%D7%A4%D7%A2%D7%95%D7%9C%D7%95%D7%AA_%D7%90%D7%99%D7%91%D7%94_%D7%95%D7%9C%D7%91%D7%A0%D7%99_%D7%9E%D7%A9%D7%A4%D7%97%D7%95%D7%AA%D7%99%D7%94%D7%9D"
     }
@@ -7278,7 +7278,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "הבטחת הכנסה: רשת הביטחון",
-      "en": null
+      "en": "Income support: the safety net"
      },
      "min": 4,
      "qs": 4,
@@ -7289,7 +7289,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "לשכת הרווחה: לא רק למקרים קיצוניים",
-      "en": null
+      "en": "The welfare office: not only for extreme cases"
      },
      "min": 3,
      "qs": 2,
@@ -7300,7 +7300,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "מזונות שלא משולמים: ביטוח לאומי",
-      "en": null
+      "en": "Unpaid child support: National Insurance"
      },
      "min": 4,
      "qs": 3,
@@ -7311,7 +7311,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "נפגעי פעולות איבה",
-      "en": null
+      "en": "Victims of hostile acts"
      },
      "min": 4,
      "qs": 3,
@@ -7324,31 +7324,31 @@ export const CONTENT: ContentBundle = {
    "cat": "rights",
    "name": {
     "he": "איך תובעים ומערערים",
-    "en": null
+    "en": "How to claim and appeal"
    },
    "desc": {
     "he": "מסמכים, ועדה רפואית, ערר, בית הדין לעבודה וסיוע משפטי",
-    "en": null
+    "en": "Documents, medical committee, appeal, Labor Court and legal aid"
    },
    "kz": [
     {
      "label": {
       "he": "מדריך כללי להגשת תביעות נכות מהמוסד לביטוח לאומי",
-      "en": null
+      "en": "A general guide to filing disability claims with the National Insurance Institute"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_%D7%9B%D7%9C%D7%9C%D7%99_%D7%9C%D7%94%D7%92%D7%A9%D7%AA_%D7%AA%D7%91%D7%99%D7%A2%D7%95%D7%AA_%D7%A0%D7%9B%D7%95%D7%AA_%D7%9E%D7%94%D7%9E%D7%95%D7%A1%D7%93_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99"
     },
     {
      "label": {
       "he": "סיוע משפטי בנושאי הביטוח הלאומי מטעם משרד המשפטים",
-      "en": null
+      "en": "Legal aid on National Insurance matters from the Ministry of Justice"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%A1%D7%99%D7%95%D7%A2_%D7%9E%D7%A9%D7%A4%D7%98%D7%99_%D7%91%D7%A0%D7%95%D7%A9%D7%90%D7%99_%D7%94%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%94%D7%9C%D7%90%D7%95%D7%9E%D7%99_%D7%9E%D7%98%D7%A2%D7%9D_%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%9E%D7%A9%D7%A4%D7%98%D7%99%D7%9D"
     },
     {
      "label": {
       "he": "ערעור על החלטת ועדה רפואית לעררים של המוסד לביטוח לאומי",
-      "en": null
+      "en": "Appealing a decision of the National Insurance medical appeals committee"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%A2%D7%A8%D7%A2%D7%95%D7%A8_%D7%A2%D7%9C_%D7%94%D7%97%D7%9C%D7%98%D7%AA_%D7%95%D7%A2%D7%93%D7%94_%D7%A8%D7%A4%D7%95%D7%90%D7%99%D7%AA_%D7%9C%D7%A2%D7%A8%D7%A8%D7%99%D7%9D_%D7%A9%D7%9C_%D7%94%D7%9E%D7%95%D7%A1%D7%93_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99"
     }
@@ -7359,7 +7359,7 @@ export const CONTENT: ContentBundle = {
      "i": 0,
      "name": {
       "he": "תביעה טובה מתחילה במסמכים",
-      "en": null
+      "en": "A good claim starts with documents"
      },
      "min": 3,
      "qs": 2,
@@ -7370,7 +7370,7 @@ export const CONTENT: ContentBundle = {
      "i": 1,
      "name": {
       "he": "מתכוננים לוועדה רפואית",
-      "en": null
+      "en": "Preparing for a medical committee"
      },
      "min": 3,
      "qs": 3,
@@ -7381,7 +7381,7 @@ export const CONTENT: ContentBundle = {
      "i": 2,
      "name": {
       "he": "לא מסכימים עם הוועדה: ערר",
-      "en": null
+      "en": "Disagree with the committee: an appeal"
      },
      "min": 4,
      "qs": 3,
@@ -7392,7 +7392,7 @@ export const CONTENT: ContentBundle = {
      "i": 3,
      "name": {
       "he": "בית הדין לעבודה: נגד החלטה של ביטוח לאומי",
-      "en": null
+      "en": "The Labor Court: against a National Insurance decision"
      },
      "min": 3,
      "qs": 2,
@@ -7403,7 +7403,7 @@ export const CONTENT: ContentBundle = {
      "i": 4,
      "name": {
       "he": "סיוע משפטי חינם מול ביטוח לאומי",
-      "en": null
+      "en": "Free legal aid against National Insurance"
      },
      "min": 3,
      "qs": 3,
