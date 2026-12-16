@@ -34,12 +34,12 @@ PAGES = {
     '#tool-budget': '#app input', '#tool-rights': '#app h1', '#tool-slip': '#app input',
     '#tool-invest': '#app button', '#tool-compound': '#app input', '#tool-tax': '#app h1',
     '#tool-retire': '#app input', '#tool-jobq': '#app input', '#tool-gloss': '#app h1',
-    '#cat-teen': '#app .topic', '#topic-tax': '#app .node', '#a11y': '#app .prose', '#privacy': '#app .prose',
+    '#cat-teen': '#app .topic', '#topic-tax': '#app .node', '#path': '#app .node', '#a11y': '#app .prose', '#privacy': '#app .prose',
 }
 NO_H1 = {'#reels'}
 RTL = {'he', 'ar'}
 AXE = ROOT / 'node_modules' / 'axe-core' / 'axe.min.js'
-AXE_PAGES = ['', '#learn', '#tools', '#profile', '#tool-slip', '#tool-rights', '#topic-tax']
+AXE_PAGES = ['', '#learn', '#tools', '#profile', '#tool-slip', '#tool-rights', '#topic-tax', '#path']
 
 
 class Check:
@@ -532,6 +532,60 @@ def check_axe(page, lang, check):
     page.emulate_media(reduced_motion='no-preference')
 
 
+def check_path_search(browser, lang, check):
+    """The path (#path) has 8 stages and opens its next lesson; search finds a lesson by its name and by
+    words inside lessons, in this language; lessons for another age leave the catalogue until "show all"."""
+    ctx = browser.new_context(viewport={'width': 390, 'height': 844})
+    page = ctx.new_page()
+    seed(page, profile(lang))
+    page.evaluate("() => { location.hash = 'path' }")
+    page.wait_for_timeout(300)
+    n = page.locator('#app .path .node').count()
+    check(n == 8, f'path: {n} stages, expected 8')
+    check(page.locator('#app .node.cur [data-pgo], #app .node.cur[data-pgo]').count() == 1, 'path: no current stage')
+    page.screenshot(path=str(OUT / f'{lang}_path_fresh.png'), full_page=True)
+    page.click('#app .node.cur')
+    page.wait_for_timeout(300)
+    check(page.is_visible('#lesson'), 'path: the current stage did not open a lesson')
+    page.evaluate('NETO.back()')
+    page.wait_for_timeout(200)
+    # search by a lesson name, in this language
+    page.evaluate("() => { location.hash = 'topic-tax' }")
+    page.wait_for_timeout(300)
+    name = page.locator('#app .node .nt2 b').first.inner_text().strip()
+    page.evaluate("() => { location.hash = 'learn' }")
+    page.wait_for_timeout(300)
+    check(page.locator('#app .pathr').count() == 1, 'learn: no path row')
+    page.fill('#lq', name)
+    page.wait_for_timeout(200)
+    titles = page.locator('#app .sres .sr1 b').all_inner_texts()
+    check(any(t.strip() == name for t in titles[:5]), f'search: lesson {name!r} not in the first results: {titles[:5]}')
+    # search inside lesson text: a form number that only lesson bodies mention
+    page.fill('#lq', '106')
+    page.wait_for_timeout(200)
+    check(page.locator('#app .sres .sr1').count() > 0, 'search: nothing found for 106')
+    check(page.locator('#app .sres .snip mark').count() > 0, 'search: no text snippet for a match inside a lesson')
+    page.screenshot(path=str(OUT / f'{lang}_search.png'), full_page=True)
+    page.fill('#lq', '')
+    # age: teen-only topics leave the catalogue at 30, "show all" brings them back; at 15 they show
+    page.evaluate("() => { location.hash = 'cat-teen' }")
+    page.wait_for_timeout(300)
+    check(page.locator('#app [data-href="topic-youth"]').count() == 0, 'age: a teen-only topic shows at age 30')
+    if check(page.locator('#app [data-ageall]').count() == 1, 'age: no "show all" for hidden topics'):
+        page.click('#app [data-ageall]')
+        page.wait_for_timeout(300)
+        check(page.locator('#app [data-href="topic-youth"]').count() == 1, 'age: "show all" did not show the teen topic')
+    seed(page, {**profile(lang), 'age': 15, 'status': ['pupil']})
+    page.evaluate("() => { location.hash = 'cat-teen' }")
+    page.wait_for_timeout(300)
+    check(page.locator('#app [data-href="topic-youth"]').count() == 1, 'age: a teen topic is missing at age 15')
+    page.evaluate("() => { location.hash = 'path' }")
+    page.wait_for_timeout(300)
+    check(page.locator('#app .path .node').count() == 8, 'path: no 8 stages at age 15')
+    page.screenshot(path=str(OUT / f'{lang}_path_15.png'), full_page=True)
+    ctx.close()
+
+
 def run(lang):
     OUT.mkdir(parents=True, exist_ok=True)
     check = Check()
@@ -559,6 +613,7 @@ def run(lang):
         check_artifact_download(browser, lang, check)
         check_two_tabs(browser, lang, check)
         check_class(browser, lang, check)
+        check_path_search(browser, lang, check)
         browser.close()
 
     for e in errors[:5]:

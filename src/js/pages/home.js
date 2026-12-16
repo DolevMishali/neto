@@ -61,7 +61,7 @@ function home() {
  ${askHTML()}
  ${
    recs.length
-     ? `<div class="sech"><h2 class="lbl">${S.age ? 'מומלץ לגיל ' + S.age : 'מומלץ בשבילך'}</h2><a href="#learn">הכול</a></div>
+     ? `<div class="sech"><h2 class="lbl">${S.age ? 'מומלץ לגיל ' + S.age : 'מומלץ בשבילך'}</h2><a href="#path">המסלול שלי</a></div>
  <div class="hscroll">${recs
    .map((t) => {
      const T = TOPICS[t],

@@ -12,6 +12,7 @@ Object.assign(TOPICS, {
       {
         name: 'מה מותר ומה אסור',
         min: 3,
+        age: [14, 18],
         steps: [
           C(
             'כמה שעות?',
@@ -290,6 +291,7 @@ Object.assign(TOPICS, {
       {
         name: 'הכסף הראשון שלך',
         min: 3,
+        age: [10, 18],
         steps: [
           C(
             'חשבון נוער',
@@ -544,6 +546,7 @@ Object.assign(TOPICS, {
       {
         name: 'דביט או אשראי?',
         min: 3,
+        age: [13, 18],
         steps: [
           C(
             'דביט: הכסף יוצא עכשיו',
@@ -770,6 +773,7 @@ Object.assign(TOPICS, {
       {
         name: 'העלות האמיתית של רכב',
         min: 3,
+        age: [16, 30],
         steps: [
           C(
             'הרישיון הוא רק ההתחלה',

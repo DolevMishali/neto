@@ -22,6 +22,7 @@ function route() {
     const P = {
       reels: reelsPage,
       learn: learnPage,
+      path: pathPage,
       tools: toolsPage,
       profile: profilePage,
       settings: profilePage,
