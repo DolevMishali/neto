@@ -47,6 +47,7 @@ function finish() {
     return;
   }
   if (L.l.ctest) return clsTestFinish();
+  if (L.l.utest) return examFinish();
   const l = L.l,
     score = L.qs ? Math.round((100 * (L.qs - L.firstWrong.size)) / L.qs) : 100;
   const first = S.done[l.id] == null;
@@ -77,9 +78,12 @@ function finish() {
   foot.className = 'lf';
   fb.innerHTML = '';
   buzz([20, 40, 20, 40, 60]);
-  const nx = clsSt()
+  // the topic's last lesson done: its test is next, until it is passed
+  const ex = !clsOn() && examDue(l.topic) ? examLesson(l.topic) : null,
+    nx = clsSt()
       ? clsNext(l)
       : TOPICS[l.topic].lessons[l.i + 1] ||
+        ex ||
         (L.l.id.startsWith('review') || L.l.id.startsWith('mine') ? null : recNext()),
     tl = !clsOn() && TOOLFOR[l.topic],
     tt =
@@ -98,8 +102,8 @@ function finish() {
   ${tt ? `<a class="nextt" href="#tool-${tt[0]}" data-closeto="1"><span class="ic" style="color:var(--save)">${SV(TI[tt[0]])}</span><span style="flex:1"><small>נסו את זה על המספרים שלכם</small><b style="display:block">${tt[1]}</b></span>${CHEV}</a>` : ''}
   ${nx ? `<div class="nextr"><i style="background:${noteOf(TOPICS[nx.topic].cat.id).n}" aria-hidden="true"></i><span><small>הבא בתור</small><b>${nx.name}</b></span><span class="mut">${nx.min} דק׳</span></div>` : ''}</div>`;
   countUp(box);
-  act.textContent = nx ? 'לשיעור הבא' : 'סיום';
+  act.textContent = nx ? (nx.utest ? 'למבחן' : 'לשיעור הבא') : 'סיום';
   act.disabled = false;
   L.phase = 'end';
-  L.next = nx && nx.id;
+  L.next = nx && (nx.utest ? 'exam:' + nx.utest : nx.id);
 }

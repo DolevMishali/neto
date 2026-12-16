@@ -94,7 +94,7 @@ $('askL').addEventListener('click', (e) => {
 // learning path plays, but finishing it records no progress and no points
 function openLesson(id, obj, preview) {
   const l = obj || ALL.find((x) => x.id === id),
-    open = l && (isOpen(l) || clsOpen(l) || !!l.ctest);
+    open = l && (isOpen(l) || clsOpen(l) || !!l.exam);
   if (!l || (!open && !preview)) return;
   L = {
     l,
@@ -106,11 +106,13 @@ function openLesson(id, obj, preview) {
     firstWrong: new Set(),
     qs: l.steps.filter((s) => s.t === 'q').length,
   };
+  $('lbody').removeAttribute('tabindex'); // set only on a test's result screen
   lesson.style.setProperty('--c', TOPICS[l.topic].cat.c);
   $('lTitle').textContent = l.name;
   $('lSub').textContent =
     TOPICS[l.topic].name +
-    (TOPICS[l.topic].lessons.length > 1
+    (l.utest ? ' · מבחן סוף נושא' : '') +
+    (!l.exam && TOPICS[l.topic].lessons.length > 1
       ? ' · ' + (TOPICS[l.topic].lessons.indexOf(l) + 1) + '/' + TOPICS[l.topic].lessons.length
       : '');
   // modal: what is behind the lesson cannot be reached by Tab or a screen reader
@@ -235,7 +237,7 @@ function check() {
   if (!ok) {
     if (!s.retry) {
       L.firstWrong.add(s.q);
-      if (!L.l.ctest) L.steps.push({ ...s, retry: true }); // a unit test counts the first answer only
+      if (!L.l.exam) L.steps.push({ ...s, retry: true }); // a unit test counts the first answer only
       if (!/^(mine|review)/.test(L.l.id) || rv) missAdd(s._k, rv);
     }
   } else if (rv) {
@@ -253,9 +255,13 @@ act.addEventListener('click', () => {
   if (!L) return;
   if (L.phase === 'end') {
     const n = L.next;
-    if (n) {
-      openLesson(n);
-    } else closeLesson();
+    const after = L.after;
+    if (n && n.startsWith('exam:')) examStart(n.slice(5));
+    else if (n) openLesson(n);
+    else {
+      closeLesson();
+      if (after && location.hash.slice(1) !== after) location.hash = after;
+    }
     return;
   }
   check();

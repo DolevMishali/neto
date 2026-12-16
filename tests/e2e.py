@@ -8,6 +8,8 @@ Checks:
   fresh        the "new" and "coming soon" tags show on the tools page and the payslip upload
   lessons      every lesson can be played to the end
   persistence  a finished lesson survives a reload
+  topic test   locked until a topic's lessons are done, offered after its last lesson, scored and
+               recorded, weak lessons shown, a retake asks other questions first
   two tabs     progress saved in one tab is not overwritten by another tab's older copy
   language     the page has the language's lang and direction (rtl for he and ar), and how much
                Hebrew is left on screen in other languages
@@ -156,6 +158,90 @@ def check_persistence(page, lesson_id, check):
     page.reload()
     page.wait_for_timeout(400)
     check(lesson_id in stored(page).get('done', {}), f'lesson {lesson_id}: progress lost after reload')
+
+
+def answer_all(page, max_steps=60):
+    """click the first option of every question until the finish screen shows"""
+    for _ in range(max_steps):
+        if page.query_selector('#lesson .done2'):
+            return True
+        if page.query_selector('#lesson .opt:not([disabled])'):
+            page.query_selector('#lesson .opt').click()
+        page.click('#act')
+        page.wait_for_timeout(15)
+    return False
+
+
+def check_exam(browser, lang, check):
+    """the end-of-topic test (src/js/lesson/exam.js, src/js/lib/exam.js)"""
+    page = browser.new_page(viewport={'width': 390, 'height': 844})
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    page.route('**/fonts.googleapis.com/**', lambda r: r.abort())
+    seed(page, profile(lang))
+    ids = page.evaluate('NETO.lessons()')
+    by = {}
+    for lid in ids:
+        by.setdefault(lid.rsplit('-', 1)[0], []).append(lid)
+    # a topic with enough lessons for two tests with no question in common
+    t = next(k for k, v in by.items() if len(v) >= 7)
+    ls = by[t]
+    # locked: not every lesson is done
+    seed(page, {**profile(lang), 'done': {lid: 100 for lid in ls[:-1]}})
+    page.goto(URL + f'#topic-{t}')
+    page.wait_for_timeout(400)
+    check(page.query_selector('#app #utH') is not None, f'exam: no test part on topic {t}')
+    check(page.query_selector('#app [data-exam]') is None, f'exam: test {t} open before its lessons are done')
+    # the last lesson's finish screen leads to the test
+    page.evaluate('id => NETO.open(id)', ls[-1])
+    page.wait_for_timeout(30)
+    for _ in range(80):
+        if page.query_selector('#lesson .done2'):
+            break
+        if page.query_selector('#lesson .opt:not([disabled])'):
+            page.query_selector('#lesson .opt').click()
+        page.click('#act')
+        page.wait_for_timeout(15)
+    check(page.query_selector('#lesson .done2 .nextr') is not None, 'exam: last lesson does not show the test as next')
+    page.click('#act')
+    page.wait_for_timeout(100)
+    check(page.evaluate("!document.getElementById('lesson').hidden"), 'exam: test did not open from the last lesson')
+    check(answer_all(page), f'exam: test {t} stuck')
+    check(page.query_selector('#lesson .clsres') is not None, 'exam: no result screen')
+    r1 = (stored(page).get('ut') or {}).get(t) or {}
+    n = len(r1.get('prev') or [])
+    check(r1.get('tries') == 1 and 5 <= n <= 10, f'exam: test not recorded: {r1}')
+    check(r1.get('pass') is None or r1.get('best', 0) >= 70, f'exam: passed below 70%: {r1}')
+    page.screenshot(path=str(OUT / f'{lang}_exam_result.png'), full_page=True)
+    axe_here(page, lang, check, 'topic test result')
+    page.click('#act')
+    page.wait_for_timeout(400)
+    check(page.evaluate('location.hash') == f'#topic-{t}', 'exam: "back to topic" did not go to the topic')
+    check(page.query_selector('#app [data-exam]') is not None, 'exam: no retake button')
+    if r1.get('weak') and not r1.get('pass'):
+        check(page.locator('#app .lines [data-go]').count() == len(r1['weak']), 'exam: weak lessons not listed on the topic page')
+    page.screenshot(path=str(OUT / f'{lang}_exam_topic.png'), full_page=True)
+    axe_here(page, lang, check, 'topic page with test')
+    # retake: other questions first
+    page.click('#app [data-exam]')
+    page.wait_for_timeout(100)
+    check(answer_all(page), f'exam: retake {t} stuck')
+    r2 = stored(page)['ut'][t]
+    check(r2.get('tries') == 2, f'exam: retake not counted: {r2}')
+    check(not set(r1.get('prev') or []) & set(r2.get('prev') or []), 'exam: retake repeated questions')
+    page.click('#act')
+    page.wait_for_timeout(300)
+    # passed: the topic list says so, and the last lesson no longer leads to the test
+    st = stored(page)
+    st['ut'][t]['pass'] = '2026-12-16'
+    st['ut'][t]['best'] = 90
+    seed(page, st)
+    page.goto(URL + f'#topic-{t}')
+    page.wait_for_timeout(400)
+    check(page.query_selector('#app .kv2 .okc') is not None, 'exam: passed test not shown on the topic page')
+    for e in errors[:5]:
+        check(False, f'exam: JS error: {e}')
+    page.close()
 
 
 def check_tool_answers(page, check):
@@ -614,6 +700,7 @@ def run(lang):
         check_two_tabs(browser, lang, check)
         check_class(browser, lang, check)
         check_path_search(browser, lang, check)
+        check_exam(browser, lang, check)
         browser.close()
 
     for e in errors[:5]:

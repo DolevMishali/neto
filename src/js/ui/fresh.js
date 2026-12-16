@@ -26,6 +26,7 @@ const NEW_AT = [
   'h2.bkh',
   '#setClass',
   '#clsH',
+  '#utH',
 ];
 const SOON_AT = [['label.drop[for="slipFile"]', 'זיהוי אוטומטי של המספרים מתמונה']];
 function freshTag(soon) {

@@ -192,27 +192,17 @@ function clsUnitPage(id) {
 function clsTestLesson(id) {
   const st = clsSt(),
     u = clsUnit(id),
-    prev = new Set((st.tests[id] && st.tests[id].prev) || []);
-  const all = u.ls
-    .map(clsLesson)
-    .filter(Boolean)
-    .flatMap((l) => l.steps.map((s, i) => (s.t === 'q' ? { ...s, _k: l.id + ':' + i, _lid: l.id } : null)))
-    .filter(Boolean);
-  const mix = (a) => {
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  };
-  const fresh = mix(all.filter((s) => !prev.has(s._k))),
-    old = mix(all.filter((s) => prev.has(s._k))),
-    qs = [...fresh, ...old].slice(0, CLS_TESTQ);
+    qs = examPick(
+      examPool(u.ls.map(clsLesson).filter(Boolean)),
+      st.tests[id] && st.tests[id].prev,
+      CLS_TESTQ,
+    );
   return {
     id: 'ctest-' + id,
     topic: 'ctest',
     i: 0,
     ctest: id,
+    exam: 1,
     name: 'מבחן: ' + u.name,
     min: 5,
     steps: [
@@ -238,20 +228,8 @@ function clsTestFinish() {
     id = L.l.ctest,
     u = clsUnit(id),
     qs = L.steps.filter((s) => s.t === 'q' && !s.retry),
-    ok = qs.filter((s) => !L.firstWrong.has(s.q)).length,
-    score = qs.length ? Math.round((100 * ok) / qs.length) : 0,
-    pass = score >= CLS_PASS,
-    weak = [...new Set(qs.filter((s) => L.firstWrong.has(s.q)).map((s) => s._lid))];
-  if (st) {
-    const t = st.tests[id] || { best: 0, tries: 0 };
-    st.tests[id] = {
-      best: Math.max(t.best, score),
-      last: score,
-      tries: t.tries + 1,
-      prev: qs.map((s) => s._k),
-      weak,
-    };
-  }
+    { ok, score, pass, weak } = examScore(qs, L.firstWrong);
+  if (st) st.tests[id] = examRecord(st.tests[id], qs, { score, weak });
   trackDay();
   save(true);
   segDraw(1);

@@ -63,7 +63,7 @@ function cat(id) {
       return `
     <button class="topic" style="--c:${c.c};--n:${noteOf(c.id).n}" data-href="topic-${t}">
       <span class="dot" aria-hidden="true">${i + 1}</span>
-      <span><b>${T.name}</b><span>${T.desc} · ${T.lessons.length} ${T.lessons.length > 1 ? 'שיעורים' : 'שיעור'}</span></span>
+      <span><b>${T.name}</b><span>${T.desc} · ${T.lessons.length} ${T.lessons.length > 1 ? 'שיעורים' : 'שיעור'}${examRec(t) && examRec(t).pass ? ' · עברת את המבחן' : ''}</span></span>
       <span class="pct">${d}/${T.lessons.length}</span>
     </button>`;
     })
@@ -107,6 +107,7 @@ function topic(t) {
       <span class="c" aria-hidden="true">${done ? '✓' : !open ? '<svg width="26" height="26" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>' : i + 1}</span><span class="nt2"><b>${l.name}</b><span>${l.min} דקות${done ? ' · ' + S.done[l.id] + '%' : !open ? ' · נפתח אחרי השיעור הקודם' : ''}${fitsAge(l, S.age) ? '' : l.age[1] >= 99 ? ` · מגיל ${l.age[0]}` : ` · לגיל ${l.age[0]} עד ${l.age[1]}`}</span></span>${l === cur && open ? '<span class="startp" aria-hidden="true">להתחיל</span>' : ''}</button>`;
     })
     .join('')}</div>
+  ${examHTML(t)}
   ${T.kz.length ? `<div class="kz"><h2>להעמיק: מה מגיע לי לפי כל זכות</h2>${T.kz.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n} ${FW}</a>`).join('')}</div>` : ''}
   <p class="disc">מידע כללי, נכון לדצמבר 2026. לא ייעוץ.</p>`;
 }
