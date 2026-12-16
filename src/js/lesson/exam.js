@@ -62,12 +62,14 @@ function examFinish() {
   <div class="clsres ${r.pass ? 'ok' : 'no'}"><b class="num">${r.score}%</b><span>${r.pass ? 'עברת את המבחן' : `עוד לא עברת. צריך ${EXAM_PASS}% כדי לעבור.`}</span></div>
   <div class="stats3"><div><b class="num" dir="ltr">${r.ok}/${r.n}</b><span>תשובות נכונות</span></div><div><b class="num">${EXAM_PASS}%</b><span>ציון מעבר</span></div><div><b class="num">${S.ut[t].tries}</b><span>ניסיונות</span></div></div>
   ${first ? `<ul class="wins"><li class="w-ach" style="--i:0">${SV('M5 12l5 5 9-10', 2.4)}+${EXAM_XP} נקודות על המבחן</li></ul>` : ''}
-  ${!r.pass && weak.length ? `<h3 class="slbl">כדאי לחזור על</h3><ul class="clsweak">${weak.map((l) => `<li>${l.name}</li>`).join('')}</ul><p class="hint">השיעורים מחכים בדף הנושא. במבחן הבא יהיו קודם שאלות אחרות.</p>` : ''}</div>`;
+  ${!r.pass && weak.length ? `<h3 class="slbl">כדאי לחזור על</h3><ul class="clsweak">${weak.map((l) => `<li><button class="linkbtn" data-weak="${l.id}">${l.name}</button></li>`).join('')}</ul><p class="hint">השיעורים מחכים בדף הנושא. במבחן הבא יהיו קודם שאלות אחרות.</p>` : ''}</div>`;
   act.textContent = 'חזרה לנושא';
   act.disabled = false;
   L.phase = 'end';
   L.next = null;
   L.after = 'topic-' + t;
+  // a long result (some languages) scrolls: keyboard users must be able to reach and scroll it
+  $('lbody').tabIndex = 0;
 }
 // the test part of the topic page
 function examHTML(t) {
@@ -101,4 +103,9 @@ function examHTML(t) {
 app.addEventListener('click', (e) => {
   const b = e.target.closest('[data-exam]');
   if (b) examStart(b.dataset.exam);
+});
+// a weak lesson on the result screen opens straight away
+box.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-weak]');
+  if (b && L) openLesson(b.dataset.weak);
 });

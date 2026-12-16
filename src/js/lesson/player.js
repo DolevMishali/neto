@@ -106,6 +106,7 @@ function openLesson(id, obj, preview) {
     firstWrong: new Set(),
     qs: l.steps.filter((s) => s.t === 'q').length,
   };
+  $('lbody').removeAttribute('tabindex'); // set only on a test's result screen
   lesson.style.setProperty('--c', TOPICS[l.topic].cat.c);
   $('lTitle').textContent = l.name;
   $('lSub').textContent =
