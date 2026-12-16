@@ -24,6 +24,8 @@ const NEW_AT = [
   'a[href="#tool-rguide"] > b',
   '#setLang',
   'h2.bkh',
+  '#setClass',
+  '#clsH',
 ];
 const SOON_AT = [['label.drop[for="slipFile"]', 'זיהוי אוטומטי של המספרים מתמונה']];
 function freshTag(soon) {

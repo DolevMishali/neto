@@ -46,6 +46,7 @@ function finish() {
     toast('זו הייתה הצצה לשיעור. הנקודות נצברות כשמגיעים אליו לפי הסדר.');
     return;
   }
+  if (L.l.ctest) return clsTestFinish();
   const l = L.l,
     score = L.qs ? Math.round((100 * (L.qs - L.firstWrong.size)) / L.qs) : 100;
   const first = S.done[l.id] == null;
@@ -53,6 +54,7 @@ function finish() {
   const lv0 = level(),
     g0 = goalDone();
   S.done[l.id] = Math.max(score, S.done[l.id] || 0);
+  clsLessonDone(l.id, score);
   S.xp += gain;
   const t = day();
   if (S.last !== t) {
@@ -75,10 +77,11 @@ function finish() {
   foot.className = 'lf';
   fb.innerHTML = '';
   buzz([20, 40, 20, 40, 60]);
-  const nx =
-      TOPICS[l.topic].lessons[l.i + 1] ||
-      (L.l.id.startsWith('review') || L.l.id.startsWith('mine') ? null : recNext()),
-    tl = TOOLFOR[l.topic],
+  const nx = clsSt()
+      ? clsNext(l)
+      : TOPICS[l.topic].lessons[l.i + 1] ||
+        (L.l.id.startsWith('review') || L.l.id.startsWith('mine') ? null : recNext()),
+    tl = !clsOn() && TOOLFOR[l.topic],
     tt =
       tl &&
       (TOOLS().find((x) => x[0] === tl) ||

@@ -30,6 +30,7 @@ function sanitize(v) {
     rg: obj,
     days: Array.isArray,
     last: (x) => typeof x === 'string',
+    cls: obj,
   };
   const out = {},
     bad = [];

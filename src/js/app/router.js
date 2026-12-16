@@ -3,6 +3,8 @@ function route() {
   const h = location.hash.slice(1);
   header();
   const go = () => {
+    if (clsOn()) return classRoute(h);
+    document.body.classList.remove('clsm', 'clsboard');
     if (S.ageSet == null && h !== 'settings' && h !== 'a11y' && h !== 'privacy') {
       OB.step = OB.step || 0;
       obPage();

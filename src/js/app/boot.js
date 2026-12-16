@@ -74,6 +74,14 @@ window.NETO = {
   calc: { incomeTax, fv, payment, legalAge, refundWindow, ilToday, slipRecon, grossUpFlat, level },
   lessons: () => ALL.map((l) => l.id),
   open: (id) => openLesson(id),
+  // class mode: codes, and a test account added for this page load only
+  cls: {
+    classCode,
+    resultCode,
+    readClassCode,
+    line: teacherLine,
+    addTeacher: (row) => CLS_EXTRA.push(row),
+  },
   back: () => {
     if (!$('chat').hidden) {
       closeChat();

@@ -347,6 +347,163 @@ def check_language(page, lang, check):
     print(f'{lang}: Hebrew letters left on screen: {left or "none"}')
 
 
+def axe_here(page, lang, check, name):
+    """axe-core on the screen as it is now (class mode screens need their own state)"""
+    if not AXE.exists():
+        return
+    page.emulate_media(reduced_motion='reduce')
+    page.wait_for_timeout(200)
+    page.add_script_tag(content=AXE.read_text(encoding='utf-8'))
+    res = page.evaluate("""() => axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } })
+      .then(r => r.violations.map(v => ({ id: v.id, impact: v.impact, t: v.nodes.slice(0, 3).map(n => n.target.join(' ')).join('; ') })))""")
+    for v in res:
+        print(f"{lang}: axe {v['impact']} {v['id']} {name}: {v['t']}")
+        check(v['impact'] not in ('serious', 'critical'), f"axe {v['impact']}: {v['id']} on {name}")
+    page.emulate_media(reduced_motion='no-preference')
+
+
+def check_class(browser, lang, check):
+    """class mode (src/js/class): settings switch, teacher demo and login, result codes, board, student, unit test"""
+    page = browser.new_page(viewport={'width': 390, 'height': 844})
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    page.route('**/fonts.googleapis.com/**', lambda r: r.abort())
+    seed(page, profile(lang))
+    page.goto(URL + '#profile')
+    page.wait_for_timeout(300)
+    page.click('[data-clsmode]')
+    page.click('[data-shok]')
+    page.wait_for_timeout(800)
+    check(stored(page).get('cls', {}).get('mode') == 'class', 'class: settings switch did not turn class mode on')
+    check(page.query_selector('#app [data-clsdemo]') is not None, 'class: no role picker after the reload')
+    check(page.evaluate("getComputedStyle(document.querySelector('.tabbar')).display") == 'none', 'class: tab bar still shows')
+    page.screenshot(path=str(OUT / f'{lang}_class_pick.png'), full_page=True)
+    axe_here(page, lang, check, 'class picker')
+    # teacher login: a wrong password is refused, a test account gets in
+    page.click('a[href="#cls-login"]')
+    page.wait_for_timeout(200)
+    line = page.evaluate("NETO.cls.line('e2e.teacher', 'e2e-pass-12345')")
+    page.evaluate('l => NETO.cls.addTeacher(JSON.parse(l))', line)
+    page.fill('#clsLU', 'e2e.teacher')
+    page.fill('#clsLP', 'wrong-pass-123')
+    page.click('#clsLogin .big-btn')
+    page.wait_for_timeout(1500)
+    check(stored(page).get('cls', {}).get('role') != 'teacher', 'class: wrong password let a teacher in')
+    page.fill('#clsLP', 'e2e-pass-12345')
+    page.click('#clsLogin .big-btn')
+    page.wait_for_timeout(1500)
+    check(stored(page).get('cls', {}).get('role') == 'teacher', 'class: teacher login failed with the right password')
+    page.click('a[href="#cls-new"]')
+    page.wait_for_timeout(200)
+    page.fill('#clsNN', 'e2e')
+    page.click('[data-clsu="money"]')
+    page.click('[data-clsu="safe"]')
+    page.click('#clsNew .big-btn')
+    page.wait_for_timeout(300)
+    cl = stored(page)['cls']['tc']['e2e.teacher'][0]
+    check(cl['units'] == ['money', 'safe'], f"class: new class units {cl['units']}")
+    code = page.evaluate("document.querySelector('#app .clscode').textContent.replace('-', '')")
+    check(code == cl['code'], 'class: class page does not show the class code')
+    rc = page.evaluate('([id]) => NETO.cls.resultCode(id, "safe", 5, 90)', [cl['id']])
+    page.fill('#clsRN', 'Dana')
+    page.fill('#clsRC', rc)
+    page.click('#clsRes .big-btn')
+    page.wait_for_timeout(300)
+    res = stored(page)['cls']['tc']['e2e.teacher'][0]['res']
+    check(res.get('Dana', {}).get('safe') == {'done': 5, 'score': 90}, f'class: result code not added: {res}')
+    other = page.evaluate('([id]) => NETO.cls.resultCode(id + 1, "safe", 5, 90)', [cl['id']])
+    page.fill('#clsRN', 'Omer')
+    page.fill('#clsRC', other)
+    page.click('#clsRes .big-btn')
+    page.wait_for_timeout(200)
+    check('Omer' not in stored(page)['cls']['tc']['e2e.teacher'][0]['res'], 'class: a code from another class was added')
+    check(bool(page.evaluate("document.getElementById('clsRErr').textContent.trim()")), 'class: no error for a code from another class')
+    page.screenshot(path=str(OUT / f'{lang}_class_teacher.png'), full_page=True)
+    axe_here(page, lang, check, 'class page')
+    page.click('a[href="#cls-b0"]')
+    page.wait_for_timeout(300)
+    check(page.evaluate("document.querySelector('#app .bcode').textContent.replace('-', '')") == cl['code'], 'class: board without the class code')
+    page.click('[data-clsreveal]')
+    check(page.locator('#app .bqo li.ok').count() == 1, 'class: board question reveal shows no answer')
+    page.screenshot(path=str(OUT / f'{lang}_class_board.png'), full_page=True)
+    axe_here(page, lang, check, 'class board')
+    # demo: a class with sample results, no new classes
+    page.goto(URL)
+    page.wait_for_timeout(200)
+    page.click('[data-clslogout]')
+    page.wait_for_timeout(200)
+    page.click('[data-clsdemo]')
+    page.wait_for_timeout(300)
+    check(page.query_selector('#app a[href="#cls-new"]') is None, 'class: demo offers to open a class')
+    page.click('a[href="#cls-c0"]')
+    page.wait_for_timeout(300)
+    check(page.locator('#app .clst tbody tr').count() == 5, 'class: demo class without its 5 sample students')
+    # student: join with the code, open a lesson, take the unit test, get a result code
+    page.goto(URL)
+    page.wait_for_timeout(200)
+    page.click('[data-clslogout]')
+    page.wait_for_timeout(200)
+    page.click('a[href="#cls-join"]')
+    page.wait_for_timeout(200)
+    page.fill('#clsJC', 'AAAA-AAAA')
+    page.fill('#clsJN', 'Ron')
+    page.click('#clsJoin .big-btn')
+    page.wait_for_timeout(200)
+    check(stored(page).get('cls', {}).get('role') != 'student', 'class: a wrong class code was accepted')
+    page.fill('#clsJC', code.lower())
+    page.click('#clsJoin .big-btn')
+    page.wait_for_timeout(300)
+    st = stored(page)['cls'].get('st') or {}
+    check(st.get('units') == ['money', 'safe'] and st.get('nick') == 'Ron', f'class: student join failed: {st}')
+    page.screenshot(path=str(OUT / f'{lang}_class_student.png'), full_page=True)
+    axe_here(page, lang, check, 'student home')
+    page.click('a[href="#cls-u-safe"]')
+    page.wait_for_timeout(300)
+    first = page.evaluate("document.querySelector('#app [data-go]').dataset.go")
+    page.click('#app [data-go]')
+    page.wait_for_timeout(200)
+    check(page.evaluate("!document.getElementById('lesson').hidden"), f'class: unit lesson {first} does not open')
+    for _ in range(80):
+        if page.query_selector('#lesson .done2'):
+            break
+        if page.query_selector('#lesson .opt:not([disabled])'):
+            page.query_selector('#lesson .opt').click()
+        page.click('#act')
+        page.wait_for_timeout(15)
+    page.click('#closeL')
+    page.wait_for_timeout(300)
+    check(first in (stored(page)['cls']['st'].get('done') or {}), 'class: finished lesson not counted for the class')
+    page.click('[data-clstest="safe"]')
+    page.wait_for_timeout(200)
+    for _ in range(40):
+        if page.query_selector('#lesson .done2'):
+            break
+        if page.query_selector('#lesson .opt:not([disabled])'):
+            page.query_selector('#lesson .opt').click()
+        page.click('#act')
+        page.wait_for_timeout(15)
+    check(page.query_selector('#lesson .clsres') is not None, 'class: unit test has no result screen')
+    t = (stored(page)['cls']['st'].get('tests') or {}).get('safe') or {}
+    check(t.get('tries') == 1 and len(t.get('prev') or []) == 10, f'class: unit test not recorded: {t}')
+    page.screenshot(path=str(OUT / f'{lang}_class_test.png'), full_page=True)
+    axe_here(page, lang, check, 'unit test result')
+    rcode = page.evaluate("document.querySelector('#lesson .rcode b').textContent.replace('-', '')")
+    back = page.evaluate('([c, id]) => { const r = NETO.cls.readClassCode(c); return r && r.id === id }', [code, cl['id']])
+    check(back, 'class: class code does not read back')
+    check(len(rcode) == 8, 'class: no result code after the test')
+    page.click('#act')
+    page.wait_for_timeout(300)
+    # leave class mode: back to the normal app
+    page.click('[data-clsexit]')
+    page.click('[data-shok]')
+    page.wait_for_timeout(800)
+    check(not stored(page)['cls'].get('mode'), 'class: exit did not turn class mode off')
+    check(page.query_selector('#app [data-clsdemo]') is None, 'class: still in class mode after exit')
+    for e in errors[:5]:
+        check(False, f'class: JS error: {e}')
+    page.close()
+
+
 def check_axe(page, lang, check):
     """axe-core on the main screens; serious and critical violations fail."""
     if not AXE.exists():
@@ -401,6 +558,7 @@ def run(lang):
         check_backup(browser, lang, check)
         check_artifact_download(browser, lang, check)
         check_two_tabs(browser, lang, check)
+        check_class(browser, lang, check)
         browser.close()
 
     for e in errors[:5]:
