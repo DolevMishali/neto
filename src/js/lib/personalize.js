@@ -81,7 +81,7 @@ const INTS = [
 function recTopics() {
   const out = [];
   const add = (t) => {
-    if (TOPICS[t] && !out.includes(t)) out.push(t);
+    if (TOPICS[t] && !out.includes(t) && topicFits(t, S.age)) out.push(t);
   };
   (S.ints || []).forEach((i) => INTS[i] && INTS[i][2].forEach(add));
   const sts = stList();
@@ -93,12 +93,13 @@ function recTopics() {
   if (!out.length) ['payslip', 'compound', 'bank', 'rent1', 'tax'].forEach(add);
   return out;
 }
+// the next lesson: the next one on the path, else the first lesson not done that fits the age
 function recNext() {
-  for (const t of recTopics()) {
-    const l = TOPICS[t].lessons.find((l) => S.done[l.id] == null);
-    if (l) return l;
-  }
-  return ALL.find((l) => S.done[l.id] == null);
+  return (
+    pathNext(myPath(), S.done) ||
+    ALL.find((l) => S.done[l.id] == null && fitsAge(l, S.age)) ||
+    ALL.find((l) => S.done[l.id] == null)
+  );
 }
 function greet() {
   const h = new Date().getHours();

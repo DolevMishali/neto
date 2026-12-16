@@ -3,7 +3,7 @@
 function setTab(h) {
   const tab = !h
     ? 'home'
-    : h === 'learn' || h.startsWith('cat-') || h.startsWith('topic-') || h === 'tool-gloss'
+    : h === 'learn' || h === 'path' || h.startsWith('cat-') || h.startsWith('topic-') || h === 'tool-gloss'
       ? 'learn'
       : h.startsWith('tool')
         ? 'tools'
