@@ -7478,7 +7478,7 @@ export const CONTENT: ContentBundle = {
    "id": "pupil",
    "name": {
     "he": "תלמיד/ה",
-    "en": "High-school student"
+    "en": "School student"
    },
    "sub": {
     "he": "עבודה ראשונה, חשבון ראשון",
