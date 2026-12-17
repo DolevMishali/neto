@@ -75,7 +75,8 @@ async function slipPdf(buf, pw) {
       break;
     }
   }
-  return { cv, found };
+  lines.sort((a, b) => b.y - a.y);
+  return { cv, found, lines: lines.map((l) => l.items) };
 }
 async function slipFile(file, pw) {
   const msg = $('slipMsg'),
@@ -88,13 +89,15 @@ async function slipFile(file, pw) {
     const u = URL.createObjectURL(file);
     prev.innerHTML = `<img src="${u}" alt="התלוש שהעלית">`;
     SL.prev = prev.innerHTML;
-    SL.msg = 'הצגנו את התמונה כדי שיהיה קל להעתיק ממנה את המספרים לשדות. זיהוי אוטומטי מתמונות יגיע בהמשך.';
+    SL.msg =
+      'הצגנו את התמונה כדי שיהיה קל להעתיק ממנה את המספרים לשדות. שורה לא ברורה? חפשו אותה במילון בתחתית הדף.';
+    slipXrSet(null);
     msg.textContent = SL.msg;
     return;
   }
   msg.textContent = 'קוראים את הקובץ…';
   try {
-    const { cv, found } = await slipPdf(await file.arrayBuffer(), pw);
+    const { cv, found, lines } = await slipPdf(await file.arrayBuffer(), pw);
     prev.innerHTML = '';
     prev.appendChild(cv);
     cv.setAttribute('role', 'img');
@@ -110,6 +113,7 @@ async function slipFile(file, pw) {
       const i = app.querySelector(`[data-f="${k}"]`);
       if (i) i.value = found[k];
     });
+    slipXrSet(lines);
     SL.msg = ks.length
       ? `זיהינו ${ks.length} שדות ומילאנו אותם. בדקו מול התלוש שהם נכונים, ותקנו אם צריך.`
       : 'לא הצלחנו לזהות מספרים בקובץ הזה. אפשר להעתיק אותם מהתלוש לשדות.';

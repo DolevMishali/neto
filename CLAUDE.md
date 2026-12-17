@@ -11,10 +11,10 @@ src/index.html        Markup (Hebrew only); links styles.css and lists the scrip
 src/styles.css        All app CSS
 src/js/               The app script, split by area (Hebrew only). Load order = <script src> order in index.html
   content/            helpers.js (C/Q/T/X/QUIZ/KZ/KZP), categories.js (CATS), topics/<category>.js (lessons), order.js, reels.js (REELS)
-  lib/                Store/state, RATES, pure calculators, calendar files (ics.js), money.js ("money on the table" rules), scam.js (suspicious-message signs), rguide.js (refund tracker: documents and warnings per tax year), dates, progress, review, personalization
+  lib/                Store/state, RATES, pure calculators, calendar files (ics.js), money.js ("money on the table" rules), scam.js (suspicious-message signs), rguide.js (refund tracker: documents and warnings per tax year), slip-lines.js (payslip X-ray: dictionary of common payslip lines + splitting pdf.js text lines into label/amount rows), dates, progress, review, personalization
   ui/                 DOM + format helpers, kit (sheet/toast), tab bar, line chart, logo
   pages/              home, learn, tools, profile, onboarding, reels, settings, backup (export/restore)
-  tools/              One file per calculator/tool page
+  tools/              One file per calculator/tool page (the payslip check is payslip*.js: page, PDF reader, more terms, payslip-xray.js = X-ray + line dictionary; X-ray rows and the search live only in memory, SL.rows / SL.dq)
   lesson/             Lesson player, finish screen, sample payslip doc + tour, review
   app/                router.js (route()), boot.js (window.NETO, startup)
 i18n/                 Build step that produces the app in Hebrew, English, Arabic, Russian and Amharic

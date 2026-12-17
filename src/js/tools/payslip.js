@@ -32,7 +32,7 @@ const SAMPLE = {
   scope: 100,
   hours: 182,
 };
-const SL = { v: {}, adult: true, ran: false, msg: '', prev: '' };
+const SL = { v: {}, adult: true, ran: false, msg: '', prev: '', rows: null, dq: '' };
 
 function slipPage() {
   app.innerHTML = `${backBtn('', 'בית')}
@@ -52,6 +52,8 @@ function slipPage() {
     <button class="linkbtn slipclr" id="slipClear">מחיקת כל מה שהוזן</button>
   </section>
   <section id="slipRes"></section>`;
+  $('slipRes').insertAdjacentHTML('afterend', slipDictHTML());
+  app.querySelector('.tbox').insertAdjacentHTML('afterend', slipXrHTML() || '<div id="slipXr"></div>');
   if (SL.ran) slipResults();
 }
 

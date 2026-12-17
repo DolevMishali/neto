@@ -75,6 +75,8 @@ route();
 window.NETO = {
   calc: { incomeTax, fv, payment, legalAge, refundWindow, ilToday, slipRecon, grossUpFlat, level },
   lessons: () => ALL.map((l) => l.id),
+  // payslip X-ray: draw rows from text lines as the PDF reader gives them ([[{x, s}]])
+  slipX: (lines) => slipXrSet(lines),
   open: (id) => openLesson(id),
   // class mode: codes, and a test account added for this page load only
   cls: {
