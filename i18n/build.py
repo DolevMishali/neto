@@ -98,7 +98,7 @@ def J(x):return json.dumps(x,ensure_ascii=False).replace('</','<\\/')
 LANGS=['he','en']+list(XD)
 TABLES=''.join(f',{c}:{J(XT[c])}' for c in XD)
 boot=f'''const LANGS={J(LANGS)},RTL_LANGS={J(sorted(RTL))};
-const LANG=(()=>{{try{{const v=JSON.parse(localStorage.getItem('shekel-v1')||'{{}}');return LANGS.includes(v.lang)?v.lang:'he'}}catch(e){{return 'he'}}}})();
+const LANG=(()=>{{const rd=(r)=>{{try{{return JSON.parse(r||'{{}}')}}catch(e){{return {{}}}}}};let v=String(window.name).startsWith('neto-s:')?rd(window.name.slice(7)):null;if(!v)try{{v=rd(localStorage.getItem('shekel-v1'))}}catch(e){{v={{}}}}return LANGS.includes(v.lang)?v.lang:'he'}})();
 const RTL=RTL_LANGS.includes(LANG);
 const I18N={{he:{J(HE)},en:{J(EN)}{TABLES}}};
 const _t=i=>I18N[LANG][i];

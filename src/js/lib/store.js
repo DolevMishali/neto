@@ -61,12 +61,23 @@ function adopt(raw) {
   if (bad.length) keep();
   S = Object.assign(JSON.parse(DEFAULTS), out);
 }
+// When storage is blocked (some embedding frames), S is also kept in window.name, which survives a reload in
+// the same tab: switching language or class mode reloads the page, and the choice must not be lost.
+const HANDOFF = 'neto-s:';
+function handoff(raw) {
+  try {
+    if (raw) window.name = HANDOFF + raw;
+    else if (String(window.name).startsWith(HANDOFF)) window.name = '';
+  } catch (_) {}
+}
 (function load() {
   let raw = null;
+  const kept = String(window.name).startsWith(HANDOFF) ? window.name.slice(HANDOFF.length) : null;
   try {
     raw = localStorage.getItem(STORE_KEY);
   } catch (e) {
     STORE.mem = true;
+    adopt(kept);
     return;
   }
   try {
@@ -75,7 +86,8 @@ function adopt(raw) {
   } catch (e) {
     STORE.mem = true;
   } // reading may work while writing is refused
-  adopt(raw);
+  adopt(STORE.mem && kept ? kept : raw);
+  STORE.raw = raw; // what storage holds, so changedElsewhere() does not take it for a newer copy
 })();
 // If the stored value changed behind our back (another tab, an import, a test), that newer data wins:
 // adopt it instead of overwriting it with this page's older copy. Our own unsaved debounced change is
@@ -101,8 +113,10 @@ function flush() {
     localStorage.setItem(STORE_KEY, raw);
     STORE.raw = raw;
     STORE.mem = false;
+    handoff(null);
   } catch (e) {
     STORE.mem = true;
+    handoff(JSON.stringify(S));
   }
 }
 const save = (now) => {

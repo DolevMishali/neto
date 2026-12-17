@@ -28,6 +28,8 @@ route();
   logoMotion(sp, S.opens ? 0 : 2.1);
   const wm = sp.querySelector('.wm'),
     word = wm.dataset.wm;
+  // letters are flex items, so a Latin wordmark in an RTL page would come out reversed
+  wm.dir = /[\u0590-\u08ff]/.test(word) ? 'rtl' : 'ltr';
   wm.innerHTML = [...word]
     .map((c, i) => `<span style="animation-delay:${620 + i * 90}ms">${c}</span>`)
     .join('');
