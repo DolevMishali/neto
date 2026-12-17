@@ -448,6 +448,56 @@ def check_blocked_storage(browser, lang, check):
     ctx.close()
 
 
+def check_slip_xray(page, check):
+    """Payslip X-ray: lines read from a PDF (fed through the test hook) are grouped by kind; a row
+    opens to its explanation and its lesson opens without points; an unknown row fills the
+    dictionary search; the dictionary finds a line by its printed name; "clear" removes it all."""
+    page.evaluate("() => { location.hash = 'tool-slip' }")
+    page.wait_for_timeout(300)
+    check(page.locator('#slipDict').count() == 1 and page.locator('#slipXr .xr').count() == 0, 'slip x-ray: dictionary missing or x-ray shown with no file')
+    page.evaluate("""() => NETO.slipX([
+      [{x: 500, s: 'שכר יסוד'}, {x: 400, s: '160'}, {x: 350, s: '9,000.00'}, {x: 300, s: 'מס הכנסה'}, {x: 200, s: '450.00'}],
+      [{x: 500, s: 'דמי הבראה'}, {x: 300, s: '418.00'}],
+      [{x: 500, s: 'פנסיה עובד'}, {x: 300, s: '540.00'}],
+      [{x: 500, s: 'קרן חיסכון פרטית'}, {x: 300, s: '120.00'}],
+      [{x: 500, s: 'מספר עובד'}, {x: 300, s: '12345'}],
+      [{x: 500, s: 'נטו לתשלום'}, {x: 300, s: '8,428.00'}]])""")
+    page.wait_for_timeout(200)
+    rows = page.locator('#slipXr .xrs > .xr:not(.xrq)')
+    check(rows.count() == 5, f'slip x-ray: expected 5 known rows, got {rows.count()}')
+    check(page.locator('#slipXr .xrg').count() == 4, f'slip x-ray: expected 4 groups, got {page.locator("#slipXr .xrg").count()}')
+    check(page.locator('#slipXr .xrq').count() == 1, 'slip x-ray: the unknown money line should be listed once (and the employee number not at all)')
+    first = rows.first
+    first.locator('summary').click()
+    page.wait_for_timeout(150)
+    check(first.locator('.xrb').is_visible(), 'slip x-ray: a row did not open')
+    why = page.locator('#slipXr .xrb [data-why]:visible').first
+    if why.count():
+        before = stored(page).get('xp')
+        why.click()
+        page.wait_for_timeout(300)
+        check(page.is_visible('#lesson'), 'slip x-ray: lesson button did not open the lesson')
+        page.evaluate('NETO.back()')
+        page.wait_for_timeout(300)
+        check(stored(page).get('xp') == before, 'slip x-ray: opening a lesson from the x-ray must not add points')
+        check(page.locator('#slipXr .xr').count() > 0, 'slip x-ray: rows lost after the lesson')
+    else:
+        check(False, 'slip x-ray: no lesson button in an open row')
+    page.evaluate("() => { document.querySelector('#slipXr .xru').open = true }")
+    page.click('#slipXr [data-xq]')
+    page.wait_for_timeout(200)
+    check(page.input_value('#slipDq') == 'קרן חיסכון פרטית', 'slip x-ray: "look up" did not fill the dictionary search')
+    page.fill('#slipDq', 'דמי הבראה')
+    page.wait_for_timeout(200)
+    check(page.locator('#slipDr .xr').count() >= 1 and page.locator('#slipDr details[open] .xrb').is_visible(), 'slip x-ray: dictionary did not find recreation pay')
+    page.fill('#slipDq', 'zzzz')
+    page.wait_for_timeout(200)
+    check(page.locator('#slipDr .xr').count() == 0 and page.locator('#slipDr .hint').count() == 1, 'slip x-ray: no "not found" hint')
+    page.click('#slipClear')
+    page.wait_for_timeout(200)
+    check(page.locator('#slipXr .xr').count() == 0 and page.input_value('#slipDq') == '', 'slip x-ray: clear left the x-ray or the search on the page')
+
+
 def check_language(page, lang, check):
     """lang and dir on <html>; Hebrew letters left on screen in another language are reported."""
     page.goto(URL)
@@ -731,6 +781,7 @@ def run(lang):
         check_axe(page, lang, check)
         check_tool_answers(page, check)
         check_slip_terms(page, check)
+        check_slip_xray(page, check)
         check_backup(browser, lang, check)
         check_artifact_download(browser, lang, check)
         check_two_tabs(browser, lang, check)

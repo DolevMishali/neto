@@ -1165,3 +1165,22 @@ body.clsboard .wrap{max-width:1100px}
 .sr1 mark{background:color-mix(in srgb,var(--xp) 30%,transparent);color:var(--ink);border-radius:3px;padding:0 2px}
 .agel{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;color:var(--mute);font-size:.85rem;margin:8px 0 12px}
 .agel .linkbtn{min-height:44px;color:var(--link)}
+/* payslip X-ray (#slipXr) and the payslip line dictionary (#slipDict) */
+.xrg{font-size:.85rem;color:var(--mute);font-weight:700;margin:16px 0 2px}
+.xrs{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.xr{border-bottom:1px solid var(--line)}
+.xr summary{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;list-style:none}
+.xr summary::-webkit-details-marker{display:none}
+.xr summary::after{content:"";flex:none;width:8px;height:8px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+.xr details[open]>summary::after{transform:rotate(-135deg)}
+.xrl{flex:1;min-width:0;overflow-wrap:anywhere}
+.xr .num{flex:none;font-size:.95rem}
+.xrb{padding:0 0 12px;font-size:.92rem}
+.xrb p{margin:6px 0}
+.xrn{font-size:.95rem}
+.xrc{color:var(--mute)}
+.xrb .linkbtn{min-height:44px;color:var(--link);text-align:start}
+.xk{font-size:.75rem;color:var(--mute);font-weight:600}
+.xrq{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:8px 0}
+.xrq .linkbtn{min-height:44px;color:var(--link)}
+.xru{margin-top:14px}

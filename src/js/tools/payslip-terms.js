@@ -274,6 +274,8 @@ app.addEventListener('click', (e) => {
     SL.ran = false;
     SL.msg = '';
     SL.prev = '';
+    SL.rows = null;
+    SL.dq = '';
     slipPage();
     toast('כל מה שהוזן נמחק מהדף');
     focusBack(null);
