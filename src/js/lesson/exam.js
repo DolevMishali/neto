@@ -89,7 +89,7 @@ function examHTML(t) {
       ? `<h3 class="slbl">כדאי לחזור על</h3><div class="lines">${weak
           .map(
             (l) =>
-              `<button class="lrow" data-go="${l.id}"><span class="lt"><b>${l.name}</b><small>${l.min} דקות${S.done[l.id] != null ? ' · ' + S.done[l.id] + '%' : ''}</small></span>${CHEV}</button>`,
+              `<button class="lrow" data-go="${l.id}"><span class="lt"><b>${l.name}</b><small>${l.min} דקות</small></span>${CHEV}</button>`,
           )
           .join('')}</div>`
       : ''

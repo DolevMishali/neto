@@ -412,6 +412,42 @@ def check_slip_terms(page, check):
     check(page.input_value('[data-f="gross"]') == '' and page.locator('#slipRes *').count() == 0, 'slip terms: clear left data on the page')
 
 
+def check_blocked_storage(browser, lang, check):
+    """Storage that throws (as in a locked-down frame): a language switch and the class mode
+    switch reload the page, and what was chosen must survive that reload."""
+    ctx = browser.new_context(viewport={'width': 390, 'height': 844})
+    ctx.add_init_script("""(() => { const thrower = { get() { throw new DOMException('blocked', 'SecurityError') } };
+      try { Object.defineProperty(window, 'localStorage', thrower) } catch (e) {} })()""")
+    page = ctx.new_page()
+    page.route('**/fonts.googleapis.com/**', lambda r: r.abort())
+    page.goto(URL)
+    page.wait_for_timeout(500)
+    for _ in range(3):
+        if page.query_selector('[data-obage]') and not page.query_selector('[data-obage][aria-pressed=true]'):
+            page.click('[data-obage]')
+        for sel in ('[data-obst]', '[data-obnext]'):
+            if page.query_selector(sel):
+                page.click(sel)
+        page.wait_for_timeout(300)
+    if not check(not page.query_selector('#app .ob'), 'blocked storage: onboarding did not finish'):
+        ctx.close()
+        return
+    target = 'en' if lang != 'en' else 'he'
+    page.evaluate("() => { location.hash = 'profile' }")
+    page.wait_for_timeout(400)
+    page.click(f'[data-lang="{target}"]')
+    page.wait_for_timeout(1200)
+    got = page.evaluate('[document.documentElement.lang, !!document.querySelector("#app .ob")]')
+    check(got == [target, False], f'blocked storage: language switch lost on reload: {got}')
+    page.evaluate("() => { location.hash = 'profile' }")
+    page.wait_for_timeout(400)
+    page.click('[data-clsmode]')
+    page.click('[data-shok]')
+    page.wait_for_timeout(1200)
+    check(page.query_selector('#app [data-clsdemo]') is not None, 'blocked storage: class mode switch lost on reload')
+    ctx.close()
+
+
 def check_language(page, lang, check):
     """lang and dir on <html>; Hebrew letters left on screen in another language are reported."""
     page.goto(URL)
@@ -700,6 +736,7 @@ def run(lang):
         check_two_tabs(browser, lang, check)
         check_class(browser, lang, check)
         check_path_search(browser, lang, check)
+        check_blocked_storage(browser, lang, check)
         check_exam(browser, lang, check)
         browser.close()
 

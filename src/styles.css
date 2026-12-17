@@ -394,7 +394,8 @@ html[dir=ltr] .rowlink svg.chev{transform:scaleX(-1)}
 .tool i{background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
 .kz{border:0;background:var(--soft);border-radius:20px}
 .kz a{color:var(--link);border-color:var(--line)}
-.fld input,.askrow input{background:var(--surf2);border-color:transparent}
+.fld input,.askrow input{background:var(--surf2);border-color:color-mix(in srgb,var(--mute) 55%,transparent)}
+.tbox .fld input,.tbox .askrow input{background:var(--bg)}
 .fld input:focus{border-color:var(--xp)}
 .segc button{background:var(--surf2);border-color:transparent}
 .segc button[aria-checked=true]{border-color:var(--xp);background:color-mix(in srgb,var(--xp) 12%,var(--soft))}
@@ -1114,6 +1115,7 @@ body.clsm .wrap{padding-bottom:40px}
 .clsline{width:100%;font:inherit;font-family:ui-monospace,monospace;font-size:.8rem;padding:10px;border-radius:12px;border:0;background:var(--surf2);color:var(--ink);resize:none;margin-bottom:8px;word-break:break-all}
 .clsact{display:flex;gap:10px;margin:12px 0}
 .clsact>*{flex:1;text-align:center}
+.clsact a{text-decoration:none}
 .clscode{display:block;margin-top:10px;font-size:2rem;letter-spacing:.12em;color:#fff}
 .clstw{overflow-x:auto;margin:6px 0 14px}
 .clst{width:100%;border-collapse:collapse;font-size:.88rem}
