@@ -1,0 +1,697 @@
+[
+ {
+  "overflow": [],
+  "clipped": [
+   "span.sr 19>1 גיל"
+  ],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "",
+  "name": "01_onboard_age",
+  "note": "",
+  "errors": [
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Failed to load resource: net::ERR_FAILED"
+  ]
+ },
+ {
+  "overflow": [],
+  "clipped": [
+   "span.sr 19>1 גיל"
+  ],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "",
+  "name": "02_onboard_age_picked",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "",
+  "name": "03_onboard_status",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "",
+  "name": "04_onboard_ints",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "",
+  "name": "05_home_after_onboarding",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "",
+  "name": "06_home_age15",
+  "note": "",
+  "errors": [
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Failed to load resource: net::ERR_FAILED"
+  ]
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#path",
+  "name": "07_path_age15",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#path",
+  "name": "08_path_age30",
+  "note": "",
+  "errors": [
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Failed to load resource: net::ERR_FAILED"
+  ]
+ },
+ {
+  "overflow": [],
+  "clipped": [
+   "span.sr 42>1 חיפוש שיעור, מושג או כלי"
+  ],
+  "small": [
+   "button 32x44 הכול"
+  ],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#learn",
+  "name": "09_learn",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [
+   "span.sr 42>1 חיפוש שיעור, מושג או כלי"
+  ],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#learn",
+  "name": "10_search_word",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [
+   "span.sr 42>1 חיפוש שיעור, מושג או כלי"
+  ],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#learn",
+  "name": "11_search_106",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [
+   "span.sr 42>1 חיפוש שיעור, מושג או כלי"
+  ],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#learn",
+  "name": "12_search_none",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#cat-teen",
+  "name": "13_cat_teen_age30",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#topic-tax",
+  "name": "14_topic_tax",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#topic-tax",
+  "name": "15_lesson_card",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#topic-tax",
+  "name": "16_lesson_question",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#topic-tax",
+  "name": "17_lesson_option_picked",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#topic-tax",
+  "name": "18_lesson_feedback",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#topic-tax",
+  "name": "19_lesson_finish",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#topic-payslip",
+  "name": "20_topic_test_locked",
+  "note": "",
+  "errors": [
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Failed to load resource: net::ERR_FAILED"
+  ]
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#topic-payslip",
+  "name": "21_last_lesson_finish_offers_test",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#topic-payslip",
+  "name": "22_topic_test_question",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#topic-payslip",
+  "name": "23_topic_test_result_1",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#topic-payslip",
+  "name": "24_topic_after_test",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#topic-payslip",
+  "name": "25_topic_test_passed",
+  "note": "",
+  "errors": [
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Failed to load resource: net::ERR_FAILED"
+  ]
+ },
+ {
+  "overflow": [],
+  "clipped": [
+   "span.sr 32>1 הושג",
+   "span.sr 32>1 הושג",
+   "span.sr 32>1 הושג",
+   "span.sr 32>1 הושג",
+   "span.sr 32>1 עוד לא הושג",
+   "span.sr 32>1 עוד לא הושג",
+   "span.sr 32>1 עוד לא הושג",
+   "span.sr 32>1 עוד לא הושג"
+  ],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#profile",
+  "name": "26_profile",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [
+   "span.sr 32>1 עוד לא הושג",
+   "span.sr 32>1 עוד לא הושג",
+   "span.sr 32>1 עוד לא הושג",
+   "span.sr 32>1 עוד לא הושג",
+   "span.sr 32>1 עוד לא הושג",
+   "span.sr 32>1 עוד לא הושג",
+   "span.sr 32>1 עוד לא הושג",
+   "span.sr 32>1 עוד לא הושג"
+  ],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#profile",
+  "name": "27_profile_class_switch",
+  "note": "",
+  "errors": [
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Failed to load resource: net::ERR_FAILED"
+  ]
+ },
+ {
+  "overflow": [],
+  "clipped": [
+   "span.sr 32>1 עוד לא הושג",
+   "span.sr 32>1 עוד לא הושג",
+   "span.sr 32>1 עוד לא הושג",
+   "span.sr 32>1 עוד לא הושג",
+   "span.sr 32>1 עוד לא הושג",
+   "span.sr 32>1 עוד לא הושג",
+   "span.sr 32>1 עוד לא הושג",
+   "span.sr 32>1 עוד לא הושג"
+  ],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#profile",
+  "name": "28_class_switch_sheet",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "",
+  "name": "29_class_pick",
+  "note": "",
+  "errors": [
+   "console: Failed to load resource: net::ERR_FAILED"
+  ]
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#cls-login",
+  "name": "30_teacher_login",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#cls-admin",
+  "name": "31_teacher_account_tool",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "",
+  "name": "32_demo_teacher_home",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#cls-c0",
+  "name": "33_demo_class",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#cls-b0",
+  "name": "34_demo_board",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#cls-b0",
+  "name": "35_demo_board_reveal",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#cls-join",
+  "name": "36_student_join",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "",
+  "name": "37_student_home",
+  "note": "joined with demo class code 'E3PB-RS3E'",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#cls-u-money",
+  "name": "38_student_unit",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#cls-u-money",
+  "name": "39_student_lesson",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#cls-u-money",
+  "name": "40_unit_test_question",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [],
+  "small": [
+   "button.linkbtn 53x32 העתקה"
+  ],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "he",
+  "hash": "#cls-u-money",
+  "name": "41_unit_test_result",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [
+   "span.sr 50>1 Not earned yet",
+   "span.sr 50>1 Not earned yet",
+   "span.sr 50>1 Not earned yet",
+   "span.sr 50>1 Not earned yet",
+   "span.sr 50>1 Not earned yet",
+   "span.sr 50>1 Not earned yet",
+   "span.sr 50>1 Not earned yet",
+   "span.sr 50>1 Not earned yet"
+  ],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "ltr",
+  "lang": "en",
+  "hash": "#profile",
+  "name": "42_switched_to_en",
+  "note": "after clicking en: lang/dir/stored = ['en', 'ltr', 'en'] (click ok=True)",
+  "errors": [
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Failed to load resource: net::ERR_FAILED"
+  ]
+ },
+ {
+  "overflow": [],
+  "clipped": [
+   "span.sr 51>1 Search for a lesson, term or tool"
+  ],
+  "small": [
+   "button 19x44 All"
+  ],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "ltr",
+  "lang": "en",
+  "hash": "#learn",
+  "name": "43_learn_in_en",
+  "note": "",
+  "errors": []
+ },
+ {
+  "overflow": [],
+  "clipped": [
+   "span.sr 40>1 لم يتحقق بعد",
+   "span.sr 40>1 لم يتحقق بعد",
+   "span.sr 40>1 لم يتحقق بعد",
+   "span.sr 40>1 لم يتحقق بعد",
+   "span.sr 40>1 لم يتحقق بعد",
+   "span.sr 40>1 لم يتحقق بعد",
+   "span.sr 40>1 لم يتحقق بعد",
+   "span.sr 40>1 لم يتحقق بعد"
+  ],
+  "small": [],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "ar",
+  "hash": "#profile",
+  "name": "44_switched_to_ar",
+  "note": "after clicking ar: lang/dir/stored = ['ar', 'rtl', 'ar'] (click ok=True)",
+  "errors": [
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Failed to load resource: net::ERR_FAILED"
+  ]
+ },
+ {
+  "overflow": [],
+  "clipped": [
+   "span.sr 51>1 البحث عن درس، مصطلح أو أداة"
+  ],
+  "small": [
+   "button 33x44 الكل"
+  ],
+  "hebrew": [],
+  "docScrollX": 0,
+  "dir": "rtl",
+  "lang": "ar",
+  "hash": "#learn",
+  "name": "45_learn_in_ar",
+  "note": "",
+  "errors": []
+ },
+ {
+  "name": "blocked-storage",
+  "onboarding": true,
+  "after_onboarding": true,
+  "after_lang_switch": [
+   "en",
+   false
+  ],
+  "after_class_switch": {
+   "picker": true,
+   "onboarding": false
+  }
+ }
+]
