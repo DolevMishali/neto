@@ -95,6 +95,7 @@ body.enter #app>*,body.enter #app .recs>*,body.enter #app .tools>*{animation:enU
 .bar{height:8px;border-radius:9px;background:rgba(255,255,255,.3);margin-top:14px;position:relative;overflow:hidden}
 .bar i{position:absolute;inset-block:0;inset-inline-start:0;background:#fff;border-radius:9px}
 .disc{font-size:.8rem;color:var(--mute);margin-top:22px}
+.disc.top{margin:0 0 16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-align:start;font-size:.85rem}
 .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:22px}
 .tool{display:flex;flex-direction:column;gap:2px;padding:14px;border-bottom-width:4px;color:var(--ink);text-decoration:none}
 .tool i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:6px}
@@ -258,6 +259,7 @@ body.enter #app>*,body.enter #app .recs>*,body.enter #app .tools>*{animation:enU
 .recs{list-style:none;padding:0;margin:0;display:grid;gap:14px}
 .recs li{display:flex;gap:12px}
 .recs .num{width:30px;height:30px;flex:none;border-radius:50%;background:var(--save);color:var(--oncat);font-weight:800;display:grid;place-items:center}
+.recs .dot{width:10px;height:10px;margin-top:8px;flex:none;border-radius:50%;background:var(--save)}
 .recs b{display:block;font-size:1.02rem}
 .recs p{margin:2px 0 4px;font-size:.92rem}
 .recs a,.gl a{font-size:.9rem;font-weight:500}

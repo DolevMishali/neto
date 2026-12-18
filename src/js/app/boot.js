@@ -73,7 +73,7 @@ route();
   });
 })();
 window.NETO = {
-  calc: { incomeTax, fv, payment, legalAge, refundWindow, ilToday, slipRecon, grossUpFlat, level },
+  calc: { incomeTax, parseNum, fv, payment, legalAge, refundWindow, ilToday, slipRecon, grossUpFlat, level },
   lessons: () => ALL.map((l) => l.id),
   // payslip X-ray: draw rows from text lines as the PDF reader gives them ([[{x, s}]])
   slipX: (lines) => slipXrSet(lines),

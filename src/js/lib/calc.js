@@ -1,5 +1,17 @@
 // Pure calculations (no DOM, no randomness): income tax, future value, loan payment, retirement age.
 // Unit-tested in tests/unit/calc.test.mjs; window.NETO.calc exposes them to the e2e tests.
+// parse a typed or extracted number ("12,500 ₪" -> 12500); null when empty or not a number.
+// A comma is a thousands separator ("1,234", "12,500") unless it is the last comma, nothing but
+// 1-2 digits follow it and there is no decimal point: then it is a decimal comma ("4,4" -> 4.4,
+// "12,34" -> 12.34), as many people type a rate in Hebrew, Russian or Amharic.
+function parseNum(x) {
+  if (x == null || x === '') return null;
+  let s = String(x).replace(/[\s₪]/g, '');
+  const m = !s.includes('.') && s.match(/^(-?[\d,]*\d),(\d{1,2})(?!\d)/);
+  s = m ? m[1].replace(/,/g, '') + '.' + m[2] + s.slice(m[0].length) : s.replace(/,/g, '');
+  const n = parseFloat(s);
+  return isFinite(n) ? n : null;
+}
 // monthly income tax on income from work: bracket by bracket, then credit points (never below zero)
 function incomeTax(gross, pts) {
   const g = Math.max(0, +gross || 0),

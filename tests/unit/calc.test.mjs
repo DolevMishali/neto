@@ -4,9 +4,9 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { loadApp } from './load.mjs';
 
-const { RATES, incomeTax, fv, payment, legalAge, refundWindow } = loadApp(
+const { RATES, incomeTax, parseNum, fv, payment, legalAge, refundWindow } = loadApp(
   ['lib/rates.js', 'lib/calc.js'],
-  ['RATES', 'incomeTax', 'fv', 'payment', 'legalAge', 'refundWindow'],
+  ['RATES', 'incomeTax', 'parseNum', 'fv', 'payment', 'legalAge', 'refundWindow'],
 );
 const near = (actual, expected, eps = 0.01) =>
   assert.ok(Math.abs(actual - expected) <= eps, `expected ${expected}, got ${actual}`);
@@ -163,5 +163,35 @@ describe('blEmployee (Bituach Leumi rates for salaried employees, 2026)', () => 
     assert.deepEqual({ ...blEmployee(80000) }, { ...blEmployee(51910) });
     // 7,703 x 1.04% + 44,207 x 7% = 80.1112 + 3,094.49 = 3,174.60
     assert.equal(blEmployee(51910).bl, 3174.6);
+  });
+});
+
+describe('parseNum (typed and extracted numbers)', () => {
+  it('reads thousands separators, shekel signs and spaces', () => {
+    assert.equal(parseNum('12,500 ₪'), 12500);
+    assert.equal(parseNum('1,234'), 1234);
+    assert.equal(parseNum('1,234,567'), 1234567);
+    assert.equal(parseNum('8,428.00'), 8428);
+    assert.equal(parseNum(' 9 000 '), 9000);
+    assert.equal(parseNum(6443.85), 6443.85);
+  });
+  it('reads a final comma with 1-2 digits as a decimal comma', () => {
+    assert.equal(parseNum('4,4'), 4.4);
+    assert.equal(parseNum('4,4%'), 4.4);
+    assert.equal(parseNum('12,34'), 12.34);
+    assert.equal(parseNum('0,5'), 0.5);
+    assert.equal(parseNum('-1,25'), -1.25);
+    assert.equal(parseNum('1,234,56'), 1234.56);
+  });
+  it('keeps a dot as the decimal point', () => {
+    assert.equal(parseNum('4.4'), 4.4);
+    assert.equal(parseNum('1,234.5'), 1234.5);
+  });
+  it('returns null for empty or non-numbers', () => {
+    assert.equal(parseNum(''), null);
+    assert.equal(parseNum(null), null);
+    assert.equal(parseNum(undefined), null);
+    assert.equal(parseNum('abc'), null);
+    assert.equal(parseNum('₪'), null);
   });
 });

@@ -1,6 +1,10 @@
 // Tool: payslip check, reading numbers from an uploaded PDF.
 /* pdf */
-const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+// pdf.js 3.11.174 is served with the app's own files (public/vendor/pdfjs/, Apache-2.0), not from
+// an outside server, so reading a payslip asks no one else for anything
+const PDFJS = 'vendor/pdfjs/';
+// a payslip PDF is usually well under 1 MB; refuse anything far bigger before reading it
+const SLIP_MAX_MB = 10;
 const loadScript = (src) =>
   new Promise((ok, no) => {
     const s = document.createElement('script');
@@ -33,6 +37,7 @@ const LABELS = [
 async function slipPdf(buf, pw) {
   const lib = await pdfLib();
   const doc = await lib.getDocument({ data: buf, password: pw || undefined }).promise;
+  const pages = doc.numPages;
   const page = await doc.getPage(1);
   const box = $('slipPrev');
   const vp0 = page.getViewport({ scale: 1 }),
@@ -76,7 +81,8 @@ async function slipPdf(buf, pw) {
     }
   }
   lines.sort((a, b) => b.y - a.y);
-  return { cv, found, lines: lines.map((l) => l.items) };
+  doc.destroy();
+  return { cv, found, lines: lines.map((l) => l.items), pages };
 }
 async function slipFile(file, pw) {
   const msg = $('slipMsg'),
@@ -95,9 +101,17 @@ async function slipFile(file, pw) {
     msg.textContent = SL.msg;
     return;
   }
+  if (file.type !== 'application/pdf' && !/\.pdf$/i.test(file.name)) {
+    msg.textContent = 'אפשר להעלות קובץ PDF או תמונה. אפשר גם להזין את המספרים ידנית.';
+    return;
+  }
+  if (file.size > SLIP_MAX_MB * 1024 * 1024) {
+    msg.textContent = `הקובץ גדול מ-${SLIP_MAX_MB} MB, ותלוש רגיל קטן בהרבה. אפשר להזין את המספרים ידנית.`;
+    return;
+  }
   msg.textContent = 'קוראים את הקובץ…';
   try {
-    const { cv, found, lines } = await slipPdf(await file.arrayBuffer(), pw);
+    const { cv, found, lines, pages } = await slipPdf(await file.arrayBuffer(), pw);
     prev.innerHTML = '';
     prev.appendChild(cv);
     cv.setAttribute('role', 'img');
@@ -117,6 +131,7 @@ async function slipFile(file, pw) {
     SL.msg = ks.length
       ? `זיהינו ${ks.length} שדות ומילאנו אותם. בדקו מול התלוש שהם נכונים, ותקנו אם צריך.`
       : 'לא הצלחנו לזהות מספרים בקובץ הזה. אפשר להעתיק אותם מהתלוש לשדות.';
+    if (pages > 1) SL.msg += ' בקובץ יש יותר מעמוד אחד, וקראנו רק את הראשון. את שאר העמודים בדקו בעצמכם.';
     msg.textContent = SL.msg;
   } catch (e) {
     if (e && e.name === 'PasswordException') {

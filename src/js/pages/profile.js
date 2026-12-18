@@ -95,7 +95,7 @@ function profilePage() {
  <button class="rowlink" data-clsmode="1"><span class="lt"><b>מעבר למצב כיתה</b><small>למורים ולתלמידים בשיעור: המורה פותח/ת כיתה, התלמידים נכנסים עם קוד</small></span>${CHEV}</button>
  ${backupHTML()}
  <button class="rowlink" data-reset="1" style="color:var(--bad)"><span>איפוס התקדמות</span></button>
- <p class="privl">${IC.lock}<span>הכול נשמר רק במכשיר שלך. <a href="#privacy">פרטיות ומקורות המידע</a> · <a href="#a11y">הצהרת נגישות</a></span></p>
+ <p class="privl">${IC.lock}<span>הכול נשמר רק במכשיר שלך. <a href="#terms">תנאי שימוש ופרטיות</a> · <a href="#privacy">מקורות המידע</a> · <a href="#a11y">הצהרת נגישות</a></span></p>
  <p class="disc">נטו · גרסה 2.0 · התוכן נבדק לאחרונה בדצמבר 2026</p>`;
 }
 app.addEventListener('click', (e) => {

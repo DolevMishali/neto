@@ -9,6 +9,7 @@ Duolingo-style financial-literacy app in Hebrew (with an English mode): payslips
 ```
 src/index.html        Markup (Hebrew only); links styles.css and lists the script files in load order
 src/styles.css        All app CSS
+src/fonts.css         @font-face rules for the bundled fonts in public/fonts/ (inlined by the build)
 src/js/               The app script, split by area (Hebrew only). Load order = <script src> order in index.html
   content/            helpers.js (C/Q/T/X/QUIZ/KZ/KZP), categories.js (CATS), topics/<category>.js (lessons), order.js, reels.js (REELS)
   lib/                Store/state, RATES, pure calculators, calendar files (ics.js), money.js ("money on the table" rules), scam.js (suspicious-message signs), rguide.js (refund tracker: documents and warnings per tax year), slip-lines.js (payslip X-ray: dictionary of common payslip lines + splitting pdf.js text lines into label/amount rows), dates, progress, review, personalization
@@ -24,7 +25,7 @@ i18n/                 Build step that produces the app in Hebrew, English, Arabi
   dict.json           Hebrew -> English dictionary (add new strings here)
   dictcheck.py        Dictionary checks run by every build: missing, unused, number and HTML-tag mismatches
   extract.py          Dumps all Hebrew strings to i18n/he_all.json (debug aid)
-public/               Static assets copied into dist/ (reels videos + posters)
+public/               Static assets copied into dist/: reels videos + posters, fonts/ (Rubik, Noto Sans Arabic/Ethiopic woff2, OFL) and vendor/pdfjs/ (pdf.js, Apache-2.0)
 reels/                Reel production pipeline (animated HTML -> MP4 + ElevenLabs voice/music)
 android/              Java WebView wrapper (Gradle, AGP 8.7, compileSdk/targetSdk 35, minSdk 24)
 tests/e2e.py          Playwright: runs every lesson + opens every page, HE and EN
@@ -53,7 +54,7 @@ Also: `npm run lint` (ESLint, incl. src/js), `npm run format` (Prettier, src/js;
 - The files in `src/js/` are NOT modules: the build (`i18n/srcload.py`) concatenates them, in the order of the `<script src>` tags, into ONE `<script>` wrapped in a `{ ... }` block. They share one scope, so a top-level `const` is visible to later files (functions are hoisted and visible everywhere) and nothing is on `window`. A new file must be added to the `<script src>` list; keep files short and one area each. ESLint lints each file with the other files' top-level names as globals (`scripts/app-globals.mjs`). Tests use the hook `window.NETO = {lessons(), open(id), back()}` defined at the end of the block.
 - **State:** `S` object persisted to `localStorage['shekel-v1']` via `save()` (debounced 300 ms; `save(true)` writes now; a pending write is flushed on pagehide). `sanitize()` drops wrongly typed keys on load and keeps the original under `shekel-v1-bad`; if storage is blocked, `STORE.mem` is set and progress lives in memory. Keys: `v` (schema, now 2), `done, xp, streak, last, days, big, theme, lang, age, ageSet, status (array; legacy string supported via stList()), ints, miss` (question key → review box 1/2), `mdue` (question key → due date), `ach` (achievement id → date earned), `bud, rl/rs/rw (reels likes/saves/watched), rmute, opens, rfHide` (tax year whose refund-deadline banner was dismissed), `rf` (refund-tool answers), `ev` (rights-tool life events), `mq` / `mt` ("money on the table" answers / items marked handled), `rg` (refund tracker: tax year → `{e, c, f, r, g, s}`), `ut` (topic tests: topic id → `{best, last, tries, prev, weak, pass}`).
 - **Progress & review (rule-based, deterministic):** `level()` (XP to reach level n = 5·n·(n−1)), `goalDone()` (daily goal = one lesson today), `ACH` + `checkAch()`, `mastery(t)`, `missAdd/missPass/missDrop` (two-box spaced review), `dueKeys()`, `whyTopic(t)` (the reason shown on the home hero). UI kit: `sheet()` (bottom sheet; never use `confirm()` — the artifact frame blocks it), `toast()`, `spring()`, `logoMotion()` (SMIL ignores reduced motion, so the logo is paused by hand).
-- **Routing:** hash routes in `route()` → page functions: `home, learnPage, reelsPage, toolsPage, profilePage`, `cat(id)`, `topic(t)`, `tool-*` pages (`slipPage, refundPage, rguidePage, moneyPage, scamPage, mortgagePage, budgetPage, rightsPage, retirePage, investPage, glossPage, jobqPage`), `a11yPage, privacyPage`. `setTab()` highlights the bottom tab bar (בית / ללמוד / רילס / כלים / פרופיל). Onboarding (`obPage`, 3 steps: age, status multi-select, interests) shows while `S.ageSet == null`.
+- **Routing:** hash routes in `route()` → page functions: `home, learnPage, reelsPage, toolsPage, profilePage`, `cat(id)`, `topic(t)`, `tool-*` pages (`slipPage, refundPage, rguidePage, moneyPage, scamPage, mortgagePage, budgetPage, rightsPage, retirePage, investPage, glossPage, jobqPage`), `a11yPage, privacyPage, termsPage` (terms + privacy notice; operator name and email in `OPERATOR` in `pages/settings.js`). `setTab()` highlights the bottom tab bar (בית / ללמוד / רילס / כלים / פרופיל). Onboarding (`obPage`, 3 steps: age, status multi-select, interests) shows while `S.ageSet == null`.
 - **Content model:** `CATS` (categories → topic ids) and `TOPICS` (`{name, desc, tool?, kz:[[label,url]], lessons:[{name,min,steps}]}`). Lesson steps use helpers:
   - `C(title, html)` card · `X(card, exampleTitle, exampleHtml)` card with expandable example
   - `Q(question, options, answerIndex, explanation)` · `T(statement, bool, explanation)` · `QUIZ(n)` quiz divider
@@ -72,7 +73,7 @@ Also: `npm run lint` (ESLint, incl. src/js), `npm run format` (Prettier, src/js;
 - The brand `נטו` in markup is special-cased to "Neto" (elsewhere `נטו` means "net").
 - English mode sets `dir=ltr`; use logical CSS (`inset-inline-*`, `margin-inline-*`) and check chevrons/arrows flip.
 - More languages: `i18n/<code>.json` (same Hebrew keys as `dict.json`) for each code in `EXTRA` in `build.py` (now `ar`, `ru`, `am`). The build checks each one like `dict.json` (output under `[code]`; `--prune` prunes them too). `RTL` in `build.py` lists right-to-left languages (`he`, `ar`); every other language gets `dir=ltr`. To add a language: add its json, its code to `EXTRA` (and `RTL` if needed), its name to the language picker in `pages/profile.js`, its date locale to `DATE_LOC` there, a font rule in `styles.css` if the script needs one, and a CI e2e run.
-- Arabic uses Noto Sans Arabic and Amharic Noto Sans Ethiopic (loaded in `src/index.html`, applied by `html[lang=..]` rules in `styles.css`).
+- Arabic uses Noto Sans Arabic and Amharic Noto Sans Ethiopic (bundled in `public/fonts/`, declared in `src/fonts.css`, applied by `html[lang=..]` rules in `styles.css`). The app loads nothing from outside servers; keep it that way.
 - `tests/e2e.py <lang>` also checks `lang`/`dir`, reports Hebrew letters left on screen, and runs axe-core (WCAG 2.1 A/AA) on the main screens when `node_modules/axe-core` is installed; serious and critical findings fail. CI installs axe-core for this.
 
 ## Content accuracy (money + law = trust)
@@ -105,4 +106,4 @@ Each reel = `reels/<id>/reel.html` (1080×1920 page exposing `seek(t)`, pure fun
 
 ## Publishing
 
-The web app is also published as a public Claude artifact (claude.ai) — upload `dist/index.html` plus `dist/reels/*`. The owner currently prefers updates to the web version over new APK builds unless asked.
+The web app is also published as a public Claude artifact (claude.ai) — upload `dist/index.html` plus `dist/reels/*`, `dist/fonts/*` and `dist/vendor/pdfjs/*` (fonts and the payslip PDF reader are served with the app, never from an outside server). The owner currently prefers updates to the web version over new APK builds unless asked.
