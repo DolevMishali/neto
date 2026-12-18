@@ -15,5 +15,7 @@ assert 'googleapis' not in s
 open(f'{root}/android/app/src/main/assets/www/index.html','w',encoding='utf-8').write(s)
 PY
 mkdir -p "$ROOT/android/app/src/main/assets/www/reels" && cp "$ROOT"/public/reels/* "$ROOT/android/app/src/main/assets/www/reels/"
+# fonts and pdf.js are files next to index.html (no outside requests); copy them with the page
+for d in fonts vendor; do mkdir -p "$ROOT/android/app/src/main/assets/www/$d" && cp -R "$ROOT/public/$d/." "$ROOT/android/app/src/main/assets/www/$d/"; done
 cd "$ROOT/android" && gradle --no-daemon -q --max-workers=1 assembleRelease
 echo "APK: $ROOT/android/app/build/outputs/apk/release/app-release.apk"

@@ -42,12 +42,8 @@ const srcLine = (...ks) => {
   );
   return `<p class="note-s srcln">נכון לדצמבר 2026 · מקורות: ${parts.join(' · ')} · <a href="#privacy">כל המספרים ומקורותיהם</a></p>`;
 };
-// parse a typed or extracted number ("12,500 ₪" -> 12500); null when empty or not a number
-const numRaw = (x) => {
-  if (x == null || x === '') return null;
-  const n = parseFloat(String(x).replace(/[,\s₪]/g, ''));
-  return isFinite(n) ? n : null;
-};
+// parse a typed or extracted number ("12,500 ₪" -> 12500, "4,4" -> 4.4); see parseNum in lib/calc.js
+const numRaw = parseNum;
 // user input in the calculators: amounts, rates and counts are never negative
 const num = (x) => {
   const n = numRaw(x);

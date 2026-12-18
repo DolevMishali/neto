@@ -5,7 +5,7 @@ function route() {
   const go = () => {
     if (clsOn()) return classRoute(h);
     document.body.classList.remove('clsm', 'clsboard');
-    if (S.ageSet == null && h !== 'settings' && h !== 'a11y' && h !== 'privacy') {
+    if (S.ageSet == null && h !== 'settings' && h !== 'a11y' && h !== 'privacy' && h !== 'terms') {
       OB.step = OB.step || 0;
       obPage();
       setTab(h);
@@ -28,6 +28,7 @@ function route() {
       settings: profilePage,
       a11y: a11yPage,
       privacy: privacyPage,
+      terms: termsPage,
       'tool-retire': retirePage,
       'tool-slip': slipPage,
       'tool-invest': investPage,

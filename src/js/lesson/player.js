@@ -124,7 +124,8 @@ function openLesson(id, obj, preview) {
   step();
   $('closeL').focus();
 }
-function closeLesson() {
+// hide the lesson and give the page behind it back (scroll, tab bar, and no longer inert)
+function hideLesson() {
   stopPlay();
   lesson.hidden = true;
   document.body.classList.remove('notab');
@@ -132,6 +133,9 @@ function closeLesson() {
   document.body.style.overflow = '';
   [app, $('tabbar')].forEach((e) => e && (e.inert = false));
   L = null;
+}
+function closeLesson() {
+  hideLesson();
   route();
   focusBack(lessonOpener);
 }
@@ -293,12 +297,7 @@ box.addEventListener('click', (e) => {
   if (!a) return;
   e.preventDefault();
   const h = a.getAttribute('href').slice(1);
-  stopPlay();
-  lesson.hidden = true;
-  document.body.classList.remove('notab');
-  lesson.classList.remove('noTap');
-  document.body.style.overflow = '';
-  L = null;
+  hideLesson();
   location.hash = h;
 });
 $('lesson').addEventListener('click', (e) => {

@@ -11,7 +11,7 @@ import { appGlobals } from './scripts/app-globals.mjs';
 const shared = appGlobals(import.meta.dirname);
 
 export default [
-  { ignores: ['dist/**', 'mobile/**', 'android/**', 'design/**', 'marketing/**', 'reels/**', 'tests/out/**', 'node_modules/**'] },
+  { ignores: ['dist/**', 'mobile/**', 'android/**', 'design/**', 'marketing/**', 'reels/**', 'tests/out/**', 'node_modules/**', 'public/**'] },
   js.configs.recommended,
   {
     files: ['src/**/*.html', 'src/js/**/*.js'],

@@ -8,6 +8,9 @@ Checks:
   fresh        the "new" and "coming soon" tags show on the tools page and the payslip upload
   lessons      every lesson can be played to the end
   persistence  a finished lesson survives a reload
+  tool link    the tool link on a lesson's finish screen opens the tool, and the page can be used
+  payslip pdf  a PDF payslip is read by the bundled pdf.js (no outside server)
+  no outside   the app makes no request to any outside server (fonts and pdf.js are bundled)
   topic test   locked until a topic's lessons are done, offered after its last lesson, scored and
                recorded, weak lessons shown, a retake asks other questions first
   two tabs     progress saved in one tab is not overwritten by another tab's older copy
@@ -36,7 +39,7 @@ PAGES = {
     '#tool-budget': '#app input', '#tool-rights': '#app h1', '#tool-slip': '#app input',
     '#tool-invest': '#app button', '#tool-compound': '#app input', '#tool-tax': '#app h1',
     '#tool-retire': '#app input', '#tool-jobq': '#app input', '#tool-gloss': '#app h1',
-    '#cat-teen': '#app .topic', '#topic-tax': '#app .node', '#path': '#app .node', '#a11y': '#app .prose', '#privacy': '#app .prose',
+    '#cat-teen': '#app .topic', '#topic-tax': '#app .node', '#path': '#app .node', '#a11y': '#app .prose', '#privacy': '#app .prose', '#terms': '#app .prose',
 }
 NO_H1 = {'#reels'}
 RTL = {'he', 'ar'}
@@ -170,6 +173,31 @@ def answer_all(page, max_steps=60):
         page.click('#act')
         page.wait_for_timeout(15)
     return False
+
+
+def check_lesson_tool_link(page, check):
+    """The "try it on your own numbers" link on a lesson's finish screen closes the lesson and
+    opens the tool; the page behind the lesson must not stay inert (audit A1)."""
+    page.evaluate("() => { location.hash = 'topic-pension' }")
+    page.wait_for_timeout(300)
+    page.evaluate("id => NETO.open(id)", 'pension-0')
+    page.wait_for_timeout(50)
+    if not check(answer_all(page), 'tool link: lesson pension-0 did not reach its finish screen'):
+        return
+    link = page.query_selector('#lesson .nextt[data-closeto]')
+    if not check(link is not None, 'tool link: no tool link on the finish screen of pension-0'):
+        return
+    link.click()
+    page.wait_for_timeout(400)
+    check(page.evaluate("document.getElementById('lesson').hidden"), 'tool link: lesson still shown')
+    check(page.evaluate("location.hash") == '#tool-retire', f'tool link: opened {page.evaluate("location.hash")}, expected #tool-retire')
+    inert = page.evaluate("[document.getElementById('app').inert, !!document.getElementById('tabbar')?.inert]")
+    check(inert == [False, False], f'tool link: page behind the lesson is still inert (app, tabbar): {inert}')
+    try:
+        page.click('#app input[data-rt="sal"]', timeout=2000)
+        page.fill('#app input[data-rt="sal"]', '15000')
+    except Exception as e:  # any failure here means the tool cannot be used
+        check(False, f'tool link: cannot type in the tool after the lesson: {e}')
 
 
 def check_exam(browser, lang, check):
@@ -498,6 +526,41 @@ def check_slip_xray(page, check):
     check(page.locator('#slipXr .xr').count() == 0 and page.input_value('#slipDq') == '', 'slip x-ray: clear left the x-ray or the search on the page')
 
 
+def tiny_pdf(pages=2):
+    """a minimal valid PDF with a line of text on each page (for the payslip reader)"""
+    objs = ['<< /Type /Catalog /Pages 2 0 R >>', None, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>']
+    kids = []
+    for i in range(pages):
+        text = f'BT /F1 18 Tf 72 700 Td (Net pay {8000 + i}.00) Tj ET'
+        objs.append(f'<< /Length {len(text)} >>\nstream\n{text}\nendstream')
+        objs.append(f'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents {len(objs)} 0 R /Resources << /Font << /F1 3 0 R >> >> >>')
+        kids.append(f'{len(objs)} 0 R')
+    objs[1] = f'<< /Type /Pages /Kids [{" ".join(kids)}] /Count {pages} >>'
+    out, offs = b'%PDF-1.4\n', []
+    for n, o in enumerate(objs, 1):
+        offs.append(len(out))
+        out += f'{n} 0 obj\n{o}\nendobj\n'.encode()
+    x = len(out)
+    out += f'xref\n0 {len(objs) + 1}\n0000000000 65535 f \n'.encode()
+    out += b''.join(f'{o:010d} 00000 n \n'.encode() for o in offs)
+    out += f'trailer\n<< /Size {len(objs) + 1} /Root 1 0 R >>\nstartxref\n{x}\n%%EOF\n'.encode()
+    return out
+
+
+def check_slip_pdf(page, check):
+    """the payslip check reads a PDF with pdf.js from the app's own files (vendor/pdfjs/)"""
+    page.evaluate("() => { location.hash = 'tool-slip' }")
+    page.wait_for_timeout(300)
+    page.set_input_files('#slipFile', files=[{'name': 'slip.pdf', 'mimeType': 'application/pdf', 'buffer': tiny_pdf(2)}])
+    try:
+        page.wait_for_selector('#slipPrev canvas', timeout=15000)
+    except Exception:  # the reader did not load or could not read the file
+        check(False, f'slip pdf: no page preview; message: {page.text_content("#slipMsg")}')
+        return
+    page.click('#slipClear')
+    page.wait_for_timeout(200)
+
+
 def check_language(page, lang, check):
     """lang and dir on <html>; Hebrew letters left on screen in another language are reported."""
     page.goto(URL)
@@ -768,7 +831,8 @@ def run(lang):
         browser.on('disconnected', lambda *_: None)
         page = browser.new_page(viewport={'width': 390, 'height': 844})
         page.on('pageerror', lambda e: errors.append(str(e)))
-        page.route('**/fonts.googleapis.com/**', lambda r: r.abort())
+        outside = []  # requests to any server: the app must make none (everything is bundled)
+        page.on('request', lambda r: r.url.startswith(('http:', 'https:')) and outside.append(r.url))
 
         check_onboarding(browser, lang, check)
         seed(page, profile(lang))
@@ -776,12 +840,14 @@ def run(lang):
         if ids:
             check_persistence(page, ids[0], check)
         check_pages(page, lang, check)
+        check_lesson_tool_link(page, check)
         check_fresh(page, check)
         check_language(page, lang, check)
         check_axe(page, lang, check)
         check_tool_answers(page, check)
         check_slip_terms(page, check)
         check_slip_xray(page, check)
+        check_slip_pdf(page, check)
         check_backup(browser, lang, check)
         check_artifact_download(browser, lang, check)
         check_two_tabs(browser, lang, check)
@@ -793,6 +859,8 @@ def run(lang):
 
     for e in errors[:5]:
         check(False, f'JS error: {e}')
+    for u in sorted(set(outside))[:5]:
+        check(False, f'request to an outside server: {u}')
     print(f'{lang}: {len(ids)} lessons, {len(PAGES)} pages, {len(check.failures)} failures')
     for f in check.failures:
         print('  FAIL', f)

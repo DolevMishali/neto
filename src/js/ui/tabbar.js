@@ -7,7 +7,7 @@ function setTab(h) {
       ? 'learn'
       : h.startsWith('tool')
         ? 'tools'
-        : ['profile', 'settings', 'a11y', 'privacy'].includes(h)
+        : ['profile', 'settings', 'a11y', 'privacy', 'terms'].includes(h)
           ? 'profile'
           : h === 'reels'
             ? 'reels'
