@@ -58,8 +58,8 @@ app.addEventListener('click', (e) => {
 });
 
 // Who runs Neto and how to reach them: shown on the terms page and the accessibility statement.
-// TODO: the owner fills in the operator's name and contact email before this is published.
-const OPERATOR = { name: '', email: '' };
+// TODO: the contact email is still to be filled in by the owner.
+const OPERATOR = { name: 'דולב משעלי', email: '' };
 const opName = () => OPERATOR.name || '(שם המפעיל יתווסף כאן)';
 const opMail = () =>
   OPERATOR.email
