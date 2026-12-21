@@ -22,7 +22,7 @@ function lfTabs() {
 // the row that opens the path: where the user is on it, and the next lesson
 function pathRow() {
   const p = myPath(),
-    nx = pathNext(p, S.done),
+    nx = pathNext(p, S.done, S.age),
     sd = p.filter((s) => s.d === s.ls.length).length;
   return `<a class="lrow pathr" href="#path"><span class="tile g">${SV('M5 19c3-6 11-2 14-9M5 19h.01M19 10h.01', 2.2)}</span><span class="lt"><b>המסלול שלי · שלב ${Math.min(sd + 1, p.length)} מתוך ${p.length}</b><small>${nx ? 'הבא: ' + nx.name : 'סיימת את כל המסלול'}</small></span>${CHEV}</a>`;
 }

@@ -89,7 +89,9 @@ function topic(t) {
   if (!T) return home();
   const c = T.cat,
     ti = c.topics.indexOf(t) + 1;
-  const cur = T.lessons.find((l) => S.done[l.id] == null);
+  const cur =
+    T.lessons.find((l) => S.done[l.id] == null && fitsAge(l, S.age) && isOpen(l)) ||
+    T.lessons.find((l) => S.done[l.id] == null);
   const ms = topicDone(t) ? mastery(t) : null;
   app.innerHTML = `<button class="back" data-href="cat-${c.id}">${BK} ${c.name}</button>
   ${noteHTML({ cat: c.id, h: 'h1', title: T.name, sub: T.desc, val: `${topicDone(t)}/${T.lessons.length}`, k1: c.name, k2: `נושא ${ti} מתוך ${c.topics.length}` })}

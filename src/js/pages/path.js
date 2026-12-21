@@ -2,7 +2,7 @@
 /* ===== path ===== */
 function pathPage() {
   const p = myPath(),
-    nx = pathNext(p, S.done),
+    nx = pathNext(p, S.done, S.age),
     cur = nx && p.find((s) => s.t === nx.topic),
     sd = p.filter((s) => s.d === s.ls.length).length,
     tl = p.reduce((a, s) => a + s.ls.length, 0),

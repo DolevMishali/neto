@@ -96,7 +96,7 @@ function recTopics() {
 // the next lesson: the next one on the path, else the first lesson not done that fits the age
 function recNext() {
   return (
-    pathNext(myPath(), S.done) ||
+    pathNext(myPath(), S.done, S.age) ||
     ALL.find((l) => S.done[l.id] == null && fitsAge(l, S.age)) ||
     ALL.find((l) => S.done[l.id] == null)
   );

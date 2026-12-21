@@ -1,19 +1,22 @@
 // End-of-topic test in the regular app: one test per topic, after all its lessons; pass mark EXAM_PASS.
 /* ===== topic test =====
    S.ut: {topic id: {best, last, tries, prev (question keys asked last time), weak (lesson ids), pass (date first passed or null)}}
-   The test opens when every lesson of the topic is done. A wrong answer is counted once (no second try inside
+   The test opens when every lesson of the topic that fits the user's age is done (examLs). A wrong answer is counted once (no second try inside
    the test) and goes to the spaced review like any lesson question. Not passed: the lessons to go over are shown,
    and a retake asks other questions first. Passing the first time earns EXAM_XP points. */
 const EXAM_XP = 20;
 const examRec = (t) => (S.ut && S.ut[t]) || null;
-// topics with at least two lessons and four questions have a test
-const examOk = (t) => TOPICS[t] && TOPICS[t].lessons.length > 1 && examPool(TOPICS[t].lessons).length >= 4;
-const examReady = (t) => examOk(t) && topicDone(t) === TOPICS[t].lessons.length;
+// the lessons a topic test covers: the ones that fit the user's age, and any other lesson already done
+// (a lesson meant for another age never holds the test back)
+const examLs = (t) => TOPICS[t].lessons.filter((l) => fitsAge(l, S.age) || S.done[l.id] != null);
+// topics with at least two such lessons and four questions have a test
+const examOk = (t) => TOPICS[t] && examLs(t).length > 1 && examPool(examLs(t)).length >= 4;
+const examReady = (t) => examOk(t) && examLs(t).every((l) => S.done[l.id] != null);
 // ready and not passed yet: the test is the next step in this topic
 const examDue = (t) => examReady(t) && !(examRec(t) && examRec(t).pass);
 function examLesson(t) {
   const T = TOPICS[t],
-    pool = examPool(T.lessons),
+    pool = examPool(examLs(t)),
     r = examRec(t),
     qs = examPick(pool, r && r.prev, examSize(pool.length));
   return {
@@ -76,7 +79,7 @@ function examHTML(t) {
   if (!examOk(t)) return '';
   const r = examRec(t),
     ready = examReady(t),
-    n = examSize(examPool(TOPICS[t].lessons).length),
+    n = examSize(examPool(examLs(t)).length),
     weak =
       r && !r.pass && r.weak && r.weak.length
         ? r.weak.map((id) => ALL.find((l) => l.id === id)).filter(Boolean)
@@ -97,7 +100,7 @@ function examHTML(t) {
   ${
     ready
       ? `<button class="big-btn" data-exam="${t}" style="margin-top:14px">${!r ? 'להתחיל את המבחן' : r.pass ? 'לעשות את המבחן שוב' : 'מבחן חוזר'}</button>`
-      : `<button class="big-btn" disabled aria-describedby="utLock" style="margin-top:14px">להתחיל את המבחן</button><p class="hint" id="utLock">המבחן נפתח אחרי שמסיימים את כל ${TOPICS[t].lessons.length} השיעורים בנושא.</p>`
+      : `<button class="big-btn" disabled aria-describedby="utLock" style="margin-top:14px">להתחיל את המבחן</button><p class="hint" id="utLock">המבחן נפתח אחרי שמסיימים את כל ${examLs(t).length} השיעורים בנושא.</p>`
   }`;
 }
 app.addEventListener('click', (e) => {

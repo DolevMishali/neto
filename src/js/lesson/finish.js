@@ -82,7 +82,7 @@ function finish() {
   const ex = !clsOn() && examDue(l.topic) ? examLesson(l.topic) : null,
     nx = clsSt()
       ? clsNext(l)
-      : TOPICS[l.topic].lessons[l.i + 1] ||
+      : TOPICS[l.topic].lessons.slice(l.i + 1).find((x) => fitsAge(x, S.age)) ||
         ex ||
         (L.l.id.startsWith('review') || L.l.id.startsWith('mine') ? null : recNext()),
     tl = !clsOn() && TOOLFOR[l.topic],

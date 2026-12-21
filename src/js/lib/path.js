@@ -34,11 +34,12 @@ function pathGrow(age, rec, cats, done) {
   return p;
 }
 // the next lesson on the path: the first stage not finished, its first lesson that fits and is open
-// (lessons open in order inside a topic, so fall back to the topic's first lesson not done)
-function pathNext(p, done) {
+// (lessons open in order inside a topic, skipping lessons for another age, as isOpen() does;
+// so fall back to the topic's first lesson not done)
+function pathNext(p, done, age) {
   const s = p.find((x) => x.d < x.ls.length);
   if (!s) return null;
   const all = TOPICS[s.t].lessons,
-    open = (l) => l.i === 0 || done[all[l.i - 1].id] != null;
+    open = (l) => all.slice(0, l.i).every((x) => done[x.id] != null || !fitsAge(x, age));
   return s.ls.find((l) => done[l.id] == null && open(l)) || all.find((l) => done[l.id] == null) || null;
 }
