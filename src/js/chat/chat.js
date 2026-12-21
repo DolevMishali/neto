@@ -163,8 +163,5 @@ const isOpen = (l) =>
 const topicDone = (t) => TOPICS[t].lessons.filter((l) => S.done[l.id] != null).length;
 function header() {
   document.documentElement.classList.toggle('big', S.big);
-  document.documentElement.dataset.theme = S.theme || 'dark';
-  try {
-    window.NetoNative && NetoNative.setTheme(S.theme || 'dark');
-  } catch (e) {}
+  applyTheme();
 }

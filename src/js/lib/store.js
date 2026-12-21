@@ -4,7 +4,7 @@
    and mdue (review due dates); older data loads unchanged. If storage is blocked, progress stays in memory. */
 const STORE_KEY = 'shekel-v1',
   SCHEMA = 2;
-let S = { done: {}, xp: 0, streak: 0, last: '', big: false, theme: 'dark', lang: 'he' };
+let S = { done: {}, xp: 0, streak: 0, last: '', big: false, theme: 'auto', lang: 'he' };
 const STORE = { mem: false, t: 0, raw: null };
 function sanitize(v) {
   // drop only keys whose type is wrong; everything else is kept as written

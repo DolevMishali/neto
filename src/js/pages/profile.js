@@ -73,12 +73,13 @@ function profilePage() {
    .join('')}</div>
  <h3 class="slbl" id="setTheme">מראה</h3>
  <div class="segd" role="radiogroup" aria-labelledby="setTheme">${[
+   ['auto', 'לפי המכשיר'],
    ['dark', 'כהה'],
    ['light', 'בהיר'],
  ]
    .map(
      ([k, t]) =>
-       `<button role="radio" aria-checked="${(S.theme || 'dark') === k}" data-theme-set="${k}">${t}</button>`,
+       `<button role="radio" aria-checked="${(S.theme || 'auto') === k}" data-theme-set="${k}">${t}</button>`,
    )
    .join('')}</div>
  <h3 class="slbl" id="setSize">גודל טקסט</h3>
