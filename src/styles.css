@@ -1116,7 +1116,7 @@ body.clsm .wrap{padding-bottom:40px}
 .clssteps li{margin:4px 0}
 .clsline{width:100%;font:inherit;font-family:ui-monospace,monospace;font-size:.8rem;padding:10px;border-radius:12px;border:0;background:var(--surf2);color:var(--ink);resize:none;margin-bottom:8px;word-break:break-all}
 .clsact{display:flex;gap:10px;margin:12px 0}
-.clsact>*{flex:1;text-align:center}
+.clsact>*{flex:1;text-align:center;display:flex;align-items:center;justify-content:center}
 .clsact a{text-decoration:none}
 .clscode{display:block;margin-top:10px;font-size:2rem;letter-spacing:.12em;color:#fff}
 .clstw{overflow-x:auto;margin:6px 0 14px}
