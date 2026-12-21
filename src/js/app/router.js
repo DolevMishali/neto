@@ -60,7 +60,10 @@ function route() {
     lesson.hidden
   ) {
     try {
-      document.startViewTransition(go);
+      // a quick second tap skips the running transition; its promises then reject, which is expected
+      const vt = document.startViewTransition(go);
+      vt.ready.catch(() => {});
+      vt.finished.catch(() => {});
       return;
     } catch (e) {}
   }

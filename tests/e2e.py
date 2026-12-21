@@ -150,6 +150,20 @@ def check_fresh(page, check):
     check(page.locator('#app .drop .ntag.soon').count() == 1, 'fresh: no "coming soon" tag on the photo upload')
 
 
+def check_fast_nav(page, check):
+    """Quick taps between screens skip view transitions; that must not raise errors (QA 21.12)."""
+    errs = []
+    page.on('pageerror', lambda e: errs.append(str(e)))
+    page.goto(URL)
+    page.wait_for_timeout(400)
+    for h in ['learn', 'tools', 'profile', 'topic-tax', 'path', '', 'learn', 'tool-tax']:
+        page.evaluate('h => { location.hash = h }', h)
+        page.wait_for_timeout(40)
+    page.wait_for_timeout(800)
+    check(not errs, f'fast navigation: page errors: {errs[:2]}')
+    check(bool(page.evaluate("document.querySelector('#app h1')?.textContent.trim()")), 'fast navigation: last screen did not render')
+
+
 def check_lessons(page, check):
     ids = page.evaluate('NETO.lessons()')
     for lid in ids:
@@ -842,6 +856,7 @@ def run(lang):
         check_pages(page, lang, check)
         check_lesson_tool_link(page, check)
         check_fresh(page, check)
+        check_fast_nav(page, check)
         check_language(page, lang, check)
         check_axe(page, lang, check)
         check_tool_answers(page, check)
