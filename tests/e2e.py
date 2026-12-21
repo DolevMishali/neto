@@ -214,6 +214,28 @@ def check_lesson_tool_link(page, check):
         check(False, f'tool link: cannot type in the tool after the lesson: {e}')
 
 
+def check_teen_age(browser, lang, check):
+    """For a 16-year-old, a lesson meant for 18 and up holds back neither the lessons after it nor the topic
+    test (bills: lesson 0 from 18, lessons 1 and 2 from 16); the age entered in onboarding grows with time."""
+    page = browser.new_page(viewport={'width': 390, 'height': 844})
+    teen = {**profile(lang), 'age': 16, 'status': ['pupil'], 'ints': []}
+    seed(page, teen)
+    page.wait_for_timeout(400)  # debounced save of the day the age counts from
+    check(bool(stored(page).get('ageAt')), 'age: an age saved without its day did not get one')
+    page.goto(URL + '#topic-bills')
+    page.wait_for_timeout(400)
+    check(page.query_selector('#app .node[data-go="bills-1"]') is not None, 'teen: a lesson for 16 waits for one for 18')
+    seed(page, {**teen, 'done': {'bills-1': 100, 'bills-2': 100}})
+    page.goto(URL + '#topic-bills')
+    page.wait_for_timeout(400)
+    check(page.query_selector('#app [data-exam]') is not None, 'teen: the topic test waits for a lesson for 18')
+    seed(page, {**teen, 'ageAt': '2000-01-01'})
+    page.wait_for_timeout(400)
+    st = stored(page)
+    check(st.get('age', 0) >= 42 and st.get('ageAt', '') > '2025', f'age: did not grow with time: {st.get("age")}, {st.get("ageAt")}')
+    page.close()
+
+
 def check_exam(browser, lang, check):
     """the end-of-topic test (src/js/lesson/exam.js, src/js/lib/exam.js)"""
     page = browser.new_page(viewport={'width': 390, 'height': 844})
@@ -869,6 +891,7 @@ def run(lang):
         check_class(browser, lang, check)
         check_path_search(browser, lang, check)
         check_blocked_storage(browser, lang, check)
+        check_teen_age(browser, lang, check)
         check_exam(browser, lang, check)
         browser.close()
 

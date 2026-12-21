@@ -43,9 +43,12 @@ const A = loadApp(
 const teen = A.CATS.find((c) => c.id === 'teen').topics;
 
 describe('age fit', () => {
-  it('a lesson with no range, or no age set, fits', () => {
+  it('a lesson with no range fits; with no age set, only teen-only lessons do not', () => {
     assert.equal(A.fitsAge({}, 40), true);
-    assert.equal(A.fitsAge({ age: [13, 18] }, 0), true);
+    assert.equal(A.fitsAge({}, 0), true);
+    assert.equal(A.fitsAge({ age: [13, 18] }, 0), false);
+    assert.equal(A.fitsAge({ age: [16, 30] }, 0), true);
+    assert.equal(A.fitsAge({ age: [18, 99] }, 0), true);
   });
   it('the range is inclusive at both ends', () => {
     const l = { age: [14, 18] };
