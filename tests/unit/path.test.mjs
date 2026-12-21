@@ -43,9 +43,12 @@ const A = loadApp(
 const teen = A.CATS.find((c) => c.id === 'teen').topics;
 
 describe('age fit', () => {
-  it('a lesson with no range, or no age set, fits', () => {
+  it('a lesson with no range fits; with no age set, only teen-only lessons do not', () => {
     assert.equal(A.fitsAge({}, 40), true);
-    assert.equal(A.fitsAge({ age: [13, 18] }, 0), true);
+    assert.equal(A.fitsAge({}, 0), true);
+    assert.equal(A.fitsAge({ age: [13, 18] }, 0), false);
+    assert.equal(A.fitsAge({ age: [16, 30] }, 0), true);
+    assert.equal(A.fitsAge({ age: [18, 99] }, 0), true);
   });
   it('the range is inclusive at both ends', () => {
     const l = { age: [14, 18] };
@@ -84,6 +87,15 @@ describe('path', () => {
     const p1 = A.pathFor(30, ['tax'], cats, done, A.PATH_N);
     assert.equal(p1[0].d, p1[0].ls.length);
     assert.equal(A.pathNext(p1, done).topic, p1[1].t);
+  });
+  it('a lesson meant for another age does not hold back the lessons after it', () => {
+    // bills: lesson 0 is from 18, lessons 1 and 2 from 16
+    assert.equal(A.TOPICS.bills.lessons.map((l) => l.age[0]).join(), '18,16,16');
+    const p = A.pathFor(16, ['bills'], cats, {}, A.PATH_N);
+    assert.equal(p[0].t, 'bills');
+    assert.equal(A.pathNext(p, {}, 16).id, 'bills-1');
+    // for an adult the lessons still go in order
+    assert.equal(A.pathNext(A.pathFor(30, ['bills'], cats, {}, A.PATH_N), {}, 30).id, 'bills-0');
   });
   it('grows by PATH_N stages once every stage is done', () => {
     const p0 = A.pathFor(30, [], cats, {}, A.PATH_N);

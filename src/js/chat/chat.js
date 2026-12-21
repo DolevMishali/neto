@@ -156,7 +156,10 @@ function askHTML() {
   return `<form class="ask" id="askForm"><label for="askIn">שורה תחתונה, מה השאלה שלך?</label><div class="askrow"><input id="askIn" enterkeyhint="send" autocomplete="off" placeholder="למשל: ממה מפרישים לפנסיה?"><button aria-label="שליחת שאלה">${IC.send}</button></div></form>`;
 }
 
-const isOpen = (l) => l.i === 0 || S.done[TOPICS[l.topic].lessons[l.i - 1].id] != null;
+// a lesson opens once every earlier lesson of its topic that fits the user's age is done:
+// a lesson meant for another age does not hold back the ones after it
+const isOpen = (l) =>
+  TOPICS[l.topic].lessons.slice(0, l.i).every((p) => S.done[p.id] != null || !fitsAge(p, S.age));
 const topicDone = (t) => TOPICS[t].lessons.filter((l) => S.done[l.id] != null).length;
 function header() {
   document.documentElement.classList.toggle('big', S.big);

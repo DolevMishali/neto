@@ -90,6 +90,17 @@ const AGEP = [
   },
 ];
 const ageP = () => (S.age ? AGEP.find((p) => S.age <= p.max) : null);
+// The age is entered once, with the day it was entered (S.ageAt, YYYY-MM-DD). It grows by the whole years
+// since then: age 17 entered on 2026-12-21 is 18 from 2027-12-21. Returns the age and the day it applies from.
+// An age with no day (saved before ageAt existed) counts as entered today. No age: nothing changes.
+function ageRoll(age, at, today) {
+  if (!age) return { age, at };
+  if (!at) return { age, at: today };
+  const md = at.slice(5),
+    n = +today.slice(0, 4) - +at.slice(0, 4) - (today.slice(5) < md ? 1 : 0);
+  if (n <= 0) return { age, at };
+  return { age: Math.min(110, age + n), at: +at.slice(0, 4) + n + '-' + md };
+}
 function catsOrdered() {
   const p = ageP();
   if (!p) return CATS;
