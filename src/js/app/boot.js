@@ -15,6 +15,15 @@ app.addEventListener('click', (e) => {
 });
 
 window.addEventListener('hashchange', route);
+// the age grows with time: move it on by the whole years since it was entered
+{
+  const r = ageRoll(S.age, S.ageAt, day());
+  if (r.age !== S.age || r.at !== S.ageAt) {
+    S.age = r.age;
+    S.ageAt = r.at;
+    save();
+  }
+}
 if (checkAch().length) save(); // record achievements already earned, without celebrating them
 route();
 /* ===== splash ===== */

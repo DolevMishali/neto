@@ -59,6 +59,9 @@ function obPage() {
 function obFinish() {
   const a = parseInt(OB.age, 10);
   S.age = a >= 12 && a <= 110 ? a : 0;
+  // the day the age was entered, so it can grow with time (ageRoll in lib/age-profiles.js)
+  if (S.age) S.ageAt = day();
+  else delete S.ageAt;
   S.status = OB.st.length ? [...OB.st] : null;
   S.ints = OB.ints;
   S.ageSet = 1;

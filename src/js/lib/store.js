@@ -30,6 +30,7 @@ function sanitize(v) {
     rg: obj,
     days: Array.isArray,
     last: (x) => typeof x === 'string',
+    ageAt: (x) => typeof x === 'string' && /^\d{4}-\d\d-\d\d$/.test(x),
     cls: obj,
     ut: obj,
   };
