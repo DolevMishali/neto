@@ -11,4 +11,3 @@ const yest = () => {
   return day(d);
 };
 if (S.last && S.last !== day() && S.last !== yest()) S.streak = 0;
-document.documentElement.dataset.theme = S.theme || 'dark';

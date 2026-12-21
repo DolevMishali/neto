@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="נטו: שיעורים של 3 דקות על תלוש שכר, פנסיה, דיור, חיסכון וזכויות בישראל, עם מחשבונים ובדיקת תלוש.">
 <meta name="theme-color" content="#0e1020">
+<script id="pre">
+// Theme before the first paint (the app script runs only at the end of the page): the saved choice,
+// or the device's light/dark setting. Same rule as themeNow() in js/lib/theme.js.
+(function () {
+  let t = '';
+  try {
+    const n = String(window.name);
+    t = JSON.parse((n.startsWith('neto-s:') ? n.slice(7) : localStorage.getItem('shekel-v1')) || '{}').theme;
+  } catch (e) {}
+  if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  document.documentElement.dataset.theme = t;
+  document.querySelector('meta[name=theme-color]').content = t === 'light' ? '#f6f7fb' : '#0e1020';
+})();
+</script>
 <title>נטו</title>
 <meta name="claude:search" content="אפליקציית ווב בעברית ללימוד אוריינות פיננסית בשיעורים קצרים, בסגנון אפליקציות ללימוד שפות. שש קטגוריות (עבודה, חיסכון והשקעות, דיור עם חלוקה לשכירות וקנייה, כסף ביומיום, נוער וכסף, זכויות), שיעורים עם דוגמאות להרחבה ושאלות, חזרה חכמה על טעויות, רמות, יעד יומי והישגים, ורילס קצרים. יש צ׳אט שאלות ותשובות עם מודל AI, מחשבון התאמת מוצרי חיסכון, מחשבון ריבית דריבית עם גרף אינטראקטיבי, המחשה של מדרגות מס הכנסה, בדיקת תלוש שכר ומילון מונחים. כרטיסי הקטגוריות מעוצבים כמו שטרות כסף.">
 <link rel="stylesheet" href="fonts.css">
@@ -71,6 +85,7 @@
 <script src="js/lib/money.js"></script>
 <script src="js/lib/scam.js"></script>
 <script src="js/lib/rguide.js"></script>
+<script src="js/lib/theme.js"></script>
 <script src="js/lib/dates.js"></script>
 <script src="js/ui/dom.js"></script>
 <script src="js/ui/format.js"></script>
