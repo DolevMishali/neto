@@ -43,7 +43,8 @@ function clsLoginPage() {
   <button class="big-btn">כניסה</button>
  </form>
  <p class="mut">אין לך חשבון? החשבונות ניתנים מראש על ידי נטו, כדי שלא כל אחד יוכל לפתוח כיתה.</p>
- <div class="lines">${lrow('data-clsdemo="1"', 'M3 5h18v12H3zM8 21h8M12 17v4', '', 'הדגמה למורים', 'כיתה לדוגמה, בלי חשבון')}${lrow('href="#cls-admin"', 'M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z', '', 'יצירת חשבון מורה', 'לצוות נטו בלבד')}</div>`;
+ <div class="lines">${lrow('data-clsdemo="1"', 'M3 5h18v12H3zM8 21h8M12 17v4', '', 'הדגמה למורים', 'כיתה לדוגמה, בלי חשבון')}</div>`;
+  // the account tool (#cls-admin) is for Neto staff: reached by its address, not linked from here
 }
 async function clsLogin() {
   const c = clsS(),
@@ -134,7 +135,7 @@ function clsTeacherHome() {
  ${ls.length ? ls.map((k, i) => noteHTML({ tag: 'a', attrs: `href="#cls-c${i}"`, cat: CLS_UNITS.find((u) => u.id === k.units[0]).cat, k1: 'כיתה', k2: clsShow(k.code), title: esc(k.name), sub: k.units.map((u) => clsUnit(u).name).join(' · '), val: Object.keys(k.res).length, unit: 'תלמידים' })).join('') : `<div class="empty"><b>עוד אין כיתות</b><p>פותחים כיתה, בוחרים יחידות ומקבלים קוד לתלמידים.</p></div>`}
  ${c.demo ? '' : '<a class="big-btn" href="#cls-new" style="margin-top:14px">פתיחת כיתה חדשה</a>'}
  <h2 class="lbl">איך זה עובד</h2>
- <ol class="clssteps"><li>פותחים כיתה ובוחרים יחידות.</li><li>מקרינים את קוד הכיתה. התלמידים נכנסים לנטו, הגדרות, מצב כיתה, ומקלידים את הקוד וכינוי.</li><li>כל תלמיד/ה לומד/ת את השיעורים ועושה מבחן יחידה. בסוף מקבלים קוד תוצאה.</li><li>מקלידים את קוד התוצאה בעמוד הכיתה, והציון נכנס לטבלה.</li></ol>
+ <ol class="clssteps"><li>פותחים כיתה ובוחרים יחידות.</li><li>מקרינים את קוד הכיתה. התלמידים פותחים את נטו, בוחרים "יש לי קוד כיתה" (או פרופיל, מצב כיתה) ומקלידים את הקוד וכינוי.</li><li>כל תלמיד/ה לומד/ת את השיעורים ועושה מבחן יחידה. בסוף מקבלים קוד תוצאה.</li><li>מקלידים את קוד התוצאה בעמוד הכיתה, והציון נכנס לטבלה.</li></ol>
  <p class="privl">${IC.lock}<span>אין שרת. הכיתות והתוצאות נשמרות רק במכשיר הזה.</span></p>
  <button class="rowlink" data-clslogout="1" style="margin-top:12px"><span>${c.demo ? 'יציאה מההדגמה' : 'התנתקות'}</span></button>`;
 }
@@ -186,7 +187,20 @@ function clsClassPage(i) {
  <div class="stats3"><div><b class="num">${names.length}</b><span>תלמידים</span></div><div><b class="num">${avg == null ? '—' : avg + '%'}</b><span>ממוצע מבחנים</span></div><div><b class="num">${passed}</b><span>עברו הכול</span></div></div>
  <h2 class="lbl">תוצאות</h2>
  ${names.length ? `<div class="clstw"><table class="clst"><thead><tr><th scope="col">כינוי</th>${k.units.map((u) => `<th scope="col">${clsUnit(u).name}</th>`).join('')}</tr></thead><tbody>${names.map((n) => `<tr><th scope="row">${esc(n)}</th>${k.units.map((u) => `<td>${cell(k.res[n][u], clsUnit(u))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '<p class="mut">עוד אין תוצאות. כשתלמידים יראו לך קוד תוצאה, מקלידים אותו כאן.</p>'}
- <h2 class="lbl">השיעורים בכיתה</h2>
+ <h2 class="lbl">הוספת קוד תוצאה</h2>
+ <form class="tbox" id="clsRes" data-i="${i}" novalidate>
+  <label class="fld"><span>כינוי התלמיד/ה</span><input id="clsRN" maxlength="20" autocomplete="off" aria-describedby="clsRErr"></label>
+  <label class="fld"><span>קוד התוצאה</span><input id="clsRC" class="codein" dir="ltr" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH" aria-describedby="clsRErr"></label>
+  <p class="err" id="clsRErr" role="alert"></p>
+  <button class="big-btn">הוספה לטבלה</button>
+ </form>
+ <details class="clsls clsbulk"><summary><b>הדבקת כמה קודים בבת אחת</b><small>כינוי וקוד בכל שורה</small></summary>
+ <form class="tbox" id="clsResB" data-i="${i}" novalidate>
+  <label class="fld"><span>שורה לכל תלמיד/ה</span><textarea id="clsRB" rows="5" autocomplete="off" spellcheck="false" placeholder="נועה ABCD-EFGH" aria-describedby="clsRBHint clsRBErr"></textarea><small id="clsRBHint">למשל: נועה ABCD-EFGH. שורות עם טעות נשארות כאן לתיקון.</small></label>
+  <p class="err" id="clsRBErr" role="alert"></p>
+  <button class="big-btn">הוספת כל הקודים</button>
+ </form></details>
+ <details class="clsls clsall"><summary><b>השיעורים בכיתה</b><small>${k.units.reduce((a, u) => a + clsUnit(u).ls.length, 0)} שיעורים</small></summary>
  ${k.units
    .map(clsUnit)
    .map(
@@ -200,36 +214,15 @@ function clsClassPage(i) {
          )
          .join('')}</div></details>`,
    )
-   .join('')}
- <h2 class="lbl">הוספת קוד תוצאה</h2>
- <form class="tbox" id="clsRes" data-i="${i}" novalidate>
-  <label class="fld"><span>כינוי התלמיד/ה</span><input id="clsRN" maxlength="20" autocomplete="off" aria-describedby="clsRErr"></label>
-  <label class="fld"><span>קוד התוצאה</span><input id="clsRC" class="codein" dir="ltr" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH" aria-describedby="clsRErr"></label>
-  <p class="err" id="clsRErr" role="alert"></p>
-  <button class="big-btn">הוספה לטבלה</button>
- </form>
+   .join('')}</details>
  ${S.cls.demo ? '' : `<button class="rowlink" data-clsdel="${i}" style="color:var(--bad);margin-top:18px"><span>מחיקת הכיתה</span></button>`}`;
 }
-function clsAddRes(i) {
-  const k = clsList()[i],
-    n = $('clsRN').value.trim().slice(0, 20),
-    er = $('clsRErr');
-  if (!n) {
-    er.textContent = 'צריך כינוי.';
-    $('clsRN').focus();
-    return;
-  }
-  const r = readResultCode(clsNorm($('clsRC').value), k.id);
-  if (!r) {
-    er.textContent = 'הקוד לא נכון. בדקו שוב את 8 התווים.';
-    $('clsRC').focus();
-    return;
-  }
-  if (r.other || !k.units.includes(r.unit)) {
-    er.textContent = 'הקוד הזה שייך לכיתה אחרת.';
-    $('clsRC').focus();
-    return;
-  }
+// one result code into class k under nickname n: null when added, or the error to show
+function clsPutRes(k, n, code) {
+  if (!n) return 'צריך כינוי.';
+  const r = readResultCode(clsNorm(code), k.id);
+  if (!r) return 'הקוד לא נכון. בדקו שוב את 8 התווים.';
+  if (r.other || !k.units.includes(r.unit)) return 'הקוד הזה שייך לכיתה אחרת.';
   const row = (k.res[n] = k.res[n] || {}),
     old = row[r.unit];
   row[r.unit] = {
@@ -241,9 +234,58 @@ function clsAddRes(i) {
           : null
         : Math.max(r.score, old && old.score != null ? old.score : 0),
   };
+  return null;
+}
+function clsAddRes(i) {
+  const k = clsList()[i],
+    n = $('clsRN').value.trim().slice(0, 20),
+    er = $('clsRErr'),
+    bad = clsPutRes(k, n, $('clsRC').value);
+  if (bad) {
+    er.textContent = bad;
+    $(n ? 'clsRC' : 'clsRN').focus();
+    return;
+  }
   save(true);
   route();
   toast(`התוצאה של ${n} נוספה`);
+}
+// pasted lines, "nickname code" or "code nickname" each; lines with a mistake stay in the box
+function clsAddResMany(i) {
+  const k = clsList()[i],
+    box = $('clsRB'),
+    er = $('clsRBErr'),
+    keep = [],
+    msgs = [];
+  let added = 0;
+  box.value.split(/\r?\n/).forEach((line, j) => {
+    const p = clsResLine(line);
+    if (!p) return;
+    const bad = clsPutRes(k, p.n, p.c);
+    if (bad) {
+      keep.push(line);
+      msgs.push(`שורה ${j + 1}: ${bad}`);
+    } else added++;
+  });
+  if (!added && !msgs.length) {
+    er.textContent = 'אין שורות להוספה.';
+    box.focus();
+    return;
+  }
+  if (added) save(true);
+  if (!msgs.length) {
+    route();
+    toast(added === 1 ? 'נוספה תוצאה אחת' : `נוספו ${added} תוצאות`);
+    return;
+  }
+  if (added) {
+    route();
+    const d = app.querySelector('.clsbulk');
+    if (d) d.open = true;
+  }
+  $('clsRB').value = keep.join('\n');
+  $('clsRBErr').textContent = (added ? `נוספו ${added}. ` : '') + msgs.join(' · ');
+  $('clsRB').focus();
 }
 // projector board: the class code, how to join, and a question for the whole class
 function clsBoardPage(i) {
@@ -260,7 +302,7 @@ function clsBoardPage(i) {
  <div class="board">
   <small>קוד הכיתה</small>
   <b class="bcode num" dir="ltr">${clsShow(k.code)}</b>
-  <p class="bpath">נכנסים לנטו ← הגדרות ← מצב כיתה ← אני תלמיד/ה</p>
+  <p class="bpath">נכנסים לנטו ← יש לי קוד כיתה</p><p class="bpath2">כבר משתמשים בנטו? פרופיל ← מצב כיתה ← אני תלמיד/ה</p>
  </div>
  ${q ? `<div class="bq"><small>שאלה לכיתה</small><h2>${q.q}</h2><ol class="bqo">${q.o.map((o, j) => `<li data-ok="${j === q.a ? 1 : 0}">${o}</li>`).join('')}</ol><div class="clsact"><button class="big-btn" data-clsreveal="1">לחשוף תשובה</button><button class="big-btn ghost" data-clsq="${i}">שאלה אחרת</button></div><div class="bqe" hidden>${q.e}</div></div>` : ''}`;
 }
@@ -331,10 +373,11 @@ app.addEventListener('click', (e) => {
 });
 app.addEventListener('submit', (e) => {
   const f = e.target;
-  if (!/^cls(Login|Admin|New|Res)$/.test(f.id)) return;
+  if (!/^cls(Login|Admin|New|Res|ResB)$/.test(f.id)) return;
   e.preventDefault();
   if (f.id === 'clsLogin') clsLogin();
   else if (f.id === 'clsAdmin') clsAdmin();
   else if (f.id === 'clsNew') clsNew();
+  else if (f.id === 'clsResB') clsAddResMany(+f.dataset.i);
   else clsAddRes(+f.dataset.i);
 });

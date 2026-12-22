@@ -149,6 +149,18 @@ const clsNorm = (s) =>
     .toUpperCase()
     .replace(/[^A-Z0-9]/g, '');
 const clsShow = (c) => c.slice(0, 4) + '-' + c.slice(4);
+// one pasted line of results: the code (8 characters, with or without a dash) at the end or the start,
+// the nickname is the rest; null for an empty line
+function clsResLine(line) {
+  const t = String(line || '').trim();
+  if (!t) return null;
+  const C = '([A-Za-z0-9]{4}[ -]?[A-Za-z0-9]{4})',
+    end = t.match(new RegExp('^(.*?)[\\s,;:|]+' + C + '$')),
+    start = t.match(new RegExp('^' + C + '[\\s,;:|]+(.*)$'));
+  if (end) return { n: end[1].trim().slice(0, 20), c: end[2] };
+  if (start) return { n: start[2].trim().slice(0, 20), c: start[1] };
+  return { n: '', c: t };
+}
 // class code: type 1 (3 bits), unit mask (5 bits), class id (24 bits)
 function classCode(units, id) {
   const mask = units.reduce((m, u) => m | (1 << CLS_UNITS.findIndex((x) => x.id === u)), 0);

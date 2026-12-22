@@ -262,6 +262,14 @@ app.addEventListener('click', (e) => {
         location.reload();
       },
     });
+  // "I have a class code" on the first onboarding screen: straight to the student's join form
+  if (e.target.closest('[data-clsjoin]')) {
+    clsS().mode = 'class';
+    save(true);
+    location.hash = 'cls-join';
+    location.reload();
+    return;
+  }
   if (e.target.closest('[data-clsexit]'))
     return sheet({
       title: 'לצאת ממצב כיתה?',

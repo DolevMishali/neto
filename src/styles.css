@@ -1022,13 +1022,17 @@ html[lang=ar] *{letter-spacing:normal!important}
 .agebands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .ageb{min-height:48px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:.9375rem}
 .ageb[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+.oblang{display:flex;flex-direction:column;gap:6px}
+.oblang .slbl{margin:0}
+.ob .segd.langs{grid-template-columns:repeat(auto-fit,minmax(4.6rem,1fr))}
+.obf .clsin{min-height:44px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--ink);font:inherit;font-weight:600}
 .obnote{margin:4px 0 0;text-align:center;font-size:.75rem;color:var(--mute2)}
 /* settings */
 .slbl{margin:20px 0 8px;font-size:.8125rem;font-weight:500;letter-spacing:.08em;color:var(--mute2)}
 .segd{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px;border-radius:12px;background:var(--soft)}
 .segd button{min-height:44px;border:0;border-radius:9px;background:transparent;color:var(--mute);font:inherit;font-size:.875rem}
 .segd button[aria-checked=true]{background:var(--ink);color:var(--bg);font-weight:600}
-.segd[aria-labelledby=setLang]{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(5.5rem,1fr))}
+.segd.langs{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(5.5rem,1fr))}
 .tsize{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--soft)}
 .tsize button{width:44px;height:44px;flex:none;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:600}
 .tsize button.s0{font-size:14px}
@@ -1151,6 +1155,7 @@ body.clsboard .wrap{max-width:1100px}
 .board small{color:var(--mute);font-size:1rem}
 .bcode{display:block;margin:10px 0;font-size:clamp(3rem,12vw,7rem);letter-spacing:.14em;color:var(--yink);line-height:1.1}
 .bpath{font-size:clamp(1rem,2.4vw,1.5rem);color:var(--ink)}
+.bpath2{margin-top:6px;font-size:clamp(.875rem,1.8vw,1.125rem);color:var(--mute)}
 .bq{padding:20px;border-radius:22px;background:var(--soft)}
 .bq small{color:var(--link);font-weight:700}
 .bq h2{font-size:clamp(1.2rem,2.6vw,1.9rem);margin:8px 0 14px}

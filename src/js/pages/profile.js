@@ -7,6 +7,19 @@ const DATE_LOC = {
   ru: 'ru-RU',
   am: 'am-ET-u-ca-gregory-nu-latn',
 };
+// the language picker (settings, and the first onboarding screen); each name is written in its own language
+const LANG_NAMES = [
+  ['he', 'עברית'],
+  ['en', 'English'],
+  ['ar', 'العربية'],
+  ['ru', 'Русский'],
+  ['am', 'አማርኛ'],
+];
+const langPick = (lbl) =>
+  `<div class="segd langs" role="radiogroup" aria-labelledby="${lbl}">${LANG_NAMES.map(
+    ([k, t]) =>
+      `<button role="radio" aria-checked="${LANG === k}" data-lang="${k}" lang="${k}">${t}</button>`,
+  ).join('')}</div>`;
 /* ===== profile ===== */
 function profilePage() {
   document.body.classList.remove('onb');
@@ -58,19 +71,10 @@ function profilePage() {
  ${saved.length ? `<div class="sech"><h2>רילס ששמרת</h2></div>${saved.map((r) => `<button class="rowlink" data-reelgo="${r.id}"><span>${r.title}</span>${CHEV}</button>`).join('')}` : ''}
  ${STORE.mem ? `<p class="flagline">${SV(FLAG.warn, 2.2)}הדפדפן הזה לא מאפשר שמירה. ההתקדמות תישמר רק עד שהדף ייסגר.</p>` : ''}
  <h2 class="lbl" id="setH">הגדרות ונגישות</h2>
+ <h3 class="slbl" id="setClass">מצב כיתה</h3>
+ <button class="rowlink" data-clsmode="1"><span class="lt"><b>מעבר למצב כיתה</b><small>למורים ולתלמידים בשיעור: המורה פותח/ת כיתה, התלמידים נכנסים עם קוד</small></span>${CHEV}</button>
  <h3 class="slbl" id="setLang">שפה</h3>
- <div class="segd" role="radiogroup" aria-labelledby="setLang">${[
-   ['he', 'עברית'],
-   ['en', 'English'],
-   ['ar', 'العربية'],
-   ['ru', 'Русский'],
-   ['am', 'አማርኛ'],
- ]
-   .map(
-     ([k, t]) =>
-       `<button role="radio" aria-checked="${(S.lang || 'he') === k}" data-lang="${k}" lang="${k}">${t}</button>`,
-   )
-   .join('')}</div>
+ ${langPick('setLang')}
  <h3 class="slbl" id="setTheme">מראה</h3>
  <div class="segd" role="radiogroup" aria-labelledby="setTheme">${[
    ['auto', 'לפי המכשיר'],
@@ -92,8 +96,6 @@ function profilePage() {
        `<button role="radio" class="s${k}" aria-checked="${!!S.big === !!k}" aria-label="${t}" data-bigset="${k}">א</button>`,
    )
    .join('')}<span>ככה ייראה הטקסט</span></div>
- <h3 class="slbl" id="setClass">מצב כיתה</h3>
- <button class="rowlink" data-clsmode="1"><span class="lt"><b>מעבר למצב כיתה</b><small>למורים ולתלמידים בשיעור: המורה פותח/ת כיתה, התלמידים נכנסים עם קוד</small></span>${CHEV}</button>
  ${backupHTML()}
  <button class="rowlink" data-reset="1" style="color:var(--bad)"><span>איפוס התקדמות</span></button>
  <p class="privl">${IC.lock}<span>הכול נשמר רק במכשיר שלך. <a href="#terms">תנאי שימוש ופרטיות</a> · <a href="#privacy">מקורות המידע</a> · <a href="#a11y">הצהרת נגישות</a></span></p>
