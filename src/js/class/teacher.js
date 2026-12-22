@@ -279,7 +279,8 @@ function clsAddResMany(i) {
     return;
   }
   if (added) {
-    route();
+    // redraw now (route() may redraw later, inside a view transition, and wipe the lines kept below)
+    clsClassPage(i);
     const d = app.querySelector('.clsbulk');
     if (d) d.open = true;
   }
