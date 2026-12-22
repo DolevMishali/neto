@@ -2,7 +2,7 @@
 app.addEventListener('click', (e) => {
   const l = e.target.closest('[data-lang]');
   if (l) {
-    if (l.dataset.lang !== (S.lang || 'he')) {
+    if (l.dataset.lang !== LANG) {
       S.lang = l.dataset.lang;
       save(true);
       location.reload();

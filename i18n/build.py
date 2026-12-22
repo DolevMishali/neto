@@ -98,7 +98,7 @@ def J(x):return json.dumps(x,ensure_ascii=False).replace('</','<\\/')
 LANGS=['he','en']+list(XD)
 TABLES=''.join(f',{c}:{J(XT[c])}' for c in XD)
 boot=f'''const LANGS={J(LANGS)},RTL_LANGS={J(sorted(RTL))};
-const LANG=(()=>{{const rd=(r)=>{{try{{return JSON.parse(r||'{{}}')}}catch(e){{return {{}}}}}};let v=String(window.name).startsWith('neto-s:')?rd(window.name.slice(7)):null;if(!v)try{{v=rd(localStorage.getItem('shekel-v1'))}}catch(e){{v={{}}}}return LANGS.includes(v.lang)?v.lang:'he'}})();
+const LANG=(()=>{{const rd=(r)=>{{try{{return JSON.parse(r||'{{}}')}}catch(e){{return {{}}}}}};let v=String(window.name).startsWith('neto-s:')?rd(window.name.slice(7)):null;if(!v)try{{v=rd(localStorage.getItem('shekel-v1'))}}catch(e){{v={{}}}}if(LANGS.includes(v.lang))return v.lang;if(v.ageSet!=null)return 'he';const m={{he:'he',iw:'he',en:'en',ar:'ar',ru:'ru',am:'am'}};let d=[];try{{d=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language]}}catch(e){{}}for(const l of d){{const c=m[String(l||'').slice(0,2).toLowerCase()];if(c&&LANGS.includes(c))return c}}return 'he'}})();
 const RTL=RTL_LANGS.includes(LANG);
 const I18N={{he:{J(HE)},en:{J(EN)}{TABLES}}};
 const _t=i=>I18N[LANG][i];

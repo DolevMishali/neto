@@ -4,7 +4,17 @@
    and mdue (review due dates); older data loads unchanged. If storage is blocked, progress stays in memory. */
 const STORE_KEY = 'shekel-v1',
   SCHEMA = 2;
-let S = { done: {}, xp: 0, streak: 0, last: '', big: false, theme: 'auto', lang: 'he' };
+// lang: the language the page opened in (LANG, injected by the build: the stored choice, or for a new
+// visitor the phone's language when Neto has it)
+let S = {
+  done: {},
+  xp: 0,
+  streak: 0,
+  last: '',
+  big: false,
+  theme: 'auto',
+  lang: typeof LANG === 'string' ? LANG : 'he',
+};
 const STORE = { mem: false, t: 0, raw: null };
 function sanitize(v) {
   // drop only keys whose type is wrong; everything else is kept as written

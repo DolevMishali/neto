@@ -17,6 +17,7 @@ const C = loadApp(
     'readResultCode',
     'clsNorm',
     'clsShow',
+    'clsResLine',
     'teacherLine',
     'teacherOk',
     'clsPassword',
@@ -118,5 +119,17 @@ describe('teacher accounts', () => {
   });
   it('generated passwords are 12 characters', () => {
     assert.match(C.clsPassword(), /^[A-Za-z0-9]{12}$/);
+  });
+});
+
+describe('pasted result lines (teacher page)', () => {
+  it('reads "nickname code" and "code nickname", with or without a dash', () => {
+    assert.deepEqual({ ...C.clsResLine('  נועה  ABCD-EFGH ') }, { n: 'נועה', c: 'ABCD-EFGH' });
+    assert.deepEqual({ ...C.clsResLine('Dana K, abcdefgh') }, { n: 'Dana K', c: 'abcdefgh' });
+    assert.deepEqual({ ...C.clsResLine('ABCD EFGH\tOmer') }, { n: 'Omer', c: 'ABCD EFGH' });
+  });
+  it('skips empty lines and leaves no nickname when there is only a code', () => {
+    assert.equal(C.clsResLine('   '), null);
+    assert.equal(C.clsResLine('ABCDEFGH').n, '');
   });
 });

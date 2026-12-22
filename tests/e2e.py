@@ -4,6 +4,7 @@ usage: python3 tests/e2e.py he|en|ar|ru|am        screenshots -> tests/out/
 
 Checks:
   onboarding   a fresh visitor sees onboarding; a seeded profile skips it
+  first screen the phone's language, a language row and a class-code button on the first screen
   pages        every route renders its own page (title, not onboarding), with a screenshot
   fresh        the "new" and "coming soon" tags show on the tools page and the payslip upload
   lessons      every lesson can be played to the end
@@ -653,6 +654,7 @@ def check_class(browser, lang, check):
     # teacher login: a wrong password is refused, a test account gets in
     page.click('a[href="#cls-login"]')
     page.wait_for_timeout(200)
+    check(page.query_selector('#app a[href="#cls-admin"]') is None, 'class: login screen links the staff-only account tool')
     line = page.evaluate("NETO.cls.line('e2e.teacher', 'e2e-pass-12345')")
     page.evaluate('l => NETO.cls.addTeacher(JSON.parse(l))', line)
     page.fill('#clsLU', 'e2e.teacher')
@@ -689,6 +691,17 @@ def check_class(browser, lang, check):
     page.wait_for_timeout(200)
     check('Omer' not in stored(page)['cls']['tc']['e2e.teacher'][0]['res'], 'class: a code from another class was added')
     check(bool(page.evaluate("document.getElementById('clsRErr').textContent.trim()")), 'class: no error for a code from another class')
+    # several codes pasted at once: good lines go in, a wrong line stays in the box with an error
+    rc2 = page.evaluate('([id]) => NETO.cls.resultCode(id, "money", 4, 80)', [cl['id']])
+    page.click('#app .clsbulk summary')
+    page.fill('#clsRB', f'Maya {rc2.lower()}\nbad line XYZ')
+    page.click('#clsResB .big-btn')
+    page.wait_for_timeout(300)
+    res = stored(page)['cls']['tc']['e2e.teacher'][0]['res']
+    check(res.get('Maya', {}).get('money') == {'done': 4, 'score': 80}, f'class: pasted code not added: {res}')
+    check(page.input_value('#clsRB').strip() == 'bad line XYZ', 'class: the wrong pasted line did not stay in the box')
+    check(bool(page.evaluate("document.getElementById('clsRBErr').textContent.trim()")), 'class: no error for a wrong pasted line')
+    check(page.query_selector('#app a[href="#cls-admin"]') is None, 'class: the staff-only account tool is linked')
     page.screenshot(path=str(OUT / f'{lang}_class_teacher.png'), full_page=True)
     axe_here(page, lang, check, 'class page')
     page.click('a[href="#cls-b0"]')
@@ -857,6 +870,64 @@ def check_path_search(browser, lang, check):
     ctx.close()
 
 
+LOCALES = {'he': 'he-IL', 'en': 'en-US', 'ar': 'ar-EG', 'ru': 'ru-RU', 'am': 'am-ET'}
+
+
+def check_first_screen(browser, lang, check):
+    """A new visitor gets the phone's language, can change it on the first screen, and keeps it after
+    onboarding; a profile saved before languages existed stays Hebrew; "I have a class code" opens the
+    student's join form."""
+    ctx = browser.new_context(viewport={'width': 390, 'height': 844}, locale=LOCALES[lang])
+    page = ctx.new_page()
+    page.goto(URL)
+    page.wait_for_timeout(500)
+    check(page.evaluate('document.documentElement.lang') == lang, f'first screen: phone language {LOCALES[lang]} not used')
+    check(page.locator('#app .oblang [data-lang]').count() == 5, 'first screen: no language row')
+    check(page.locator(f'#app .oblang [data-lang="{lang}"][aria-checked=true]').count() == 1, 'first screen: current language not marked')
+    page.screenshot(path=str(OUT / f'{lang}_first_screen.png'), full_page=True)
+    axe_here(page, lang, check, 'first screen')
+    target = 'ar' if lang == 'en' else 'en'
+    page.click(f'#app .oblang [data-lang="{target}"]')
+    page.wait_for_timeout(1200)
+    got = page.evaluate('[document.documentElement.lang, !!document.querySelector("#app .ob")]')
+    check(got == [target, True], f'first screen: language change lost or onboarding gone: {got}')
+    for _ in range(3):
+        page.click('[data-obnext]')
+        page.wait_for_timeout(200)
+    page.wait_for_timeout(500)
+    check(stored(page).get('lang') == target, f'first screen: language not kept after onboarding: {stored(page).get("lang")}')
+    # a profile saved without a language (older data) opens in Hebrew, whatever the phone says
+    seed(page, {'ageSet': 1, 'age': 30})
+    check(page.evaluate('document.documentElement.lang') == 'he', 'first screen: an old profile without a language left Hebrew')
+    # class code button: straight to the student's join form in class mode
+    page.evaluate('() => localStorage.clear()')
+    page.goto(URL)
+    page.wait_for_timeout(500)
+    page.click('[data-clsjoin]')
+    page.wait_for_timeout(1200)
+    check(stored(page).get('cls', {}).get('mode') == 'class', 'first screen: class code button did not turn class mode on')
+    check(page.query_selector('#app #clsJC') is not None, 'first screen: class code button did not open the join form')
+    ctx.close()
+
+
+def check_home_age(browser, lang, check):
+    """Home: the tax-refund reminder sits under the next lesson and only for adults who work;
+    a teen gets teen lines in "what changed"."""
+    page = browser.new_page(viewport={'width': 390, 'height': 844})
+    seed(page, profile(lang))
+    adult_news = page.locator('#app .news .kv').all_inner_texts()
+    ban = page.query_selector('#app .rfban')
+    if ban:
+        after = page.evaluate("document.querySelector('#app .hero').compareDocumentPosition(document.querySelector('#app .rfban')) & 4")
+        check(bool(after), 'home: the refund reminder is above the next lesson')
+    seed(page, {**profile(lang), 'age': 16, 'status': ['pupil'], 'ints': []})
+    check(page.query_selector('#app .rfban') is None, 'home: a 16-year-old sees the tax-refund reminder')
+    teen_news = page.locator('#app .news .kv').all_inner_texts()
+    check(len(teen_news) == 4 and teen_news != adult_news, f'home: teen "what changed" is not the teen list: {teen_news}')
+    page.screenshot(path=str(OUT / f'{lang}_home_teen.png'), full_page=True)
+    page.close()
+
+
 def run(lang):
     OUT.mkdir(parents=True, exist_ok=True)
     check = Check()
@@ -893,6 +964,8 @@ def run(lang):
         check_blocked_storage(browser, lang, check)
         check_teen_age(browser, lang, check)
         check_exam(browser, lang, check)
+        check_first_screen(browser, lang, check)
+        check_home_age(browser, lang, check)
         browser.close()
 
     for e in errors[:5]:

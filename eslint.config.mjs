@@ -21,7 +21,7 @@ export default [
       sourceType: 'script',
       globals: { ...globals.browser, pdfjsLib: 'readonly', NetoNative: 'readonly',
         // injected by i18n/build.py ahead of the app script: back/forward arrows for the current direction
-        BK: 'readonly', FW: 'readonly', ...shared },
+        BK: 'readonly', FW: 'readonly', LANG: 'readonly', ...shared },
     },
     rules: {
       eqeqeq: ['error', 'smart'],
