@@ -8,7 +8,7 @@ const EXAM_XP = 20;
 const examRec = (t) => (S.ut && S.ut[t]) || null;
 // the lessons a topic test covers: the ones that fit the user's age, and any other lesson already done
 // (a lesson meant for another age never holds the test back)
-const examLs = (t) => TOPICS[t].lessons.filter((l) => fitsAge(l, S.age) || S.done[l.id] != null);
+const examLs = (t) => ageLs(t, S.age, S.done);
 // topics with at least two such lessons and four questions have a test
 const examOk = (t) => TOPICS[t] && examLs(t).length > 1 && examPool(examLs(t)).length >= 4;
 const examReady = (t) => examOk(t) && examLs(t).every((l) => S.done[l.id] != null);
@@ -73,6 +73,7 @@ function examFinish() {
   L.after = 'topic-' + t;
   // a long result (some languages) scrolls: keyboard users must be able to reach and scroll it
   $('lbody').tabIndex = 0;
+  focusCard();
 }
 // the test part of the topic page
 function examHTML(t) {

@@ -4,6 +4,8 @@ usage: python3 tests/e2e.py he|en|ar|ru|am        screenshots -> tests/out/
 
 Checks:
   onboarding   a fresh visitor sees onboarding; a seeded profile skips it
+  ages         "up to 17" asks for the exact age; the statuses offered fit the age, also after the age changes
+  lesson moves a swipe goes the right way for the language, focus moves to each new card, answers change places
   first screen the phone's language, a language row and a class-code button on the first screen
   pages        every route renders its own page (title, not onboarding), with a screenshot
   fresh        the "new" and "coming soon" tags show on the tools page and the payslip upload
@@ -109,7 +111,7 @@ def check_onboarding(browser, lang, check):
     page.wait_for_timeout(400)
     check(on_onboarding(page), 'fresh visitor should see onboarding')
     # three steps; choosing both "employee" and "student" keeps both
-    page.click('[data-obage]')
+    page.click('[data-obage="30"]')
     page.click('[data-obnext]')
     page.click('[data-obst="emp"]')
     page.click('[data-obst="student"]')
@@ -124,6 +126,101 @@ def check_onboarding(browser, lang, check):
     seed(page, profile(lang))
     check(not on_onboarding(page), 'seeded profile should skip onboarding')
     page.close()
+
+
+def check_ages(browser, lang, check):
+    """Onboarding: "up to 17" opens the exact ages and the step waits for one; the second step offers only
+    statuses that fit the age (a 12-year-old is not offered "retired"), also when the age changes afterwards."""
+    page = browser.new_page(viewport={'width': 390, 'height': 844})
+    seed(page, {'lang': lang})
+    offered = lambda: page.evaluate("[...document.querySelectorAll('[data-obst]')].map(b => b.dataset.obst)")  # noqa: E731
+    page.click('[data-obage="0"]')
+    page.click('[data-obnext]')
+    check(page.query_selector('#obAge') is not None, 'ages: "up to 17" went on without an exact age')
+    check(bool(page.inner_text('#obErr').strip()), 'ages: no message asking for the exact age')
+    page.screenshot(path=str(OUT / f'{lang}_onb_teen.png'), full_page=True)
+    axe_here(page, lang, check, 'onboarding, exact age')
+    for age, want in [(12, ['pupil']), (15, ['emp', 'pupil']), (17, ['emp', 'student', 'pupil'])]:
+        page.click(f'.ageteen [data-obage="{age}"]')
+        page.click('[data-obnext]')
+        check(offered() == want, f'ages: at {age} the statuses are {offered()}')
+        page.screenshot(path=str(OUT / f'{lang}_onb_status_{age}.png'), full_page=True)
+        page.click('[data-obback]')
+    # retired at 58, then back to 14: "retired" is dropped, "employee" stays
+    page.click('[data-obage="58"]')
+    page.click('[data-obnext]')
+    check(offered() == ['emp', 'self', 'student', 'retired'], f'ages: at 58 the statuses are {offered()}')
+    page.click('[data-obst="retired"]')
+    page.click('[data-obst="emp"]')
+    page.click('[data-obback]')
+    page.click('[data-obage="0"]')
+    page.click('.ageteen [data-obage="14"]')
+    for _ in range(3):
+        page.click('[data-obnext]')
+    page.wait_for_timeout(500)
+    st = stored(page)
+    check(st.get('age') == 14 and st.get('status') == ['emp'], f"ages: saved {st.get('age')}, {st.get('status')}")
+    # counts go by age: the learn page, the profile and the topic cards agree
+    page.evaluate("() => { location.hash = 'profile' }")
+    page.wait_for_timeout(300)
+    total = page.evaluate("+document.querySelectorAll('#app .stats3 b')[1].textContent.split('/')[1]")
+    check(60 < total < 150, f'ages: the profile counts {total} lessons for a 14-year-old')
+    page.evaluate("() => { location.hash = 'learn' }")
+    page.wait_for_timeout(300)
+    check(str(total) in page.inner_text('#app .ph small'), 'ages: learn and profile count different lessons')
+    page.close()
+
+
+def check_lesson_moves(browser, lang, check):
+    """In a lesson: swiping towards the start of the line goes on, the other way goes back; each new card and
+    question takes focus and Enter goes on from there; the right answer is not always in the same place."""
+    ctx = browser.new_context(viewport={'width': 390, 'height': 844}, has_touch=True)
+    page = ctx.new_page()
+    seed(page, {**profile(lang), 'age': 15, 'status': ['pupil']})
+    on = 140 if lang in RTL else -140
+    swipe = lambda dx: page.evaluate("""dx => { const el = document.getElementById('lbody');
+      const f = (t, x) => { const p = new Touch({ identifier: 1, target: el, clientX: x, clientY: 400 });
+        el.dispatchEvent(new TouchEvent(t, { bubbles: true, touches: t === 'touchend' ? [] : [p], changedTouches: [p] })) };
+      f('touchstart', 200); f('touchend', 200 + dx) }""", dx)  # noqa: E731
+    head = lambda: page.evaluate("document.querySelector('#stepBox h2').textContent")  # noqa: E731
+    focused = lambda: page.evaluate("document.activeElement === document.querySelector('#stepBox h2')")  # noqa: E731
+    page.evaluate("NETO.open('youth-0')")
+    page.wait_for_timeout(100)
+    first = head()
+    check(focused(), 'moves: the first card did not take focus')
+    swipe(on)
+    second = head()
+    check(second != first, 'moves: a forward swipe did not go on')
+    check(focused(), 'moves: the next card did not take focus')
+    swipe(-on)
+    check(head() == first, 'moves: a backward swipe did not go back')
+    page.keyboard.press('Enter')
+    check(head() == second, 'moves: Enter on the heading did not go on')
+    for _ in range(20):
+        if page.query_selector('#lesson .opt'):
+            break
+        page.keyboard.press('Enter')
+    check(page.query_selector('#lesson .opt') is not None and focused(), 'moves: the question did not take focus')
+    page.screenshot(path=str(OUT / f'{lang}_lesson_question.png'))
+    axe_here(page, lang, check, 'lesson question')
+    page.evaluate('NETO.back()')
+    # answers come in a random order: over these lessons the right one is first, second and last
+    seen = set()
+    for lid in [i for i in page.evaluate('NETO.lessons()') if i.startswith(('youth-', 'pocket-'))]:
+        page.evaluate('id => NETO.open(id)', lid)
+        for _ in range(60):
+            if page.query_selector('#lesson .done2') or page.evaluate("document.getElementById('lesson').hidden"):
+                break
+            if page.query_selector('#lesson .opt:not([disabled])'):
+                page.click('#lesson .opt')
+                page.click('#act')
+                at = page.evaluate("[...document.querySelectorAll('#lesson .opt')].findIndex(b => b.classList.contains('ok'))")
+                if page.locator('#lesson .opt').count() == 3:
+                    seen.add(at)
+            page.click('#act')
+        page.evaluate('NETO.back()')
+    check(seen == {0, 1, 2}, f'moves: the right answer was only in places {sorted(seen)}')
+    ctx.close()
 
 
 def check_pages(page, lang, check):
@@ -361,7 +458,8 @@ def check_backup(browser, lang, check):
     """Back up, reset, restore from the pasted backup: progress comes back."""
     ctx = browser.new_context(accept_downloads=True)
     page = ctx.new_page()
-    seed(page, {**profile(lang), 'done': {'tax-0': 1}, 'xp': 30})
+    ut = {'tax': {'best': 80, 'last': 80, 'tries': 1, 'prev': [], 'weak': [], 'pass': '2026-12-20'}}
+    seed(page, {**profile(lang), 'done': {'tax-0': 1}, 'xp': 30, 'ut': ut, 'bud': {'inc': '9000', 'v': {}}, 'rw': {'r1': 1}})
     page.evaluate("() => { location.hash = 'profile' }")
     page.wait_for_timeout(300)
     with page.expect_download() as d:
@@ -373,12 +471,16 @@ def check_backup(browser, lang, check):
     if not check('tax-0' not in stored(page).get('done', {}), 'backup: reset did not clear progress'):
         ctx.close()
         return
+    s = stored(page)
+    left = [k for k in ('ut', 'bud', 'rw', 'ach') if s.get(k)]
+    check(not left, f'reset: still there after a reset: {left}')
+    check(s.get('age') == 30 and s.get('status') == ['emp', 'student'], 'reset: the profile was cleared')
     page.click('[data-restore]')
     page.fill('#bkText', text)
     page.click('[data-shok]')
     page.wait_for_timeout(400)
     s = stored(page)
-    check('tax-0' in s.get('done', {}) and s.get('xp') == 30, 'backup: restore did not bring progress back')
+    check('tax-0' in s.get('done', {}) and s.get('xp') == 30 and s.get('ut') == ut, 'backup: restore did not bring progress back')
     page.click('[data-restore]')
     page.fill('#bkText', '{"not": "a backup"}')
     page.click('[data-shok]')
@@ -432,6 +534,21 @@ def check_artifact_download(browser, lang, check):
             text = page.evaluate('navigator.clipboard.readText()')
             check('"app":"neto"' in text, 'artifact without downloads: backup was not copied instead')
         ctx.close()
+
+
+def check_chat_prompt(browser, lang, check):
+    """What the assistant is told: today's date, so it knows which figures are current (no model is called)."""
+    page = browser.new_page()
+    page.add_init_script("""window.claude = { use: (n) => Promise.resolve(n !== 'sample' ? null
+      : (msgs) => { window.__asked = msgs[0].content; return Promise.resolve({ text: 'ok' }); }) };""")
+    seed(page, profile(lang))
+    page.fill('#askIn', '106?')
+    page.press('#askIn', 'Enter')
+    page.wait_for_timeout(300)
+    asked = page.evaluate("window.__asked || ''")
+    il = page.evaluate("new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date())")
+    check(f' {il} (' in asked, f'chat: the assistant is not told the date {il}: {asked[-300:]!r}')
+    page.close()
 
 
 def check_slip_terms(page, check):
@@ -489,7 +606,7 @@ def check_blocked_storage(browser, lang, check):
     page.wait_for_timeout(500)
     for _ in range(3):
         if page.query_selector('[data-obage]') and not page.query_selector('[data-obage][aria-pressed=true]'):
-            page.click('[data-obage]')
+            page.click('[data-obage="30"]')
         for sel in ('[data-obst]', '[data-obnext]'):
             if page.query_selector(sel):
                 page.click(sel)
@@ -651,12 +768,33 @@ def check_class(browser, lang, check):
     check(page.evaluate("getComputedStyle(document.querySelector('.tabbar')).display") == 'none', 'class: tab bar still shows')
     page.screenshot(path=str(OUT / f'{lang}_class_pick.png'), full_page=True)
     axe_here(page, lang, check, 'class picker')
+    # the terms open in class mode too, and lead back to the class screens
+    page.click('#app a[href="#privacy"]')
+    page.wait_for_timeout(200)
+    page.click('#app a[href="#terms"]')
+    page.wait_for_timeout(200)
+    check(page.query_selector('#app a[href="#a11y"]') is not None, 'class: the terms link does not open the terms')
+    page.click('#app .back')
+    page.wait_for_timeout(200)
     # teacher login: a wrong password is refused, a test account gets in
     page.click('a[href="#cls-login"]')
     page.wait_for_timeout(200)
     check(page.query_selector('#app a[href="#cls-admin"]') is None, 'class: login screen links the staff-only account tool')
-    line = page.evaluate("NETO.cls.line('e2e.teacher', 'e2e-pass-12345')")
+    # the account comes from the staff tool, as a real one would; it lives in this page load only
+    page.evaluate("() => { location.hash = 'cls-admin' }")
+    page.wait_for_timeout(200)
+    check(len(page.input_value('#clsAP')) == 12, 'class: the account tool did not offer a strong password')
+    page.fill('#clsAU', 'e2e.teacher')
+    page.fill('#clsAP', 'e2e-pass-12345')
+    page.click('#clsAdmin .big-btn')
+    page.wait_for_timeout(1000)
+    line = page.input_value('#clsALine')
+    check('e2e.teacher' in line and 'e2e-pass' not in line, f'class: bad account line: {line!r}')
+    page.screenshot(path=str(OUT / f'{lang}_class_admin.png'), full_page=True)
+    axe_here(page, lang, check, 'account tool')
     page.evaluate('l => NETO.cls.addTeacher(JSON.parse(l))', line)
+    page.evaluate("() => { location.hash = 'cls-login' }")
+    page.wait_for_timeout(300)
     page.fill('#clsLU', 'e2e.teacher')
     page.fill('#clsLP', 'wrong-pass-123')
     page.click('#clsLogin .big-btn')
@@ -942,6 +1080,8 @@ def run(lang):
         page.on('request', lambda r: r.url.startswith(('http:', 'https:')) and outside.append(r.url))
 
         check_onboarding(browser, lang, check)
+        check_ages(browser, lang, check)
+        check_lesson_moves(browser, lang, check)
         seed(page, profile(lang))
         ids = check_lessons(page, check)
         if ids:
@@ -956,6 +1096,7 @@ def run(lang):
         check_slip_terms(page, check)
         check_slip_xray(page, check)
         check_slip_pdf(page, check)
+        check_chat_prompt(browser, lang, check)
         check_backup(browser, lang, check)
         check_artifact_download(browser, lang, check)
         check_two_tabs(browser, lang, check)

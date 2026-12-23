@@ -62,6 +62,7 @@ function classRoute(h) {
       'cls-admin': clsAdminPage,
       a11y: a11yPage,
       privacy: privacyPage,
+      terms: termsPage,
     };
   if (P[h]) P[h]();
   else if (clsTeacher() && h === 'cls-new') clsNewPage();
@@ -246,6 +247,7 @@ function clsTestFinish() {
   act.disabled = false;
   L.phase = 'end';
   L.next = null;
+  focusCard();
 }
 
 /* --- clicks and forms --- */

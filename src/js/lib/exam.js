@@ -12,17 +12,25 @@ const examPool = (lessons) =>
   lessons.flatMap((l) =>
     l.steps.map((s, i) => (s.t === 'q' ? { ...s, _k: l.id + ':' + i, _lid: l.id } : null)).filter(Boolean),
   );
-// n questions from the pool: ones not asked last time (prev = their keys) first, each group shuffled
+// n questions from the pool: ones not asked last time (prev = their keys) first, each group shuffled.
+// Most true/false statements in the lessons are false, so "false" and "true" are kept within one of each
+// other as long as the pool has other questions to use.
 function examPick(pool, prev, n, rnd = Math.random) {
   const was = new Set(prev || []),
-    mix = (a) => {
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(rnd() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
-    };
-  return [...mix(pool.filter((s) => !was.has(s._k))), ...mix(pool.filter((s) => was.has(s._k)))].slice(0, n);
+    tf = [0, 0]; // true/false questions taken so far: [true, false]
+  let left = n;
+  const take = (group) => {
+    const g = mix(group, rnd),
+      got = [];
+    for (; left > 0 && g.length; left--) {
+      const i = g.findIndex((s) => !isTF(s) || tf[s.a] <= tf[1 - s.a]),
+        [s] = g.splice(Math.max(0, i), 1);
+      if (isTF(s)) tf[s.a]++;
+      got.push(s);
+    }
+    return mix(got, rnd); // taken in turns above; asked in any order
+  };
+  return [...take(pool.filter((s) => !was.has(s._k))), ...take(pool.filter((s) => was.has(s._k)))];
 }
 // score of a finished test: qs = the questions asked, wrong = questions answered wrong the first time
 function examScore(qs, wrong) {

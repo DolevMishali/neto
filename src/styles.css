@@ -438,7 +438,8 @@ html[dir=ltr] .rowlink svg.chev{transform:scaleX(-1)}
 .lb .in{padding:26px 22px 24px}
 .lb h2{font-size:1.85rem;font-weight:800;line-height:1.15;letter-spacing:-.01em;margin:14px 0 14px}
 .lb .body{font-size:1.1rem;line-height:1.6;color:color-mix(in srgb,var(--ink) 85%,var(--mute))}
-.lb .tag{font-size:.8rem;padding:5px 12px}
+/* a little ink in the category colour: alone it is too faint for small text in the light theme (WCAG AA) */
+.lb .tag{font-size:.8rem;padding:5px 12px;color:color-mix(in srgb,var(--c) 80%,var(--ink))}
 .lb .cardtop .askc{display:none}
 .more{border:0;background:var(--surf2);border-radius:20px;padding:0 16px}
 .more summary{color:var(--ink);min-height:56px}
@@ -466,6 +467,8 @@ html[data-theme=dark] .lf.no .fb b{color:#ff9aa8}
 .lf.no .big-btn{background:var(--bad);color:var(--oncat);box-shadow:none}
 .lf .fb b{font-size:1.2rem}
 .lf.ok .askc,.lf.no .askc{border:0;background:rgba(255,255,255,.08);color:inherit}
+/* the heading takes focus so screen readers read the new card; it is not a control, so no ring */
+.lesson h2:focus-visible{outline:none}
 .tapz{position:absolute;top:0;bottom:0;width:44px;border:0;background:transparent;z-index:2;padding:0}
 .tapz.prev{inset-inline-start:0}
 .tapz.next{inset-inline-end:0}
@@ -1021,6 +1024,8 @@ html[lang=ar] *{letter-spacing:normal!important}
 .ageticks i.c{height:34px;background:var(--yink)}
 .agebands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .ageb{min-height:48px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:.9375rem}
+.ageteen{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.ageteen .slbl{grid-column:1/-1;margin:4px 0 0}
 .ageb[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
 .oblang{display:flex;flex-direction:column;gap:6px}
 .oblang .slbl{margin:0}

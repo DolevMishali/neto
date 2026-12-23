@@ -21,7 +21,7 @@ const refundFor = () => {
 function home() {
   const next = recNext();
   const T = next && TOPICS[next.topic],
-    pos = next ? T.lessons.indexOf(next) : 0;
+    pos = next && lessonPos(next);
   const recs = recTopics()
     .filter((t) => !next || t !== next.topic)
     .slice(0, 6);
@@ -39,7 +39,7 @@ function home() {
          attrs: `data-go="${next.id}"`,
          cat: T.cat.id,
          k1: `${topicDone(next.topic) ? 'להמשיך מאיפה שעצרת' : 'השיעור הבא'} · ${T.cat.name}`,
-         k2: `שיעור ${pos + 1} מתוך ${T.lessons.length}`,
+         k2: `שיעור ${pos.i} מתוך ${pos.n}`,
          h: 'h2',
          title: next.name,
          sub: `${T.name}<br><span class="why">${whyTopic(next.topic)}</span>`,
@@ -74,8 +74,9 @@ function home() {
  <div class="hscroll">${recs
    .map((t) => {
      const T = TOPICS[t],
-       c = T.cat;
-     return `<button class="rc" style="--c:${c.c};--n:${noteOf(c.id).n}" data-href="topic-${t}"><span class="ic">${SV(CATI[c.id])}</span><b>${T.name}</b><span>${T.lessons.length} ${T.lessons.length > 1 ? 'שיעורים' : 'שיעור'} · ${T.lessons.reduce((a, l) => a + l.min, 0)} דק'</span></button>`;
+       c = T.cat,
+       ls = topicLs(t);
+     return `<button class="rc" style="--c:${c.c};--n:${noteOf(c.id).n}" data-href="topic-${t}"><span class="ic">${SV(CATI[c.id])}</span><b>${T.name}</b><span>${ls.length} ${ls.length > 1 ? 'שיעורים' : 'שיעור'} · ${ls.reduce((a, l) => a + l.min, 0)} דק'</span></button>`;
    })
    .join('')}</div>`
      : ''

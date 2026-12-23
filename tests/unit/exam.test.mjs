@@ -4,8 +4,8 @@ import { describe, it } from 'node:test';
 import { loadApp } from './load.mjs';
 
 const E = loadApp(
-  ['lib/exam.js'],
-  ['EXAM_PASS', 'examSize', 'examPool', 'examPick', 'examScore', 'examRecord'],
+  ['content/helpers.js', 'lib/steps.js', 'lib/exam.js'],
+  ['EXAM_PASS', 'examSize', 'examPool', 'examPick', 'examScore', 'examRecord', 'T', 'isTF'],
 );
 const plain = (x) => JSON.parse(JSON.stringify(x));
 // lessons with n questions each (and a card first)
@@ -70,6 +70,24 @@ describe('exam questions', () => {
     // the 4 questions not asked before all come first
     const fresh = pool.filter((s) => !a.some((x) => x._k === s._k)).map((s) => s._k);
     assert.deepEqual(new Set(b.slice(0, 4).map((s) => s._k)), new Set(fresh));
+  });
+  it('keeps true and false within one of each other when the pool has other questions', () => {
+    // 9 false and 2 true statements and 12 choice questions, as in a real class unit
+    const steps = [
+      ...Array.from({ length: 9 }, (_, i) => E.T('f' + i, 0)),
+      ...Array.from({ length: 2 }, (_, i) => E.T('t' + i, 1)),
+      ...Array.from({ length: 12 }, (_, i) => ({ t: 'q', q: 'c' + i, o: ['a', 'b', 'c'], a: 0 })),
+    ];
+    const p = E.examPool([{ id: 'u', steps }]);
+    for (let i = 1; i <= 50; i++) {
+      const tf = E.examPick(p, [], 10, seeded(i)).filter((s) => E.isTF(s)),
+        yes = tf.filter((s) => s.a === 0).length;
+      assert.ok(Math.abs(tf.length - 2 * yes) <= 1, `seed ${i}: ${yes} true of ${tf.length}`);
+    }
+  });
+  it('still fills the test when only true/false questions are left', () => {
+    const p = E.examPool([{ id: 'u', steps: Array.from({ length: 6 }, (_, i) => E.T('f' + i, 0)) }]);
+    assert.equal(E.examPick(p, [], 5, seeded(1)).length, 5);
   });
   it('does not change the pool', () => {
     const keys = pool.map((s) => s._k).join();

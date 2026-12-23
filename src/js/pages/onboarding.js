@@ -1,8 +1,10 @@
 // Onboarding (age, status, interests).
 /* ===== onboarding (3 steps) ===== */
+// teen: "up to 17" was tapped and the exact age is still to be chosen (lessons differ a lot between 12 and 17)
 let OB = { step: 0, age: '', st: [], ints: [] };
+const TEENS = [12, 13, 14, 15, 16, 17];
 const AGEQ = [
-  ['עד 17', 16, 12, 17],
+  ['עד 17', 0, 12, 17],
   ['18–24', 22, 18, 24],
   ['25–34', 30, 25, 34],
   ['35–49', 42, 35, 49],
@@ -16,11 +18,27 @@ function obTicks() {
   for (let i = -10; i <= 10; i++) h += `<i class="${i === 0 ? 'c' : (a + i) % 5 === 0 ? 'm' : ''}"></i>`;
   return h;
 }
-const obBands = () =>
-  AGEQ.map(([t, a, lo, hi]) => {
-    const v = parseInt(OB.age, 10);
-    return `<button class="ageb" aria-pressed="${v >= lo && v <= hi}" data-obage="${a}"><bdi dir="${/^[0-9]/.test(t) ? 'ltr' : 'auto'}">${t}</bdi></button>`;
-  }).join('');
+// the age bands; "up to 17" opens a row with the exact ages
+function obBands() {
+  const v = parseInt(OB.age, 10),
+    teen = OB.teen || (v >= 12 && v <= 17);
+  return (
+    AGEQ.map(([t, a, lo, hi]) => {
+      const on = a ? v >= lo && v <= hi : teen;
+      return `<button class="ageb" aria-pressed="${on}" ${a ? '' : `aria-expanded="${teen}" `}data-obage="${a}"><bdi dir="${/^[0-9]/.test(t) ? 'ltr' : 'auto'}">${t}</bdi></button>`;
+    }).join('') +
+    (teen
+      ? `<div class="ageteen" role="group" aria-labelledby="obTeen"><p class="slbl" id="obTeen">באיזה גיל בדיוק?</p>${TEENS.map((a) => `<button class="ageb num" aria-pressed="${v === a}" data-obage="${a}">${a}</button>`).join('')}</div>`
+      : '')
+  );
+}
+// the statuses that suit the age just given (all of them when it was skipped)
+const obStatus = () => STATUS.filter(([k]) => stFits(k, parseInt(OB.age, 10)));
+function obStatusHint(list) {
+  if (list.length === 1) return 'בגיל שבחרת יש כאן אפשרות אחת. אפשר גם לדלג.';
+  if (!list.some(([k]) => k === 'student')) return 'אפשר לבחור כמה, למשל תלמיד/ה שגם עובד/ת כשכיר/ה.';
+  return 'אפשר לבחור כמה, למשל סטודנט/ית שגם עובד/ת כשכיר/ה.';
+}
 function obPage() {
   document.body.classList.add('onb');
   const st = OB.step;
@@ -34,9 +52,10 @@ function obPage() {
   <div class="ageticks" aria-hidden="true">${obTicks()}</div>
   <p class="err" id="obErr" role="alert"></p>
   <div class="agebands">${obBands()}</div>`;
+  const sts = obStatus();
   if (st === 1)
-    body = `<h1>מה המצב שלך היום?</h1><p>אפשר לבחור כמה, למשל סטודנט/ית שגם עובד/ת כשכיר/ה.</p>
-  <div role="group" aria-label="מצב תעסוקתי" style="display:grid;gap:10px">${STATUS.map(([k, t, s, c, ic]) => `<button class="opick" role="checkbox" aria-checked="${OB.st.includes(k)}" data-obst="${k}" style="--c:${c}"><span class="ic">${SV(ic)}</span><span style="flex:1"><b>${t}</b><span class="s">${s}</span></span><span class="ck" aria-hidden="true">${SV('M5 12l5 5 9-10', 3)}</span></button>`).join('')}</div>`;
+    body = `<h1>מה המצב שלך היום?</h1><p>${obStatusHint(sts)}</p>
+  <div role="group" aria-label="מצב תעסוקתי" style="display:grid;gap:10px">${sts.map(([k, t, s, c, ic]) => `<button class="opick" role="checkbox" aria-checked="${OB.st.includes(k)}" data-obst="${k}" style="--c:${c}"><span class="ic">${SV(ic)}</span><span style="flex:1"><b>${t}</b><span class="s">${s}</span></span><span class="ck" aria-hidden="true">${SV('M5 12l5 5 9-10', 3)}</span></button>`).join('')}</div>`;
   if (st === 2)
     body = `<h1>מה הכי מעניין אותך עכשיו?</h1><p>אפשר לבחור כמה. נתחיל משם.</p>
   <div class="ichips">${INTS.map(([t, c], i) => {
@@ -53,8 +72,16 @@ function obPage() {
   if (st === 0)
     setTimeout(() => {
       const i = $('obAge');
-      if (i && !OB.age) i.focus();
+      if (i && !OB.age && !OB.teen) i.focus();
     }, 50);
+}
+// "up to 17" without the exact age: ask for it, and stay on the step
+function obTeenAsk() {
+  if (OB.step || !OB.teen || OB.age) return false;
+  $('obErr').textContent = 'צריך לבחור גיל מדויק, כי השיעורים משתנים לפי הגיל.';
+  const b = app.querySelector('.ageteen [data-obage]');
+  if (b) b.focus();
+  return true;
 }
 function obFinish() {
   const a = parseInt(OB.age, 10);
@@ -63,7 +90,8 @@ function obFinish() {
   // the day the age was entered, so it can grow with time (ageRoll in lib/age-profiles.js)
   if (S.age) S.ageAt = day();
   else delete S.ageAt;
-  S.status = OB.st.length ? [...OB.st] : null;
+  const st = OB.st.filter((k) => stFits(k, S.age)); // the age may have changed after the status was chosen
+  S.status = st.length ? st : null;
   S.ints = OB.ints;
   S.ageSet = 1;
   S.hm = null;
@@ -83,7 +111,11 @@ app.addEventListener('click', (e) => {
   const t = e.target;
   const ag = t.closest('[data-obage]');
   if (ag) {
-    OB.age = ag.dataset.obage;
+    const a = +ag.dataset.obage,
+      v = parseInt(OB.age, 10);
+    // "up to 17": open the exact ages (a second tap closes them); any other button is an age
+    OB.teen = !a && !OB.teen;
+    if (a || !(OB.teen && v >= 12 && v <= 17)) OB.age = a ? String(a) : '';
     obPage();
     focusBack(ag);
     return;
@@ -92,6 +124,7 @@ app.addEventListener('click', (e) => {
   if (adj) {
     const a = parseInt(OB.age, 10);
     OB.age = String(Math.max(12, Math.min(110, (a >= 12 ? a : 24) + +adj.dataset.obstep)));
+    OB.teen = false;
     obPage();
     focusBack(adj);
     return;
@@ -119,6 +152,7 @@ app.addEventListener('click', (e) => {
     return;
   }
   if (t.closest('[data-obskip]')) {
+    if (obTeenAsk()) return;
     if (OB.step < 2) {
       OB.step++;
       obPage();
@@ -128,6 +162,7 @@ app.addEventListener('click', (e) => {
   }
   if (t.closest('[data-obnext]')) {
     if (OB.step === 0) {
+      if (obTeenAsk()) return;
       const v = ($('obAge') || {}).value;
       if (v) {
         const a = parseInt(v, 10);
@@ -148,6 +183,7 @@ app.addEventListener('click', (e) => {
 app.addEventListener('input', (e) => {
   if (e.target.id !== 'obAge') return;
   OB.age = e.target.value;
+  if (OB.age) OB.teen = false;
   const tk = app.querySelector('.ageticks'),
     bd = app.querySelector('.agebands');
   if (tk) tk.innerHTML = obTicks();

@@ -55,7 +55,7 @@ function profilePage() {
    val: lv.n,
    extra: `<span class="lvbar" role="progressbar" aria-label="התקדמות לרמה הבאה" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${lv.pct}" style="--from:0;--to:${lv.pct / 100}"><i></i></span>`,
  })}
- <div class="stats3"><div><b class="num y">${S.xp}</b><span>נקודות</span></div><div><b class="num" dir="ltr">${n}/${ALL.length}</b><span>שיעורים</span></div><div><b class="num f">${S.streak}</b><span>ימי רצף</span></div></div>
+ <div class="stats3"><div><b class="num y">${S.xp}</b><span>נקודות</span></div><div><b class="num" dir="ltr">${n}/${myN()}</b><span>שיעורים</span></div><div><b class="num f">${S.streak}</b><span>ימי רצף</span></div></div>
  <div class="week" role="img" aria-label="פעילות השבוע: ${act} מתוך 7 ימים">${wk
    .map((w) => {
      const on = days.includes(w.k);

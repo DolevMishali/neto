@@ -66,9 +66,8 @@ $('tapPrev').addEventListener('click', () => lessonNav(-1));
         dx = t.clientX - x0,
         dy = t.clientY - y0;
       x0 = null;
-      if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-      const rtl = document.documentElement.dir === 'rtl';
-      lessonNav(dx < 0 === rtl ? 1 : -1);
+      const d = swipeDir(dx, dy, document.documentElement.dir === 'rtl');
+      if (d) lessonNav(d);
     },
     { passive: true },
   );
@@ -99,7 +98,7 @@ function openLesson(id, obj, preview) {
   L = {
     l,
     preview: !open,
-    steps: l.steps.map((s, i) => ({ ...s, _k: s._k || l.id + ':' + i })),
+    steps: l.steps.map((s, i) => mixOpts({ ...s, _k: s._k || l.id + ':' + i })),
     i: 0,
     sel: null,
     phase: 'ans',
@@ -109,20 +108,19 @@ function openLesson(id, obj, preview) {
   $('lbody').removeAttribute('tabindex'); // set only on a test's result screen
   lesson.style.setProperty('--c', TOPICS[l.topic].cat.c);
   $('lTitle').textContent = l.name;
+  const pos = lessonPos(l);
   $('lSub').textContent =
     TOPICS[l.topic].name +
     (l.utest ? ' · מבחן סוף נושא' : '') +
-    (!l.exam && TOPICS[l.topic].lessons.length > 1
-      ? ' · ' + (TOPICS[l.topic].lessons.indexOf(l) + 1) + '/' + TOPICS[l.topic].lessons.length
-      : '');
+    (!l.exam && pos.n > 1 ? ' · ' + pos.i + '/' + pos.n : '');
   // modal: what is behind the lesson cannot be reached by Tab or a screen reader
   lessonOpener = document.activeElement;
   [app, $('tabbar')].forEach((e) => e && (e.inert = true));
   lesson.hidden = false;
   document.body.style.overflow = 'hidden';
   document.body.classList.add('notab');
+  $('closeL').focus(); // for a step with no heading of its own (the payslip tour)
   step();
-  $('closeL').focus();
 }
 // hide the lesson and give the page behind it back (scroll, tab bar, and no longer inert)
 function hideLesson() {
@@ -141,6 +139,14 @@ function closeLesson() {
 }
 // the element that opened the lesson, to return focus to on close
 let lessonOpener = null;
+// Move focus to the heading of the card, question or result just drawn, so a screen reader reads it.
+// Enter still goes on from there (see keydown below).
+function focusCard() {
+  const h = box.querySelector('h2');
+  if (!h) return;
+  h.tabIndex = -1;
+  h.focus({ preventScroll: true });
+}
 
 function step() {
   const s = L.steps[L.i];
@@ -158,15 +164,16 @@ function step() {
     return;
   }
   if (s.t === 'c') {
-    box.innerHTML = `<div class="cardtop"><span class="tag">${s.tag || TOPICS[L.l.topic].name}</span></div><h2>${s.h}</h2><div class="body">${s.b}${s.x ? cmpHTML() : ''}</div>${s.ex ? `<details class="more"><summary>${exLabel(s.ex.h)}</summary><div class="body">${s.ex.b}</div></details>` : ''}`;
+    box.innerHTML = `<div class="cardtop"><span class="tag" id="stTag">${s.tag || TOPICS[L.l.topic].name}</span></div><h2 aria-describedby="stTag">${s.h}</h2><div class="body">${s.b}${s.x ? cmpHTML() : ''}</div>${s.ex ? `<details class="more"><summary>${exLabel(s.ex.h)}</summary><div class="body">${s.ex.b}</div></details>` : ''}`;
     act.textContent = 'הבנתי';
     act.disabled = false;
   } else {
-    box.innerHTML = `<span class="tag">${s.retry ? 'עוד ניסיון' : 'שאלה'}</span><h2>${s.q}</h2><div class="opts" role="radiogroup" aria-label="תשובות">${s.o.map((o, i) => `<button class="opt" role="radio" aria-checked="false" data-o="${i}" data-n="${i + 1}">${o}</button>`).join('')}</div>${s.r ? `<details class="peek"><summary>הצצה בתלוש</summary>${slipDoc(false)}</details>` : ''}`;
+    box.innerHTML = `<span class="tag" id="stTag">${s.retry ? 'עוד ניסיון' : 'שאלה'}</span><h2 aria-describedby="stTag">${s.q}</h2><div class="opts" role="radiogroup" aria-label="תשובות">${s.o.map((o, i) => `<button class="opt" role="radio" aria-checked="false" data-o="${i}" data-n="${i + 1}">${o}</button>`).join('')}</div>${s.r ? `<details class="peek"><summary>הצצה בתלוש</summary>${slipDoc(false)}</details>` : ''}`;
     act.textContent = 'בדיקה';
     act.disabled = true;
   }
   box.parentElement.scrollTop = 0;
+  focusCard();
 }
 
 let playT = null;
@@ -209,6 +216,9 @@ function tourShow() {
   act.textContent = last ? 'לשאלות' : 'הבא';
   act.disabled = false;
   segDraw((L.i + L.k / STOPS.length) / L.steps.length);
+  // what had focus was just redrawn (the card before the tour, or the "back" button): the text is read out
+  // as a live region, and the next button takes focus
+  if (document.activeElement === document.body) act.focus({ preventScroll: true });
 }
 function check() {
   const s = L.steps[L.i];
@@ -241,7 +251,7 @@ function check() {
   if (!ok) {
     if (!s.retry) {
       L.firstWrong.add(s.q);
-      if (!L.l.exam) L.steps.push({ ...s, retry: true }); // a unit test counts the first answer only
+      if (!L.l.exam) L.steps.push(mixOpts({ ...s, retry: true })); // a unit test counts the first answer only
       if (!/^(mine|review)/.test(L.l.id) || rv) missAdd(s._k, rv);
     }
   } else if (rv) {
@@ -322,7 +332,9 @@ $('lesson').addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => {
   if (lesson.hidden) return;
   if (e.key === 'Escape') closeLesson();
-  if (e.key === 'Enter' && !act.disabled && document.activeElement === document.body) act.click();
+  const at = document.activeElement;
+  if (e.key === 'Enter' && !e.repeat && !act.disabled && (at === document.body || at.matches('#stepBox h2')))
+    act.click();
   if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.target.closest('input,textarea')) {
     const rtl = document.documentElement.dir === 'rtl';
     lessonNav((e.key === 'ArrowLeft') === rtl ? 1 : -1);
