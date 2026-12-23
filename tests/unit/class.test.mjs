@@ -104,8 +104,13 @@ describe('teacher accounts', () => {
     for (const t of C.TEACHERS) {
       assert.equal(t.length, 3);
       assert.match(t[0], /^[a-z0-9._-]{3,24}$/);
+      assert.match(t[1], /^[A-Za-z0-9+/]{16}$/);
       assert.match(t[2], /^[A-Za-z0-9+/]{43}=$/);
     }
+  });
+  it('each user name in the account list appears once', () => {
+    const names = C.TEACHERS.map((t) => t[0]);
+    assert.equal(new Set(names).size, names.length);
   });
   it('a line made by the tool lets that user in, and nobody else', async () => {
     const row = JSON.parse(await C.teacherLine('Teacher.One', 'correct-horse-9'));

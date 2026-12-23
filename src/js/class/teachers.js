@@ -4,7 +4,7 @@
    (PBKDF2-SHA256, CLS_ITER rounds, 256 bits, base64). To add a teacher, paste the line the tool shows.
    The check runs in the browser, so it keeps people who do not have an account out of the teacher
    screens; it is not a server login. Passwords are long and random, so the hashes can't be guessed back. */
-const TEACHERS = [];
+const TEACHERS = [['teacher', 'Q4UhjJXggJG94tpq', 'c1V//2XS6CvvXPp0/wg7rRQjzXZh7oXG6t5JicwLkOU=']];
 const CLS_ITER = 150000;
 const b64 = (u8) => btoa(String.fromCharCode(...u8));
 const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
