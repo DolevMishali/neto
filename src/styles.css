@@ -438,7 +438,8 @@ html[dir=ltr] .rowlink svg.chev{transform:scaleX(-1)}
 .lb .in{padding:26px 22px 24px}
 .lb h2{font-size:1.85rem;font-weight:800;line-height:1.15;letter-spacing:-.01em;margin:14px 0 14px}
 .lb .body{font-size:1.1rem;line-height:1.6;color:color-mix(in srgb,var(--ink) 85%,var(--mute))}
-.lb .tag{font-size:.8rem;padding:5px 12px}
+/* a little ink in the category colour: alone it is too faint for small text in the light theme (WCAG AA) */
+.lb .tag{font-size:.8rem;padding:5px 12px;color:color-mix(in srgb,var(--c) 80%,var(--ink))}
 .lb .cardtop .askc{display:none}
 .more{border:0;background:var(--surf2);border-radius:20px;padding:0 16px}
 .more summary{color:var(--ink);min-height:56px}
