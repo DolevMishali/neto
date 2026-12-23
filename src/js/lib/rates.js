@@ -40,7 +40,7 @@ const RATES = {
     src: 'כל זכות',
     url: SRC.kz,
     eff: 'קבוע',
-    note: 'השנה הוותיקה ביותר נסגרת ב-31 בדצמבר. ב-2026 זו שנת המס 2020.',
+    note: 'השנה הוותיקה ביותר נסגרת ב-31 בדצמבר.',
   },
   creditPoint: {
     v: 242,
@@ -97,6 +97,15 @@ const RATES = {
     src: 'ביטוח לאומי',
     url: SRC.btl,
     eff: '2026',
+  },
+  blTestTop: {
+    v: 14402,
+    t: 'הכנסה ליחיד שמעליה לא משולמת קצבת אזרח ותיק עד גיל 70',
+    f: '₪',
+    src: 'ביטוח לאומי',
+    url: 'https://www.btl.gov.il/benefits/old_age/Pages/%D7%A7%D7%A6%D7%91%D7%AA%20%D7%96%D7%A7%D7%A0%D7%94%20%D7%99%D7%97%D7%A1%D7%99%D7%AA.aspx',
+    eff: '2026',
+    checked: '2026-12-23',
   },
   pensionExempt: {
     v: 0.575,
@@ -578,7 +587,8 @@ const RATES = {
     t: 'מס רכישה על דירה נוספת: השיעור עד התקרה הראשונה (6,055,070 ₪)',
     src: 'כל זכות (לפי רשות המסים)',
     url: 'https://www.kolzchut.org.il/he/%D7%97%D7%99%D7%A9%D7%95%D7%91_%D7%9E%D7%A1_%D7%A8%D7%9B%D7%99%D7%A9%D7%94',
-    eff: 'מ-16.1.2024 (המדרגות מוקפאות, צפויות להישאר עד ינואר 2028)',
+    eff: '16.1.2024 עד 10.2.2027',
+    // temporary order; no extension published by 2026-12-23: recheck on 2027-02-11
     checked: '2026-12-14',
   },
   purchTaxAdd: {
@@ -586,7 +596,8 @@ const RATES = {
     t: 'מדרגות מס רכישה לדירה נוספת (₪)',
     src: 'כל זכות (לפי רשות המסים)',
     url: 'https://www.kolzchut.org.il/he/%D7%97%D7%99%D7%A9%D7%95%D7%91_%D7%9E%D7%A1_%D7%A8%D7%9B%D7%99%D7%A9%D7%94',
-    eff: 'מ-16.1.2024 (המדרגות מוקפאות, צפויות להישאר עד ינואר 2028)',
+    eff: '16.1.2024 עד 10.2.2027',
+    // temporary order; no extension published by 2026-12-23: recheck on 2027-02-11
     checked: '2026-12-14',
   },
   mortVarMax: {
@@ -947,6 +958,23 @@ const RATES = {
     url: 'https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%97%D7%94_%D7%91%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9C%D7%90%D7%96%D7%A8%D7%97%D7%99%D7%9D_%D7%95%D7%AA%D7%99%D7%A7%D7%99%D7%9D',
     eff: 'ינואר 2026',
     checked: '2026-12-14',
+  },
+  seniorArnonaIncome2: {
+    v: '20,434.5',
+    t: 'הנחה של 30% בארנונה כשגרים בדירה כמה אזרחים ותיקים: תקרת ההכנסה לכולם יחד',
+    src: 'כל זכות',
+    url: 'https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%97%D7%94_%D7%91%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9C%D7%90%D7%96%D7%A8%D7%97%D7%99%D7%9D_%D7%95%D7%AA%D7%99%D7%A7%D7%99%D7%9D',
+    eff: 'ינואר 2026',
+    checked: '2026-12-23',
+  },
+  allocMin: {
+    v: 5000,
+    t: 'חשבונית מס לעסק: הסכום לפני מע"מ שמעליו צריך מספר הקצאה',
+    f: '₪',
+    src: 'רשות המסים',
+    url: 'https://www.gov.il/he/service/request-assignment-number-for-tax-invoice',
+    eff: 'מ-1.6.2026',
+    checked: '2026-12-23',
   },
   dischargedUnempMinDaily: {
     v: '141.48',

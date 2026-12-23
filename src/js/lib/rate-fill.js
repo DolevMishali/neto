@@ -1,4 +1,5 @@
-// Lesson text can name a RATES figure as {{R:key}}: fill each one in, in the chosen language.
+// Lesson text can name a RATES figure as {{R:key}}, or a year as {{Y:n}} (this year in Israel minus n):
+// fill each one in, in the chosen language.
 /* ===== rate placeholders =====
    Runs once at load, after the language is set (strings are already translated) and after
    ui/format.js (rateTxt, nf, nf0). An unknown key becomes an empty string. */
@@ -10,7 +11,13 @@ function rateVal(k) {
   if (r.f === 'n') return String(r.v);
   return Number.isInteger(r.v) ? nf0(r.v) : nf(r.v);
 }
-const fillRates = (s) => (typeof s === 'string' ? s.replace(/\{\{R:(\w+)\}\}/g, (m, k) => rateVal(k)) : s);
+const THIS_YEAR = ilToday().getFullYear();
+const fillRates = (s) =>
+  typeof s === 'string'
+    ? s
+        .replace(/\{\{R:(\w+)\}\}/g, (m, k) => rateVal(k))
+        .replace(/\{\{Y:(\d+)\}\}/g, (m, n) => String(THIS_YEAR - n))
+    : s;
 ALL.forEach((l) =>
   l.steps.forEach((st) => {
     for (const f of ['h', 'b', 'q', 'e']) if (st[f]) st[f] = fillRates(st[f]);
