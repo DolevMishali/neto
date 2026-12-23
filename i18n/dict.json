@@ -1675,7 +1675,6 @@
 "\" aria-label=\"הסתרת התזכורת\">×</button></div>": "\" aria-label=\"Hide the reminder\">×</button></div>",
 "החזר מס לשכירים: כמה שנות מס אחורה אפשר לבקש": "Tax refund for employees: how many tax years back you can claim",
 "היום הוא היום האחרון": "Today is the last day",
-"השנה הוותיקה ביותר נסגרת ב-31 בדצמבר. ב-2026 זו שנת המס 2020.": "The oldest year closes on December 31. In 2026 that is tax year 2020.",
 "נשאר יום אחד": "One day left",
 "נשארו ": "",
 "קבוע": "Fixed",
@@ -2624,7 +2623,6 @@
 "איך מתאמים": "How to coordinate",
 "<p>אם השכר בעבודה הראשית נמוך מהסף, בתחילת השנה נותנים למעסיק השני טופס הצהרה על ההכנסה אצל המעסיק העיקרי (טופס 644). אפשר גם להפיק אישור באתר ביטוח לאומי, עם התלושים האחרונים.</p>": "<p>If your pay at your main job is below the threshold, at the start of the year give the second employer a form declaring your income at your main employer (Form 644). You can also get a certificate on the National Insurance website, with your latest payslips.</p>",
 "נוכה יותר מדי?": "Too much deducted?",
-"<p>ביטוח לאומי לא מחזיר מיוזמתו. צריך להגיש בקשה להחזר דמי ביטוח לאומי ודמי ביטוח בריאות.</p>": "<p>National Insurance doesn't refund on its own initiative. You need to submit a request for a refund of National Insurance and health insurance contributions.</p>",
 "מי שעשה תיאום מס ברשות המסים כבר מסודר גם בביטוח לאומי.": "Someone who did tax coordination with the Tax Authority is already sorted with National Insurance too.",
 "אלה שני תיאומים נפרדים.": "These are two separate coordinations.",
 "בלי תיאום, איך המעסיק השני מנכה ביטוח לאומי?": "Without coordination, how does the second employer deduct National Insurance?",
@@ -9963,5 +9961,12 @@
 "אין שורות להוספה.": "No lines to add.",
 "נוספה תוצאה אחת": "One result added",
 "נוספו ": "Added ",
-"שורה ": "Line "
+"שורה ": "Line ",
+"ב-31 בדצמבר נסגרות שנים ישנות": "Old years close on December 31",
+"<p>החזר מס הכנסה אפשר לבקש עד {{R:refundYears}} שנים אחרי סוף שנת המס. לכן בקשה על <b>{{Y:6}}</b> אפשר להגיש רק עד <b>31.12.{{Y:0}}</b>.</p><p>להחזר של ביטוח לאומי יש 7 שנים: בקשה על <b>{{Y:7}}</b> מגישים עד סוף {{Y:0}}.</p>": "<p>You can claim an income tax refund up to {{R:refundYears}} years after the tax year ends. So a claim for <b>{{Y:6}}</b> can be filed only until <b>31.12.{{Y:0}}</b>.</p><p>For a National Insurance refund you have 7 years: file a claim for <b>{{Y:7}}</b> by the end of {{Y:0}}.</p>",
+"בינואר עדיין אפשר להגיש בקשת החזר מס על השנה הוותיקה ביותר שהייתה פתוחה בדצמבר.": "In January you can still file a tax refund claim for the oldest year that was open in December.",
+"השנה הוותיקה ביותר נסגרת ב-31 בדצמבר, ואחר כך אי אפשר לבקש עליה החזר.": "The oldest year closes on December 31, and after that you can no longer claim a refund for it.",
+"<p>ביטוח לאומי לא מחזיר מיוזמתו. צריך להגיש בקשה להחזר דמי ביטוח לאומי ודמי ביטוח בריאות.</p><p>אפשר לבקש עד 7 שנים אחרי סוף השנה שבה נוכה הכסף. על {{Y:7}} מגישים עד סוף {{Y:0}}.</p>": "<p>National Insurance doesn't refund on its own initiative. You need to submit a request for a refund of National Insurance and health insurance contributions.</p><p>You can apply up to 7 years after the end of the year the money was deducted. For {{Y:7}}, apply by the end of {{Y:0}}.</p>",
+"החזר דמי ביטוח לאומי": "National Insurance refund",
+"השנה הוותיקה ביותר נסגרת ב-31 בדצמבר.": "The oldest year closes on December 31."
 }
