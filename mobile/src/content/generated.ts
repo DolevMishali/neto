@@ -500,8 +500,8 @@ export const CONTENT: ContentBundle = {
         "en": "National Insurance and health tax"
        },
        "b": {
-        "he": "<p>מנוכים מכל עובד. בזכותם מגיעות קצבאות כמו דמי אבטלה, דמי לידה ונכות, ומהם ממומן סל הבריאות בקופת החולים.</p><p>על החלק הנמוך של השכר משלמים שיעור מופחת, ועל החלק שמעליו שיעור מלא.</p>",
-        "en": "<p>Deducted from every employee. They fund benefits like unemployment, maternity and disability pay, and the health basket at your HMO.</p><p>A reduced rate applies to the lower part of your salary, and the full rate to the part above it.</p>"
+        "he": "<p>מנוכים מהשכר של רוב העובדים מגיל 18. לפני גיל 18 המעסיק משלם לבד, ואסור לו להוריד את זה מהשכר. בזכותם מגיעות קצבאות כמו דמי אבטלה, דמי לידה ונכות, ומהם ממומן סל הבריאות בקופת החולים.</p><p>על החלק הנמוך של השכר משלמים שיעור מופחת, ועל החלק שמעליו שיעור מלא.</p>",
+        "en": "<p>Deducted from most employees' pay from age 18. Before 18 the employer pays alone, and may not take it out of your pay. They fund benefits like unemployment, maternity and disability pay, and the health basket at your HMO.</p><p>A reduced rate applies to the lower part of your salary, and the full rate to the part above it.</p>"
        },
        "ex": null
       },
@@ -1204,6 +1204,13 @@ export const CONTENT: ContentBundle = {
     "en": "How much goes in, and when to retire"
    },
    "kz": [
+    {
+     "label": {
+      "he": "קצבת זקנה יחסית (ביטוח לאומי)",
+      "en": "Partial old-age pension (National Insurance)"
+     },
+     "url": "https://www.btl.gov.il/benefits/old_age/Pages/%D7%A7%D7%A6%D7%91%D7%AA%20%D7%96%D7%A7%D7%A0%D7%94%20%D7%99%D7%97%D7%A1%D7%99%D7%AA.aspx"
+    },
     {
      "label": {
       "he": "גיל פרישה מעבודה",
@@ -2079,6 +2086,13 @@ export const CONTENT: ContentBundle = {
    "kz": [
     {
      "label": {
+      "he": "תשלום עבור שירות מילואים לשכירים",
+      "en": "Pay for reserve duty for employees"
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%A2%D7%91%D7%95%D7%A8_%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%9E%D7%99%D7%9C%D7%95%D7%90%D7%99%D7%9D_%D7%9C%D7%A9%D7%9B%D7%99%D7%A8%D7%99%D7%9D"
+    },
+    {
+     "label": {
       "he": "נקודות זיכוי ללוחמי מילואים",
       "en": "Tax credit points for reserve combat soldiers"
      },
@@ -2330,6 +2344,13 @@ export const CONTENT: ContentBundle = {
    "kz": [
     {
      "label": {
+      "he": "ימי מחלה עקב מחלת הורה",
+      "en": "Sick days for a parent's illness"
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%99%D7%9E%D7%99_%D7%9E%D7%97%D7%9C%D7%94_%D7%A2%D7%A7%D7%91_%D7%9E%D7%97%D7%9C%D7%AA_%D7%94%D7%95%D7%A8%D7%94"
+    },
+    {
+     "label": {
       "he": "ימי מחלה",
       "en": "Sick days"
      },
@@ -2422,6 +2443,13 @@ export const CONTENT: ContentBundle = {
    "kz": [
     {
      "label": {
+      "he": "בקשת מספר הקצאה לחשבונית מס (רשות המסים)",
+      "en": "Requesting an allocation number for a tax invoice (Tax Authority)"
+     },
+     "url": "https://www.gov.il/he/service/request-assignment-number-for-tax-invoice"
+    },
+    {
+     "label": {
       "he": "עוסק פטור",
       "en": "Exempt dealer (osek patur)"
      },
@@ -2512,6 +2540,13 @@ export const CONTENT: ContentBundle = {
     "en": "Staffing agencies, unpaid leave, discrimination and sexual harassment"
    },
    "kz": [
+    {
+     "label": {
+      "he": "תשלום דמי פגיעה (ביטוח לאומי)",
+      "en": "Payment of injury allowance (National Insurance)"
+     },
+     "url": "https://www.btl.gov.il/benefits/Work_Injury/%d7%93%d7%9e%d7%99%20%d7%a4%d7%92%d7%99%d7%a2%d7%94/Pages/%d7%aa%d7%a9%d7%9c%d7%95%d7%9d%20%d7%93%d7%9e%d7%99%20%d7%94%d7%a4%d7%92%d7%99%d7%a2%d7%94.aspx"
+    },
     {
      "label": {
       "he": "עובדי קבלן כוח אדם",
@@ -3835,6 +3870,13 @@ export const CONTENT: ContentBundle = {
    "kz": [
     {
      "label": {
+      "he": "מועדי מכירת הדירה הקודמת (רשות המסים, 2026)",
+      "en": "Deadlines for selling the previous home (Tax Authority, 2026)"
+     },
+     "url": "https://www.gov.il/BlobFolder/policy/inst-02-2026-1/he/realestate_inst-02-2026.pdf"
+    },
+    {
+     "label": {
       "he": "מהו מס רכישה",
       "en": "What is purchase tax"
      },
@@ -4321,6 +4363,13 @@ export const CONTENT: ContentBundle = {
     "en": "Mechir LaMishtaken, Mechir Matara: eligibility, the lottery and what's allowed afterwards"
    },
    "kz": [
+    {
+     "label": {
+      "he": "תנאי הזכאות להגרלות (מועצת מקרקעי ישראל, 24.5.2026)",
+      "en": "Eligibility conditions for the lotteries (Israel Land Council, 24.5.2026)"
+     },
+     "url": "https://www.gov.il/BlobFolder/policy/council-discuss-24052026/he/council_decisions_24052026_S4.7.pdf"
+    },
     {
      "label": {
       "he": "דירה בהנחה (מחיר למשתכן)",
@@ -4905,7 +4954,15 @@ export const CONTENT: ContentBundle = {
     "he": "קרדיט, תשלומים ונתוני אשראי",
     "en": "Credit deals, installments and credit data"
    },
-   "kz": [],
+   "kz": [
+    {
+     "label": {
+      "he": "ביטול עסקה באשראי בשל חדלות פירעון של הספק",
+      "en": "Cancelling a credit card purchase when the supplier is insolvent"
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%9C_%D7%A2%D7%A1%D7%A7%D7%94_%D7%91%D7%90%D7%A9%D7%A8%D7%90%D7%99_%D7%91%D7%A9%D7%9C_%D7%97%D7%93%D7%9C%D7%95%D7%AA_%D7%A4%D7%99%D7%A8%D7%A2%D7%95%D7%9F_%D7%A9%D7%9C_%D7%94%D7%A1%D7%A4%D7%A7"
+    }
+   ],
    "lessons": [
     {
      "id": "credit-0",
@@ -4955,8 +5012,8 @@ export const CONTENT: ContentBundle = {
      "id": "credit-4",
      "i": 4,
      "name": {
-      "he": "כרטיס נטען: כמו מזומן בארנק",
-      "en": "Prepaid card: like cash in your wallet"
+      "he": "כרטיס נטען: מה קורה כשהוא אובד",
+      "en": "Prepaid card: what happens when it goes missing"
      },
      "min": 3,
      "qs": 3,
@@ -4986,7 +5043,15 @@ export const CONTENT: ContentBundle = {
     "he": "פישינג, תשואה מובטחת ופירמידות",
     "en": "Phishing, guaranteed returns and pyramid schemes"
    },
-   "kz": [],
+   "kz": [
+    {
+     "label": {
+      "he": "סקירת פניות הציבור (הפיקוח על הבנקים)",
+      "en": "Review of public complaints (Banking Supervision Department)"
+     },
+     "url": "https://boi.org.il/media/33omn1we/%D7%A1%D7%A7%D7%99%D7%A8%D7%AA-%D7%A4%D7%A0%D7%99%D7%95%D7%AA-%D7%94%D7%A6%D7%99%D7%91%D7%95%D7%A8-%D7%A9%D7%9C-%D7%94%D7%A4%D7%99%D7%A7%D7%95%D7%97-%D7%A2%D7%9C-%D7%94%D7%91%D7%A0%D7%A7%D7%99%D7%9D.pdf"
+    }
+   ],
    "lessons": [
     {
      "id": "scams-0",
@@ -5085,6 +5150,13 @@ export const CONTENT: ContentBundle = {
       "en": "Har HaBituach"
      },
      "url": "https://www.kolzchut.org.il/he/Special:Search?search=%D7%94%D7%A8%20%D7%94%D7%91%D7%99%D7%98%D7%95%D7%97"
+    },
+    {
+     "label": {
+      "he": "תיקון חוק חוזה הביטוח: התיישנות בביטוח סיעודי",
+      "en": "Insurance Contract Law amendment: time limits in long-term care insurance"
+     },
+     "url": "https://fs.knesset.gov.il/23/law/23_lsr_591228.pdf"
     }
    ],
    "lessons": [
@@ -5454,6 +5526,13 @@ export const CONTENT: ContentBundle = {
    "kz": [
     {
      "label": {
+      "he": "ביטול מנוי במכון כושר (החוק)",
+      "en": "Cancelling a gym membership (the law)"
+     },
+     "url": "https://fs.knesset.gov.il/19/law/19_lsr_577390.pdf"
+    },
+    {
+     "label": {
       "he": "דיווח לתאגיד המים על מספר הנפשות המתגוררות בדירה",
       "en": "Reporting to the water corporation the number of people living in the home"
      },
@@ -5700,6 +5779,13 @@ export const CONTENT: ContentBundle = {
     "en": "Allowed hours, night work, summer vacation"
    },
    "kz": [
+    {
+     "label": {
+      "he": "גיל העסקת נוער",
+      "en": "Minimum age for employing teens"
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%92%D7%99%D7%9C_%D7%94%D7%A2%D7%A1%D7%A7%D7%AA_%D7%A0%D7%95%D7%A2%D7%A8"
+    },
     {
      "label": {
       "he": "עבודה בלילה לנוער",
@@ -5986,6 +6072,13 @@ export const CONTENT: ContentBundle = {
    "kz": [
     {
      "label": {
+      "he": "הצהרה על סיום תקופת הליווי (משרד התחבורה)",
+      "en": "Declaration of completing the accompanied period (Transport Ministry)"
+     },
+     "url": "https://www.gov.il/he/service/new_driver_accompaniment_period_statement"
+    },
+    {
+     "label": {
       "he": "נהג חדש",
       "en": "New driver"
      },
@@ -6080,6 +6173,13 @@ export const CONTENT: ContentBundle = {
     "en": "Babysitting, day camps, working out your pay, and what to do when something's wrong"
    },
    "kz": [
+    {
+     "label": {
+      "he": "גיל העסקת נוער",
+      "en": "Minimum age for employing teens"
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%92%D7%99%D7%9C_%D7%94%D7%A2%D7%A1%D7%A7%D7%AA_%D7%A0%D7%95%D7%A2%D7%A8"
+    },
     {
      "label": {
       "he": "זכותון נוער עובד",
@@ -6696,6 +6796,13 @@ export const CONTENT: ContentBundle = {
    "kz": [
     {
      "label": {
+      "he": "קצבת מזונות מהמוסד לביטוח לאומי",
+      "en": "Child support payment from National Insurance"
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%A7%D7%A6%D7%91%D7%AA_%D7%9E%D7%96%D7%95%D7%A0%D7%95%D7%AA_%D7%9E%D7%94%D7%9E%D7%95%D7%A1%D7%93_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    },
+    {
+     "label": {
       "he": "מדריך ליולדת",
       "en": "Guide for new mothers"
      },
@@ -6799,6 +6906,13 @@ export const CONTENT: ContentBundle = {
    "kz": [
     {
      "label": {
+      "he": "זכויות עולים בביטוח לאומי ובביטוח בריאות",
+      "en": "Immigrants' rights in National Insurance and health insurance"
+     },
+     "url": "https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/rishum.aspx"
+    },
+    {
+     "label": {
       "he": "ביטוח בריאות",
       "en": "Health insurance"
      },
@@ -6889,6 +7003,13 @@ export const CONTENT: ContentBundle = {
     "en": "Disability pension, mobility, work disability, disabled child and tax exemption"
    },
    "kz": [
+    {
+     "label": {
+      "he": "ערר בגמלת ילד נכה (ביטוח לאומי)",
+      "en": "Appeal in disabled child benefit (National Insurance)"
+     },
+     "url": "https://www.btl.gov.il/benefits/vaadotRefuiyot/erurVadot/Pages/ararYeledNeche.aspx"
+    },
     {
      "label": {
       "he": "קצבת נכות כללית",
@@ -7075,6 +7196,13 @@ export const CONTENT: ContentBundle = {
    "kz": [
     {
      "label": {
+      "he": "לינה בבית החייל לחיילים בודדים",
+      "en": "Staying at the Soldiers' House for lone soldiers"
+     },
+     "url": "https://www.kolzchut.org.il/he/%D7%9C%D7%99%D7%A0%D7%94_%D7%91%D7%91%D7%99%D7%AA_%D7%94%D7%97%D7%99%D7%99%D7%9C_%D7%9C%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D_%D7%91%D7%95%D7%93%D7%93%D7%99%D7%9D"
+    },
+    {
+     "label": {
       "he": "הנחה לסטודנטים בתחבורה ציבורית",
       "en": "Student discount on public transport"
      },
@@ -7178,6 +7306,13 @@ export const CONTENT: ContentBundle = {
    "kz": [
     {
      "label": {
+      "he": "פטור לעולים על הכנסה מעבודה (רשות המסים, חוזר 7/2026)",
+      "en": "Exemption for immigrants on income from work (Tax Authority, circular 7/2026)"
+     },
+     "url": "https://www.gov.il/BlobFolder/service/tax-relief-new-immigrants/he/IncomeTax_hozer-7-2026-acc.pdf"
+    },
+    {
+     "label": {
       "he": "סל קליטה",
       "en": "Absorption basket"
      },
@@ -7267,7 +7402,7 @@ export const CONTENT: ContentBundle = {
     {
      "label": {
       "he": "קצבת מזונות מהמוסד לביטוח לאומי",
-      "en": "Child support payments from the National Insurance Institute"
+      "en": "Child support payment from National Insurance"
      },
      "url": "https://www.kolzchut.org.il/he/%D7%A7%D7%A6%D7%91%D7%AA_%D7%9E%D7%96%D7%95%D7%A0%D7%95%D7%AA_%D7%9E%D7%94%D7%9E%D7%95%D7%A1%D7%93_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99"
     },
@@ -7338,6 +7473,13 @@ export const CONTENT: ContentBundle = {
     "en": "Documents, medical committee, appeal, Labor Court and legal aid"
    },
    "kz": [
+    {
+     "label": {
+      "he": "ערר על החלטה בנכות כללית (ביטוח לאומי)",
+      "en": "Appeal on a general disability decision (National Insurance)"
+     },
+     "url": "https://www.btl.gov.il/benefits/vaadotRefuiyot/erurVadot/Pages/erurNechut.aspx"
+    },
     {
      "label": {
       "he": "מדריך כללי להגשת תביעות נכות מהמוסד לביטוח לאומי",
