@@ -536,6 +536,21 @@ def check_artifact_download(browser, lang, check):
         ctx.close()
 
 
+def check_chat_prompt(browser, lang, check):
+    """What the assistant is told: today's date, so it knows which figures are current (no model is called)."""
+    page = browser.new_page()
+    page.add_init_script("""window.claude = { use: (n) => Promise.resolve(n !== 'sample' ? null
+      : (msgs) => { window.__asked = msgs[0].content; return Promise.resolve({ text: 'ok' }); }) };""")
+    seed(page, profile(lang))
+    page.fill('#askIn', '106?')
+    page.press('#askIn', 'Enter')
+    page.wait_for_timeout(300)
+    asked = page.evaluate("window.__asked || ''")
+    il = page.evaluate("new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date())")
+    check(f' {il} (' in asked, f'chat: the assistant is not told the date {il}: {asked[-300:]!r}')
+    page.close()
+
+
 def check_slip_terms(page, check):
     """Payslip check, more terms: an unclear line keeps the rebuilt net open; classified as a
     deduction it explains the gap; "why?" opens a locked lesson as a preview and coming back
@@ -1081,6 +1096,7 @@ def run(lang):
         check_slip_terms(page, check)
         check_slip_xray(page, check)
         check_slip_pdf(page, check)
+        check_chat_prompt(browser, lang, check)
         check_backup(browser, lang, check)
         check_artifact_download(browser, lang, check)
         check_two_tabs(browser, lang, check)
