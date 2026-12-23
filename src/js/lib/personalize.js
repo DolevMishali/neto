@@ -68,6 +68,17 @@ const STATUS = [
     ['pension', 'kolzchut', 'scams', 'insurance'],
   ],
 ];
+// Ages each status is offered at, first and last (approximate on purpose: school can run past 18, and some
+// people, such as career soldiers, retire in their 40s). A status outside its ages is not shown and not used.
+const STATUS_AGE = {
+  emp: [14, 110],
+  self: [18, 110],
+  student: [17, 110],
+  pupil: [12, 20],
+  retired: [40, 110],
+};
+// with no age given, every status fits
+const stFits = (k, age) => !age || !STATUS_AGE[k] || (age >= STATUS_AGE[k][0] && age <= STATUS_AGE[k][1]);
 const INTS = [
   ['תלוש וזכויות בעבודה', 'var(--work)', ['payslip', 'newjob', 'wage']],
   ['חיסכון והשקעות', 'var(--save)', ['compound', 'gemel', 'kaspit']],
@@ -105,9 +116,11 @@ function greet() {
   const h = new Date().getHours();
   return h < 5 ? 'לילה טוב' : h < 12 ? 'בוקר טוב' : h < 17 ? 'צהריים טובים' : h < 21 ? 'ערב טוב' : 'לילה טוב';
 }
+// the statuses chosen that fit the age now. What was saved is kept as it is, so a pupil who grows up, or a
+// choice made before the ages were checked, simply stops counting.
 function stList() {
   const v = S.status;
-  return Array.isArray(v) ? v : v ? [v] : [];
+  return (Array.isArray(v) ? v : v ? [v] : []).filter((k) => stFits(k, S.age));
 }
 function profLine() {
   const st = STATUS.filter((x) => stList().includes(x[0])).map((x) => x[1]);

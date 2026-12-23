@@ -30,21 +30,9 @@ app.addEventListener('click', (e) => {
       title: 'לאפס את ההתקדמות?',
       danger: true,
       ok: 'כן, לאפס',
-      body: '<p><b>יימחקו:</b> שיעורים שהושלמו, נקודות, רצף, הישגים, שאלות לחזרה והתשובות שסימנת בכלים.</p><p><b>יישארו:</b> השפה, התצוגה, הפרטים מההיכרות והרילס ששמרת.</p><p>אי אפשר לבטל את זה.</p>',
+      body: '<p><b>יימחקו:</b> שיעורים שהושלמו, מבחני סוף נושא, נקודות, רצף, הישגים, שאלות לחזרה, התקציב החודשי והתשובות שסימנת בכלים.</p><p><b>יישארו:</b> השפה, התצוגה, הפרטים מההיכרות, הרילס ששמרת ומה שנשמר במצב כיתה.</p><p>אי אפשר לבטל את זה.</p>',
       onOk: () => {
-        S.done = {};
-        S.xp = 0;
-        S.streak = 0;
-        S.last = '';
-        S.miss = {};
-        S.mdue = {};
-        S.ach = {};
-        S.days = [];
-        S.rf = [];
-        S.ev = [];
-        S.mq = [];
-        S.mt = {};
-        S.rg = {};
+        resetProgress();
         save(true);
         profilePage();
         toast('ההתקדמות אופסה');
@@ -66,8 +54,10 @@ const opMail = () =>
     ? `<a href="mailto:${esc(OPERATOR.email)}" dir="ltr">${esc(OPERATOR.email)}</a>`
     : '(כתובת המייל תתווסף כאן)';
 
+// back from the terms, privacy and accessibility pages: settings, or the class screens in class mode
+const infoBack = () => (clsOn() ? backBtn('', 'מצב כיתה') : backBtn('settings', 'הגדרות'));
 function a11yPage() {
-  app.innerHTML = `${backBtn('settings', 'הגדרות')}<h1 class="ptitle">הצהרת נגישות</h1><div class="prose">
+  app.innerHTML = `${infoBack()}<h1 class="ptitle">הצהרת נגישות</h1><div class="prose">
  <p>נטו נבנתה כך שכל אחד יוכל להשתמש בה, כולל אנשים עם מוגבלות, ברוח תקן ישראלי 5568 והנחיות WCAG 2.1 ברמה AA.</p>
  <h2>מה עשינו</h2><p>• ניווט מלא במקלדת, עם סימון פוקוס ברור<br>• תוויות לקוראי מסך לכל כפתור, שדה ותרשים<br>• ניגודיות צבעים לפי התקן, בתצוגה כהה ובהירה<br>• אפשרות להגדלת טקסט בהגדרות<br>• כיבוי אנימציות למי שביקש זאת במערכת ההפעלה<br>• בשאלות אפשר לבחור תשובה גם במקשי 1 עד 4</p>
  <h2>מה עוד לא מושלם</h2><p>תרשימים במחשבונים מוצגים גם כטקסט, אבל לא כטבלה מלאה. קובצי PDF של תלושים שמעלים תלויים במבנה הקובץ.</p>
@@ -75,7 +65,7 @@ function a11yPage() {
  <p class="mut">ההצהרה עודכנה בדצמבר 2026. <a href="#terms">תנאי שימוש ופרטיות</a></p></div>`;
 }
 function privacyPage() {
-  app.innerHTML = `${backBtn('settings', 'הגדרות')}<h1 class="ptitle">פרטיות ומקורות המידע</h1><div class="prose">
+  app.innerHTML = `${infoBack()}<h1 class="ptitle">פרטיות ומקורות המידע</h1><div class="prose">
  <p><a href="#terms">תנאי שימוש ופרטיות: מי מפעיל את נטו, מה נשמר ומי עוד רואה מה</a></p>
  <h2>הנתונים שלך</h2><p>אין הרשמה ואין שרת. ההתקדמות, הגיל וההגדרות נשמרים רק בדפדפן במכשיר שלך. תלוש שמעלים נקרא במכשיר בלבד ולא נשלח לשום מקום.</p><p>כששואלים את נטו בצ'אט, השאלה נשלחת למודל AI כדי לקבל תשובה. אל תכתבו שם מספרי זהות, חשבון או סיסמאות.</p>
  <h2>מאיפה המידע</h2><p>הנתונים בשיעורים ובמחשבונים מבוססים על מקורות רשמיים: <a href="https://www.btl.gov.il" target="_blank" rel="noopener">המוסד לביטוח לאומי</a>, <a href="https://www.gov.il/he/departments/israel_tax_authority" target="_blank" rel="noopener">רשות המסים</a>, <a href="https://www.gov.il/he/departments/capital_market_insurance_and_savings_authority" target="_blank" rel="noopener">רשות שוק ההון</a> ו<a href="https://www.kolzchut.org.il" target="_blank" rel="noopener">כל זכות</a>. הסכומים נכונים לשנת 2026 ומתעדכנים פעם בשנה.</p>
@@ -94,7 +84,7 @@ function privacyPage() {
 // Terms of use + privacy notice in one page. DRAFT for review by a lawyer before wide release or
 // making money from the app; keep the facts here true to the code (what is stored, what is sent).
 function termsPage() {
-  app.innerHTML = `${backBtn('settings', 'הגדרות')}<h1 class="ptitle">תנאי שימוש ופרטיות</h1><div class="prose">
+  app.innerHTML = `${infoBack()}<h1 class="ptitle">תנאי שימוש ופרטיות</h1><div class="prose">
  <p class="mut">עודכן בדצמבר 2026</p>
  <h2>מי מפעיל את נטו</h2><p>נטו מופעלת על ידי ${opName()}. לפניות: ${opMail()}</p>
  <h2>מה זה נטו</h2><p>אפליקציה ללימוד כסף וזכויות בישראל: שיעורים, מחשבונים וכלים. השימוש בחינם ובלי הרשמה.</p>

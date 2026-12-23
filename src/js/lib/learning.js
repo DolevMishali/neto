@@ -7,10 +7,22 @@ const addDays = (n) => {
 };
 // mastery 0-100: average best score over the topic's lessons, minus 5 per question still waiting for review
 function mastery(t) {
-  const ls = TOPICS[t].lessons,
+  const ls = topicLs(t),
     avg = ls.reduce((a, l) => a + (+S.done[l.id] || 0), 0) / ls.length;
   const open = Object.keys(S.miss || {}).filter((k) => k.startsWith(t + '-')).length;
   return Math.max(0, Math.round(avg - open * 5));
+}
+// the lessons the counts on screen go by: the ones for this user, or all of them in a topic for another age
+function topicLs(t) {
+  const ls = ageLs(t, S.age, S.done);
+  return ls.length ? ls : TOPICS[t].lessons;
+}
+// where a lesson stands in its topic: {i: 1 and up, n}. A lesson for another age, or a class lesson, counts
+// among all the topic's lessons.
+function lessonPos(l) {
+  const my = clsOn() ? [] : topicLs(l.topic),
+    ls = my.includes(l) ? my : TOPICS[l.topic].lessons;
+  return { i: ls.indexOf(l) + 1, n: ls.length };
 }
 // spaced review in two boxes: a wrong answer is due today; one correct review moves it 3 days out; a second removes it
 function missAdd(k, later) {
@@ -59,12 +71,13 @@ function cat(id) {
   <div class="topics">${list
     .map((t, i) => {
       const T = TOPICS[t],
+        n = AGEALL ? T.lessons.length : topicLs(t).length,
         d = topicDone(t);
       return `
     <button class="topic" style="--c:${c.c};--n:${noteOf(c.id).n}" data-href="topic-${t}">
       <span class="dot" aria-hidden="true">${i + 1}</span>
-      <span><b>${T.name}</b><span>${T.desc} · ${T.lessons.length} ${T.lessons.length > 1 ? 'שיעורים' : 'שיעור'}${examRec(t) && examRec(t).pass ? ' · עברת את המבחן' : ''}</span></span>
-      <span class="pct">${d}/${T.lessons.length}</span>
+      <span><b>${T.name}</b><span>${T.desc} · ${n} ${n > 1 ? 'שיעורים' : 'שיעור'}${examRec(t) && examRec(t).pass ? ' · עברת את המבחן' : ''}</span></span>
+      <span class="pct">${d}/${n}</span>
     </button>`;
     })
     .join('')}</div>
@@ -94,7 +107,7 @@ function topic(t) {
     T.lessons.find((l) => S.done[l.id] == null);
   const ms = topicDone(t) ? mastery(t) : null;
   app.innerHTML = `<button class="back" data-href="cat-${c.id}">${BK} ${c.name}</button>
-  ${noteHTML({ cat: c.id, h: 'h1', title: T.name, sub: T.desc, val: `${topicDone(t)}/${T.lessons.length}`, k1: c.name, k2: `נושא ${ti} מתוך ${c.topics.length}` })}
+  ${noteHTML({ cat: c.id, h: 'h1', title: T.name, sub: T.desc, val: `${topicDone(t)}/${topicLs(t).length}`, k1: c.name, k2: `נושא ${ti} מתוך ${c.topics.length}` })}
   ${ms != null ? `<div class="mast" style="--c:${c.c}"><div class="t1"><b>שליטה בנושא</b><b dir="ltr"><span data-count="${ms}" data-suf="%">0%</span></b></div><span class="pbar" role="progressbar" aria-label="שליטה בנושא" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${ms}"><i style="width:${ms}%"></i></span><small>לפי הציון הטוב ביותר בכל שיעור, פחות 5 על כל שאלה שמחכה לחזרה</small></div>` : ''}
   ${T.tool === 'slip' ? `<a class="tool wide" href="#tool-slip" style="--c:var(--work)"><i>${IC.up}</i><b>יש לך תלוש? נעבור עליו יחד</b><span>מעלים או מזינים מספרים ומקבלים בדיקה</span></a>` : T.tool === 'jobq' ? `<a class="tool wide" href="#tool-jobq" style="--c:var(--home)"><i>${IC.list}</i><b>רשימת שאלות למעסיק</b><span>10 שאלות לשאול לפני שחותמים</span></a>` : T.tool && TL2[T.tool] ? `<a class="feat" href="#tool-${T.tool}"><span class="fi">${SV(TI[T.tool], 2.2)}</span><span style="flex:1"><b>${TL2[T.tool][0]}</b><span>${TL2[T.tool][1]}</span></span>${CHEV}</a>` : T.tool === 'retire' ? `<a class="tool wide" href="#tool-retire" style="--c:var(--save)"><i>${IC.calc}</i><b>מחשבון פרישה: מתי לצאת לפנסיה?</b><span>גיל מול קצבה, קצבת אזרח ותיק, והמלצה לפי המספרים שלך</span></a>` : ''}
   ${t === 'scams' ? `<a class="feat" href="#tool-scam"><span class="fi">${SV(TI.scam, 2.2)}</span><span style="flex:1"><b>כלי: בדיקת הודעה חשודה</b><span>מדביקים הודעה ורואים סימני אזהרה</span></span>${CHEV}</a>` : ''}

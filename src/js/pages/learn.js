@@ -27,7 +27,10 @@ function pathRow() {
   return `<a class="lrow pathr" href="#path"><span class="tile g">${SV('M5 19c3-6 11-2 14-9M5 19h.01M19 10h.01', 2.2)}</span><span class="lt"><b>המסלול שלי · שלב ${Math.min(sd + 1, p.length)} מתוך ${p.length}</b><small>${nx ? 'הבא: ' + nx.name : 'סיימת את כל המסלול'}</small></span>${CHEV}</a>`;
 }
 function learnPage() {
-  const n = CATS.reduce((a, c) => a + c.topics.reduce((b, t) => b + TOPICS[t].lessons.length, 0), 0);
+  const n = CATS.reduce(
+    (a, c) => a + c.topics.reduce((b, t) => b + TOPICS[t].lessons.filter(fits).length, 0),
+    0,
+  );
   app.innerHTML = `<div class="ph"><div><h1>ללמוד</h1></div><small>${CATS.length} תחומים · ${n} שיעורים</small></div>
  <label class="searchbox"><span class="sr">חיפוש שיעור, מושג או כלי</span>${SV('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-3.5-3.5', 2.2)}<input id="lq" type="search" autocomplete="off" value="${esc(LQ)}" placeholder="שיעור, מושג או כלי. למשל: טאבו"></label>
  <div id="lftabs">${LQ.trim() ? '' : pathRow() + lfTabs()}</div>

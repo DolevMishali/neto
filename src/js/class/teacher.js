@@ -64,7 +64,9 @@ async function clsLogin() {
   try {
     ok = await teacherOk(u, p, CLS_EXTRA);
   } catch (e) {
-    ok = false;
+    // no password check in this browser (crypto.subtle is missing): that is not a wrong password
+    er.textContent = 'הדפדפן הזה לא מאפשר לבדוק את הסיסמה. נסו דפדפן אחר או מכשיר אחר.';
+    return;
   }
   if (!ok) {
     c.fails = (c.fails || 0) + 1;
@@ -92,11 +94,11 @@ async function clsLogin() {
 // account tool: makes the line for TEACHERS. The password stays with the person who made it.
 function clsAdminPage() {
   app.innerHTML = `${clsTop()}${backBtn('cls-login', 'כניסת מורים')}
- <div class="ph" style="padding-top:8px"><div><small>לצוות נטו</small><h1>יצירת חשבון מורה</h1><p>הכלי יוצר שורת חשבון. הסיסמה לא נשמרת בשום מקום ולא נשלחת.</p></div></div>
+ <div class="ph" style="padding-top:8px"><div><small>לצוות נטו</small><h1>יצירת חשבון מורה</h1><p>הכלי יוצר שורת חשבון. הסיסמה לא נשמרת בשום מקום ולא נשלחת.</p><p>שורת החשבון נכנסת לקוד של נטו, וכל אחד יכול לראות אותה שם. לכן לא כותבים שם מלא או מייל בשם המשתמש, ומשתמשים בסיסמה שהכלי יצר ולא בסיסמה ממקום אחר.</p></div></div>
  <form class="tbox" id="clsAdmin" novalidate>
   <label class="fld"><span>שם משתמש</span><input id="clsAU" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="clsAHint clsAErr"><small id="clsAHint">אותיות באנגלית, ספרות, נקודה, מקף או קו תחתון. 3 עד 24 תווים.</small></label>
-  <label class="fld"><span>סיסמה</span><input id="clsAP" dir="ltr" autocomplete="new-password" spellcheck="false" aria-describedby="clsAErr"></label>
-  <button type="button" class="smallbtn" data-clspw="1">יצירת סיסמה חזקה</button>
+  <label class="fld"><span>סיסמה</span><input id="clsAP" dir="ltr" autocomplete="new-password" spellcheck="false" value="${clsPassword()}" aria-describedby="clsAErr"></label>
+  <button type="button" class="smallbtn" data-clspw="1">סיסמה חזקה אחרת</button>
   <p class="err" id="clsAErr" role="alert"></p>
   <button class="big-btn">יצירת שורת חשבון</button>
  </form>
@@ -116,8 +118,8 @@ async function clsAdmin() {
     $('clsAU').focus();
     return;
   }
-  if (p.length < 10) {
-    er.textContent = 'הסיסמה צריכה להיות לפחות 10 תווים.';
+  if (p.length < 12) {
+    er.textContent = 'הסיסמה צריכה להיות לפחות 12 תווים.';
     $('clsAP').focus();
     return;
   }
@@ -298,7 +300,7 @@ function clsBoardPage(i) {
       .map(clsLesson)
       .filter(Boolean)
       .flatMap((l) => l.steps.filter((s) => s.t === 'q')),
-    q = qs[Math.floor(Math.random() * qs.length)];
+    q = qs.length && mixOpts(qs[Math.floor(Math.random() * qs.length)]);
   app.innerHTML = `${backBtn('cls-c' + i, esc(k.name))}
  <div class="board">
   <small>קוד הכיתה</small>

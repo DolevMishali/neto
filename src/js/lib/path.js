@@ -11,6 +11,8 @@ const PATH_N = 8;
 const TEEN_MAX = 18;
 const fitsAge = (l, age) => !l.age || (age ? age >= l.age[0] && age <= l.age[1] : l.age[1] > TEEN_MAX);
 const topicFits = (t, age) => TOPICS[t].lessons.some((l) => fitsAge(l, age));
+// the lessons of a topic that count for this user: the ones that fit the age, and any other already done
+const ageLs = (t, age, done) => TOPICS[t].lessons.filter((l) => fitsAge(l, age) || done[l.id] != null);
 // rec: topic ids in recommended order; cats: categories in display order; done: S.done; n: how many stages
 function pathFor(age, rec, cats, done, n) {
   const out = [],

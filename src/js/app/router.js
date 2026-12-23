@@ -3,7 +3,8 @@ function route() {
   const h = location.hash.slice(1);
   header();
   const go = () => {
-    if (clsOn()) return classRoute(h);
+    // the account tool for Neto staff opens by its address in both modes; nothing links to it
+    if (clsOn() || h === 'cls-admin') return classRoute(h);
     document.body.classList.remove('clsm', 'clsboard');
     if (S.ageSet == null && h !== 'settings' && h !== 'a11y' && h !== 'privacy' && h !== 'terms') {
       OB.step = OB.step || 0;

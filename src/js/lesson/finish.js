@@ -106,4 +106,5 @@ function finish() {
   act.disabled = false;
   L.phase = 'end';
   L.next = nx && (nx.utest ? 'exam:' + nx.utest : nx.id);
+  focusCard();
 }
