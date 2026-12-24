@@ -108,18 +108,23 @@ function slipAnalyze() {
       `אם עבדת פחות מחצי שנה ואין לך קרן פנסיה קודמת, ייתכן שזה עדיין בסדר. אחרת כדאי לברר עם מחלקת השכר. ${L('כל זכות: חובת ביטוח פנסיוני', KZP('חובת ביטוח פנסיוני לעובדים'))}`,
     ]);
   else if (pb) {
-    const r = pen / pb;
-    if (r < 0.055)
+    // the employee's part should be the mandatory rate: half a point under it is low, 1.5 points over is a choice
+    const r = pen / pb,
+      due = rateNum('pensionEmployee'),
+      emp = rateNum('pensionEmployerSave') + rateNum('pensionSeverance');
+    if (r < due - 0.005)
       C.push([
         'warn',
         'הפרשה לפנסיה נמוכה',
-        `חלק העובד הוא ${(r * 100).toFixed(1)}% משכר הבסיס, פחות מ-6%. ייתכן שהיא מחושבת רק על חלק מהשכר, או שהתחילה באמצע החודש. ${L('כל זכות: חובת ביטוח פנסיוני', KZP('חובת ביטוח פנסיוני לעובדים'))}`,
+        fillRates(
+          `חלק העובד הוא ${(r * 100).toFixed(1)}% משכר הבסיס, פחות מ-{{R:pensionEmployee}}. ייתכן שהיא מחושבת רק על חלק מהשכר, או שהתחילה באמצע החודש. ${L('כל זכות: חובת ביטוח פנסיוני', KZP('חובת ביטוח פנסיוני לעובדים'))}`,
+        ),
       ]);
-    else if (r <= 0.075)
+    else if (r <= due + 0.015)
       C.push([
         'ok',
         'חלק העובד בפנסיה בטווח המקובל',
-        `חלק העובד הוא כ-${(r * 100).toFixed(1)}% משכר הבסיס. אם השכר המבוטח הוא ${nf(pb)} ₪ ושיעור המעסיק הכולל (תגמולים ופיצויים) הוא 12.5%, המעסיק מפקיד ${nf(pb * 0.125)} ₪. בתלוש אין שדה לבסיס המבוטח, אז כדי לבדוק מה הופקד בפועל צריך את הדוח מהקרן.`,
+        `חלק העובד הוא כ-${(r * 100).toFixed(1)}% משכר הבסיס. אם השכר המבוטח הוא ${nf(pb)} ₪ ושיעור המעסיק הכולל (תגמולים ופיצויים) הוא ${pct(emp)}, המעסיק מפקיד ${nf(pb * emp)} ₪. בתלוש אין שדה לבסיס המבוטח, אז כדי לבדוק מה הופקד בפועל צריך את הדוח מהקרן.`,
       ]);
     else
       C.push([
@@ -245,15 +250,16 @@ function slipResults() {
   const tot = seg.reduce((a, s) => a + s[1], 0) || 1;
   const nOk = R.C.filter((c) => c[0] === 'ok').length,
     nWarn = R.C.filter((c) => c[0] === 'warn' || c[0] === 'bad').length;
-  box.innerHTML = `<div class="slipsum"><span><b class="num ok">${nOk}</b><small>בדיקות בלי הערה</small></span><i aria-hidden="true"></i><span><b class="num wn">${nWarn}</b><small>שווה לבדוק</small></span></div>
+  box.innerHTML =
+    fillRates(`<div class="slipsum"><span><b class="num ok">${nOk}</b><small>בדיקות בלי הערה</small></span><i aria-hidden="true"></i><span><b class="num wn">${nWarn}</b><small>שווה לבדוק</small></span></div>
   <div class="tbox"><h2>מה מצאנו</h2><ul class="checks">${R.C.map(([k, t, b]) => `<li class="${k}"><i>${IC[k]}</i><div><b>${t}</b><p>${b}</p></div></li>`).join('')}</ul>
-   <p class="note-s">בדיקה אוטומטית כללית לפי הכללים של 2026. היא לא מחליפה בדיקה של מחלקת השכר או ייעוץ.</p>
+   <p class="note-s">בדיקה אוטומטית כללית לפי הכללים של {{VY}}. היא לא מחליפה בדיקה של מחלקת השכר או ייעוץ.</p>
    ${srcLine('minWage', 'minWageHour', 'creditPoint', 'avgWage', 'blLow', 'blEmpLow', 'blEmpFull')}
    <button class="big-btn" id="slipTour" style="margin-top:14px">סיור בתלוש שלי</button></div>
   ${slipRecBox(R)}<div class="tbox"><h2>לאן הלך הברוטו שלך</h2>
    <div class="split" role="img" aria-label="${seg.map((s) => s[0] + ' ' + Math.round((100 * s[1]) / tot) + '%').join(', ')}">${seg.map((s) => `<i style="width:${(100 * s[1]) / tot}%;background:${s[2]}"></i>`).join('')}</div>
    <ul class="legend">${seg.map((s) => `<li><i style="background:${s[2]}"></i>${s[0]}<b>${nf(s[1])} ₪</b><span>${Math.round((100 * s[1]) / tot)}%</span></li>`).join('')}</ul></div>
-`;
+`);
 }
 
 function mineLesson() {

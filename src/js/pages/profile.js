@@ -43,7 +43,8 @@ function profilePage() {
   const lv = level(),
     got = ACH.filter((a) => S.ach[a[0]]).length,
     saved = REELS.filter((r) => S.rs && S.rs[r.id]);
-  app.innerHTML = `<div class="ph"><div><h1>פרופיל</h1><p>${profLine() || 'עוד לא סיפרת עלייך'}</p></div><button class="smallbtn" data-obedit="1">עריכה</button></div>
+  app.innerHTML =
+    fillRates(`<div class="ph"><div><h1>פרופיל</h1><p>${profLine() || 'עוד לא סיפרת עלייך'}</p></div><button class="smallbtn" data-obedit="1">עריכה</button></div>
  ${ints.length ? `<p class="mut">${ints.slice(0, 3).join(', ')}</p>` : ''}
  ${noteHTML({
    cat: 'rights',
@@ -99,7 +100,7 @@ function profilePage() {
  ${backupHTML()}
  <button class="rowlink" data-reset="1" style="color:var(--bad)"><span>איפוס התקדמות</span></button>
  <p class="privl">${IC.lock}<span>הכול נשמר רק במכשיר שלך. <a href="#terms">תנאי שימוש ופרטיות</a> · <a href="#privacy">מקורות המידע</a> · <a href="#a11y">הצהרת נגישות</a></span></p>
- <p class="disc">נטו · גרסה 2.0 · התוכן נבדק לאחרונה בדצמבר 2026</p>`;
+ <p class="disc">נטו · גרסה 2.0 · התוכן נבדק לאחרונה ב{{V}}</p>`);
 }
 app.addEventListener('click', (e) => {
   const bt = e.target.closest('[data-bigset]');

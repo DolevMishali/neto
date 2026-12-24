@@ -12,7 +12,7 @@ src/styles.css        All app CSS
 src/fonts.css         @font-face rules for the bundled fonts in public/fonts/ (inlined by the build)
 src/js/               The app script, split by area (Hebrew only). Load order = <script src> order in index.html
   content/            helpers.js (C/Q/T/X/QUIZ/KZ/KZP), categories.js (CATS), topics/<category>.js (lessons), order.js, reels.js (REELS)
-  lib/                Store/state, RATES, pure calculators, calendar files (ics.js), money.js ("money on the table" rules), scam.js (suspicious-message signs), rguide.js (refund tracker: documents and warnings per tax year), slip-lines.js (payslip X-ray: dictionary of common payslip lines + splitting pdf.js text lines into label/amount rows), dates, progress, review, personalization
+  lib/                Store/state, RATES, rate-fill.js (placeholders in texts → figures), rate-examples.js (results of worked examples), pure calculators, calendar files (ics.js), money.js ("money on the table" rules), scam.js (suspicious-message signs), rguide.js (refund tracker: documents and warnings per tax year), slip-lines.js (payslip X-ray: dictionary of common payslip lines + splitting pdf.js text lines into label/amount rows), dates, progress, review, personalization
   ui/                 DOM + format helpers, kit (sheet/toast), tab bar, line chart, logo
   pages/              home, learn, tools, profile, onboarding, reels, settings, backup (export/restore)
   tools/              One file per calculator/tool page (the payslip check is payslip*.js: page, PDF reader, more terms, payslip-xray.js = X-ray + line dictionary; X-ray rows and the search live only in memory, SL.rows / SL.dq)
@@ -84,11 +84,18 @@ All time-sensitive figures used by calculators live in `RATES` in `src/js/lib/ra
 
 The AI chat's instructions (`src/js/chat/prompt.js`) name every official figure as `{{R:key}}` (or `{{M:key}}` a yearly figure per month, `{{E:key}}` since when it applies), filled from `RATES` when a question is sent; the "correct as of" date is `RATES_V`, so bump it with every figures update. `tests/unit/chat.test.mjs` fails on a figure written out there, in any of the five languages.
 
-Figures are current to **December 2026** and must be re-checked each year (search official sources: רשות המסים, ביטוח לאומי, בנק ישראל, כל זכות). Current values used in the app:
-- Tax brackets (monthly): 10% ≤7,010 · 14% ≤10,060 · 20% ≤~19,000 · 31% ≤~25,100 · 35% ≤46,690 · 47% above; surtax 3% above 60,131/month. Credit point = 242 ₪/month.
-- Minimum wage 6,443.85 ₪ (from April 2026). Bank of Israel rate 3.25%, prime 4.75%. Avg new mortgage rate ~5.3% (Oct 2026).
-- Retirement age: men 67; women 62→65 by birth year (1970+ = 65). Senior allowance 1,838 / 2,757 with full seniority. Pension tax exemption 57.5%.
+Every other text works the same way: **never type an official figure in a lesson, a question or a tool**. Name it, in Hebrew and in all four translations, with a placeholder of `src/js/lib/rate-fill.js`:
+- `{{R:key}}` the value · `{{M:key}}` a yearly figure per month · `{{E:key}}` since when it applies · `{{A:key}}` the year it applies from · `{{V}}` month and year of the data, `{{VY}}` its year · `{{Y:n}}` this year minus n.
+- `{{C:name}}` the result of a worked example that depends on a figure, computed in `src/js/lib/rate-examples.js` (so the example, its answer options and its explanation stay right together). Write its hand-computed result in the test.
+- Lesson steps are filled once at load; a tool or a page wraps its HTML in `fillRates(...)`. Names of lessons and topics are not filled, so they can't hold a placeholder. In calculations use `RATES.key.v` or `rateNum('key')`.
+- Written out on purpose: invented amounts of an example, the sample payslip, and rules fixed by law that don't get a yearly update (years to a liquid study fund, retirement ages, sick-pay percentages).
+
+`tests/unit/rates-text.test.mjs` fails on a typed figure or a year that will pass, on a placeholder that is missing in one of the languages, and on an example whose assumption no longer holds after an update. An invented amount that happens to equal an official one goes in its `COINCIDENCE` list.
+
+Figures must be re-checked each year against the official sources (רשות המסים, ביטוח לאומי, בנק ישראל, כל זכות); `RATES` is the only list of current values. After an update: change `v`, `eff` and `RATES_V`, translate a changed `eff`, run the build, the unit tests and `npm run sync-content` in `mobile/`, and fix the lessons the tests point at. The tests with hand-computed 2026 results need new expected values.
+
 - Tax refunds: up to 6 years back (Dec 31 2026 is the last day for tax year 2020). `refundWindow(date)` derives the open years; in Nov–Dec the home page shows a dismissible deadline banner and the refund tool marks the closing year.
+
 Never invent numbers. If unsure, write around it and point to the official source. Keep the "general information, not financial advice" disclaimers.
 
 ## UX / accessibility conventions

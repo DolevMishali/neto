@@ -9,7 +9,7 @@ const brkTxt = (r) =>
       : `עד ${nf0(r.to)} ₪`;
 function taxPage() {
   const R = incomeTax(TX.g, TX.pts);
-  app.innerHTML = `${backBtn('tools', 'כלים')}
+  app.innerHTML = fillRates(`${backBtn('tools', 'כלים')}
   <div class="band" style="--c:var(--work)"><h1>מדרגות מס הכנסה</h1><p>איך מחושב מס ההכנסה על השכר, מדרגה אחרי מדרגה.</p></div>
   <section class="tbox">${rng('data-tx="g"', 'g', 'הכנסה חייבת במס בחודש', 0, 70000, 100, TX.g)}
    <label class="fld"><span>נקודות זיכוי</span><input type="number" inputmode="decimal" min="0" max="20" step=".25" data-tx="pts" value="${esc(TX.pts)}"><small>לרוב התושבים 2.25, לנשים 2.75. עוד נקודות לפי טופס 101.</small></label></section>
@@ -20,7 +20,7 @@ function taxPage() {
    ${srcLine('tax')}</section>
   <a class="rowlink" href="#topic-tax"><span>לשיעור על מס הכנסה</span>${CHEV}</a>
   <a class="rowlink" href="#tool-refund"><span>מגיע לי החזר מס?</span>${CHEV}</a>
-  <p class="disc">מידע כללי, נכון לדצמבר 2026. לא ייעוץ מס.</p>`;
+  <p class="disc">מידע כללי, נכון ל{{V}}. לא ייעוץ מס.</p>`);
   txRes();
 }
 function txRes() {

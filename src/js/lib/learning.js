@@ -106,7 +106,7 @@ function topic(t) {
     T.lessons.find((l) => S.done[l.id] == null && fitsAge(l, S.age) && isOpen(l)) ||
     T.lessons.find((l) => S.done[l.id] == null);
   const ms = topicDone(t) ? mastery(t) : null;
-  app.innerHTML = `<button class="back" data-href="cat-${c.id}">${BK} ${c.name}</button>
+  app.innerHTML = fillRates(`<button class="back" data-href="cat-${c.id}">${BK} ${c.name}</button>
   ${noteHTML({ cat: c.id, h: 'h1', title: T.name, sub: T.desc, val: `${topicDone(t)}/${topicLs(t).length}`, k1: c.name, k2: `נושא ${ti} מתוך ${c.topics.length}` })}
   ${ms != null ? `<div class="mast" style="--c:${c.c}"><div class="t1"><b>שליטה בנושא</b><b dir="ltr"><span data-count="${ms}" data-suf="%">0%</span></b></div><span class="pbar" role="progressbar" aria-label="שליטה בנושא" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${ms}"><i style="width:${ms}%"></i></span><small>לפי הציון הטוב ביותר בכל שיעור, פחות 5 על כל שאלה שמחכה לחזרה</small></div>` : ''}
   ${T.tool === 'slip' ? `<a class="tool wide" href="#tool-slip" style="--c:var(--work)"><i>${IC.up}</i><b>יש לך תלוש? נעבור עליו יחד</b><span>מעלים או מזינים מספרים ומקבלים בדיקה</span></a>` : T.tool === 'jobq' ? `<a class="tool wide" href="#tool-jobq" style="--c:var(--home)"><i>${IC.list}</i><b>רשימת שאלות למעסיק</b><span>10 שאלות לשאול לפני שחותמים</span></a>` : T.tool && TL2[T.tool] ? `<a class="feat" href="#tool-${T.tool}"><span class="fi">${SV(TI[T.tool], 2.2)}</span><span style="flex:1"><b>${TL2[T.tool][0]}</b><span>${TL2[T.tool][1]}</span></span>${CHEV}</a>` : T.tool === 'retire' ? `<a class="tool wide" href="#tool-retire" style="--c:var(--save)"><i>${IC.calc}</i><b>מחשבון פרישה: מתי לצאת לפנסיה?</b><span>גיל מול קצבה, קצבת אזרח ותיק, והמלצה לפי המספרים שלך</span></a>` : ''}
@@ -124,5 +124,5 @@ function topic(t) {
     .join('')}</div>
   ${examHTML(t)}
   ${T.kz.length ? `<div class="kz"><h2>להעמיק: מה מגיע לי לפי כל זכות</h2>${T.kz.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n} ${FW}</a>`).join('')}</div>` : ''}
-  <p class="disc">מידע כללי, נכון לדצמבר 2026. לא ייעוץ.</p>`;
+  <p class="disc">מידע כללי, נכון ל{{V}}. לא ייעוץ.</p>`);
 }

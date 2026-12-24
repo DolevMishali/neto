@@ -28,7 +28,7 @@ function mortgagePage() {
   )
     .replace(/data-iv="[^"]*" /g, '')
     .replace(/data-v=/g, 'data-mgy=')}</div>
- </div><p class="hint">הריבית הממוצעת על משכנתאות חדשות הייתה כ-4.4% באוקטובר 2026, לפי בנק ישראל. הריבית שלך תלויה בבנק, בתמהיל ובאחוז המימון.</p></section>
+ </div>${fillRates(`<p class="hint">הריבית הממוצעת על משכנתאות חדשות הייתה כ-{{R:mortgageAvg}} ({{E:mortgageAvg}}), לפי בנק ישראל. הריבית שלך תלויה בבנק, בתמהיל ובאחוז המימון.</p>`)}</section>
  <div id="mgRes" aria-live="polite"></div>`;
   mgRes();
 }
@@ -66,11 +66,13 @@ function mgRes() {
       ),
     );
   if (I) {
-    if (pti > 0.5)
+    if (pti > rateNum('ptiMax'))
       fl.push(
         flag(
           'bad',
-          `<b>ההחזר גבוה מדי:</b> ${Math.round(pti * 100)}% מההכנסה הפנויה. לפי כללי בנק ישראל המקסימום הוא 50%.`,
+          fillRates(
+            `<b>ההחזר גבוה מדי:</b> ${Math.round(pti * 100)}% מההכנסה הפנויה. לפי כללי בנק ישראל המקסימום הוא {{R:ptiMax}}.`,
+          ),
         ),
       );
     else if (pti > 0.4)
