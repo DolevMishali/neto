@@ -25,6 +25,7 @@ Checks:
 import datetime
 import os
 import pathlib
+import re
 import sys
 
 from playwright.sync_api import sync_playwright
@@ -537,7 +538,8 @@ def check_artifact_download(browser, lang, check):
 
 
 def check_chat_prompt(browser, lang, check):
-    """What the assistant is told: today's date, so it knows which figures are current (no model is called)."""
+    """What the assistant is told: the official figures from RATES in the page's language, and today's date,
+    so it knows which figures are current (no model is called)."""
     page = browser.new_page()
     page.add_init_script("""window.claude = { use: (n) => Promise.resolve(n !== 'sample' ? null
       : (msgs) => { window.__asked = msgs[0].content; return Promise.resolve({ text: 'ok' }); }) };""")
@@ -548,6 +550,10 @@ def check_chat_prompt(browser, lang, check):
     asked = page.evaluate("window.__asked || ''")
     il = page.evaluate("new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date())")
     check(f' {il} (' in asked, f'chat: the assistant is not told the date {il}: {asked[-300:]!r}')
+    check('{{' not in asked and '}}' not in asked and 'undefined' not in asked, f'chat: a figure was not filled in: {asked!r}')
+    if lang != 'he':
+        left = re.findall(r'[^.\n]*[\u05d0-\u05ea][^.\n]*', asked)
+        check(not left, f'chat: Hebrew left in the instructions: {left!r}')
     page.close()
 
 
