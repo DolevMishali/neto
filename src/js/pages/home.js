@@ -28,7 +28,8 @@ function home() {
   const gd = goalDone(),
     due = dueKeys().length,
     W = refundWindow(ilToday());
-  app.innerHTML = `<div class="topbar"><span class="brand">${LOGO}<span aria-hidden="true">${BRAND()}</span></span>
+  app.innerHTML =
+    fillRates(`<div class="topbar"><span class="brand">${LOGO}<span aria-hidden="true">${BRAND()}</span></span>
   <span class="tstat"><span class="streakc${gd ? ' goal' : ''}" role="img" aria-label="${S.streak} ימי רצף. ${gd ? 'היעד היומי הושלם' : 'היעד היומי: שיעור אחד'}">${SV('M12 22c4 0 7-2.8 7-7 0-4.6-4.2-7.2-5-12-2.6 2-4.5 4.8-4.5 7.6C8 9.4 7 8.3 6.6 7 5.6 8.6 5 10.6 5 13c0 5 3 9 7 9z', 2)}<b>${S.streak}</b></span><i aria-hidden="true"></i><span><b class="xpn">${S.xp}</b> נק׳</span></span></div>
  <div class="ph"><div><small>${greet()}</small><h1>מה לומדים היום?</h1></div></div>
  ${
@@ -81,7 +82,7 @@ function home() {
    .join('')}</div>`
      : ''
  }
- <section class="news" aria-labelledby="newsH"><h2 class="lbl" id="newsH">מה השתנה ב-2026</h2>
+ <section class="news" aria-labelledby="newsH"><h2 class="lbl" id="newsH">מה השתנה ב-{{VY}}</h2>
   ${
     isTeen()
       ? `${newsRow('youthHour16', 1)}${newsRow('youthHour17', 1)}${newsRow('youthHour18', 1)}${newsRow('drivingTestFee', 1)}`
@@ -92,7 +93,7 @@ function home() {
   }
   <a class="srcs" href="#privacy">כל המספרים והמקורות שלהם</a>
  </section>
- <p class="disc">מידע כללי לצורכי לימוד, נכון לדצמבר 2026. זה לא ייעוץ פיננסי, פנסיוני או משפטי.</p>`;
+ <p class="disc">מידע כללי לצורכי לימוד, נכון ל{{V}}. זה לא ייעוץ פיננסי, פנסיוני או משפטי.</p>`);
   logoMotion(app);
 }
 // hide the tax-refund deadline banner for this tax year

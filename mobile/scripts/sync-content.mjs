@@ -136,7 +136,45 @@ function en(he) {
   if (q && dict[q[2]]) return `<p>${q[1]}${dict[q[2]]}`;
   return null;
 }
-const L = (he) => (he == null ? null : { he, en: en(he) });
+// ---------------------------------------------------------------- official figures
+// Lesson text names a figure of RATES (../src/js/lib/rates.js) as {{R:key}}, the year it applies from as {{A:key}} and a
+// worked example's result as {{C:name}} (../src/js/lib/rate-examples.js). The values are written into the bundle, so run
+// the sync after a RATES update. Only what the migrated lessons use is supported; anything else stops the sync.
+const nf = (n, d) => n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+function rateEntry(key) {
+  const start = html.indexOf(`\n  ${key}: {`);
+  const m = start < 0 ? null : html.slice(start, html.indexOf('\n  },', start)).match(/\bv: (?:'([^']*)'|([\d.]+)),[\s\S]*?\beff: '([^']*)'/);
+  if (!m) throw new Error(`sync-content: ${key} is not a plain figure in RATES`);
+  return { v: m[1] ?? +m[2], eff: m[3] };
+}
+const rateText = (key) => { const { v } = rateEntry(key); return typeof v === 'string' ? v : nf(v, Number.isInteger(v) ? 0 : 2); };
+const rateYear = (key) => rateEntry(key).eff.match(/20\d\d/)?.[0] ?? '';
+const ils = (x) => nf(x, Number.isInteger(+x.toFixed(2)) ? 0 : 2);
+const point = () => rateEntry('creditPoint').v;
+/** Mirror of the RATE_EX entries in use: the web source (compared, so a change there stops the sync) and the same sum here. */
+const EXAMPLES = {
+  pointYear: ['() => ils(12 * RATES.creditPoint.v)', () => ils(12 * point())],
+  points225: ['() => nf(2.25 * RATES.creditPoint.v)', () => nf(2.25 * point(), 2)],
+  points275: ['() => nf(2.75 * RATES.creditPoint.v)', () => nf(2.75 * point(), 2)],
+  tax600at225: ['() => ils(Math.max(0, 600 - 2.25 * RATES.creditPoint.v))', () => ils(Math.max(0, 600 - 2.25 * point()))],
+  tax600at275: ['() => ils(Math.max(0, 600 - 2.75 * RATES.creditPoint.v))', () => ils(Math.max(0, 600 - 2.75 * point()))],
+};
+function example(name) {
+  const [src, value] = EXAMPLES[name] ?? [];
+  if (!src || !lines.includes(`  ${name}: ${src},`))
+    throw new Error(`sync-content: worked example ${name} is new or changed in src/js/lib/rate-examples.js; update scripts/sync-content.mjs`);
+  return value();
+}
+function fill(s) {
+  if (s == null) return s;
+  const out = s
+    .replace(/\{\{R:(\w+)\}\}/g, (m, k) => rateText(k))
+    .replace(/\{\{A:(\w+)\}\}/g, (m, k) => rateYear(k))
+    .replace(/\{\{C:(\w+)\}\}/g, (m, k) => example(k));
+  if (out.includes('{{')) throw new Error(`sync-content: placeholder without a value in ${JSON.stringify(out).slice(0, 80)}`);
+  return out;
+}
+const L = (he) => (he == null ? null : { he: fill(he), en: fill(en(he)) });
 const colour = (c) => (c || '').replace(/^var\(--(\w+)\)$/, '$1') || 'work';
 
 // ---------------------------------------------------------------- validation

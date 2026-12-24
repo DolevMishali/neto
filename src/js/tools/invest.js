@@ -69,7 +69,7 @@ function ivRecs() {
     if (h === 3)
       R.push([
         'תיק השקעות או קרן מחקה מדד',
-        'גמיש לגמרי וללא תקרה. משלמים 25% מס על הרווח הריאלי כשמוכרים, ולכן מעבר בין השקעות עולה במס.',
+        'גמיש לגמרי וללא תקרה. משלמים {{R:capitalGainsTax}} מס על הרווח הריאלי כשמוכרים, ולכן מעבר בין השקעות עולה במס.',
         null,
       ]);
     if (early)
@@ -99,7 +99,7 @@ function ivResults() {
       [0.04, 'תרחיש בינוני (4%)', 'var(--save)'],
       [0.06, 'תרחיש אופטימי (6%)', '#c58f00'],
     ];
-  box.innerHTML = `<div class="tbox"><h2>סוגי חיסכון שנהוג להשוות לטווח כזה</h2>
+  box.innerHTML = fillRates(`<div class="tbox"><h2>סוגי חיסכון שנהוג להשוות לטווח כזה</h2>
    <ul class="recs">${R.map(([t, w, k]) => `<li><span class="dot" aria-hidden="true"></span><div><b>${t}</b><p>${w}</p>${k ? `<a href="#topic-${k}">לשיעור על זה ${FW}</a>` : ''}</div></li>`).join('')}</ul>
    <p class="note-s">הסדר ברשימה לא מדרג את המוצרים. כל אחד מתאים לאנשים שונים, לפי המצב האישי.</p>
    ${notes.map((n) => `<p class="hint">${n}</p>`).join('')}</div>
@@ -107,7 +107,7 @@ function ivResults() {
    <div class="fig" id="ivFig" role="img" aria-label="גרף צמיחה בשלושה תרחישים"></div>
    <ul class="legend"><li><i style="background:var(--mute)"></i>הפקדת<b>${nf0(dep)} ₪</b><span></span></li>${sc.map(([r, n, c]) => `<li><i style="background:${c}"></i>${n}<b>${nf0(fv(lump, mo, r, years))} ₪</b><span></span></li>`).join('')}</ul>
    <p class="note-s">הציר התחתון: שנים מהיום. אפשר להזיז את האצבע על הגרף. תרחישי תשואה שנתית אחרי דמי ניהול, להמחשה בלבד. זו לא תחזית ולא המלצה. השקעות יכולות גם לרדת.</p></div>
-  ${srcLine('studySelfCap', 'gemelCap')}`;
+  ${srcLine('studySelfCap', 'gemelCap')}`);
   if (oldFig) $('ivFig').replaceWith(oldFig); // keep the same chart element so a change animates instead of redrawing from scratch
   const ys = [...Array(years + 1).keys()];
   lineChart($('ivFig'), {

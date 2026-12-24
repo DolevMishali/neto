@@ -189,7 +189,7 @@ const RATES = {
     checked: '2026-12-14',
   },
   havraaDay: {
-    v: '451.5',
+    v: '451.50',
     t: 'שווי יום הבראה במגזר הפרטי',
     src: 'כל זכות',
     url: 'https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%94%D7%91%D7%A8%D7%90%D7%94',
@@ -363,6 +363,15 @@ const RATES = {
     url: 'https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%90%D7%91%D7%98%D7%9C%D7%94',
     eff: '2026',
     checked: '2026-12-14',
+  },
+  unempBase: {
+    v: '415',
+    t: 'דמי אבטלה: הסכום הבסיסי ליום, שלפיו נקבעות המדרגות של החישוב',
+    f: '₪',
+    src: 'ביטוח לאומי',
+    url: 'https://www.btl.gov.il/benefits/Unemployment/Pages/hisuv.aspx',
+    eff: 'מ-1.1.2026',
+    checked: '2026-12-24',
   },
   reserveDayMin: {
     v: '328.76',
@@ -815,6 +824,15 @@ const RATES = {
     eff: 'מ-1.4.2026',
     checked: '2026-12-14',
   },
+  drivingTeacherMax: {
+    v: '229',
+    t: 'תשלום מרבי למורה הנהיגה על הרכב בטסט',
+    f: '₪',
+    src: 'כל זכות',
+    url: 'https://www.kolzchut.org.il/he/%D7%9E%D7%91%D7%97%D7%9F_%D7%A0%D7%94%D7%99%D7%92%D7%94_%D7%9E%D7%A2%D7%A9%D7%99_(%D7%98%D7%A1%D7%98)',
+    eff: '2026',
+    checked: '2026-12-24',
+  },
   carTransferFee: {
     v: '257',
     t: 'אגרת העברת בעלות ברכב פרטי',
@@ -830,6 +848,25 @@ const RATES = {
     url: 'https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99_%D7%9C%D7%9E%D7%99_%D7%A9%D7%9C%D7%90_%D7%A2%D7%95%D7%91%D7%93',
     eff: '2026',
     checked: '2026-12-14',
+  },
+  healthExemptIncome: {
+    v: '688',
+    t: 'עולים חדשים: הכנסה חודשית שמתחתיה יש פטור מדמי ביטוח בריאות בחצי השנה הראשונה',
+    f: '₪',
+    src: 'ביטוח לאומי',
+    url: 'https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/rishum.aspx',
+    eff: 'מ-1.1.2026',
+    checked: '2026-12-24',
+  },
+  olimExemptCap: {
+    v: '600,000',
+    t: 'עולים חדשים: תקרת הפטור ממס על הכנסה מעבודה בישראל (לשנה)',
+    f: '₪',
+    src: 'רשות המסים, חוזר 7/2026',
+    url: 'https://www.gov.il/BlobFolder/service/tax-relief-new-immigrants/he/IncomeTax_hozer-7-2026-acc.pdf',
+    eff: '2026',
+    // set in advance for each year: 1,000,000 in 2027 and 2028, 350,000 in 2029, 150,000 in 2030
+    checked: '2026-12-24',
   },
   btlStudent: {
     v: '171',

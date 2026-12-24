@@ -37,7 +37,7 @@ function rtCalc() {
   const now = new Date().getFullYear(),
     cur = now - by,
     legal = legalAge(g, by),
-    dep = sal * 0.185,
+    dep = sal * rateNum('pensionTotal'),
     mr = Math.pow(1 + rr, 1 / 12) - 1;
   const need = num(RT.need) || Math.round((sal * 0.7) / 100) * 100;
   const blFull = BL26.base * (1 + Math.min(50, Math.max(0, ins * 2)) / 100);
@@ -158,7 +158,7 @@ function rtResults() {
       return `<g><rect x="${x}" y="${y(r.pen)}" width="${w}" height="${hp}" rx="3" fill="var(--save)" ${r === rec ? '' : 'opacity=".55"'}/><rect x="${x}" y="${y(r.steady)}" width="${w}" height="${hb}" rx="3" fill="var(--xp)" ${r === rec ? '' : 'opacity=".55"'}/><text x="${x + w / 2}" y="${H + 16}" text-anchor="middle" font-size="11" fill="currentColor" ${r === rec ? 'font-weight="700"' : ''}>${r.A}</text></g>`;
     })
     .join('');
-  el.innerHTML = `<div class="tbox rtrec">
+  el.innerHTML = fillRates(`<div class="tbox rtrec">
   <span class="tag">תחזית לפי המספרים שהזנת</span>
   <h2>${head}</h2><p>${why}</p>
   <div class="kpis"><div><b>${ageTxt(L)}</b><span>גיל הפרישה בחוק שלך</span></div><div><b>${nf0(rec.steady)} ₪</b><span>הכנסה חודשית צפויה בגיל ${rec.A}</span></div><div><b>${nf0(R.need)} ₪</b><span>היעד החודשי</span></div></div>
@@ -175,12 +175,12 @@ function rtResults() {
  </div>
  <div class="tbox"><h2>מה כדאי לדעת לפני שמחליטים</h2>
   ${early && legalRow.pen > 0 ? `<div class="rline">${IC.warn}<p><b>פרישה בגיל 60:</b> קצבה של כ-${nf0(early.pen)} ₪, נמוכה בכ-${Math.round(100 * (1 - early.pen / legalRow.pen))}% מפרישה בגיל ${legalRow.A}. ${early.bridge ? `עד גיל הפרישה, כ-${Math.round(early.bridge)} שנים, אין קצבת אזרח ותיק ואין פטור ממס, ומנוכים ביטוח לאומי ובריאות מהקצבה.` : ''}</p></div>` : ''}
-  <div class="rline">${IC.info}<p><b>פטור ממס:</b> מגיל הפרישה, עד כ-${nf0(EX26.cap * EX26.rate)} ₪ מהקצבה בחודש פטורים ממס (57.5% מתקרה של 9,430 ₪, נתוני 2026). מבקשים בטופס 161ד. משיכת פיצויים בפטור מקטינה את הפטור.</p></div>
+  <div class="rline">${IC.info}<p><b>פטור ממס:</b> מגיל הפרישה, עד כ-${nf0(EX26.cap * EX26.rate)} ₪ מהקצבה בחודש פטורים ממס ({{R:pensionExempt}} מתקרה של {{R:pensionCap}} ₪, נתוני {{A:pensionCap}}). מבקשים בטופס 161ד. משיכת פיצויים בפטור מקטינה את הפטור.</p></div>
   <div class="rline">${IC.info}<p><b>קצבת אזרח ותיק:</b> לפי ${R.blFull > BL26.base ? `${R.ins} שנות ביטוח` : 'הנתונים'}, כ-${nf0(R.blFull)} ₪ בחודש ליחיד. מי שממשיך לעבוד ומרוויח מעל ${nf0(BL26.test)} ₪ בחודש מקבל קצבה מופחתת, ומעל ${nf0(BL26.top)} ₪ הקצבה נדחית עד גיל 70. אפשר גם לוותר על קצבה מופחתת ולדחות. על כל שנת דחייה מקבלים 5% יותר לכל החיים.</p></div>
   <div class="rline">${IC.ok}<p><b>לא רק מספרים:</b> בריאות, עבודה שאתה אוהב, בן או בת זוג ותוחלת חיים במשפחה משפיעים לא פחות. מי שהבריאות שלו לא טובה עשוי להעדיף לפרוש מוקדם; מי שיכול ורוצה, מרוויח מכל שנה נוספת.</p></div>
  </div>
- <details class="tbox assum"><summary>ההנחות של המחשבון</summary><p>• הפקדה של 18.5% מהשכר עד גיל הפרישה שבחרת, שכר קבוע במונחים ריאליים<br>• מקדמי המרה משוערים לקרן פנסיה חדשה עם 60% לבן או בת זוג: כ-188 בגיל 67 לגבר, כ-215 בגיל 60, וכ-4 נקודות יותר לאישה. המקדם שלך נקבע בתקנון הקרן<br>• קצבת אזרח ותיק 2026: 1,838 ₪ ליחיד, ועוד 2% לכל שנת ביטוח, עד 50% אחרי 25 שנים. בלי תוספת בן זוג ובלי השלמת הכנסה<br>• אם תמשיך לעבוד אחרי גיל הפרישה עם שכר מעל מבחן ההכנסות, הקצבה נדחית ומקבלת 5% לשנה. בשכר שמזכה בקצבה מופחתת, החישוב מניח שוויתרת עליה כדי לדחות<br>• סכומים ברוטו במונחי היום, לפני מס<br>• הגיל המודגש: הגיל המוקדם ביותר שבו ההכנסה הצפויה מגיעה ליעד, ובשנים שלפני גיל הפרישה הקצבה לבדה מכסה אותו. זה חישוב, לא המלצה</p>
- <p class="mut">מקורות: <a href="${KZP('גיל פרישה מעבודה')}" target="_blank" rel="noopener">כל זכות: גיל פרישה</a> · <a href="https://www.btl.gov.il/benefits/old_age/Pages/t-dchiyatkitsba.aspx" target="_blank" rel="noopener">ביטוח לאומי: תוספת דחייה</a> · <a href="${KZ('סל הפטור ממס לפורשים לפנסיה')}" target="_blank" rel="noopener">כל זכות: סל הפטור</a></p></details>`;
+ <details class="tbox assum"><summary>ההנחות של המחשבון</summary><p>• הפקדה של {{R:pensionTotal}} מהשכר עד גיל הפרישה שבחרת, שכר קבוע במונחים ריאליים<br>• מקדמי המרה משוערים לקרן פנסיה חדשה עם 60% לבן או בת זוג: כ-188 בגיל 67 לגבר, כ-215 בגיל 60, וכ-4 נקודות יותר לאישה. המקדם שלך נקבע בתקנון הקרן<br>• קצבת אזרח ותיק {{A:blSenior}}: {{R:blSenior}} ₪ ליחיד, ועוד 2% לכל שנת ביטוח, עד 50% אחרי 25 שנים. בלי תוספת בן זוג ובלי השלמת הכנסה<br>• אם תמשיך לעבוד אחרי גיל הפרישה עם שכר מעל מבחן ההכנסות, הקצבה נדחית ומקבלת 5% לשנה. בשכר שמזכה בקצבה מופחתת, החישוב מניח שוויתרת עליה כדי לדחות<br>• סכומים ברוטו במונחי היום, לפני מס<br>• הגיל המודגש: הגיל המוקדם ביותר שבו ההכנסה הצפויה מגיעה ליעד, ובשנים שלפני גיל הפרישה הקצבה לבדה מכסה אותו. זה חישוב, לא המלצה</p>
+ <p class="mut">מקורות: <a href="${KZP('גיל פרישה מעבודה')}" target="_blank" rel="noopener">כל זכות: גיל פרישה</a> · <a href="https://www.btl.gov.il/benefits/old_age/Pages/t-dchiyatkitsba.aspx" target="_blank" rel="noopener">ביטוח לאומי: תוספת דחייה</a> · <a href="${KZ('סל הפטור ממס לפורשים לפנסיה')}" target="_blank" rel="noopener">כל זכות: סל הפטור</a></p></details>`);
 }
 let rtT = null;
 app.addEventListener('input', (e) => {

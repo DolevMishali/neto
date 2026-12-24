@@ -3,7 +3,7 @@
 const GL = [
   ['ברוטו', 'השכר לפני כל הניכויים.', 'payslip'],
   ['נטו', 'מה שנכנס בפועל לחשבון הבנק אחרי הניכויים.', 'payslip'],
-  ['נקודת זיכוי', 'הנחה קבועה במס. ב-2026 שווה 242 ₪ בחודש.', 'payslip'],
+  ['נקודת זיכוי', 'הנחה קבועה במס. ב-{{A:creditPoint}} שווה {{R:creditPoint}} ₪ בחודש.', 'payslip'],
   ['טופס 101', 'טופס שממלאים אצל המעסיק, ולפיו נקבעות נקודות הזיכוי.', 'payslip'],
   ['טופס 106', 'סיכום שנתי מהמעסיק: שכר, מס והפרשות.', 'yearly'],
   ['תיאום מס', 'בקשה ממס הכנסה לחלק נכון את נקודות הזיכוי והמדרגות בין כמה עבודות.', 'yearly'],
@@ -50,7 +50,12 @@ const GL = [
 function glossPage() {
   app.innerHTML = `${backBtn('', 'בית')}<div class="band" style="--c:var(--ink)"><h1>מילון מונחים</h1><p>${GL.length} מושגים בשפה פשוטה.</p></div>
   <label class="fld search"><span>חיפוש</span><input id="glQ" type="search" autocomplete="off" placeholder="למשל: טאבו, ברוטו, פריים"></label>
-  <ul class="gl" id="glL">${GL.map(([t, d, k]) => `<li data-t="${t} ${d}"><b>${t}</b><p>${d}</p>${k && TOPICS[k] ? `<a href="#topic-${k}">לשיעור: ${TOPICS[k].name} ${FW}</a>` : ''}</li>`).join('')}</ul>
+  <ul class="gl" id="glL">${GL.map(([t, x, k]) => [t, fillRates(x), k])
+    .map(
+      ([t, d, k]) =>
+        `<li data-t="${t} ${d}"><b>${t}</b><p>${d}</p>${k && TOPICS[k] ? `<a href="#topic-${k}">לשיעור: ${TOPICS[k].name} ${FW}</a>` : ''}</li>`,
+    )
+    .join('')}</ul>
   <p class="hint" id="glNone" hidden>לא מצאנו. אפשר לשאול את נטו בצ'אט.</p>`;
 }
 app.addEventListener('input', (e) => {

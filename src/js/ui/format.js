@@ -16,6 +16,22 @@ const IC = {
 };
 const backBtn = (href, label) => `<button class="back" data-href="${href}">${BK} ${label}</button>`;
 const nf0 = (n) => Math.round(n).toLocaleString('he-IL');
+// the month and year the official figures are right for ("December 2026"), from RATES_V
+const MONTHS = [
+  'ינואר #',
+  'פברואר #',
+  'מרץ #',
+  'אפריל #',
+  'מאי #',
+  'יוני #',
+  'יולי #',
+  'אוגוסט #',
+  'ספטמבר #',
+  'אוקטובר #',
+  'נובמבר #',
+  'דצמבר #',
+];
+const asOf = () => MONTHS[RATES_V.slice(5) - 1].replace('#', RATES_V.slice(0, 4));
 // a RATES entry as display text: % for rates, ₪ for amounts, plain for counts
 const rateTxt = (k, r) =>
   typeof r.v === 'string'
@@ -40,7 +56,9 @@ const srcLine = (...ks) => {
     ([src, e]) =>
       `<a href="${e.url}" target="_blank" rel="noopener">${src}</a>${e.eff.length ? ` (${e.eff.join(', ')})` : ''}`,
   );
-  return `<p class="note-s srcln">נכון לדצמבר 2026 · מקורות: ${parts.join(' · ')} · <a href="#privacy">כל המספרים ומקורותיהם</a></p>`;
+  return fillRates(
+    `<p class="note-s srcln">נכון ל{{V}} · מקורות: ${parts.join(' · ')} · <a href="#privacy">כל המספרים ומקורותיהם</a></p>`,
+  );
 };
 // parse a typed or extracted number ("12,500 ₪" -> 12500, "4,4" -> 4.4); see parseNum in lib/calc.js
 const numRaw = parseNum;

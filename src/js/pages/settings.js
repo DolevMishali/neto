@@ -65,10 +65,10 @@ function a11yPage() {
  <p class="mut">ההצהרה עודכנה בדצמבר 2026. <a href="#terms">תנאי שימוש ופרטיות</a></p></div>`;
 }
 function privacyPage() {
-  app.innerHTML = `${infoBack()}<h1 class="ptitle">פרטיות ומקורות המידע</h1><div class="prose">
+  app.innerHTML = fillRates(`${infoBack()}<h1 class="ptitle">פרטיות ומקורות המידע</h1><div class="prose">
  <p><a href="#terms">תנאי שימוש ופרטיות: מי מפעיל את נטו, מה נשמר ומי עוד רואה מה</a></p>
  <h2>הנתונים שלך</h2><p>אין הרשמה ואין שרת. ההתקדמות, הגיל וההגדרות נשמרים רק בדפדפן במכשיר שלך. תלוש שמעלים נקרא במכשיר בלבד ולא נשלח לשום מקום.</p><p>כששואלים את נטו בצ'אט, השאלה נשלחת למודל AI כדי לקבל תשובה. אל תכתבו שם מספרי זהות, חשבון או סיסמאות.</p>
- <h2>מאיפה המידע</h2><p>הנתונים בשיעורים ובמחשבונים מבוססים על מקורות רשמיים: <a href="https://www.btl.gov.il" target="_blank" rel="noopener">המוסד לביטוח לאומי</a>, <a href="https://www.gov.il/he/departments/israel_tax_authority" target="_blank" rel="noopener">רשות המסים</a>, <a href="https://www.gov.il/he/departments/capital_market_insurance_and_savings_authority" target="_blank" rel="noopener">רשות שוק ההון</a> ו<a href="https://www.kolzchut.org.il" target="_blank" rel="noopener">כל זכות</a>. הסכומים נכונים לשנת 2026 ומתעדכנים פעם בשנה.</p>
+ <h2>מאיפה המידע</h2><p>הנתונים בשיעורים ובמחשבונים מבוססים על מקורות רשמיים: <a href="https://www.btl.gov.il" target="_blank" rel="noopener">המוסד לביטוח לאומי</a>, <a href="https://www.gov.il/he/departments/israel_tax_authority" target="_blank" rel="noopener">רשות המסים</a>, <a href="https://www.gov.il/he/departments/capital_market_insurance_and_savings_authority" target="_blank" rel="noopener">רשות שוק ההון</a> ו<a href="https://www.kolzchut.org.il" target="_blank" rel="noopener">כל זכות</a>. הסכומים נכונים לשנת {{VY}} ומתעדכנים פעם בשנה.</p>
  <h2>המספרים באפליקציה ומקורותיהם</h2><p>כל מספר שמשתנה משנה לשנה מרוכז במקום אחד, עם המקור ומתי הוא בתוקף. גרסת הנתונים: ${RATES_V}.</p>
  <ul class="srcl">${Object.entries(RATES)
    .map(
@@ -78,7 +78,7 @@ function privacyPage() {
    .join('')}</ul>
  <h2>הנחות להמחשה (לא כללים)</h2><p>במחשבונים יש גם הנחות שנועדו להמחיש. הן לא כלל ולא תחזית:</p>
  <ul class="srcl">${ASSUME.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>
- <h2>זה לא ייעוץ</h2><p>נטו מלמדת ומסבירה. היא לא מחליפה ייעוץ פנסיוני, השקעות, מס או משפטי שמותאם אליך. לפני החלטה גדולה, בדקו מול גורם מוסמך.</p></div>`;
+ <h2>זה לא ייעוץ</h2><p>נטו מלמדת ומסבירה. היא לא מחליפה ייעוץ פנסיוני, השקעות, מס או משפטי שמותאם אליך. לפני החלטה גדולה, בדקו מול גורם מוסמך.</p></div>`);
 }
 
 // Terms of use + privacy notice in one page. DRAFT for review by a lawyer before wide release or
