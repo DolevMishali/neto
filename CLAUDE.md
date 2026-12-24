@@ -82,6 +82,8 @@ Also: `npm run lint` (ESLint, incl. src/js), `npm run format` (Prettier, src/js;
 
 All time-sensitive figures used by calculators live in `RATES` in `src/js/lib/rates.js` (value, source, URL, effective date; `RATES_V` is the data version) and are listed on the #privacy page; illustrative assumptions live in `ASSUME`. Pure calculators live in `src/js/lib/calc.js` (`incomeTax, fv, payment, legalAge, refundWindow`), are exposed as `window.NETO.calc`, and are unit-tested against hand-computed values in `tests/unit/calc.test.mjs` (`npm run test:unit`, Node's built-in runner). Put new money math there, as a pure function with a test, not inline in a page. Charts use `lineChart(fig, {series, xl, tt, fmt})`.
 
+The AI chat's instructions (`src/js/chat/prompt.js`) name every official figure as `{{R:key}}` (or `{{M:key}}` a yearly figure per month, `{{E:key}}` since when it applies), filled from `RATES` when a question is sent; the "correct as of" date is `RATES_V`, so bump it with every figures update. `tests/unit/chat.test.mjs` fails on a figure written out there, in any of the five languages.
+
 Figures are current to **December 2026** and must be re-checked each year (search official sources: רשות המסים, ביטוח לאומי, בנק ישראל, כל זכות). Current values used in the app:
 - Tax brackets (monthly): 10% ≤7,010 · 14% ≤10,060 · 20% ≤~19,000 · 31% ≤~25,100 · 35% ≤46,690 · 47% above; surtax 3% above 60,131/month. Credit point = 242 ₪/month.
 - Minimum wage 6,443.85 ₪ (from April 2026). Bank of Israel rate 3.25%, prime 4.75%. Avg new mortgage rate ~5.3% (Oct 2026).
