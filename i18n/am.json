@@ -10032,5 +10032,6 @@
 "<div class=\"empty crash\" role=\"alert\"><h1>משהו השתבש</h1><p>הדף הזה לא נפתח. ההתקדמות שלך שמורה במכשיר.</p></div>\n <button class=\"big-btn\" data-crashgo=\"1\" style=\"margin-top:14px\">חזרה לדף הבית</button>\n <button class=\"big-btn ghost\" data-backup=\"1\" style=\"margin-top:10px\">שמירת גיבוי</button>": "<div class=\"empty crash\" role=\"alert\"><h1>ችግር ተፈጥሯል</h1><p>ይህ ገጽ አልተከፈተም። እድገትዎ በዚህ መሣሪያ ላይ ተቀምጧል።</p></div>\n <button class=\"big-btn\" data-crashgo=\"1\" style=\"margin-top:14px\">ወደ መነሻ ገጽ መመለስ</button>\n <button class=\"big-btn ghost\" data-backup=\"1\" style=\"margin-top:10px\">መጠባበቂያ ቅጂ ያስቀምጡ</button>",
 "משהו השתבש. אם משהו לא מגיב, רעננו את הדף.": "ችግር ተፈጥሯል። የማይሠራ ነገር ካለ ገጹን ያድሱ።",
 "נטו לא נפתחה": "Neto አልተከፈተም",
-"משהו השתבש בטעינה. ההתקדמות שלך שמורה במכשיר. נסו לרענן את הדף.": "በመጫን ላይ ችግር ተፈጥሯል። እድገትዎ በዚህ መሣሪያ ላይ ተቀምጧል። ገጹን ለማደስ ይሞክሩ።"
+"משהו השתבש בטעינה. ההתקדמות שלך שמורה במכשיר. נסו לרענן את הדף.": "በመጫን ላይ ችግር ተፈጥሯል። እድገትዎ በዚህ መሣሪያ ላይ ተቀምጧል። ገጹን ለማደስ ይሞክሩ።",
+"לנסות שוב": "እንደገና ይሞክሩ"
 }

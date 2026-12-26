@@ -22,6 +22,7 @@ Checks:
   two tabs     progress saved in one tab is not overwritten by another tab's older copy
   hostile      a backup with markup in it runs nothing, and a damaged one breaks no page
   crash        a page that fails to draw, or a failed start, shows a message with a way out
+  loading      only the language in use is loaded; a file that does not load shows a message and a retry button
   language     the page has the language's lang and direction (rtl for he and ar), and how much
                Hebrew is left on screen in other languages
   axe          accessibility (WCAG 2.1 A/AA) on the main screens with axe-core, when
@@ -48,7 +49,7 @@ CHECKS = [
     pages.check_pages, lessons.check_lesson_tool_link, pages.check_fresh, pages.check_fast_nav,
     pages.check_language, pages.check_axe,
     tools.check_tool_answers, tools.check_slip_terms, tools.check_slip_xray, tools.check_slip_pdf, tools.check_chat_prompt,
-    state.check_backup, state.check_hostile_state, state.check_crash, state.check_artifact_download, state.check_two_tabs,
+    state.check_backup, state.check_hostile_state, state.check_crash, state.check_loading, state.check_artifact_download, state.check_two_tabs,
     class_mode.check_class, pages.check_path_search, state.check_blocked_storage,
     start.check_teen_age, lessons.check_exam, start.check_first_screen, start.check_home_age,
 ]

@@ -79,6 +79,24 @@ class Markup(unittest.TestCase):
         self.assertNotIn('</script>', build.js_json(['</script>']))
 
 
+class Files(unittest.TestCase):
+    PAGE = ('<head><title>שלום</title></head>\n<body>\n<!-- fail: x -->\n<div id="fail">תקלה</div>\n<!-- /fail -->\n'
+            '<p>בית</p>\n<script>\n{\na(\'כן\');\n}\n</script>\n</body>')
+
+    def test_each_language_has_its_own_file(self):
+        en = {'שלום': 'Hello', 'תקלה': 'Failure', 'בית': 'Home', 'כן': 'Yes'}
+        files = build.build_files(self.PAGE, build.Strings({'en': en}))
+        self.assertEqual(sorted(files), ['app.js', 'index.html', 'lang/en.js', 'lang/he.js'])
+        self.assertIn('Home', files['lang/en.js'])
+        self.assertNotIn('Home', files['index.html'] + files['app.js'] + files['lang/he.js'])
+        self.assertIn('Failure', files['index.html'])  # shown when the other files do not load
+
+    def test_the_stamp_follows_the_texts(self):
+        one, two = (build.build_files(self.PAGE, build.Strings({'en': {'בית': t}})) for t in ('Home', 'House'))
+        stamp = [f['lang/he.js'][:30] for f in (one, two)]
+        self.assertNotEqual(*stamp)
+
+
 class Source(unittest.TestCase):
     def load(self, html, files):
         with tempfile.TemporaryDirectory() as d:

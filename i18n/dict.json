@@ -10032,5 +10032,6 @@
 "<div class=\"empty crash\" role=\"alert\"><h1>משהו השתבש</h1><p>הדף הזה לא נפתח. ההתקדמות שלך שמורה במכשיר.</p></div>\n <button class=\"big-btn\" data-crashgo=\"1\" style=\"margin-top:14px\">חזרה לדף הבית</button>\n <button class=\"big-btn ghost\" data-backup=\"1\" style=\"margin-top:10px\">שמירת גיבוי</button>": "<div class=\"empty crash\" role=\"alert\"><h1>Something went wrong</h1><p>This page didn't open. Your progress is saved on this device.</p></div>\n <button class=\"big-btn\" data-crashgo=\"1\" style=\"margin-top:14px\">Back to home</button>\n <button class=\"big-btn ghost\" data-backup=\"1\" style=\"margin-top:10px\">Save a backup</button>",
 "משהו השתבש. אם משהו לא מגיב, רעננו את הדף.": "Something went wrong. If something stops responding, refresh the page.",
 "נטו לא נפתחה": "Neto didn't open",
-"משהו השתבש בטעינה. ההתקדמות שלך שמורה במכשיר. נסו לרענן את הדף.": "Something went wrong while loading. Your progress is saved on this device. Try refreshing the page."
+"משהו השתבש בטעינה. ההתקדמות שלך שמורה במכשיר. נסו לרענן את הדף.": "Something went wrong while loading. Your progress is saved on this device. Try refreshing the page.",
+"לנסות שוב": "Try again"
 }
