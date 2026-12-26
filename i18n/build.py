@@ -1,4 +1,4 @@
-"""Build the web app: src/ (Hebrew) -> dist/index.html in every language.
+"""Build the web app: src/ (Hebrew) -> dist/: index.html, app.js and lang/<code>.js for every language.
 
     python i18n/build.py             build, and report dictionary problems
     python i18n/build.py --strict    the same, and fail on any problem (CI)
@@ -6,9 +6,10 @@
 
 How it works: the page is read as one document (srcload.py). Every Hebrew string in the script becomes
 _t(id), and every Hebrew text or attribute in the body becomes {{id}} inside <template id="shellT">.
-A small boot script, put in front of the app script, holds the texts of all languages, picks the
-language and fills the template.
+A small script in index.html picks the language and loads only that language's texts, then app.js,
+which fills the template and starts the app.
 """
+import hashlib
 import json
 import os
 import re
@@ -28,15 +29,27 @@ RTL = {'he', 'ar'}
 # In markup the word נטו is the brand, not "net": it is keyed with an invisible U+2060 after it.
 BRAND, BRAND_KEY = 'נטו', 'נטו\u2060'
 
-BOOT = '''const LANGS=%(langs)s,RTL_LANGS=%(rtl)s;
+# In index.html, after the markup: picks the language, then loads its texts and the app, in that order. Plain
+# script tags and not fetch(), so the page also opens from a file. Every file carries the build's stamp: a stale
+# copy of one of them (an old cache) would put the wrong text everywhere, so it counts as a failed load.
+LOADER = '''const LANGS=%(langs)s,RTL_LANGS=%(rtl)s,BUILD='%(build)s',FAIL=%(fail)s;
 const LANG=(()=>{const rd=(r)=>{try{return JSON.parse(r||'{}')}catch(e){return {}}};let v=String(window.name).startsWith('neto-s:')?rd(window.name.slice(7)):null;if(!v)try{v=rd(localStorage.getItem('shekel-v1'))}catch(e){v={}}if(LANGS.includes(v.lang))return v.lang;if(v.ageSet!=null)return 'he';const m={he:'he',iw:'he',en:'en',ar:'ar',ru:'ru',am:'am'};let d=[];try{d=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language]}catch(e){}for(const l of d){const c=m[String(l||'').slice(0,2).toLowerCase()];if(c&&LANGS.includes(c))return c}return 'he'})();
 const RTL=RTL_LANGS.includes(LANG);
-const I18N={%(tables)s};
-const _t=i=>I18N[LANG][i];
 const BK=RTL?'→':'←',FW=RTL?'←':'→';
-document.documentElement.lang=LANG;document.documentElement.dir=RTL?'rtl':'ltr';document.title=_t(%(title)d);
+document.documentElement.lang=LANG;document.documentElement.dir=RTL?'rtl':'ltr';
+document.body.insertAdjacentHTML('afterbegin',FAIL[LANG]);
+document.getElementById('failGo').onclick=()=>location.reload();
+let TEXTS=[];
+const netoTexts=(build,t)=>{if(build!==BUILD)throw new Error('Neto: texts of another build');TEXTS=t};
+const _t=i=>TEXTS[i];
+for(const f of ['lang/'+LANG+'.js','app.js']){const s=document.createElement('script');s.src=f+'?v='+BUILD;s.async=false;s.onerror=()=>{document.getElementById('fail').hidden=false};document.body.appendChild(s)}
+'''
+# At the top of app.js: the shell markup, in the chosen language, then the app.
+BOOT = '''if(BUILD!=='%(build)s'||!TEXTS.length)throw new Error('Neto: files of different builds');
+document.title=_t(%(title)d);
 document.body.insertAdjacentHTML('afterbegin',document.getElementById('shellT').innerHTML.replace(/\\{\\{(\\d+)\\}\\}/g,(m,i)=>_t(+i)));
 '''
+FAIL = re.compile(r'<!-- fail:.*?-->\n(.*?)\n<!-- /fail -->\n', re.S)
 
 
 class Strings:
@@ -147,34 +160,45 @@ def js_json(x):
     return json.dumps(x, ensure_ascii=False).replace('</', '<\\/')
 
 
-def boot_script(strings, title_id):
-    return BOOT % {
-        'langs': js_json(list(strings.tables)),
-        'rtl': js_json(sorted(RTL)),
-        'tables': ','.join(f'{code}:{js_json(t)}' for code, t in strings.tables.items()),
-        'title': title_id,
-    }
+def fill(html, table):
+    """Markup with its {{id}} places filled from one language's texts."""
+    return re.sub(r'\{\{(\d+)\}\}', lambda m: table[int(m.group(1))], html)
 
 
-def build_page(src, strings):
-    """The page as one HTML text, from the source page with its CSS and scripts inlined."""
+def build_files(src, strings):
+    """The files of the app, {path: text}, from the source page with its CSS and scripts inlined."""
     body = src.index('<body>')
     script = src.index('<script>', body)
     js_start = script + len('<script>')
     js_end = src.index('</script>', js_start)
 
     js = translate_js(src[js_start:js_end], strings)
+    markup = src[body + len('<body>'):script]
+    fail = translate_markup(FAIL.search(markup).group(1), strings)
+    markup = FAIL.sub('', markup)
     # styles inside the body stay outside the template
-    parts = re.split(r'(<style>.*?</style>)', src[body + len('<body>'):script], flags=re.S)
+    parts = re.split(r'(<style>.*?</style>)', markup, flags=re.S)
     styles = [p for p in parts if p.startswith('<style>')]
-    shell = [translate_markup(p, strings) for p in parts if not p.startswith('<style>')]
+    shell = ''.join(translate_markup(p, strings) for p in parts if not p.startswith('<style>'))
     title_id = strings.id(re.search(r'<title>(.*?)</title>', src).group(1))
 
-    return ''.join([
+    # the stamp changes whenever anything that must fit together does
+    stamp = hashlib.sha256(json.dumps([js, shell, strings.tables], ensure_ascii=False).encode()).hexdigest()[:12]
+    loader = LOADER % {
+        'langs': js_json(list(strings.tables)),
+        'rtl': js_json(sorted(RTL)),
+        'build': stamp,
+        'fail': js_json({code: fill(fail, t) for code, t in strings.tables.items()}),
+    }
+    page = ''.join([
         src[:body],
-        '<body>\n', *styles, '\n<template id="shellT">', *shell, '</template>\n',
-        '<script>\n', boot_script(strings, title_id), js, src[js_end:],
+        '<body>\n', *styles, '\n<template id="shellT">', shell, '</template>\n',
+        '<script>\n', loader, src[js_end:],
     ])
+    files = {'index.html': page, 'app.js': BOOT % {'build': stamp, 'title': title_id} + js}
+    for code, table in strings.tables.items():
+        files[f'lang/{code}.js'] = f"netoTexts('{stamp}',{js_json(table)});\n"
+    return files
 
 
 def check_dicts(strings, prune):
@@ -197,14 +221,16 @@ def check_dicts(strings, prune):
 
 def main(args):
     strings = Strings({code: read_dict(path) for code, path in dict_paths().items()})
-    page = build_page(load(ROOT), strings)
+    files = build_files(load(ROOT), strings)
     problems = check_dicts(strings, prune='--prune' in args)
 
-    out = os.path.join(ROOT, 'dist', 'index.html')
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    with open(out, 'w', encoding='utf-8') as f:
-        f.write(page)
-    print('ok', len(strings.ids), 'strings', len(page), 'bytes')
+    for name, text in files.items():
+        out = os.path.join(ROOT, 'dist', *name.split('/'))
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        with open(out, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(text)
+    size = {name: len(text.encode()) // 1024 for name, text in files.items()}
+    print('ok', len(strings.ids), 'strings;', ', '.join(f'{name} {kb} KB' for name, kb in size.items()))
     if problems and '--strict' in args:
         sys.exit(f'i18n: {problems} dictionary problem(s), see above')
 

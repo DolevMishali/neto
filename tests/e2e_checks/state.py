@@ -124,6 +124,32 @@ def check_artifact_download(browser, lang, check):
         ctx.close()
 
 
+def check_loading(browser, lang, check):
+    """Only this language's texts are loaded; when a file does not load, or is from another build, a message with
+    a retry button shows, and retrying works."""
+    ctx = browser.new_context(viewport={'width': 360, 'height': 780})
+    page = ctx.new_page()
+    asked = []
+    page.on('request', lambda r: asked.append(r.url))
+    seed(page, profile(lang))
+    asked.clear()
+    page.reload()
+    settle(page)
+    langs = [u for u in asked if '/lang/' in u]
+    check(len(langs) == 1 and f'/lang/{lang}.js' in langs[0], f'loading: {langs}')
+    stale = {'content_type': 'text/javascript', 'body': "netoTexts('old', ['x'])"}
+    for name, handler in {'missing': lambda r: r.abort(), 'stale': lambda r: r.fulfill(**stale)}.items():
+        page.route('**/lang/*.js*', handler)
+        page.reload()
+        page.wait_for_selector('#fail:not([hidden])')
+        check(not page.is_visible('#app .ph'), f'loading: the app shows with {name} texts')
+        page.screenshot(path=str(OUT / f'{lang}_fail_{name}.png'))
+        page.unroute('**/lang/*.js*')
+        page.click('#failGo')
+        page.wait_for_selector('#app .ph')
+    ctx.close()
+
+
 def check_two_tabs(browser, lang, check):
     """Tab B finishes a lesson; tab A, holding an older copy with a pending save, must not erase it."""
     ctx = browser.new_context()
