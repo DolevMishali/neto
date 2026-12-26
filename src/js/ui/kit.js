@@ -69,6 +69,7 @@ function sheet(o) {
       close();
     }
     if (e.key === 'Tab') {
+      /** @type {Element[]} */
       const f = [...sh.querySelectorAll('button')],
         i = f.indexOf(document.activeElement);
       if (e.shiftKey && i <= 0) {
@@ -140,6 +141,7 @@ function sheet(o) {
   }, 40);
 }
 function toast(msg) {
+  /** @type {any} */
   const t = $('toast');
   if (!t) return;
   t.textContent = msg;

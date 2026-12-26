@@ -1,12 +1,13 @@
 // Tool: mortgage calculator.
 /* ===== mortgage calculator ===== */
 const MG = { price: '2000000', eq: '500000', inc: '22000', y: 1, rate: String(RATES.mortgageAvg.v), type: 0 };
-const MGY = [20, 25, 30],
-  MGT = [
-    ['דירה יחידה', RATES.ltv.v[0]],
-    ['דירה חלופית', RATES.ltv.v[1]],
-    ['דירה להשקעה', RATES.ltv.v[2]],
-  ];
+const MGY = [20, 25, 30];
+/** @type {any[][]} */
+const MGT = [
+  ['דירה יחידה', RATES.ltv.v[0]],
+  ['דירה חלופית', RATES.ltv.v[1]],
+  ['דירה להשקעה', RATES.ltv.v[2]],
+];
 function mortgagePage() {
   app.innerHTML = `${backBtn('tools', 'כלים')}<div class="ph" style="padding-top:8px"><div><h1>מחשבון משכנתא</h1><p>כמה אפשר לקחת, ומה ההחזר החודשי</p></div></div>
  <section class="tbox"><div class="fgrid">

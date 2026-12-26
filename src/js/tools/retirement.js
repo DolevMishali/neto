@@ -1,6 +1,7 @@
 // Tool: retirement calculator.
 /* ===== retirement calculator ===== */
 const RT = { g: 'm', by: '1972', bal: '600000', sal: '14000', r: 1, ins: '35', need: '', sing: 1 };
+/** @type {any[][]} */
 const RTR = [
   [2, 'זהירה, 2%'],
   [3.5, 'ממוצעת, 3.5%'],

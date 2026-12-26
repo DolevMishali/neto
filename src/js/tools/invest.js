@@ -1,6 +1,7 @@
 // Tool: an educational comparison of ways to save, by time frame (not a personal pick or ranking).
 /* --- invest calculator --- */
 const IV = { lump: '20000', month: '500', h: 3, early: 0, st: 0 };
+/** @type {any[][]} */
 const H = [
   ['עד שנה', 1],
   ['1 עד 3 שנים', 3],

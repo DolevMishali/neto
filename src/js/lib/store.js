@@ -6,6 +6,7 @@ const STORE_KEY = 'shekel-v1',
   SCHEMA = 2;
 // lang: the language the page opened in (LANG, injected by the build: the stored choice, or for a new
 // visitor the phone's language when Neto has it)
+/** @type {State} */
 let S = {
   done: {},
   xp: 0,
@@ -16,39 +17,133 @@ let S = {
   lang: typeof LANG === 'string' ? LANG : 'he',
 };
 const STORE = { mem: false, t: 0, raw: null };
-function sanitize(v) {
-  // drop only keys whose type is wrong; everything else is kept as written
-  const obj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x),
-    num = (x) => typeof x === 'number' && isFinite(x) && x >= 0;
-  const shape = {
-    done: obj,
-    miss: obj,
-    mdue: obj,
-    ach: obj,
-    rl: obj,
-    rs: obj,
-    rw: obj,
-    bud: obj,
-    xp: num,
-    streak: num,
-    opens: num,
-    rfHide: num,
-    rf: Array.isArray,
-    ev: Array.isArray,
-    mq: Array.isArray,
-    mt: obj,
-    rg: obj,
-    days: Array.isArray,
-    last: (x) => typeof x === 'string',
-    ageAt: (x) => typeof x === 'string' && /^\d{4}-\d\d-\d\d$/.test(x),
-    cls: obj,
-    ut: obj,
+/* Checks for stored data. What is stored can come from a backup file, so it is not trusted: values of S are
+   written into HTML and used in calculations. A check returns the clean value, or undefined to drop it. */
+const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const ck = (ok) => (x) => (ok(x) ? x : undefined);
+const ckNum = ck((x) => typeof x === 'number' && isFinite(x) && x >= 0),
+  ckStr = ck((x) => typeof x === 'string'),
+  ckBool = ck((x) => typeof x === 'boolean'),
+  ckMark = ck((x) => typeof x === 'boolean' || (typeof x === 'number' && isFinite(x))),
+  ckField = ck((x) => typeof x === 'string' || typeof x === 'number'), // a typed field; escaped where it is shown
+  ckDate = ck((x) => typeof x === 'string' && /^\d{4}-\d\d-\d\d$/.test(x)),
+  ckCode = ck((x) => typeof x === 'string' && /^[A-Z0-9]{8}$/.test(x)); // class code
+const ckNull = (f) => (x) => (x === null ? null : f(x));
+const ckList = (f) => (x) =>
+  Array.isArray(x) ? x.map((y) => f(y)).filter((y) => y !== undefined) : undefined;
+const ckMap = (f) => (x) =>
+  isObj(x)
+    ? Object.fromEntries(
+        Object.entries(x)
+          .map(([k, y]) => [k, f(y)])
+          .filter(([, y]) => y !== undefined),
+      )
+    : undefined;
+// an object with known fields: a bad field is dropped, a missing one is filled from def, and without the
+// fields in need the whole object is dropped. Fields it does not know are kept (data of a newer version).
+const ckRec =
+  (shape, def = {}, need = []) =>
+  (x) => {
+    if (!isObj(x)) return undefined;
+    const out = {};
+    for (const k of Object.keys(x)) {
+      const y = own(shape, k) ? shape[k](x[k]) : x[k];
+      if (y !== undefined) out[k] = y;
+    }
+    if (need.some((k) => out[k] == null)) return undefined;
+    for (const k in def) if (!(k in out)) out[k] = JSON.parse(JSON.stringify(def[k]));
+    return out;
   };
+// the record of a topic test or a class unit test (examRecord in lib/exam.js)
+const ckTest = ckRec(
+  {
+    best: ckNum,
+    last: ckNum,
+    tries: ckNum,
+    prev: ckList(ckStr),
+    weak: ckList(ckStr),
+    pass: ckNull(ckDate),
+  },
+  { best: 0, last: 0, tries: 0, prev: [], weak: [] },
+);
+// class mode (the fields are described in class/class.js)
+const ckClass = ckRec(
+  {
+    name: ckStr,
+    code: ckCode,
+    id: ckNum,
+    units: ckList(ckStr),
+    at: ckStr,
+    res: ckMap(ckMap(ckRec({ done: ckNum, score: ckNull(ckNum) }, { done: 0, score: null }))),
+  },
+  { res: {} },
+  ['name', 'code', 'id', 'units'],
+);
+const ckStudent = ckRec(
+  {
+    code: ckCode,
+    id: ckNum,
+    units: ckList(ckStr),
+    nick: ckStr,
+    done: ckMap(ckNum),
+    tests: ckMap(ckTest),
+  },
+  { done: {}, tests: {} },
+  ['code', 'id', 'units', 'nick'],
+);
+/** @type {Record<Exclude<keyof State, 'v'>, (x: any) => any>} a key of State without a check is a type error */
+const S_SHAPE = {
+  done: ckMap(ckMark),
+  miss: ckMap(ckMark),
+  mdue: ckMap(ckStr),
+  ach: ckMap(ckStr),
+  rl: ckMap(ckMark),
+  rs: ckMap(ckMark),
+  rw: ckMap(ckMark),
+  mt: ckMap(ckField), // the day it was marked
+  bud: ckRec({ inc: ckField, v: ckMap(ckField) }, { inc: '', v: {} }),
+  rg: ckMap(ck(isObj)), // each year is checked by rgYear() when it is read
+  ut: ckMap(ckTest),
+  xp: ckNum,
+  streak: ckNum,
+  opens: ckNum,
+  rfHide: ckNum,
+  hm: ckNull(ckNum),
+  age: ck((x) => Number.isInteger(x) && x >= 0 && x <= 110),
+  ageAt: ckDate,
+  ageSet: ckMark,
+  status: ckNull((x) => (typeof x === 'string' ? x : ckList(ckStr)(x))), // one string in old data
+  ints: ckList(ckNum),
+  days: ckList(ckStr),
+  rf: ckList(ckMark),
+  ev: ckList(ckStr),
+  mq: ckList(ckStr),
+  last: ckStr,
+  lang: ck((x) => typeof x === 'string' && /^[a-z]{2}$/.test(x)),
+  theme: ck((x) => ['auto', 'dark', 'light'].includes(x)),
+  big: ckBool,
+  rmute: ckBool,
+  cls: ckRec({
+    mode: ckNull(ck((x) => x === 'class')),
+    role: ckNull(ck((x) => x === 'teacher' || x === 'student')),
+    tu: ckNull(ckStr),
+    demo: ckBool,
+    tc: ckMap(ckList(ckClass)),
+    st: ckNull(ckStudent),
+    fails: ckNum,
+    lock: ckNum,
+  }),
+};
+// Clean a stored state. bad = the keys that were dropped or repaired (the caller then keeps the original);
+// keys this version does not know are kept as written.
+function sanitize(v) {
   const out = {},
     bad = [];
-  for (const k in v) {
-    if (shape[k] && !shape[k](v[k])) bad.push(k);
-    else out[k] = v[k];
+  for (const k of Object.keys(v)) {
+    const y = own(S_SHAPE, k) ? S_SHAPE[k](v[k]) : v[k];
+    if (y !== undefined) out[k] = y;
+    if (y === undefined || JSON.stringify(y) !== JSON.stringify(v[k])) bad.push(k);
   }
   out.v = SCHEMA;
   return { out, bad };

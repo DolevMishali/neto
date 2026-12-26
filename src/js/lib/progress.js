@@ -20,6 +20,7 @@ const myN = () => ORDER.reduce((a, t) => a + ageLs(t, S.age, S.done).length, 0);
 // every lesson for this user in the topic is done (a topic with nothing for this age never counts)
 const topicFull = (t) => topicFits(t, S.age) && topicDone(t) === ageLs(t, S.age, S.done).length;
 const goalDone = () => (S.days || []).includes(day()); // daily goal: one finished lesson today
+/** @type {any[][]} */
 const ACH = [
   ['first', 'צעד ראשון', 'סיימת שיעור ראשון', () => doneN() >= 1],
   ['perfect', 'בלי טעויות', 'שיעור עם דיוק של 100%', () => ALL.some((l) => S.done[l.id] >= 100)],

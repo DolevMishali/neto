@@ -17,12 +17,15 @@ Checks:
   topic test   locked until a topic's lessons are done, offered after its last lesson, scored and
                recorded, weak lessons shown, a retake asks other questions first
   two tabs     progress saved in one tab is not overwritten by another tab's older copy
+  hostile      a backup with markup in it runs nothing, and a damaged one breaks no page
+  crash        a page that fails to draw, or a failed start, shows a message with a way out
   language     the page has the language's lang and direction (rtl for he and ar), and how much
                Hebrew is left on screen in other languages
   axe          accessibility (WCAG 2.1 A/AA) on the main screens with axe-core, when
                node_modules/axe-core is installed; serious and critical findings fail
 """
 import datetime
+import json
 import os
 import pathlib
 import re
@@ -487,6 +490,65 @@ def check_backup(browser, lang, check):
     page.click('[data-shok]')
     page.wait_for_timeout(300)
     check('tax-0' in stored(page).get('done', {}), 'backup: a bad backup changed the progress')
+    ctx.close()
+
+
+def check_hostile_state(browser, lang, check):
+    """A backup made to attack (markup where a number belongs) runs nothing; a damaged one breaks no page."""
+    ctx = browser.new_context(viewport={'width': 360, 'height': 780})
+    page = ctx.new_page()
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    seed(page, profile(lang))
+    x = '<img src=x onerror="window.__xss=1">'
+    data = {**profile(lang), 'age': x, 'xp': x, 'streak': x, 'done': {'tax-0': x}, 'hm': 99, 'bud': {}, 'rg': {'2024': x},
+            'ut': {'tax': {'best': x, 'tries': x}}, 'cls': {'mode': None, 'st': {'code': x, 'nick': x}}}
+    page.evaluate("() => { location.hash = 'profile' }")
+    page.wait_for_selector('[data-restore]')
+    page.click('[data-restore]')
+    page.fill('#bkText', json.dumps({'app': 'neto', 'v': 2, 'data': data}))
+    page.click('[data-shok]')
+    page.wait_for_function("() => !document.querySelector('.sheetbg')")
+    for h in ('', '#learn', '#path', '#profile', '#cat-home', '#topic-tax', '#tool-budget', '#tool-rguide', '#cls-admin'):
+        page.evaluate('h => { location.hash = h }', h)
+        page.wait_for_timeout(250)
+        bad = page.evaluate("!!window.__xss || !!document.querySelector('#app img[src=x], #app .crash')")
+        check(not bad, f'hostile backup: markup ran or the page broke on {h or "home"}')
+    check(not errors, f'hostile backup: JS errors {errors[:3]}')
+    ctx.close()
+
+
+def check_crash(browser, lang, check):
+    """A page that fails to draw shows the error screen with a way out; a failed start shows a message."""
+    ctx = browser.new_context(viewport={'width': 360, 'height': 780})
+    page = ctx.new_page()
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    seed(page, profile(lang))
+    # break one thing the budget page needs, then open it
+    page.evaluate("""() => { const d = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML');
+      Object.defineProperty(Element.prototype, 'innerHTML', { ...d, set(v) {
+        if (this.id === 'app' && location.hash === '#tool-budget' && !/crash/.test(v)) throw new Error('test crash');
+        d.set.call(this, v); } }); }""")
+    page.wait_for_selector('#splash', state='detached')
+    page.evaluate("() => { location.hash = 'tool-budget' }")
+    page.wait_for_timeout(500)
+    check(page.query_selector('#app .crash h1') is not None, 'crash: no error screen')
+    check(page.query_selector('#app [data-backup]') is not None, 'crash: no backup button')
+    check(any('test crash' in e for e in errors), 'crash: the error did not reach the console')
+    page.screenshot(path=str(OUT / f'{lang}_crash.png'))
+    page.click('[data-crashgo]')
+    page.wait_for_timeout(500)
+    check(page.query_selector('#app .ph') is not None, 'crash: the home button did not lead home')
+    ctx.close()
+    # the app script fails while starting: a message, not an endless splash
+    ctx = browser.new_context(viewport={'width': 360, 'height': 780})
+    ctx.add_init_script("performance.now = () => { throw new Error('test start') }")
+    page = ctx.new_page()
+    page.goto(URL)
+    page.wait_for_timeout(400)
+    check(page.is_visible('#fail') and not page.is_visible('#app') and not page.query_selector('#splash'), 'crash: a failed start shows no message')
+    page.screenshot(path=str(OUT / f'{lang}_fail.png'))
     ctx.close()
 
 
@@ -1104,6 +1166,8 @@ def run(lang):
         check_slip_pdf(page, check)
         check_chat_prompt(browser, lang, check)
         check_backup(browser, lang, check)
+        check_hostile_state(browser, lang, check)
+        check_crash(browser, lang, check)
         check_artifact_download(browser, lang, check)
         check_two_tabs(browser, lang, check)
         check_class(browser, lang, check)

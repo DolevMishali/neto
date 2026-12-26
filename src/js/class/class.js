@@ -55,15 +55,14 @@ function clsTop() {
 function classRoute(h) {
   document.body.classList.add('clsm');
   document.body.classList.remove('onb', 'reelm', 'clsboard');
-  const c = S.cls,
-    P = {
-      'cls-join': clsJoinPage,
-      'cls-login': clsLoginPage,
-      'cls-admin': clsAdminPage,
-      a11y: a11yPage,
-      privacy: privacyPage,
-      terms: termsPage,
-    };
+  const P = {
+    'cls-join': clsJoinPage,
+    'cls-login': clsLoginPage,
+    'cls-admin': clsAdminPage,
+    a11y: a11yPage,
+    privacy: privacyPage,
+    terms: termsPage,
+  };
   if (P[h]) P[h]();
   else if (clsTeacher() && h === 'cls-new') clsNewPage();
   else if (clsTeacher() && /^cls-c\d+$/.test(h)) clsClassPage(+h.slice(5));
@@ -71,7 +70,7 @@ function classRoute(h) {
   else if (clsSt() && h.startsWith('cls-u-') && clsSt().units.includes(h.slice(6))) clsUnitPage(h.slice(6));
   else if (clsTeacher()) clsTeacherHome();
   else if (clsSt()) clsStudentHome();
-  else clsPick(c);
+  else clsPick();
   window.scrollTo(0, 0);
   logoMotion(app, 0);
   enter();

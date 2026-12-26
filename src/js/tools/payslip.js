@@ -241,12 +241,13 @@ function slipResults() {
     box.innerHTML = `<p class="hint warnt">${R.err}</p>`;
     return;
   }
+  /** @type {any[][]} */
   const seg = [
     ['נטו לבנק', R.net, 'var(--save)'],
     ['ניכויי חובה', R.mand, 'var(--work)'],
     ['חיסכון שלך', R.sav, 'var(--home)'],
     ['אחר', R.other, 'var(--mute)'],
-  ].filter((s) => s[1] > 0.5);
+  ].filter((s) => +s[1] > 0.5);
   const tot = seg.reduce((a, s) => a + s[1], 0) || 1;
   const nOk = R.C.filter((c) => c[0] === 'ok').length,
     nWarn = R.C.filter((c) => c[0] === 'warn' || c[0] === 'bad').length;
