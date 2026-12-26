@@ -95,6 +95,9 @@ window.NETO = {
     line: teacherLine,
     addTeacher: (row) => CLS_EXTRA.push(row),
   },
+  // nothing is about to change by itself: no screen transition, closing sheet or unsaved change
+  // (an open sheet counts as busy only while it moves). Tests wait for this instead of a fixed time.
+  idle: () => !TRANS && !STORE.t && !SHEETS,
   back: () => {
     if (!$('chat').hidden) {
       closeChat();
