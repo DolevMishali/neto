@@ -10,5 +10,6 @@ ignore = ["E501", "E701", "E702", "E731", "E741"]
 
 [lint.per-file-ignores]
 "i18n/*.py" = ["E402"]          # sys.path is set up before importing sibling modules
+"tests/build/*.py" = ["E402"]
 "reels/**/words.py" = ["E402"]  # the word-timing table comes first, by design
 "reels/promo/mix.py" = ["E743"]
