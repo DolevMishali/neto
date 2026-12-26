@@ -26,6 +26,7 @@ const TI = {
   review: 'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5',
 };
 const CHEV = `<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>`;
+/** @type {any[][]} */
 const STATUS = [
   [
     'emp',
@@ -79,6 +80,7 @@ const STATUS_AGE = {
 };
 // with no age given, every status fits
 const stFits = (k, age) => !age || !STATUS_AGE[k] || (age >= STATUS_AGE[k][0] && age <= STATUS_AGE[k][1]);
+/** @type {any[][]} */
 const INTS = [
   ['תלוש וזכויות בעבודה', 'var(--work)', ['payslip', 'newjob', 'wage']],
   ['חיסכון והשקעות', 'var(--save)', ['compound', 'gemel', 'kaspit']],

@@ -1,5 +1,6 @@
 // Tool: what am I entitled to.
 /* ===== what am I entitled to ===== */
+/** @type {any[][]} */
 const EVTS = [
   [
     'army',
