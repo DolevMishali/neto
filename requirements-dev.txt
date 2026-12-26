@@ -1,0 +1,3 @@
+# Python tools for building and testing (the build itself needs only Python).
+playwright==1.66.0
+ruff==0.17.7

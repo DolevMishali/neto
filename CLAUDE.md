@@ -41,10 +41,11 @@ scripts/              build.sh · test.sh · apk.sh
 
 ```bash
 ./scripts/build.sh            # src -> dist/index.html (+ public assets). Prints MISSING strings if any
-python3 tests/e2e.py he       # all lessons + pages, Hebrew  (needs: pip install playwright && playwright install chromium)
+python3 tests/e2e.py he       # all lessons + pages, Hebrew  (needs: pip install -r requirements-dev.txt && playwright install chromium)
 python3 tests/e2e.py en       # same in English
 ./scripts/test.sh             # build + both
 ./scripts/apk.sh              # signed release APK (needs ANDROID_HOME, NETO_KS_PASS, keystore — see Android)
+./scripts/apk.sh debug        # debug APK, no keystore (CI builds this one)
 ```
 
 Also: `npm run lint` (ESLint, incl. src/js), `npm run format` (Prettier, src/js; CI checks it), `npm run test:unit` and `ruff check .`. Always run the build and both e2e runs after changing anything in `src/`. Open `dist/index.html`, not `src/index.html`: `_t`, `BK`, `FW` are injected by the build. Screenshots land in `tests/out/` — look at them for UI changes.
@@ -63,7 +64,7 @@ Also: `npm run lint` (ESLint, incl. src/js), `npm run format` (Prettier, src/js;
 - **Topic tests:** every topic with 2+ lessons has an end-of-topic test (`lesson/exam.js`), open once all its lessons that fit the user's age are done (`examLs`: those, plus any other lesson already done) and offered on the last lesson's finish screen. Questions come from all the topic's lessons (`lib/exam.js`: `examSize` = half, 5–10; `examPick` asks questions not in the last test first), first answers only, pass mark `EXAM_PASS` = 70%, +20 points the first time it is passed; a fail lists the weak lessons on the topic page. Class mode's unit test uses the same helpers. `examPick` also keeps true and false statements within one of each other while the pool allows it.
 - **Personalization:** `recTopics()` = interests (`INTS`) → status (`STATUS`) → age profile (`AGEP`).
 - **Lesson player:** `openLesson / step / check / finish / closeLesson`; stories-style segments (`segDraw`), tap zones + swipe (`lessonNav`, `swipeDir` in `lib/steps.js`: forward is a swipe right in RTL, left in LTR), answers shuffled each time a question is shown (`mixOpts`; so never write "the first answer" in an explanation), focus moves to the heading of each new card (`focusCard`), haptics (`buzz`), confetti finish screen with related tool (`TOOLFOR`).
-- **Design (2027, "shtar" / banknote):** vault background, Rubik everywhere (big numbers use `.num` / `--num`: Rubik 800, tight tracking; no display font), one yellow per screen, the animated logo (`LOGO` in `ui/logo.js`) in the home top bar, lists as thin lines (`.lrow`, `.trow`, `.lines`), and a banknote (`noteHTML()` in `ui/note.js`: flat colour, no line pattern; colours `--n-work/home/save/daily/teen/rights`) only for what matters. The CSS layer is at the end of `styles.css`. Rubik 400–800 is bundled for the APK in `android/.../www/fonts`.
+- **Design (2027, "shtar" / banknote):** vault background, Rubik everywhere (big numbers use `.num` / `--num`: Rubik 800, tight tracking; no display font), one yellow per screen, the animated logo (`LOGO` in `ui/logo.js`) in the home top bar, lists as thin lines (`.lrow`, `.trow`, `.lines`), and a banknote (`noteHTML()` in `ui/note.js`: flat colour, no line pattern; colours `--n-work/home/save/daily/teen/rights`) only for what matters. The CSS layer is at the end of `styles.css`. The APK gets its fonts from `public/fonts/`, like the web app.
 - **Teacher accounts (class mode):** `TEACHERS` in `class/teachers.js` holds lines made at `#cls-admin` (opens by address in both modes, linked from nowhere). The published page is public, so a line can be read by anyone: only tool-made passwords, no full names or emails as user names. Never commit a password.
 - **Themes:** `html[data-theme=dark|light]` with explicit CSS variables (`--bg --soft --line --ink --mute --xp --work --save --home --daily --rights --teen --link ...`). Don't use `light-dark()` — the Claude artifact host overrides it.
 - **Native bridge (APK only):** `html.app-native` class; `window.NetoNative.setTheme(theme)` recolors system bars; CSS vars `--sat`/`--sab` carry status/nav-bar insets (px) from Android; back button calls `NETO.back()`.
@@ -76,7 +77,7 @@ Also: `npm run lint` (ESLint, incl. src/js), `npm run format` (Prettier, src/js;
 - English mode sets `dir=ltr`; use logical CSS (`inset-inline-*`, `margin-inline-*`) and check chevrons/arrows flip.
 - More languages: `i18n/<code>.json` (same Hebrew keys as `dict.json`) for each code in `EXTRA` in `build.py` (now `ar`, `ru`, `am`). The build checks each one like `dict.json` (output under `[code]`; `--prune` prunes them too). `RTL` in `build.py` lists right-to-left languages (`he`, `ar`); every other language gets `dir=ltr`. To add a language: add its json, its code to `EXTRA` (and `RTL` if needed), its name to the language picker in `pages/profile.js`, its date locale to `DATE_LOC` there, a font rule in `styles.css` if the script needs one, and a CI e2e run.
 - Arabic uses Noto Sans Arabic and Amharic Noto Sans Ethiopic (bundled in `public/fonts/`, declared in `src/fonts.css`, applied by `html[lang=..]` rules in `styles.css`). The app loads nothing from outside servers; keep it that way.
-- `tests/e2e.py <lang>` also checks `lang`/`dir`, reports Hebrew letters left on screen, and runs axe-core (WCAG 2.1 A/AA) on the main screens when `node_modules/axe-core` is installed; serious and critical findings fail. CI installs axe-core for this.
+- `tests/e2e.py <lang>` also checks `lang`/`dir`, reports Hebrew letters left on screen, and runs axe-core (WCAG 2.1 A/AA) on the main screens when `node_modules/axe-core` is installed; serious and critical findings fail. It is a dev dependency (`npm ci`).
 
 ## Content accuracy (money + law = trust)
 
@@ -111,9 +112,13 @@ Each reel = `reels/<id>/reel.html` (1080×1920 page exposing `seek(t)`, pure fun
 
 ## Android (android/)
 
-- WebView loads `https://appassets.androidplatform.net/assets/www/index.html` via `WebViewAssetLoader`; fonts are bundled in `assets/www/fonts` (no network needed).
+- WebView loads `https://appassets.androidplatform.net/assets/www/index.html` via `WebViewAssetLoader`; `scripts/apk.sh` copies all of `dist/` to `assets/www/` (not in git), so no network is needed. Gradle comes with the wrapper (`android/gradlew`).
 - Edge-to-edge (targetSdk 35): `MainActivity` passes insets to CSS (`--sat/--sab`) — don't add padding on the native side again (it double-counts).
 - Signing: `android/app/build.gradle` reads `NETO_KS_FILE` (default `android/neto-release.jks`) and `NETO_KS_PASS`. **The keystore and its password are never committed.** Every update must be signed with the same key. Bump `versionCode`/`versionName` for each release.
+
+## CI
+
+`.github/workflows/ci.yml` runs on every PR and on `main`: lint + unit tests, e2e (one parallel job per language), the mobile app and a debug APK. The job `ci-ok` passes only when all of them pass; it is the one to require in the branch protection of `main`. Python tools are pinned in `requirements-dev.txt`; Dependabot opens the updates.
 
 ## Publishing
 
