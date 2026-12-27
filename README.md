@@ -7,7 +7,7 @@ A Hebrew-first financial literacy app (English mode included): bite-size lessons
 ## Quick start
 
 ```bash
-pip install playwright && playwright install chromium   # for tests / reel rendering
+pip install -r requirements-dev.txt && playwright install chromium   # for tests / reel rendering
 ./scripts/build.sh          # -> dist/index.html (open it in a browser)
 ./scripts/test.sh           # all lessons, Hebrew + English
 ```

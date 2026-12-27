@@ -1,8 +1,11 @@
 name: CI
 on:
   push:
-    branches: [main, 'refactor/**', modernize-web-and-mobile]
+    branches: [main]
   pull_request:
+
+permissions:
+  contents: read
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -11,45 +14,48 @@ concurrency:
 jobs:
   lint:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13', cache: pip, cache-dependency-path: requirements-dev.txt }
       - run: npm ci
-      - run: npx eslint .
+      - run: pip install -r requirements-dev.txt
+      - run: npm run lint
       - run: npm run format:check
-      - name: Unit tests (calculators)
-        run: npm run test:unit
-      - uses: astral-sh/ruff-action@v3
+      - run: npm run test:unit
+      - run: ruff check .
+      - name: Build (fails on any i18n dictionary problem)
+        run: python i18n/build.py --strict
 
-  web:
+  e2e:
+    name: e2e (${{ matrix.lang }})
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     needs: lint
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [he, en, ar, ru, am]
     steps:
       - uses: actions/checkout@v4
-        with: { lfs: false }
       - uses: actions/setup-python@v5
-        with: { python-version: '3.13' }
+        with: { python-version: '3.13', cache: pip, cache-dependency-path: requirements-dev.txt }
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: pip install playwright && python -m playwright install --with-deps chromium
-      - name: Build (fails on any i18n dictionary problem)
-        run: |
-          python i18n/build.py --strict
-          node scripts/copy-public.mjs
-      - name: axe-core for the accessibility check in e2e
-        run: npm install --no-save --no-package-lock axe-core@4
-      - run: python tests/e2e.py he
-      - run: python tests/e2e.py en
-      - run: python tests/e2e.py ar
-      - run: python tests/e2e.py ru
-      - run: python tests/e2e.py am
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: pip install -r requirements-dev.txt && python -m playwright install --with-deps chromium
+      - run: npm run build
+      - run: python tests/e2e.py ${{ matrix.lang }}
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: e2e-screenshots, path: tests/out }
+        with: { name: 'e2e-screenshots-${{ matrix.lang }}', path: tests/out }
 
   mobile:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run: { working-directory: mobile }
     steps:
@@ -61,3 +67,30 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test -- --ci
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17, cache: gradle }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Debug APK (no signing key)
+        run: ./scripts/apk.sh debug
+
+  # one check to require on main, whatever jobs and languages there are
+  ci-ok:
+    if: always()
+    needs: [lint, e2e, mobile, android]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every job passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for r in $RESULTS; do [ "$r" = success ] || exit 1; done

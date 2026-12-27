@@ -1,21 +1,26 @@
 #!/bin/bash
-# Build a signed release APK. Needs: ANDROID_HOME, gradle, NETO_KS_PASS, and the keystore
-# (NETO_KS_FILE, default android/neto-release.jks — never commit it).
-set -e
+# Build the Android app around the web app. The page and its files are copied into the assets on every
+# build; nothing under android/app/src/main/assets/www is kept in git.
+#   scripts/apk.sh          signed release APK. Needs NETO_KS_PASS and the keystore (NETO_KS_FILE,
+#                           default android/neto-release.jks; never commit it)
+#   scripts/apk.sh debug    debug APK, no keystore needed (this is what CI builds)
+# Both need ANDROID_HOME and JDK 17 or later; Gradle comes with the wrapper (android/gradlew).
+set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+case "${1:-release}" in
+  release) TASK=assembleRelease ;;
+  debug) TASK=assembleDebug ;;
+  *) echo "usage: $0 [release|debug]" >&2; exit 2 ;;
+esac
 "$ROOT/scripts/build.sh"
-python3 - "$ROOT" <<'PY'
-import sys,re
-root=sys.argv[1]
-s=open(f'{root}/dist/index.html',encoding='utf-8').read()
-s=re.sub(r'<link rel="preconnect" href="https://fonts\.googleapis\.com">\n?','',s)
-s=re.sub(r'<link href="https://fonts\.googleapis\.com/css2[^"]*" rel="stylesheet">','<link href="fonts.css" rel="stylesheet">',s)
-s=s.replace('<head>\n','<head>\n<script>document.documentElement.classList.add("app-native")</script>\n',1)
-assert 'googleapis' not in s
-open(f'{root}/android/app/src/main/assets/www/index.html','w',encoding='utf-8').write(s)
-PY
-mkdir -p "$ROOT/android/app/src/main/assets/www/reels" && cp "$ROOT"/public/reels/* "$ROOT/android/app/src/main/assets/www/reels/"
-# fonts and pdf.js are files next to index.html (no outside requests); copy them with the page
-for d in fonts vendor; do mkdir -p "$ROOT/android/app/src/main/assets/www/$d" && cp -R "$ROOT/public/$d/." "$ROOT/android/app/src/main/assets/www/$d/"; done
-cd "$ROOT/android" && gradle --no-daemon -q --max-workers=1 assembleRelease
-echo "APK: $ROOT/android/app/build/outputs/apk/release/app-release.apk"
+WWW="$ROOT/android/app/src/main/assets/www"
+rm -rf "$WWW" && mkdir -p "$WWW" && cp -R "$ROOT/dist/." "$WWW/"
+# the app-native class turns on the CSS and behaviour that only the Android app needs
+node - "$WWW/index.html" <<'JS'
+const fs = require('fs'), f = process.argv[2], s = fs.readFileSync(f, 'utf8');
+const out = s.replace('<head>\n', '<head>\n<script>document.documentElement.classList.add("app-native")</script>\n');
+if (out === s) throw new Error('apk.sh: no <head> line in dist/index.html');
+fs.writeFileSync(f, out);
+JS
+cd "$ROOT/android" && ./gradlew --no-daemon -q --max-workers=1 "$TASK"
+find "$ROOT/android/app/build/outputs/apk" -name '*.apk' -exec echo 'APK: {}' \;
