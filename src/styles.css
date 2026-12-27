@@ -1170,6 +1170,7 @@ body.clsboard .wrap{max-width:1100px}
 .bqe{margin-top:10px;font-size:1rem;color:var(--mute)}
 .empty{padding:20px;border-radius:18px;background:var(--soft);text-align:center}
 .empty p{margin:6px 0 0;color:var(--mute);font-size:.9rem}
+.crash,#fail .empty{margin-top:20px}
 .rowlink .lt{padding:10px 0;text-align:start}
 .clsls{border-bottom:1px solid var(--line)}
 .clsls summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;cursor:pointer;list-style:none}

@@ -18,6 +18,14 @@
   document.documentElement.dataset.theme = t;
   document.querySelector('meta[name=theme-color]').content = t === 'light' ? '#f6f7fb' : '#0e1020';
 })();
+// The app failed while starting (NETO is set at the end of it): show #fail instead of an endless splash.
+addEventListener('error', function (e) {
+  if (!e.error || window.NETO) return;
+  const f = document.getElementById('fail'), s = document.getElementById('splash'), a = document.getElementById('app');
+  if (s) s.remove();
+  if (a) a.hidden = true;
+  if (f) f.hidden = false;
+});
 </script>
 <title>נטו</title>
 <meta name="claude:search" content="אפליקציית ווב בעברית ללימוד אוריינות פיננסית בשיעורים קצרים, בסגנון אפליקציות ללימוד שפות. שש קטגוריות (עבודה, חיסכון והשקעות, דיור עם חלוקה לשכירות וקנייה, כסף ביומיום, נוער וכסף, זכויות), שיעורים עם דוגמאות להרחבה ושאלות, חזרה חכמה על טעויות, רמות, יעד יומי והישגים, ורילס קצרים. יש צ׳אט שאלות ותשובות עם מודל AI, מחשבון התאמת מוצרי חיסכון, מחשבון ריבית דריבית עם גרף אינטראקטיבי, המחשה של מדרגות מס הכנסה, בדיקת תלוש שכר ומילון מונחים. כרטיסי הקטגוריות מעוצבים כמו שטרות כסף.">
@@ -34,6 +42,7 @@
 <a href="#profile" data-tab="profile"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>פרופיל</a>
 </div></nav>
 <div id="splash" role="status" aria-live="polite" aria-label="נטו נטען"><div class="dots" aria-hidden="true"></div><div class="sc"><div class="slogo" aria-hidden="true"><div class="glow"></div><div class="ring"></div></div><div class="wm" aria-hidden="true" data-wm="נטו"></div><p class="tag">כסף, עבודה ודיור. בשפה פשוטה.</p></div><div class="bar" aria-hidden="true"><i></i></div></div>
+<div class="wrap" id="fail" role="alert" hidden><div class="empty"><h1>נטו לא נפתחה</h1><p>משהו השתבש בטעינה. ההתקדמות שלך שמורה במכשיר. נסו לרענן את הדף.</p></div></div>
 <main class="wrap" id="app" aria-live="polite"></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -130,6 +139,7 @@
 <script src="js/tools/budget.js"></script>
 <script src="js/tools/rights.js"></script>
 <script src="js/pages/reels.js"></script>
+<script src="js/app/errors.js"></script>
 <script src="js/app/router.js"></script>
 <script src="js/lib/age-profiles.js"></script>
 <script src="js/pages/settings.js"></script>
