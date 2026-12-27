@@ -860,11 +860,13 @@ const RATES = {
   },
   olimExemptCap: {
     v: '600,000',
-    t: 'עולים חדשים: תקרת הפטור ממס על הכנסה מעבודה בישראל (לשנה)',
+    t: 'עולים ותושבים חוזרים ותיקים שהפכו לתושבי ישראל בין 5.11.2025 ל-10.2.2027: תקרת הפטור ממס על הכנסה מעבודה או מעסק בישראל (לשנה)',
     f: '₪',
     src: 'רשות המסים, חוזר 7/2026',
     url: 'https://www.gov.il/BlobFolder/service/tax-relief-new-immigrants/he/IncomeTax_hozer-7-2026-acc.pdf',
     eff: '2026',
+    // the circular still says the window ends on 31.12.2026; the Tax Authority's service page (updated 22.10.2026)
+    // says 10.2.2027: https://www.gov.il/he/service/tax-relief-new-immigrants
     // set in advance for each year: 1,000,000 in 2027 and 2028, 350,000 in 2029, 150,000 in 2030
     checked: '2026-12-24',
   },
