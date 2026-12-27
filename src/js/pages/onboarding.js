@@ -1,8 +1,10 @@
 // Onboarding (age, status, interests).
 /* ===== onboarding (3 steps) ===== */
 // teen: "up to 17" was tapped and the exact age is still to be chosen (lessons differ a lot between 12 and 17)
+/** @type {any} the answers so far */
 let OB = { step: 0, age: '', st: [], ints: [] };
 const TEENS = [12, 13, 14, 15, 16, 17];
+/** @type {any[][]} */
 const AGEQ = [
   ['עד 17', 0, 12, 17],
   ['18–24', 22, 18, 24],

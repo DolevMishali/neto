@@ -25,6 +25,7 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: npm run lint
       - run: npm run format:check
+      - run: npm run typecheck
       - run: npm run test:unit
       - run: ruff check .
       - name: Build (fails on any i18n dictionary problem)

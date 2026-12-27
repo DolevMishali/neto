@@ -78,7 +78,7 @@ function refundWindow(now) {
     years = [];
   for (let i = back; i >= 1; i--) years.push(y - i);
   const today = new Date(y, now.getMonth(), now.getDate()),
-    daysLeft = Math.round((new Date(y, 11, 31) - today) / 864e5);
+    daysLeft = Math.round((+new Date(y, 11, 31) - +today) / 864e5);
   return { years, oldest: years[0], lastDay: `31.12.${y}`, daysLeft, soon: daysLeft <= 60 };
 }
 

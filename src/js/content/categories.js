@@ -119,4 +119,5 @@ CATS.forEach((c) => {
 });
 
 // Topic content: filled by content/topics/*.js, one file per category.
+/** @type {Record<string, Topic>} */
 const TOPICS = {};

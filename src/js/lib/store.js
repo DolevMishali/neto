@@ -6,6 +6,7 @@ const STORE_KEY = 'shekel-v1',
   SCHEMA = 2;
 // lang: the language the page opened in (LANG, injected by the build: the stored choice, or for a new
 // visitor the phone's language when Neto has it)
+/** @type {State} */
 let S = {
   done: {},
   xp: 0,
@@ -91,6 +92,7 @@ const ckStudent = ckRec(
   { done: {}, tests: {} },
   ['code', 'id', 'units', 'nick'],
 );
+/** @type {Record<Exclude<keyof State, 'v'>, (x: any) => any>} a key of State without a check is a type error */
 const S_SHAPE = {
   done: ckMap(ckMark),
   miss: ckMap(ckMark),

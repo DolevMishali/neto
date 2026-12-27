@@ -11,6 +11,7 @@ const RG_REASONS = [
   ['pension', 'הפקדתי לפנסיה באופן עצמאי'],
 ];
 // documents, in the order they are listed; `on` says when a document is needed
+/** @type {any[][]} */
 const RG_DOCS = [
   ['106', 'טופס 106 מכל מעסיק שעבדת אצלו בשנה הזאת', () => true],
   ['degree', 'אישור על סיום התואר או לימודי המקצוע', (r) => r.includes('degree')],
