@@ -1,8 +1,33 @@
 """What the checks share: the page, seeding a saved state, waiting, playing a lesson."""
+import functools
+import http.server
 import pathlib
+import threading
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-URL = (ROOT / 'dist' / 'index.html').as_uri()
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def end_headers(self):
+        self.send_header('Cache-Control', 'no-store')
+        super().end_headers()
+
+    def log_message(self, *args):
+        pass
+
+
+def serve(folder):
+    """Serve the folder on a free port of this machine and return its address. The checks open the app from a server,
+    as users do (the web page and the APK are both https). When a page opened as a file reads localStorage early in its
+    load, Chromium at times gives it an empty one after a reload, even on a page with no code of ours, and what was
+    saved is gone: about 1 in 350 reloads of the app, and none in thousands from a server (measured 27.12.2026)."""
+    server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=str(folder)))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return f'http://127.0.0.1:{server.server_port}/'
+
+
+SITE = serve(ROOT / 'dist')
+URL = SITE + 'index.html'
 OUT = ROOT / 'tests' / 'out'
 KEY = 'shekel-v1'
 

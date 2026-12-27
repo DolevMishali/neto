@@ -2,7 +2,24 @@
 import json
 import pathlib
 
-from .common import LOCALES, OUT, URL, play_lesson, profile, reloaded, seed, settle, stored
+from .common import LOCALES, OUT, URL, on_onboarding, play_lesson, profile, reloaded, seed, settle, stored
+
+
+def check_reloads(browser, lang, check):
+    """The saved state is there after every reload, also when the page is reloaded while a save is pending. Reading
+    storage before the page's own code makes a loss, when there is one, common enough to be caught here."""
+    ctx = browser.new_context()
+    page = ctx.new_page()
+    page.add_init_script("localStorage.getItem('shekel-v1')")
+    seed(page, {**profile(lang), 'xp': 120})
+    lost = []
+    for i in range(40):
+        page.reload()
+        s = stored(page)
+        if s.get('ageSet') != 1 or s.get('xp') != 120 or on_onboarding(page):
+            lost.append(i)
+    check(not lost, f'reloads: the saved state was missing after {len(lost)} of 40 reloads')
+    ctx.close()
 
 
 def check_backup(browser, lang, check):
