@@ -14,6 +14,7 @@ Checks:
   fresh        the "new" and "coming soon" tags show on the tools page and the payslip upload
   lessons      every lesson can be played to the end
   persistence  a finished lesson survives a reload
+  reloads      the saved state is there after each of many quick reloads
   tool link    the tool link on a lesson's finish screen opens the tool, and the page can be used
   payslip pdf  a PDF payslip is read by the bundled pdf.js (no outside server)
   no outside   the app makes no request to any outside server (fonts and pdf.js are bundled)
@@ -35,7 +36,7 @@ import sys
 import time
 
 from e2e_checks import class_mode, lessons, pages, start, state, tools
-from e2e_checks.common import LOCALES, OUT, Check, profile, seed
+from e2e_checks.common import LOCALES, OUT, SITE, Check, profile, seed
 from playwright.sync_api import sync_playwright
 
 CHROME = '/opt/pw-browsers/chromium'  # preinstalled in cloud sessions; otherwise Playwright's own
@@ -49,7 +50,7 @@ CHECKS = [
     pages.check_pages, lessons.check_lesson_tool_link, pages.check_fresh, pages.check_fast_nav,
     pages.check_language, pages.check_axe,
     tools.check_tool_answers, tools.check_slip_terms, tools.check_slip_xray, tools.check_slip_pdf, tools.check_chat_prompt,
-    state.check_backup, state.check_hostile_state, state.check_crash, state.check_loading, state.check_artifact_download, state.check_two_tabs,
+    state.check_reloads, state.check_backup, state.check_hostile_state, state.check_crash, state.check_loading, state.check_artifact_download, state.check_two_tabs,
     class_mode.check_class, pages.check_path_search, state.check_blocked_storage,
     start.check_teen_age, lessons.check_exam, start.check_first_screen, start.check_home_age,
 ]
@@ -65,8 +66,8 @@ def run(lang, only):
         browser = p.chromium.launch(**({'executable_path': CHROME} if os.path.exists(CHROME) else {}))
         page = browser.new_page(viewport=VIEW)
         page.on('pageerror', lambda e: check(False, f'JS error: {e}'))
-        outside = set()  # requests to any server: the app must make none (everything is bundled)
-        page.on('request', lambda r: re.match('https?:', r.url) and outside.add(r.url))
+        outside = set()  # requests to any server but the one with the app's own files: it must make none
+        page.on('request', lambda r: re.match('https?:', r.url) and not r.url.startswith(SITE) and outside.add(r.url))
         seed(page, profile(lang))
         have = {'browser': browser, 'page': page, 'lang': lang, 'check': check}
         for c in chosen:

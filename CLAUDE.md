@@ -52,7 +52,7 @@ python3 tests/e2e.py he exam  # only the checks whose name contains "exam"
 ./scripts/apk.sh debug        # debug APK, no keystore (CI builds this one)
 ```
 
-Also: `npm run lint` (ESLint, incl. src/js), `npm run format` (Prettier, src/js; CI checks it), `npm run typecheck` (TypeScript checks `src/js` as plain JS; shared types in `types/app.d.ts`), `npm run test:unit` and `ruff check .`. Always run the build and both e2e runs after changing anything in `src/`. Open `dist/index.html`, not `src/index.html`: `_t`, `BK`, `FW` are injected by the build. In e2e checks never wait a fixed time: use `settle(page)` (waits for `NETO.idle()`), `still(page)` before a screenshot, or `reloaded(page, act)`. Screenshots land in `tests/out/` — look at them for UI changes.
+Also: `npm run lint` (ESLint, incl. src/js), `npm run format` (Prettier, src/js; CI checks it), `npm run typecheck` (TypeScript checks `src/js` as plain JS; shared types in `types/app.d.ts`), `npm run test:unit` and `ruff check .`. Always run the build and both e2e runs after changing anything in `src/`. Open `dist/index.html`, not `src/index.html`: `_t`, `BK`, `FW` are injected by the build. In e2e checks never wait a fixed time: use `settle(page)` (waits for `NETO.idle()`), `still(page)` before a screenshot, or `reloaded(page, act)`. The checks open `dist/` from a small local server (`serve` in `tests/e2e_checks/common.py`), never as a file: Chromium can lose localStorage on a `file://` reload. Screenshots land in `tests/out/` — look at them for UI changes.
 
 ## How the app is built (src/index.html + src/js)
 
