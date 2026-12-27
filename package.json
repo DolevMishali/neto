@@ -7,6 +7,7 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "typecheck": "tsc -p .",
+    "test:build": "python -m unittest discover tests/build",
     "test:e2e": "python tests/e2e.py he && python tests/e2e.py en && python tests/e2e.py ar && python tests/e2e.py ru && python tests/e2e.py am",
     "test:unit": "node --test \"tests/unit/*.test.mjs\"",
     "format": "prettier --write \"src/js/**/*.js\"",

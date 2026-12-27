@@ -29,7 +29,8 @@ i18n/                 Build step that produces the app in Hebrew, English, Arabi
 public/               Static assets copied into dist/: reels videos + posters, fonts/ (Rubik, Noto Sans Arabic/Ethiopic woff2, OFL) and vendor/pdfjs/ (pdf.js, Apache-2.0)
 reels/                Reel production pipeline (animated HTML -> MP4 + ElevenLabs voice/music)
 android/              Java WebView wrapper (Gradle, AGP 8.7, compileSdk/targetSdk 35, minSdk 24)
-tests/e2e.py          Playwright: runs every lesson + opens every page, HE and EN
+tests/e2e.py          Playwright runner; the checks are in tests/e2e_checks/ (one file per area). Plays every lesson, opens every page
+tests/build/          Unit tests for the build tools in i18n/ (`npm run test:build`)
 tests/unit/           Unit tests for the pure calculators (node:test, no dependencies)
 design/               Claude Design canvases (*.dc.html). V2* = earlier reference. Current design: the Claude Design artifact "נטו 2027 · עיצוב מחדש" (page "עיצוב מחדש מלא · שטר")
 brand/                Logo (animated SVG + GIF)
@@ -44,12 +45,13 @@ scripts/              build.sh · test.sh · apk.sh
 ./scripts/build.sh            # src -> dist/index.html (+ public assets). Prints MISSING strings if any
 python3 tests/e2e.py he       # all lessons + pages, Hebrew  (needs: pip install -r requirements-dev.txt && playwright install chromium)
 python3 tests/e2e.py en       # same in English
+python3 tests/e2e.py he exam  # only the checks whose name contains "exam"
 ./scripts/test.sh             # build + both
 ./scripts/apk.sh              # signed release APK (needs ANDROID_HOME, NETO_KS_PASS, keystore — see Android)
 ./scripts/apk.sh debug        # debug APK, no keystore (CI builds this one)
 ```
 
-Also: `npm run lint` (ESLint, incl. src/js), `npm run format` (Prettier, src/js; CI checks it), `npm run typecheck` (TypeScript checks `src/js` as plain JS; shared types in `types/app.d.ts`), `npm run test:unit` and `ruff check .`. Always run the build and both e2e runs after changing anything in `src/`. Open `dist/index.html`, not `src/index.html`: `_t`, `BK`, `FW` are injected by the build. Screenshots land in `tests/out/` — look at them for UI changes.
+Also: `npm run lint` (ESLint, incl. src/js), `npm run format` (Prettier, src/js; CI checks it), `npm run typecheck` (TypeScript checks `src/js` as plain JS; shared types in `types/app.d.ts`), `npm run test:unit` and `ruff check .`. Always run the build and both e2e runs after changing anything in `src/`. Open `dist/index.html`, not `src/index.html`: `_t`, `BK`, `FW` are injected by the build. In e2e checks never wait a fixed time: use `settle(page)` (waits for `NETO.idle()`), `still(page)` before a screenshot, or `reloaded(page, act)`. Screenshots land in `tests/out/` — look at them for UI changes.
 
 ## How the app is built (src/index.html + src/js)
 

@@ -41,6 +41,7 @@ function logoMotion(root, t) {
     } else if (t) s.setCurrentTime(t);
   } catch (e) {}
 }
+let SHEETS = 0; // sheets sliding out now
 // modal bottom sheet: focus trap, Escape, tap outside, drag or flick down to dismiss
 function sheet(o) {
   const opener = document.activeElement,
@@ -84,6 +85,7 @@ function sheet(o) {
   function close(then) {
     if (closing) return;
     closing = true;
+    SHEETS++;
     stop();
     document.removeEventListener('keydown', key, true);
     bgs.forEach((e) => e && (e.inert = false));
@@ -92,6 +94,7 @@ function sheet(o) {
       H() + 24,
       set,
       () => {
+        SHEETS--;
         bg.remove();
         if (then) then();
         else if (opener && opener.isConnected) opener.focus();

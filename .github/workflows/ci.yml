@@ -27,6 +27,7 @@ jobs:
       - run: npm run format:check
       - run: npm run typecheck
       - run: npm run test:unit
+      - run: npm run test:build
       - run: ruff check .
       - name: Build (fails on any i18n dictionary problem)
         run: python i18n/build.py --strict

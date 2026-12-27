@@ -19,7 +19,11 @@ function route() {
       // a quick second tap skips the running transition; its promises then reject, which is expected
       const vt = document.startViewTransition(go);
       vt.ready.catch(() => {});
-      vt.finished.catch(() => {});
+      TRANS = vt;
+      const end = () => {
+        if (TRANS === vt) TRANS = null;
+      };
+      vt.finished.then(end, end);
       return;
     } catch (e) {}
   }
@@ -79,7 +83,8 @@ function draw(h) {
   countUp(app);
   enter();
 }
-let ROUTED = 0,
+let TRANS = null, // the screen transition that is running
+  ROUTED = 0,
   ENT = 0,
   PAINTED = 0;
 // staggered entrance for the new screen (skipped on first paint, where the splash runs its own)
