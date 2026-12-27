@@ -144,3 +144,34 @@ def check_path_search(browser, lang, check):
     check(page.locator('#app .path .node').count() == 8, 'path: no 8 stages at age 15')
     page.screenshot(path=str(OUT / f'{lang}_path_15.png'), full_page=True)
     ctx.close()
+
+
+def check_tap_zoom(browser, lang, check):
+    """A quick second tap on a control must not zoom the page (reported 27.12.2026: two fast taps on a button
+    enlarged the screen). The browser takes its double-tap zoom away from touch-action:manipulation; pinch-zoom stays."""
+    ctx = browser.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2.6, is_mobile=True, has_touch=True)
+    page = ctx.new_page()
+    seed(page, profile(lang))
+    sel = ':is(#app, #tabbar) :is(button, a, input)'
+    for route in ['', '#learn', '#tools', '#profile', '#tool-slip', '#reels']:
+        page.goto(URL + route)
+        settle(page)
+        got = page.evaluate('sel => [...new Set([...document.querySelectorAll(sel)].map((e) => getComputedStyle(e).touchAction))]', sel)
+        check(got == ['manipulation'], f'tap zoom: {route or "home"} controls have touch-action {got}')
+    root = page.evaluate('getComputedStyle(document.documentElement).touchAction')
+    check(root == 'manipulation', f'tap zoom: the root keeps double-tap zoom (touch-action {root})')
+    # two fast taps both reach the app, and the page keeps its scale
+    page.goto(URL)
+    settle(page)
+    page.evaluate("() => { window.__taps = 0; addEventListener('click', () => { window.__taps += 1 }, true) }")
+    at = page.evaluate("""() => { const r = document.querySelector('#tabbar a[data-tab=learn]').getBoundingClientRect();
+      return {x: r.x + r.width / 2, y: r.y + r.height / 2} }""")
+    for _ in range(2):
+        page.touchscreen.tap(at['x'], at['y'])
+        page.wait_for_timeout(60)
+    settle(page)
+    taps = page.evaluate('window.__taps')
+    check(taps == 2, f'tap zoom: {taps} of 2 fast taps reached the app')
+    scale = page.evaluate('visualViewport.scale')
+    check(scale == 1, f'tap zoom: two fast taps changed the page scale to {scale}')
+    ctx.close()
