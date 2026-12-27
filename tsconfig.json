@@ -1,0 +1,14 @@
+{
+  // Type check only (npm run typecheck): the app stays plain JavaScript, and the build does not use TypeScript.
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "none",
+    "types": [],
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": false
+  },
+  "include": ["src/js/**/*.js", "types/**/*.d.ts"]
+}

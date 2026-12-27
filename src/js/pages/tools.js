@@ -12,6 +12,7 @@ const TOOLS = () => [
   ['scam', 'בדיקת הודעה חשודה', 'מדביקים SMS ורואים סימני אזהרה', 'var(--daily)', 1],
 ];
 // the tools list in groups; each row: colour dot, name, short note
+/** @type {any[][]} */
 const TGROUPS = [
   ['מס והחזרים', ['refund', 'tax']],
   ['חיסכון, בית ופרישה', ['invest', 'compound', 'mortgage', 'retire', 'budget']],

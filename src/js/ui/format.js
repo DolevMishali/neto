@@ -31,7 +31,7 @@ const MONTHS = [
   'נובמבר #',
   'דצמבר #',
 ];
-const asOf = () => MONTHS[RATES_V.slice(5) - 1].replace('#', RATES_V.slice(0, 4));
+const asOf = () => MONTHS[+RATES_V.slice(5) - 1].replace('#', RATES_V.slice(0, 4));
 // a RATES entry as display text: % for rates, ₪ for amounts, plain for counts
 const rateTxt = (k, r) =>
   typeof r.v === 'string'

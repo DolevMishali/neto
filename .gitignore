@@ -13,8 +13,7 @@ android/.gradle/
 android/build/
 android/app/build/
 android/local.properties
-android/app/src/main/assets/www/index.html
-android/app/src/main/assets/www/reels/
+android/app/src/main/assets/www/
 # Secrets — never commit
 *.jks
 *.keystore

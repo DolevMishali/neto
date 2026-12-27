@@ -3,6 +3,7 @@
 // leaves them alone, so Hebrew messages are checked the same way in English mode.
 // Finding no sign never means a message is safe; the UI says so every time.
 
+/** @type {any[][]} */
 const SCAM_SIGNS = [
   // [id, test(text, links)]
   ['link', (t, links) => links.length > 0],

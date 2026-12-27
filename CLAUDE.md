@@ -17,9 +17,10 @@ src/js/               The app script, split by area (Hebrew only). Load order = 
   pages/              home, learn, tools, profile, onboarding, reels, settings, backup (export/restore)
   tools/              One file per calculator/tool page (the payslip check is payslip*.js: page, PDF reader, more terms, payslip-xray.js = X-ray + line dictionary; X-ray rows and the search live only in memory, SL.rows / SL.dq)
   lesson/             Lesson player, finish screen, sample payslip doc + tour, review
-  app/                router.js (route()), boot.js (window.NETO, startup)
+  app/                errors.js (error screen), router.js (route()), boot.js (window.NETO, startup)
+types/                app.d.ts: types of S, lessons, RATES and the injected names, for `npm run typecheck` (tsconfig.json)
 i18n/                 Build step that produces the app in Hebrew, English, Arabic, Russian and Amharic
-  build.py            src/ -> dist/index.html (inlines local CSS, extracts Hebrew strings, swaps in _t(id))
+  build.py            src/ -> dist/index.html, app.js, lang/<code>.js (inlines local CSS, extracts Hebrew strings, swaps in _t(id))
   srcload.py          Reads src/index.html with local CSS inlined and src/js files joined into one script (used by build + extract)
   jstok.py            JS tokenizer used by build.py
   dict.json           Hebrew -> English dictionary (add new strings here)
@@ -28,7 +29,8 @@ i18n/                 Build step that produces the app in Hebrew, English, Arabi
 public/               Static assets copied into dist/: reels videos + posters, fonts/ (Rubik, Noto Sans Arabic/Ethiopic woff2, OFL) and vendor/pdfjs/ (pdf.js, Apache-2.0)
 reels/                Reel production pipeline (animated HTML -> MP4 + ElevenLabs voice/music)
 android/              Java WebView wrapper (Gradle, AGP 8.7, compileSdk/targetSdk 35, minSdk 24)
-tests/e2e.py          Playwright: runs every lesson + opens every page, HE and EN
+tests/e2e.py          Playwright runner; the checks are in tests/e2e_checks/ (one file per area). Plays every lesson, opens every page
+tests/build/          Unit tests for the build tools in i18n/ (`npm run test:build`)
 tests/unit/           Unit tests for the pure calculators (node:test, no dependencies)
 design/               Claude Design canvases (*.dc.html). V2* = earlier reference. Current design: the Claude Design artifact "נטו 2027 · עיצוב מחדש" (page "עיצוב מחדש מלא · שטר")
 brand/                Logo (animated SVG + GIF)
@@ -40,21 +42,24 @@ scripts/              build.sh · test.sh · apk.sh
 ## Commands
 
 ```bash
-./scripts/build.sh            # src -> dist/index.html (+ public assets). Prints MISSING strings if any
-python3 tests/e2e.py he       # all lessons + pages, Hebrew  (needs: pip install playwright && playwright install chromium)
+./scripts/build.sh            # src -> dist/ (+ public assets). Prints MISSING strings if any
+python3 tests/e2e.py he       # all lessons + pages, Hebrew  (needs: pip install -r requirements-dev.txt && playwright install chromium)
 python3 tests/e2e.py en       # same in English
+python3 tests/e2e.py he exam  # only the checks whose name contains "exam"
 ./scripts/test.sh             # build + both
 ./scripts/apk.sh              # signed release APK (needs ANDROID_HOME, NETO_KS_PASS, keystore — see Android)
+./scripts/apk.sh debug        # debug APK, no keystore (CI builds this one)
 ```
 
-Also: `npm run lint` (ESLint, incl. src/js), `npm run format` (Prettier, src/js; CI checks it), `npm run test:unit` and `ruff check .`. Always run the build and both e2e runs after changing anything in `src/`. Open `dist/index.html`, not `src/index.html`: `_t`, `BK`, `FW` are injected by the build. Screenshots land in `tests/out/` — look at them for UI changes.
+Also: `npm run lint` (ESLint, incl. src/js), `npm run format` (Prettier, src/js; CI checks it), `npm run typecheck` (TypeScript checks `src/js` as plain JS; shared types in `types/app.d.ts`), `npm run test:unit` and `ruff check .`. Always run the build and both e2e runs after changing anything in `src/`. Open `dist/index.html`, not `src/index.html`: `_t`, `BK`, `FW` are injected by the build. In e2e checks never wait a fixed time: use `settle(page)` (waits for `NETO.idle()`), `still(page)` before a screenshot, or `reloaded(page, act)`. Screenshots land in `tests/out/` — look at them for UI changes.
 
 ## How the app is built (src/index.html + src/js)
 
-- The files in `src/js/` are NOT modules: the build (`i18n/srcload.py`) concatenates them, in the order of the `<script src>` tags, into ONE `<script>` wrapped in a `{ ... }` block. They share one scope, so a top-level `const` is visible to later files (functions are hoisted and visible everywhere) and nothing is on `window`. A new file must be added to the `<script src>` list; keep files short and one area each. ESLint lints each file with the other files' top-level names as globals (`scripts/app-globals.mjs`). Tests use the hook `window.NETO = {lessons(), open(id), back()}` defined at the end of the block.
-- **State:** `S` object persisted to `localStorage['shekel-v1']` via `save()` (debounced 300 ms; `save(true)` writes now; a pending write is flushed on pagehide). `sanitize()` drops wrongly typed keys on load and keeps the original under `shekel-v1-bad`; if storage is blocked, `STORE.mem` is set and progress lives in memory. Keys: `v` (schema, now 2), `done, xp, streak, last, days, big, theme, lang, age, ageAt` (day the age was entered; `ageRoll()` at start-up adds the whole years since, so the age grows with time) `, ageSet, status (array; legacy string supported via stList()), ints, miss` (question key → review box 1/2), `mdue` (question key → due date), `ach` (achievement id → date earned), `bud, rl/rs/rw (reels likes/saves/watched), rmute, opens, rfHide` (tax year whose refund-deadline banner was dismissed), `rf` (refund-tool answers), `ev` (rights-tool life events), `mq` / `mt` ("money on the table" answers / items marked handled), `rg` (refund tracker: tax year → `{e, c, f, r, g, s}`), `ut` (topic tests: topic id → `{best, last, tries, prev, weak, pass}`).
+- The files in `src/js/` are NOT modules: the build (`i18n/srcload.py`) concatenates them, in the order of the `<script src>` tags, into ONE script (`dist/app.js`) wrapped in a `{ ... }` block. A small loader in `dist/index.html` picks the language and loads only `lang/<code>.js`, then `app.js`; all three carry the same build stamp, and a file that is missing or from another build shows `#fail` with a retry button. They share one scope, so a top-level `const` is visible to later files (functions are hoisted and visible everywhere) and nothing is on `window`. A new file must be added to the `<script src>` list; keep files short and one area each. ESLint lints each file with the other files' top-level names as globals (`scripts/app-globals.mjs`). Tests use the hook `window.NETO = {lessons(), open(id), back()}` defined at the end of the block.
+- **State:** `S` object persisted to `localStorage['shekel-v1']` via `save()` (debounced 300 ms; `save(true)` writes now; a pending write is flushed on pagehide). `sanitize()` checks every key against `S_SHAPE` in `lib/store.js`, inside too, because a restored backup is not trusted: bad values are dropped or completed, and the original is kept under `shekel-v1-bad`. **A new key in `S`, or a new kind of value, must be added to `State` in `types/app.d.ts`, to `S_SHAPE` (the type check fails without it) and to `GOOD` in `tests/unit/store.test.mjs`**; if storage is blocked, `STORE.mem` is set and progress lives in memory. Keys: `v` (schema, now 2), `done, xp, streak, last, days, big, theme, lang, age, ageAt` (day the age was entered; `ageRoll()` at start-up adds the whole years since, so the age grows with time) `, ageSet, status (array; legacy string supported via stList()), ints, miss` (question key → review box 1/2), `mdue` (question key → due date), `ach` (achievement id → date earned), `bud, rl/rs/rw (reels likes/saves/watched), rmute, opens, rfHide` (tax year whose refund-deadline banner was dismissed), `rf` (refund-tool answers), `ev` (rights-tool life events), `mq` / `mt` ("money on the table" answers / items marked handled), `rg` (refund tracker: tax year → `{e, c, f, r, g, s}`), `ut` (topic tests: topic id → `{best, last, tries, prev, weak, pass}`).
 - **Progress & review (rule-based, deterministic):** `level()` (XP to reach level n = 5·n·(n−1)), `goalDone()` (daily goal = one lesson today), `ACH` + `checkAch()`, `mastery(t)`, `missAdd/missPass/missDrop` (two-box spaced review), `dueKeys()`, `whyTopic(t)` (the reason shown on the home hero). UI kit: `sheet()` (bottom sheet; never use `confirm()` — the artifact frame blocks it), `toast()`, `spring()`, `logoMotion()` (SMIL ignores reduced motion, so the logo is paused by hand).
 - **Routing:** hash routes in `route()` → page functions: `home, learnPage, reelsPage, toolsPage, profilePage`, `cat(id)`, `topic(t)`, `tool-*` pages (`slipPage, refundPage, rguidePage, moneyPage, scamPage, mortgagePage, budgetPage, rightsPage, retirePage, investPage, glossPage, jobqPage`), `a11yPage, privacyPage, termsPage` (terms + privacy notice; operator name and email in `OPERATOR` in `pages/settings.js`). `setTab()` highlights the bottom tab bar (בית / ללמוד / רילס / כלים / פרופיל). Onboarding (`obPage`, 3 steps: age, status multi-select, interests) shows while `S.ageSet == null`. "עד 17" asks for the exact age. The statuses offered fit the age (`STATUS_AGE` in `lib/personalize.js`); `stList()` leaves out a saved status that doesn't fit the age now, without deleting it.
+- **Errors:** `route()` draws through `draw(h)`; if it throws, `crashPage()` (`app/errors.js`) shows an error screen with a way home and a backup button. Other uncaught errors show a toast. A failure during start-up shows `#fail` (the small script in the `<head>`, and the loader). Nothing is sent anywhere.
 - **Content model:** `CATS` (categories → topic ids) and `TOPICS` (`{name, desc, tool?, kz:[[label,url]], lessons:[{name,min,steps}]}`). Lesson steps use helpers:
   - `C(title, html)` card · `X(card, exampleTitle, exampleHtml)` card with expandable example
   - `Q(question, options, answerIndex, explanation)` · `T(statement, bool, explanation)` · `QUIZ(n)` quiz divider
@@ -63,7 +68,7 @@ Also: `npm run lint` (ESLint, incl. src/js), `npm run format` (Prettier, src/js;
 - **Topic tests:** every topic with 2+ lessons has an end-of-topic test (`lesson/exam.js`), open once all its lessons that fit the user's age are done (`examLs`: those, plus any other lesson already done) and offered on the last lesson's finish screen. Questions come from all the topic's lessons (`lib/exam.js`: `examSize` = half, 5–10; `examPick` asks questions not in the last test first), first answers only, pass mark `EXAM_PASS` = 70%, +20 points the first time it is passed; a fail lists the weak lessons on the topic page. Class mode's unit test uses the same helpers. `examPick` also keeps true and false statements within one of each other while the pool allows it.
 - **Personalization:** `recTopics()` = interests (`INTS`) → status (`STATUS`) → age profile (`AGEP`).
 - **Lesson player:** `openLesson / step / check / finish / closeLesson`; stories-style segments (`segDraw`), tap zones + swipe (`lessonNav`, `swipeDir` in `lib/steps.js`: forward is a swipe right in RTL, left in LTR), answers shuffled each time a question is shown (`mixOpts`; so never write "the first answer" in an explanation), focus moves to the heading of each new card (`focusCard`), haptics (`buzz`), confetti finish screen with related tool (`TOOLFOR`).
-- **Design (2027, "shtar" / banknote):** vault background, Rubik everywhere (big numbers use `.num` / `--num`: Rubik 800, tight tracking; no display font), one yellow per screen, the animated logo (`LOGO` in `ui/logo.js`) in the home top bar, lists as thin lines (`.lrow`, `.trow`, `.lines`), and a banknote (`noteHTML()` in `ui/note.js`: flat colour, no line pattern; colours `--n-work/home/save/daily/teen/rights`) only for what matters. The CSS layer is at the end of `styles.css`. Rubik 400–800 is bundled for the APK in `android/.../www/fonts`.
+- **Design (2027, "shtar" / banknote):** vault background, Rubik everywhere (big numbers use `.num` / `--num`: Rubik 800, tight tracking; no display font), one yellow per screen, the animated logo (`LOGO` in `ui/logo.js`) in the home top bar, lists as thin lines (`.lrow`, `.trow`, `.lines`), and a banknote (`noteHTML()` in `ui/note.js`: flat colour, no line pattern; colours `--n-work/home/save/daily/teen/rights`) only for what matters. The CSS layer is at the end of `styles.css`. The APK gets its fonts from `public/fonts/`, like the web app.
 - **Teacher accounts (class mode):** `TEACHERS` in `class/teachers.js` holds lines made at `#cls-admin` (opens by address in both modes, linked from nowhere). The published page is public, so a line can be read by anyone: only tool-made passwords, no full names or emails as user names. Never commit a password.
 - **Themes:** `html[data-theme=dark|light]` with explicit CSS variables (`--bg --soft --line --ink --mute --xp --work --save --home --daily --rights --teen --link ...`). Don't use `light-dark()` — the Claude artifact host overrides it.
 - **Native bridge (APK only):** `html.app-native` class; `window.NetoNative.setTheme(theme)` recolors system bars; CSS vars `--sat`/`--sab` carry status/nav-bar insets (px) from Android; back button calls `NETO.back()`.
@@ -76,7 +81,7 @@ Also: `npm run lint` (ESLint, incl. src/js), `npm run format` (Prettier, src/js;
 - English mode sets `dir=ltr`; use logical CSS (`inset-inline-*`, `margin-inline-*`) and check chevrons/arrows flip.
 - More languages: `i18n/<code>.json` (same Hebrew keys as `dict.json`) for each code in `EXTRA` in `build.py` (now `ar`, `ru`, `am`). The build checks each one like `dict.json` (output under `[code]`; `--prune` prunes them too). `RTL` in `build.py` lists right-to-left languages (`he`, `ar`); every other language gets `dir=ltr`. To add a language: add its json, its code to `EXTRA` (and `RTL` if needed), its name to the language picker in `pages/profile.js`, its date locale to `DATE_LOC` there, a font rule in `styles.css` if the script needs one, and a CI e2e run.
 - Arabic uses Noto Sans Arabic and Amharic Noto Sans Ethiopic (bundled in `public/fonts/`, declared in `src/fonts.css`, applied by `html[lang=..]` rules in `styles.css`). The app loads nothing from outside servers; keep it that way.
-- `tests/e2e.py <lang>` also checks `lang`/`dir`, reports Hebrew letters left on screen, and runs axe-core (WCAG 2.1 A/AA) on the main screens when `node_modules/axe-core` is installed; serious and critical findings fail. CI installs axe-core for this.
+- `tests/e2e.py <lang>` also checks `lang`/`dir`, reports Hebrew letters left on screen, and runs axe-core (WCAG 2.1 A/AA) on the main screens when `node_modules/axe-core` is installed; serious and critical findings fail. It is a dev dependency (`npm ci`).
 
 ## Content accuracy (money + law = trust)
 
@@ -111,10 +116,14 @@ Each reel = `reels/<id>/reel.html` (1080×1920 page exposing `seek(t)`, pure fun
 
 ## Android (android/)
 
-- WebView loads `https://appassets.androidplatform.net/assets/www/index.html` via `WebViewAssetLoader`; fonts are bundled in `assets/www/fonts` (no network needed).
+- WebView loads `https://appassets.androidplatform.net/assets/www/index.html` via `WebViewAssetLoader`; `scripts/apk.sh` copies all of `dist/` to `assets/www/` (not in git), so no network is needed. Gradle comes with the wrapper (`android/gradlew`).
 - Edge-to-edge (targetSdk 35): `MainActivity` passes insets to CSS (`--sat/--sab`) — don't add padding on the native side again (it double-counts).
 - Signing: `android/app/build.gradle` reads `NETO_KS_FILE` (default `android/neto-release.jks`) and `NETO_KS_PASS`. **The keystore and its password are never committed.** Every update must be signed with the same key. Bump `versionCode`/`versionName` for each release.
 
+## CI
+
+`.github/workflows/ci.yml` runs on every PR and on `main`: lint + unit tests, e2e (one parallel job per language), the mobile app and a debug APK. The job `ci-ok` passes only when all of them pass; it is the one to require in the branch protection of `main`. Python tools are pinned in `requirements-dev.txt`; Dependabot opens the updates.
+
 ## Publishing
 
-The web app is also published as a public Claude artifact (claude.ai) — upload `dist/index.html` plus `dist/reels/*`, `dist/fonts/*` and `dist/vendor/pdfjs/*` (fonts and the payslip PDF reader are served with the app, never from an outside server). The owner currently prefers updates to the web version over new APK builds unless asked.
+The web app is also published as a public Claude artifact (claude.ai) — upload `dist/index.html`, `dist/app.js` and `dist/lang/*` **together** (files of different builds do not open), plus `dist/reels/*`, `dist/fonts/*` and `dist/vendor/pdfjs/*` (fonts and the payslip PDF reader are served with the app, never from an outside server). The owner currently prefers updates to the web version over new APK builds unless asked.

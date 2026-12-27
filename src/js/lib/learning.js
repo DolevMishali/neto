@@ -60,7 +60,7 @@ function whyTopic(t) {
 function cat(id) {
   const c = CATS.find((x) => x.id === id);
   if (!c) return home();
-  const gi = c.groups ? (S.hm != null ? S.hm : ageP()?.hm || 0) : 0,
+  const gi = c.groups ? (c.groups[S.hm] ? S.hm : ageP()?.hm || 0) : 0,
     all = sortByAge(c.groups ? c.groups[gi][1] : c.topics),
     list = all.filter(tFits),
     hid = all.length - list.length;

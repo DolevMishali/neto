@@ -4,7 +4,8 @@ const CLS_DEMO = '~demo';
 const clsList = () => {
   const c = clsS();
   c.tc = c.tc || {};
-  return c.tc[c.tu] || (c.tc[c.tu] = []);
+  // a unit this version does not have (data from elsewhere) would break the screens
+  return (c.tc[c.tu] = (c.tc[c.tu] || []).filter((k) => (k.units = k.units.filter(clsUnit)).length));
 };
 // the demo: one class with sample results, so a teacher can see the flow before getting an account
 function clsDemoSeed() {

@@ -542,7 +542,7 @@ function slipLineSearch(q, fold) {
     if (hit && hit.id === e.id) s += 4;
     if (words.every((w) => nm.includes(w))) s += 3;
     else if (f.length >= 3 && words.every((w) => wt.includes(w))) s += 1;
-    return [s, e];
+    return /** @type {[number, typeof e]} */ ([s, e]);
   }).filter(([s]) => s > 0);
   scored.sort((a, b) => b[0] - a[0]);
   return scored.slice(0, 8).map(([, e]) => e);

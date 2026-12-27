@@ -42,6 +42,7 @@ function cpRes() {
   $('cpH').textContent = `בעוד ${rngTxt('y', y)}: ${nf0(fin)} ₪`;
   $('cpK').innerHTML =
     `<div><b>${nf0(d)} ₪</b><span>הפקדתם</span></div><div><b>${nf0(gr)} ₪</b><span>רווח מהריבית</span></div><div><b>${fin ? Math.round((100 * gr) / fin) : 0}%</b><span>מהסכום הוא רווח</span></div>`;
+  /** @type {any[]} */
   const S2 = [
     { name: 'הפקדות', color: 'var(--mute)', vals: dep, dash: 1 },
     { name: 'שווי החיסכון', color: 'var(--save)', vals: val, area: 1 },
