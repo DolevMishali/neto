@@ -7364,7 +7364,7 @@ export const CONTENT: ContentBundle = {
       "en": "Immigrants and income tax"
      },
      "min": 3,
-     "qs": 2,
+     "qs": 4,
      "steps": null
     },
     {

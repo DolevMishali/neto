@@ -85,7 +85,10 @@ const YEARS_KEPT = [
   // rules that name their own year, and stories with dates
   ['content/topics/home-more.js', 'התנאי המרכזי: להיות'],
   ['content/topics/rights-more.js', 'עולים פטורים ממס על'],
-  ['content/topics/rights-more.js', 'ההטבה נמשכת עד שנת 2030'],
+  ['content/topics/rights-more.js', 'יש פטור זמני ממס על'], // the olim temporary order: its years and arrival window
+  ['content/topics/rights-more.js', 'הפכה לתושבת ישראל'],
+  ['content/topics/rights-more.js', 'הפטור הזמני הוא רק למי'],
+  ['content/topics/rights-more.js', 'תעודת עולה מ-2026'],
   ['content/topics/work-changes.js', 'עבדתם ב-2025 בשתי עבודות'],
   ['content/topics/work-changes.js', 'במהלך 2025'],
   ['content/topics/work-pay.js', 'השתחרר בפברואר 2025'],
