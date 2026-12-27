@@ -12,6 +12,12 @@ html{font-size:16px}
 html.big{font-size:19px}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer}
+/* A quick second tap on a control must not zoom the page (reported 27.12.2026: two fast taps on a button enlarged
+   the screen). touch-action:manipulation keeps panning and pinch-zoom and takes away the browser's double-tap zoom,
+   so a rapid double tap reaches the control as two taps. On the root it covers every element, and on the controls
+   themselves it also holds where a browser reads the value off the tapped element alone (iOS). */
+html{touch-action:manipulation}
+:is(button,a,label,input,select,textarea,summary,[role=button],[role=switch],[role=tab]){touch-action:manipulation}
 :focus-visible{outline:3px solid var(--home);outline-offset:2px;border-radius:10px}
 .wrap{max-width:560px;margin:0 auto}
 h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
