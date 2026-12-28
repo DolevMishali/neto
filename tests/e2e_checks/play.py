@@ -1,0 +1,205 @@
+"""The short game at the top of the home page (src/js/play/)."""
+import time
+
+from .common import OUT, URL, axe_here, profile, seed, settle, still, stored
+
+# how the round looks: words cut off, tiles outside the screen or behind the tab bar, sideways scrolling
+FIT = """() => {
+  const cut = [...document.querySelectorAll('#play [data-fit]')].filter((e) => e.offsetParent &&
+      (e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1)).map((e) => e.textContent);
+  const bar = document.querySelector('.tabbar'), low = bar && bar.offsetParent !== null || bar && getComputedStyle(bar).display !== 'none'
+      ? bar.getBoundingClientRect().top : innerHeight;
+  const under = [...document.querySelectorAll('#play .pt:not(.gone), #play .bin, #play .amt:not(.gone)')]
+      .filter((e) => e.getBoundingClientRect().bottom > low + 1).length;
+  return { cut, under, wide: document.documentElement.scrollWidth > innerWidth + 1 } }"""
+
+
+def look(page, check, what):
+    got = page.evaluate(FIT)
+    check(not got['cut'], f"{what}: words cut off: {got['cut']}")
+    check(not got['under'], f"{what}: {got['under']} things to touch are below the screen")
+    check(not got['wide'], f'{what}: the page scrolls sideways')
+
+
+def finish_round(page):
+    """Play the round on screen with real clicks, always the right move. Returns how many clicks it took."""
+    n = 0
+    while n < 60:
+        now = page.evaluate('NETO.play()')
+        if now['over']:
+            page.wait_for_selector('#play[data-kind=over] [data-plmore]')
+            return n
+        for q in now['moves']:
+            page.click('#play ' + q)
+            n += 1
+    return n
+
+
+def check_play_first(browser, lang, check):
+    """The first screen of a new visitor is a round that can be played at once, and its end leads to onboarding."""
+    page = browser.new_page(viewport={'width': 390, 'height': 844})
+    seed(page, {'lang': lang})
+    began = time.monotonic()
+    now = page.evaluate('NETO.play()')
+    check(now['kind'] == 'pairs' and now['tier'] == 0, f'play: the first round is {now}')
+    check(page.locator('#play .pt').count() == 8, 'play: the first board does not have 8 tiles')
+    check(page.locator('#app h1').count() == 1, 'play: the first screen has no single title')
+    still(page)
+    look(page, check, 'play, first round')
+    page.screenshot(path=str(OUT / f'{lang}_play_first.png'), full_page=True)
+    axe_here(page, lang, check, 'play, first round')
+    clicks = finish_round(page)
+    check(clicks == 8, f'play: the first round took {clicks} clicks')
+    print(f'{lang}: first round {time.monotonic() - began:.1f}s, screenshots included')
+    st = stored(page)
+    check(sorted((st.get('gm') or {}).get('k', {}).values()) == [1] * 4, f"play: petals after the first round: {st.get('gm')}")
+    check(st.get('xp') == 6, f"play: points after the first round of a part of the day: {st.get('xp')}")
+    still(page)
+    page.screenshot(path=str(OUT / f'{lang}_play_first_end.png'), full_page=True)
+    axe_here(page, lang, check, 'play, end of the first round')
+    page.click('.over [data-plskip]')
+    settle(page)
+    check(page.query_selector('#app .ob') is not None, 'play: "fit Neto to me" does not open onboarding')
+    page.reload()
+    settle(page)
+    check(page.query_selector('#app .ob') is not None, 'play: onboarding is lost after a reload')
+    page.close()
+
+
+def check_play_rounds(browser, lang, check):
+    """Eight rounds in a row: all three games come, each can be finished, and everything fits, on a narrow screen
+    with large letters too."""
+    page = browser.new_page(viewport={'width': 390, 'height': 844})
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    seed(page, profile(lang))
+    check(page.query_selector('#app .hero') is not None, 'play: the next lesson is gone from the home page')
+    top = page.evaluate("document.querySelector('.hero').compareDocumentPosition(document.querySelector('#play')) & 2")
+    check(bool(top), 'play: the game is not first on the home page')
+    seen = {}
+    for i in range(8):
+        now = page.evaluate('NETO.play()')
+        kind = now['kind']
+        seen[kind] = seen.get(kind, 0) + 1
+        still(page)
+        look(page, check, f'play, round {i + 1} ({kind})')
+        if seen[kind] == 1 or i > 3:
+            page.screenshot(path=str(OUT / f'{lang}_play_{kind}_{seen[kind]}.png'))
+        if seen[kind] == 1:
+            axe_here(page, lang, check, f'play, {kind}')
+        finish_round(page)
+        if i in (0, 3):
+            still(page)
+            page.screenshot(path=str(OUT / f'{lang}_play_end_{i}.png'), full_page=True)
+        page.click('[data-plmore]')
+        settle(page)
+    check(set(seen) == {'pairs', 'sort', 'order'}, f'play: games seen in eight rounds: {seen}')
+    gm = stored(page)['gm']
+    check(gm['r'] == 8 and gm['run'] == 8 and gm['v'] == 1, f"play: rounds counted {gm['r']}, {gm['run']}, {gm['v']}")
+    for size, big in [((320, 568), False), ((360, 640), True)]:
+        page.set_viewport_size({'width': size[0], 'height': size[1]})
+        for run in (0, 2, 3, 4):
+            seed(page, {**profile(lang), 'big': big, 'gm': {**gm, 'run': run, 'at': page.evaluate('Date.now()')}})
+            still(page)
+            got = page.evaluate(FIT)
+            check(not got['cut'] and not got['wide'], f'play, {size[0]} wide, big {big}, round {run}: {got}')
+    check(not errors, f'play: JS errors {errors}')
+    page.close()
+
+
+def check_play_moves(browser, lang, check):
+    """A covered tile does nothing, a wrong pair costs only the petal, a card can be thrown, the sound choice is
+    kept, and leaving in the middle of a round loses nothing."""
+    page = browser.new_page(viewport={'width': 390, 'height': 844})
+    old = {'r': 5, 'v': 1, 'run': 1, 'w': 0, 'k': {}, 'kd': {}, 'miss': {}}
+    today = page.evaluate("(() => { const d = new Date(); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, 0), String(d.getDate()).padStart(2, 0)].join('-') })()")
+    fresh = lambda run: {**old, 'run': run, 'at': page.evaluate('Date.now()'), 'pd': today, 'pm': 7}  # noqa: E731
+    seed(page, {**profile(lang), 'gm': fresh(1)})
+    check(page.evaluate('NETO.play().kind') == 'pairs', 'play: the second round is not pairs')
+    page.evaluate("document.querySelector('#play .pt.cov').click()")
+    check(page.locator('#play .pt[aria-pressed=true]').count() == 0, 'play: a covered tile was taken in hand')
+    # a wrong pair: a term with the meaning of another one
+    right = page.evaluate('NETO.play().moves')
+    first = page.evaluate("(q) => document.querySelector('#play ' + q).classList.contains('term') ? 'mean' : 'term'", right[0])
+    wrong = page.evaluate("""([a, b, cls]) => { const no = document.querySelector('#play ' + b);
+      const e = [...document.querySelectorAll('#play .pt.' + cls + ':not(.cov)')].find((x) => x !== no);
+      return e && `[data-pt="${e.dataset.pt}"]` }""", [right[0], right[1], first])
+    if wrong:
+        page.click('#play ' + right[0])
+        page.click('#play ' + wrong)
+        check(page.locator('#play .pt.gone').count() == 0, 'play: a wrong pair was taken')
+        check(bool(page.inner_text('#play .plm').strip()), 'play: nothing is said after a wrong pair')
+    left = page.locator('#play .pt:not(.gone)').count()
+    for q in page.evaluate('NETO.play().moves'):
+        page.click('#play ' + q)
+    # leaving and coming back keeps the board
+    page.evaluate("location.hash = 'learn'")
+    settle(page)
+    page.evaluate("location.hash = ''")
+    settle(page)
+    page.wait_for_selector('#play .pt')
+    check(page.locator('#play .pt:not(.gone)').count() == left - 2, 'play: the board changed after leaving the page')
+    finish_round(page)
+    gm = stored(page)['gm']
+    if wrong:
+        check(len(gm['miss']) == 2 and page.locator('#play .ovm li').count() == 2, f"play: missed lines: {gm['miss']}")
+    # the sound choice is kept
+    page.click('[data-plmore]')
+    page.click('[data-plmute]')
+    settle(page)
+    page.reload()
+    settle(page)
+    check(page.get_attribute('[data-plmute]', 'aria-pressed') == 'false', 'play: the sound came back after a reload')
+    # throw a card to its side, then one to the wrong side
+    seed(page, {**profile(lang), 'gm': fresh(2)})
+    check(page.evaluate('NETO.play().kind') == 'sort', 'play: the third round is not the sorting game')
+    still(page)
+    cards = lambda: page.evaluate("[...document.querySelectorAll('#play .bin .num')].reduce((a, e) => a + +e.textContent, 0)")  # noqa: E731
+
+    def throw(to):
+        box = page.locator('#plCard').bounding_box()
+        x, y = box['x'] + box['width'] / 2, box['y'] + box['height'] / 2
+        page.mouse.move(x, y)
+        page.mouse.down()
+        page.mouse.move(x + to * 60, y, steps=4)
+        page.mouse.move(x + to * 130, y, steps=4)
+        page.mouse.up()
+        still(page)
+
+    side = lambda: page.evaluate("""(() => { const b = document.querySelector('#play ' + NETO.play().moves[0]).getBoundingClientRect();
+      return b.left + b.width / 2 > innerWidth / 2 ? 1 : -1 })()""")  # noqa: E731
+    throw(side())
+    check(cards() == 1, f'play: a card thrown to its side did not land: {cards()}')
+    throw(-side())
+    check(cards() == 1, f'play: a card thrown to the wrong side was counted: {cards()}')
+    finish_round(page)
+    check(len(stored(page)['gm']['miss']) == 1, 'play: the card thrown to the wrong side is not marked')
+    page.close()
+
+
+def check_play_later(browser, lang, check):
+    """Coming back an hour later opens another game than the last visit did; petals are kept, and one opened on another
+    day turns gold."""
+    page = browser.new_page(viewport={'width': 390, 'height': 844})
+    seed(page, {**profile(lang), 'streak': 0})
+    first = page.evaluate('NETO.play().kind')
+    finish_round(page)
+    state = stored(page)
+    state['gm']['at'] -= 3600e3
+    seed(page, state)
+    later = page.evaluate('NETO.play().kind')
+    check(later != first, f'play: an hour later the same game opens: {later}')
+    check(page.query_selector('#play .pp.p1, #play .pt, #play .bin, #play .amt') is not None, 'play: no round an hour later')
+    # the whole flower was opened yesterday: today's round turns its petals gold
+    gm = {'r': 9, 'v': 3, 'run': 0, 'w': 0, 'at': 1, 'k': {f'work:p{i}': 1 for i in range(10)},
+          'kd': {f'work:p{i}': '2026-01-01' for i in range(10)}, 'miss': {}}
+    seed(page, {**profile(lang), 'gm': gm})
+    check(page.evaluate('NETO.play().kind') == 'pairs', 'play: the fourth visit does not open with pairs')
+    finish_round(page)
+    gold = [k for k, v in stored(page)['gm']['k'].items() if v == 2]
+    check(len(gold) == 5, f'play: petals that turned gold: {gold}')
+    page.wait_for_function("() => document.querySelectorAll('#play .ovf .p2').length === 5")
+    still(page)
+    page.screenshot(path=str(OUT / f'{lang}_play_gold.png'), full_page=True)
+    page.goto(URL)
+    page.close()

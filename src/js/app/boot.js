@@ -87,6 +87,15 @@ window.NETO = {
   // payslip X-ray: draw rows from text lines as the PDF reader gives them ([[{x, s}]])
   slipX: (lines) => slipXrSet(lines),
   open: (id) => openLesson(id),
+  // the short game: the round on screen, and what to press next for one right move
+  play: () =>
+    PG && {
+      kind: PG.kind,
+      w: PG.w,
+      tier: PG.tier,
+      over: !!PG.over,
+      moves: PG.over ? [] : GAMES[PG.kind].moves(PG),
+    },
   // class mode: codes, and a test account added for this page load only
   cls: {
     classCode,

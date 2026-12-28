@@ -95,6 +95,9 @@ function home() {
  </section>
  <p class="disc">מידע כללי לצורכי לימוד, נכון ל{{V}}. זה לא ייעוץ פיננסי, פנסיוני או משפטי.</p>`);
   logoMotion(app);
+  // the short game comes first on the page (play/play.js)
+  app.querySelector('.topbar').insertAdjacentHTML('afterend', playSection());
+  playDraw();
 }
 // hide the tax-refund deadline banner for this tax year
 app.addEventListener('click', (e) => {

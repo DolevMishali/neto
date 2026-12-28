@@ -98,6 +98,12 @@ def on_onboarding(page):
     return page.evaluate("!!document.querySelector('#app .ob')")
 
 
+def to_onboarding(page):
+    """A new visitor's first screen is a round of the game; its link goes on to the onboarding questions."""
+    page.click('.topbar [data-plskip]')
+    settle(page)
+
+
 def play_lesson(page, lesson_id):
     """Answer each question (cycling through the options on retries) until the lesson closes. The clicks are made
     inside the page, which is what makes playing all the lessons quick; check_lesson_moves uses real ones."""

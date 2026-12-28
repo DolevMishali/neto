@@ -1,5 +1,5 @@
 """A first visit: onboarding, age, language, and what the home page shows by age."""
-from .common import LOCALES, OUT, URL, axe_here, on_onboarding, profile, reloaded, seed, settle, stored
+from .common import LOCALES, OUT, URL, axe_here, on_onboarding, profile, reloaded, seed, settle, stored, to_onboarding
 
 
 def check_onboarding(browser, lang, check):
@@ -8,7 +8,9 @@ def check_onboarding(browser, lang, check):
     page.evaluate('() => localStorage.clear()')
     page.reload()
     settle(page)
-    check(on_onboarding(page), 'fresh visitor should see onboarding')
+    check(not on_onboarding(page) and page.query_selector('#play') is not None, 'fresh visitor should see the game first')
+    to_onboarding(page)
+    check(on_onboarding(page), 'fresh visitor should see onboarding after the game')
     # three steps; choosing both "employee" and "student" keeps both
     page.click('[data-obage="30"]')
     page.click('[data-obnext]')
@@ -32,6 +34,7 @@ def check_ages(browser, lang, check):
     statuses that fit the age (a 12-year-old is not offered "retired"), also when the age changes afterwards."""
     page = browser.new_page(viewport={'width': 390, 'height': 844})
     seed(page, {'lang': lang})
+    to_onboarding(page)
     offered = lambda: page.evaluate("[...document.querySelectorAll('[data-obst]')].map(b => b.dataset.obst)")  # noqa: E731
     page.click('[data-obage="0"]')
     page.click('[data-obnext]')
@@ -85,8 +88,10 @@ def check_first_screen(browser, lang, check):
     axe_here(page, lang, check, 'first screen')
     target = 'ar' if lang == 'en' else 'en'
     reloaded(page, lambda: page.click(f'#app .oblang [data-lang="{target}"]'))
-    got = page.evaluate('[document.documentElement.lang, !!document.querySelector("#app .ob")]')
-    check(got == [target, True], f'first screen: language change lost or onboarding gone: {got}')
+    got = page.evaluate('[document.documentElement.lang, !!document.querySelector("#app #play .pt")]')
+    check(got == [target, True], f'first screen: language change lost or the game gone: {got}')
+    to_onboarding(page)
+    check(page.locator('#app .ob .oblang [data-lang]').count() == 5, 'first screen: no language row in onboarding')
     for _ in range(3):
         page.click('[data-obnext]')
         settle(page)
@@ -99,6 +104,7 @@ def check_first_screen(browser, lang, check):
     page.evaluate('() => localStorage.clear()')
     page.goto(URL)
     settle(page)
+    to_onboarding(page)
     reloaded(page, lambda: page.click('[data-clsjoin]'))
     check(stored(page).get('cls', {}).get('mode') == 'class', 'first screen: class code button did not turn class mode on')
     check(page.query_selector('#app #clsJC') is not None, 'first screen: class code button did not open the join form')
