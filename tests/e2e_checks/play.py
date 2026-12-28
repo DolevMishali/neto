@@ -11,14 +11,16 @@ FIT = """() => {
       ? bar.getBoundingClientRect().top : innerHeight;
   const under = [...document.querySelectorAll('#play .pt:not(.gone), #play .bin, #play .amt:not(.gone)')]
       .filter((e) => e.getBoundingClientRect().bottom > low + 1).length;
-  return { cut, under, wide: document.documentElement.scrollWidth > innerWidth + 1 } }"""
+  const wide = [...document.querySelectorAll('#play *')].filter((e) => { const r = e.getBoundingClientRect();
+      return r.width && (r.right > innerWidth + 1 || r.left < -1) && !e.closest('.hscroll,svg,.sr') }).map((e) => e.tagName + '.' + e.className);
+  return { cut, under, wide: wide.slice(0, 5) } }"""
 
 
 def look(page, check, what):
     got = page.evaluate(FIT)
     check(not got['cut'], f"{what}: words cut off: {got['cut']}")
     check(not got['under'], f"{what}: {got['under']} things to touch are below the screen")
-    check(not got['wide'], f'{what}: the page scrolls sideways')
+    check(not got['wide'], f"{what}: wider than the screen: {got['wide']}")
 
 
 def finish_round(page):
@@ -88,6 +90,7 @@ def check_play_rounds(browser, lang, check):
         if seen[kind] == 1:
             axe_here(page, lang, check, f'play, {kind}')
         finish_round(page)
+        look(page, check, f'play, end of round {i + 1} ({kind})')
         if i in (0, 3):
             still(page)
             page.screenshot(path=str(OUT / f'{lang}_play_end_{i}.png'), full_page=True)
@@ -103,6 +106,7 @@ def check_play_rounds(browser, lang, check):
             still(page)
             got = page.evaluate(FIT)
             check(not got['cut'] and not got['wide'], f'play, {size[0]} wide, big {big}, round {run}: {got}')
+            check(not got['under'] or size[1] < 600, f'play, {size[0]} wide, big {big}, round {run}: below the screen')
     check(not errors, f'play: JS errors {errors}')
     page.close()
 
