@@ -1,6 +1,8 @@
 // Game 3, order: official amounts (RATES), from the smallest to the largest. Each right touch shows the amount.
 const ORDER_N = [4, 5, 5, 6, 6], // amounts by difficulty
   ORDER_GAP = [2, 1.7, 1.5, 1.35, 1.25]; // each is at least this many times the one before it
+// a short screen gets a shorter ladder, so that nothing to touch is below the edge
+const orderFit = () => (innerHeight < 660 ? 4 : innerHeight < 760 ? 5 : 6);
 const amountOf = (x) => parseNum(String(RATES[PLAY_NUM[x.i][1]].v));
 const amountTxt = (v) => `${Number.isInteger(v) ? nf0(v) : nf(v)} ₪`;
 GAMES.order = {
@@ -9,7 +11,7 @@ GAMES.order = {
   start(p) {
     p.lines = playAmounts(
       playNums(playFits),
-      ORDER_N[p.tier],
+      Math.min(ORDER_N[p.tier], orderFit()),
       ORDER_GAP[p.tier],
       amountOf,
       gameState(),
