@@ -10,6 +10,7 @@ Checks:
   ages         "up to 17" asks for the exact age; the statuses offered fit the age, also after the age changes
   lesson moves a swipe goes the right way for the language, focus moves to each new card, answers change places
   first screen the phone's language, a language row and a class-code button on the first screen
+  guess first  payslip lessons open with a guess that is never a mistake and ask a question after each card
   pages        every route renders its own page (title, not onboarding), with a screenshot
   fresh        the "new" and "coming soon" tags show on the tools page and the payslip upload
   lessons      every lesson can be played to the end
@@ -46,7 +47,7 @@ VIEW = {'width': 390, 'height': 844}
 # adult's profile), lang and check. The order matters on the shared page.
 CHECKS = [
     start.check_onboarding, start.check_ages, lessons.check_lesson_moves,
-    lessons.check_lessons, lessons.check_persistence,
+    lessons.check_guess_first, lessons.check_lessons, lessons.check_persistence,
     pages.check_pages, lessons.check_lesson_tool_link, pages.check_fresh, pages.check_fast_nav,
     pages.check_language, pages.check_axe,
     tools.check_tool_answers, tools.check_slip_terms, tools.check_slip_xray, tools.check_slip_pdf, tools.check_chat_prompt,

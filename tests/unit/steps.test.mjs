@@ -5,7 +5,7 @@ import path from 'node:path';
 import { describe, it } from 'node:test';
 import { loadApp } from './load.mjs';
 
-const E = loadApp(['content/helpers.js', 'lib/steps.js'], ['swipeDir', 'mixOpts', 'isTF', 'Q', 'T', 'C']);
+const E = loadApp(['content/helpers.js', 'lib/steps.js'], ['swipeDir', 'mixOpts', 'loopSteps', 'isTF', 'Q', 'T', 'C', 'QUIZ']);
 const seeded = (s) => () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
 
 describe('swipe', () => {
@@ -58,4 +58,60 @@ describe('answer order', () => {
       for (const s of l.steps.filter((x) => x.t === 'q'))
         for (const x of [s.q, s.e, ...s.o]) assert.ok(!place.test(x), `${l.id}: ${x}`);
   });
+});
+
+describe('lesson order', () => {
+  const lesson = {
+    id: 'x-0',
+    steps: [E.C('c0', ''), E.C('c1', ''), E.QUIZ(3), E.Q('q3', ['a', 'b'], 0, ''), E.Q('q4', ['a', 'b'], 0, ''), E.Q('q5', ['a', 'b'], 0, '')],
+  };
+  const played = (l, plan) => Array.from(E.loopSteps(l, plan), (s) => `${s.guess ? 'guess ' : s.last ? 'last ' : ''}${s._k}`);
+  it('with no plan, steps are played as they are written', () => {
+    assert.deepEqual(played(lesson, undefined), ['x-0:0', 'x-0:1', 'x-0:2', 'x-0:3', 'x-0:4', 'x-0:5']);
+  });
+  it('with a plan: a guess, each card with its question, the questions left, the opening question', () => {
+    assert.deepEqual(played(lesson, { open: 3, after: { 1: [5] } }), ['guess x-0:3', 'x-0:0', 'x-0:1', 'x-0:5', 'x-0:4', 'last x-0:3']);
+  });
+  it('a step that already has a key keeps it', () => {
+    const l = { id: 'review-0', steps: [{ ...E.Q('q', ['a', 'b'], 0, ''), _k: 'tax-1:4' }] };
+    assert.deepEqual(played(l, undefined), ['tax-1:4']);
+  });
+
+  const html = fs.readFileSync(path.resolve(import.meta.dirname, '..', '..', 'src', 'index.html'), 'utf8');
+  const files = [...html.matchAll(/src="js\/(content\/[^"]+)"/g)].map((m) => m[1]);
+  const { ALL, LOOP } = loadApp(files, ['ALL', 'LOOP']);
+  const written = loadApp(files.filter((f) => f !== 'content/loop.js'), ['ALL']).ALL;
+  it('covers the whole payslip topic and nothing else', () => {
+    assert.deepEqual(Object.keys(LOOP), Array.from(ALL.filter((l) => l.topic === 'payslip'), (l) => l.id));
+  });
+  it('new questions come after the steps already written, so the keys of saved mistakes still fit', () => {
+    ALL.forEach((l, i) => {
+      const before = JSON.stringify(written[i].steps);
+      assert.equal(JSON.stringify(l.steps.slice(0, written[i].steps.length)), before, l.id);
+      if (!LOOP[l.id]) assert.equal(l.steps.length, written[i].steps.length, l.id);
+    });
+  });
+  for (const id of Object.keys(LOOP)) {
+    const l = ALL.find((x) => x.id === id),
+      p = LOOP[id],
+      steps = Array.from(E.loopSteps(l, p));
+    it(`${id}: opens and ends with the same question, and every question is graded once`, () => {
+      assert.ok(steps[0].guess && steps.at(-1).last);
+      assert.equal(steps[0]._k, steps.at(-1)._k);
+      const graded = steps.filter((s) => s.t === 'q' && !s.guess).map((s) => s._k);
+      const all = Array.from(l.steps).flatMap((s, i) => (s.t === 'q' ? [`${id}:${i}`] : []));
+      assert.deepEqual(graded.toSorted(), all.toSorted());
+    });
+    it(`${id}: no two cards in a row, except the card that answers the opening question`, () => {
+      const pairs = steps.filter((s, i) => s.t === 'c' && steps[i + 1].t === 'c');
+      assert.ok(pairs.length <= 1, pairs.map((s) => s.h).join(' | '));
+    });
+    it(`${id}: questions come after cards only, and the "let's check" card is not shown`, () => {
+      for (const [card, qs] of Object.entries(p.after)) {
+        assert.equal(l.steps[card].t, 'c');
+        for (const q of qs) assert.equal(l.steps[q].t, 'q');
+      }
+      assert.ok(!steps.some((s) => s.tag === 'תרגול'));
+    });
+  }
 });

@@ -72,6 +72,17 @@ function finish() {
     !g0 && goalDone() ? ['goal', 'היעד היומי הושלם'] : null,
     ...fa.map((a) => ['ach', 'הישג חדש: ' + a[1]]),
   ].filter(Boolean);
+  // the opening guess against the answer at the end; answered wrong at the end, it is saved for review
+  const lastQ = L.guess && L.steps.find((s) => s.last),
+    gl = !lastQ
+      ? ''
+      : L.firstWrong.has(lastQ.q)
+        ? 'השאלה מהפתיחה עדיין מבלבלת. היא נשמרה לחזרה חכמה.'
+        : L.guess.ok
+          ? 'ניחשתם נכון כבר בפתיחה, ובסוף עניתם נכון שוב.'
+          : L.guess.o
+            ? `בפתיחה ניחשתם: <b>${L.guess.o}</b>. עכשיו עניתם נכון.`
+            : 'בפתיחה ניחשתם אחרת. עכשיו עניתם נכון.';
   const lvFrom = lv1.n > lv0.n ? 0 : lv0.pct / 100;
   segDraw(1);
   lesson.classList.add('noTap');
@@ -95,6 +106,7 @@ function finish() {
             ? ['jobq', '10 שאלות לפני עבודה חדשה', 'מה לשאול לפני שחותמים']
             : null));
   box.innerHTML = `<div class="done2">${confetti()}${stamp(gain)}<small>השיעור הושלם</small><h2>${l.name}</h2>
+  ${gl ? `<p class="gline">${gl}</p>` : ''}
   <div class="stats3"><div><b class="num" dir="ltr">${L.qs ? `${L.qs - L.firstWrong.size}/${L.qs}` : '—'}</b><span>תשובות נכונות בפעם הראשונה</span></div><div><b class="num"><span data-count="${score}" data-suf="%">0%</span></b><span>דיוק</span></div><div><b class="num f">${S.streak}</b><span>ימי רצף</span></div></div>
   <div class="lvrow"><span>רמה ${lv1.n}</span><span class="lvbar" role="progressbar" aria-label="התקדמות לרמה הבאה" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${lv1.pct}" style="--from:${lvFrom};--to:${lv1.pct / 100}"><i></i></span></div>
   ${wins.length ? `<ul class="wins">${wins.map(([k, w], i) => `<li class="w-${k}" style="--i:${i}">${SV(k === 'lv' ? 'M12 19V5M5 12l7-7 7 7' : k === 'goal' ? 'M5 12l5 5 9-10' : 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8z', 2.4)}${w}</li>`).join('')}</ul>` : ''}

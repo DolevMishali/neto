@@ -1,4 +1,4 @@
-// Lesson steps: which way a swipe goes, and the order answers are shown in. Pure functions, no DOM.
+// Lesson steps: which way a swipe goes, the order steps are played in and answers are shown in. Pure functions, no DOM.
 /* ===== lesson steps ===== */
 // a finger moved dx, dy pixels: 1 = next card, -1 = previous card, 0 = not a swipe. The next card is on the
 // side reading goes to, so in a right-to-left language it comes in from the left, with the finger moving right.
@@ -26,4 +26,22 @@ function mixOpts(s, rnd = Math.random) {
     rnd,
   );
   return { ...s, o: p.map((i) => s.o[i]), a: p.indexOf(s.a) };
+}
+// The steps of a lesson in the order they are played, each with its key (lesson id:step number). A lesson with a plan
+// (LOOP, content/loop.js) opens with a guess, asks its questions right after their cards, then the ones left, and
+// ends with the opening question. The guess is a step of its own (guess) and is not graded; the "let's check" card is
+// left out, since there is no separate quiz. With no plan, the order is the one the lesson is written in.
+const QUIZ_H = QUIZ(0).h;
+function loopSteps(l, p) {
+  const st = l.steps.map((s, i) => ({ ...s, _k: s._k || l.id + ':' + i }));
+  if (!p) return st;
+  const placed = new Set([p.open, ...Object.values(p.after).flat()]);
+  return [
+    { ...st[p.open], guess: true },
+    ...st.flatMap((s, i) =>
+      s.t === 'q' || s.h === QUIZ_H ? [] : [s, ...(p.after[i] || []).map((n) => st[n])],
+    ),
+    ...st.filter((s, i) => s.t === 'q' && !placed.has(i)),
+    { ...st[p.open], last: true },
+  ];
 }
