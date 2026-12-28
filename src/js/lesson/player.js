@@ -98,12 +98,13 @@ function openLesson(id, obj, preview) {
   L = {
     l,
     preview: !open,
-    steps: l.steps.map((s, i) => mixOpts({ ...s, _k: s._k || l.id + ':' + i })),
+    steps: loopSteps(l, obj ? null : LOOP[l.id]).map((s) => mixOpts(s)), // a review or a test (obj) keeps its own order
     i: 0,
     sel: null,
     phase: 'ans',
     firstWrong: new Set(),
     qs: l.steps.filter((s) => s.t === 'q').length,
+    guess: null, // the answer picked for the opening guess: {o: its text (none for true/false), ok}
   };
   $('lbody').removeAttribute('tabindex'); // set only on a test's result screen
   lesson.style.setProperty('--c', TOPICS[l.topic].cat.c);
@@ -164,12 +165,13 @@ function step() {
     return;
   }
   if (s.t === 'c') {
-    box.innerHTML = `<div class="cardtop"><span class="tag" id="stTag">${s.tag || TOPICS[L.l.topic].name}</span></div><h2 aria-describedby="stTag">${s.h}</h2><div class="body">${s.b}${s.x ? cmpHTML() : ''}</div>${s.ex ? `<details class="more"><summary>${exLabel(s.ex.h)}</summary><div class="body">${s.ex.b}</div></details>` : ''}`;
+    box.innerHTML = `<div class="cardtop"><span class="tag" id="stTag">${s.tag || TOPICS[L.l.topic].name}</span></div>${L.guess && L.i === 1 ? `<p class="hint">${L.guess.o ? `הניחוש שלכם: <b>${L.guess.o}</b>.` : 'הניחוש נשמר.'} נחזור לשאלה הזאת בסוף.</p>` : ''}<h2 aria-describedby="stTag">${s.h}</h2><div class="body">${s.b}${s.x ? cmpHTML() : ''}</div>${s.ex ? `<details class="more"><summary>${exLabel(s.ex.h)}</summary><div class="body">${s.ex.b}</div></details>` : ''}`;
     act.textContent = 'הבנתי';
     act.disabled = false;
   } else {
-    box.innerHTML = `<span class="tag" id="stTag">${s.retry ? 'עוד ניסיון' : 'שאלה'}</span><h2 aria-describedby="stTag">${s.q}</h2><div class="opts" role="radiogroup" aria-label="תשובות">${s.o.map((o, i) => `<button class="opt" role="radio" aria-checked="false" data-o="${i}" data-n="${i + 1}">${o}</button>`).join('')}</div>${s.r ? `<details class="peek"><summary>הצצה בתלוש</summary>${slipDoc(false)}</details>` : ''}`;
-    act.textContent = 'בדיקה';
+    const tag = s.guess ? 'קודם מנחשים' : s.retry ? 'עוד ניסיון' : s.last ? 'השאלה מהפתיחה' : 'שאלה';
+    box.innerHTML = `<span class="tag" id="stTag">${tag}</span><h2 aria-describedby="stTag">${s.q}</h2><div class="opts" role="radiogroup" aria-label="תשובות">${s.o.map((o, i) => `<button class="opt" role="radio" aria-checked="false" data-o="${i}" data-n="${i + 1}">${o}</button>`).join('')}</div>${s.guess ? `<p class="hint">ניחוש לא נספר כטעות. התשובה מחכה בשיעור.</p>` : ''}${s.r && !s.guess ? `<details class="peek"><summary>הצצה בתלוש</summary>${slipDoc(false)}</details>` : ''}`;
+    act.textContent = s.guess ? 'זה הניחוש שלי' : 'בדיקה';
     act.disabled = true;
   }
   box.parentElement.scrollTop = 0;
@@ -242,6 +244,11 @@ function check() {
   }
   if (L.sel == null) return;
   const ok = L.sel === s.a;
+  if (s.guess) {
+    L.guess = { o: isTF(s) ? '' : s.o[L.sel], ok }; // "your guess: true" would read as "you were right"
+    L.i++;
+    return step();
+  }
   box.querySelectorAll('.opt').forEach((b, i) => {
     b.disabled = true;
     if (i === s.a) b.classList.add('ok');

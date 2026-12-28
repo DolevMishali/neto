@@ -697,6 +697,7 @@ html[dir=ltr] :is(.pbar,.lvbar) i{transform-origin:0 50%}
 /* lesson finish: level bar and wins */
 .lvrow{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-size:.9rem;font-weight:700}
 .lvrow .lvbar{flex:1}
+.done2 .gline{margin:12px 0 0;padding:12px 14px;border-radius:var(--r-2);background:color-mix(in srgb,var(--ok) 14%,var(--soft));line-height:1.45}
 .wins{list-style:none;display:grid;gap:8px;margin:14px 0 0;padding:0}
 .wins li{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:var(--r-2);background:color-mix(in srgb,var(--xp) 16%,var(--soft));font-weight:700;animation:winIn var(--dur-4) var(--ease-pop) both;animation-delay:calc(600ms + var(--i,0)*140ms)}
 .wins li svg{width:18px;height:18px;flex:none;color:var(--xp)}

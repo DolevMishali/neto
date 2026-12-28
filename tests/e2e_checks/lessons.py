@@ -94,6 +94,73 @@ def check_lesson_tool_link(page, check):
         check(False, f'tool link: cannot type in the tool after the lesson: {e}')
 
 
+def check_guess_first(browser, lang, check):
+    """Payslip lessons (src/js/content/loop.js): the lesson opens with a guess that is never a mistake, a question
+    follows the cards, and the opening question comes back at the end. Lessons without a plan open with a card."""
+    page = browser.new_page(viewport={'width': 390, 'height': 844})
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    start = {**profile(lang), 'done': {'payslip-0': 80, 'payslip-1': 60}}
+    seed(page, start)
+    head = lambda: page.evaluate("document.querySelector('#stepBox h2')?.textContent")  # noqa: E731
+    tag = lambda: page.evaluate("document.getElementById('stTag')?.textContent")  # noqa: E731
+    opts = lambda: page.locator('#lesson .opt').all_text_contents()  # noqa: E731
+
+    def play(right, guess=None, shots=False):
+        """Play payslip-1; right: {question: its right answer}, filled in on the way. Returns the kinds of steps seen."""
+        seen = []
+        page.evaluate("NETO.open('payslip-1')")
+        settle(page)
+        for n in range(40):
+            if page.query_selector('#lesson .done2'):
+                return seen
+            q = page.query_selector('#lesson .opt') is not None
+            seen.append('q' if q else 'c')
+            if shots and n < 4:
+                page.screenshot(path=str(OUT / f'{lang}_guess_{n}.png'))
+            if q:
+                o = opts()
+                pick = guess if n == 0 and guess else right.get(head(), o[0])
+                page.locator('#lesson .opt').nth(o.index(pick)).click()
+                page.click('#act')
+                if n == 0:
+                    check(not page.query_selector('#lesson .opt.ok') and not page.query_selector('#lesson .opt'), 'guess: the guess was graded')
+                    check(guess is None or guess in page.inner_text('#stepBox'), 'guess: the first card does not show the guess')
+                    continue
+                right[head()] = page.locator('#lesson .opt.ok').text_content()
+            page.click('#act')
+        check(False, 'guess: payslip-1 did not end')
+        return seen
+
+    right = {}
+    page.evaluate("NETO.open('payslip-1')")
+    settle(page)
+    opening, first_tag, answers = head(), tag(), opts()
+    check(len(answers) == 3, 'guess: the lesson does not open with a question')
+    axe_here(page, lang, check, 'opening guess')
+    page.evaluate('NETO.back()')
+    play(right)
+    check(opening in right, 'guess: the opening question did not come back')
+    wrong = next(o for o in answers if o != right.get(opening))
+    seed(page, start)
+    seen = play(right, wrong, shots=True)
+    check(''.join(seen) == 'qccqcqqq', f'guess: steps of payslip-1 came as {"".join(seen)}')
+    check(wrong in page.inner_text('#lesson .gline'), 'guess: the finish screen does not name the first guess')
+    page.screenshot(path=str(OUT / f'{lang}_guess_end.png'), full_page=True)
+    axe_here(page, lang, check, 'finish screen after a guess')
+    st = stored(page)
+    check(st['done'].get('payslip-1') == 100, f'guess: a wrong guess lowered the score: {st["done"].get("payslip-1")}')
+    check(not st.get('miss'), f'guess: a wrong guess was saved as a mistake: {st.get("miss")}')
+    page.evaluate('NETO.back()')
+    # any other topic: a card first, with the usual label on its questions
+    page.evaluate("id => NETO.open(id)", next(i for i in page.evaluate('NETO.lessons()') if i.startswith('pension-')))
+    settle(page)
+    check(page.query_selector('#lesson .opt') is None and tag() != first_tag, 'guess: a lesson of another topic opens with a guess')
+    for e in errors[:5]:
+        check(False, f'guess: JS error: {e}')
+    page.close()
+
+
 def check_exam(browser, lang, check):
     """the end-of-topic test (src/js/lesson/exam.js, src/js/lib/exam.js)"""
     page = browser.new_page(viewport={'width': 390, 'height': 844})
