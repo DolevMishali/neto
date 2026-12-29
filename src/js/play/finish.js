@@ -3,22 +3,26 @@ const PLAY_XP = 3; // points for a round; double for the first one in each part 
 const PARTS = ['בבוקר', 'בצהריים', 'בערב'];
 const KIND_NAME = { pairs: 'זוגות', sort: 'מיון', order: 'סולם הסכומים' };
 function playEnd(p) {
-  const g = (S.gm = { ...gameState() }),
+  const g = { ...gameState() },
+    up = playUp(p.kind), // counted now: another game may have been finished since this round was dealt
     today = day(),
     part = partNow();
-  if (S.gm.k === PLAY0.k) Object.assign(g, { k: {}, kd: {}, miss: {} });
+  if (g.k === PLAY0.k) Object.assign(g, { k: {}, kd: {}, miss: {} });
   const before = playSlots(playCoins(g, p.w, playFits)),
     got = p.lines.map((x) => playMark(g, x.k, !p.bad[x.k], today));
   g.r++;
-  g.v = p.v;
-  g.run = p.run + 1;
+  g.v = up.v;
+  g.run = up.run + 1;
   g.at = Date.now();
   if (p.kind !== 'order') g.w++;
   g.best = Math.max(g.best || 0, p.best);
   const fresh = playPartMark(g, today, part),
     gain = PLAY_XP * (fresh ? 2 : 1);
   S.xp += gain;
+  playSet(g);
   p.state = g;
+  // the other games' rounds that nobody has touched yet are dealt again, by what was just learned
+  Object.keys(HAND).forEach((k) => k !== p.kind && !HAND[k].moved && delete HAND[k]);
   p.over = {
     at: g.at,
     before,
@@ -51,7 +55,7 @@ const coinsTxt = (n) => (n === 1 ? 'מטבע אחד נכנס לצנצנת' : `מ
 const starsTxt = (n) => (n === 1 ? 'מטבע אחד קיבל כוכב' : `מטבעות שקיבלו כוכב: ${n}`);
 function playOverHTML(p) {
   const o = p.over,
-    next = playUp(),
+    next = playUp(p.kind),
     lesson = recNext(),
     miss = p.lines.filter((x) => p.bad[x.k]).slice(0, 2),
     all = o.after.length,
@@ -79,7 +83,7 @@ function playOverHTML(p) {
       : ''
   }
   <button class="big-btn plmore" data-plmore="1"><b>עוד סיבוב</b><small>${KIND_NAME[next.kind]} · ${worldName(next.w)}</small></button>
-  ${lesson ? `<button class="big-btn ghost" data-go="${lesson.id}">${nextTxt}</button>` : ''}
+  <div class="ovb"><a class="big-btn ghost" href="#game">משחק אחר</a>${lesson ? `<button class="big-btn ghost" data-go="${lesson.id}">${nextTxt}</button>` : ''}</div>
   <div class="ovd"><span>הסיבובים של היום</span>${PARTS.map((t, i) => `<span class="${partPlayed(i) ? 'on' : ''}">${partPlayed(i) ? SV('M5 12l5 5 9-10', 3) : '<i aria-hidden="true"></i>'}${t}<span class="sr">${partPlayed(i) ? 'היה סיבוב' : 'עוד לא היה סיבוב'}</span></span>`).join('')}</div>
   ${jarsHTML(playAreas('pairs'), p.w)}</div>`;
 }

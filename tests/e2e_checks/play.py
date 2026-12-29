@@ -1,4 +1,4 @@
-"""The short game (src/js/play/): the button on the home page and the game's own screen."""
+"""The short games (src/js/play/): the button on the home page, the choice of three games, and each game's screen."""
 import time
 
 from .common import OUT, axe_here, profile, seed, settle, still, stored
@@ -41,17 +41,30 @@ def finish_round(page):
     return n
 
 
-def to_game(page, state):
-    """Seed a saved state and open the game's screen."""
-    seed(page, state)
-    page.evaluate("location.hash = 'game'")
+def choose(page, kind=None):
+    """On the choice screen, press a game, or the suggested one."""
+    page.click(f'.gopt[data-plgo={kind}]' if kind else '.gopt.up')
     settle(page)
     page.wait_for_selector('#play .plh, #play .over')
 
 
+def to_choice(page):
+    page.evaluate("location.hash = 'game'")
+    settle(page)
+    page.wait_for_selector('#plays .gopt')
+
+
+def to_game(page, state, kind=None):
+    """Seed a saved state and open a game from the choice screen: the suggested one, unless a kind is given."""
+    seed(page, state)
+    to_choice(page)
+    choose(page, kind)
+
+
 def check_play_home(browser, lang, check):
-    """The game is on a screen of its own. The home page has a button near the top that says what waits there and opens
-    it, and Back returns home; a new visitor gets the onboarding first, also at the game's address."""
+    """The games are on screens of their own. The home page has a button near the top that opens the choice of three,
+    Back returns from a game to the choice and from there home; a new visitor gets the onboarding first, also at the
+    game's address."""
     page = browser.new_page(viewport={'width': 390, 'height': 844})
     seed(page, {'lang': lang})
     check(page.query_selector('#app .ob') is not None and page.query_selector('#play') is None, 'play: a new visitor gets the game first')
@@ -74,6 +87,8 @@ def check_play_home(browser, lang, check):
     said = page.inner_text('.gobtn')
     page.click('.gobtn')
     settle(page)
+    globe_list(page, lang, check, 'the choice of a game')
+    choose(page)
     began = time.monotonic()
     now = page.evaluate('NETO.play()')
     check(now['kind'] == 'pairs' and now['tier'] == 0, f'play: the first round is {now}')
@@ -95,13 +110,87 @@ def check_play_home(browser, lang, check):
     globe_list(page, lang, check, 'the game')
     page.click('.topbar .back')
     settle(page)
+    check(page.locator('#plays .gopt').count() == 3 and page.query_selector('#play') is None, 'play: Back does not return to the choice of a game')
+    page.click('.topbar .back')
+    settle(page)
     check(page.query_selector('#app .hero') is not None and page.query_selector('#play') is None, 'play: Back does not return to the home page')
     check(page.inner_text('.gobtn') != said, f'play: the button says the same after a round: {said}')
     page.close()
 
 
+def check_play_choice(browser, lang, check):
+    """The choice shows all three games at once, with one of them suggested, also on a small screen; each game opens
+    from it at its first round and at a later one. Leaving a round in the middle locks nobody in: another game opens,
+    and the first one goes on from where it was. Another round keeps the game, and its end offers another one."""
+    page = browser.new_page(viewport={'width': 390, 'height': 844})
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    today = page.evaluate(TODAY)
+    later = {'r': 9, 'v': 2, 'run': 4, 'w': 1, 'k': {'work:p0': 1, 'work:s0': 1, 'num:n0': 1}, 'kd': {}, 'miss': {}, 'pd': today, 'pm': 7}
+    for width, height, big in ((390, 844, False), (320, 568, False), (360, 640, True)):
+        page.set_viewport_size({'width': width, 'height': height})
+        seed(page, {**profile(lang), 'big': big})
+        to_choice(page)
+        still(page)
+        got = page.evaluate("""() => { const low = document.querySelector('.tabbar').getBoundingClientRect().top;
+          return [...document.querySelectorAll('.gopt')].map((a) => { const r = a.getBoundingClientRect();
+            return { kind: a.dataset.plgo, ok: r.left >= 0 && r.right <= innerWidth && r.top >= 0, seen: r.bottom <= low, text: a.innerText,
+              out: [...a.querySelectorAll('b, small, em')].filter((e) => { const q = e.getBoundingClientRect(); return q.left < r.left || q.right > r.right || q.bottom > r.bottom }).length } }) }""")
+        what = f'play, choice, {width} wide, big {big}'
+        check([g['kind'] for g in got] == ['pairs', 'sort', 'order'], f'{what}: games {got}')
+        check(all(g['ok'] and not g['out'] for g in got), f'{what}: does not fit: {got}')
+        check(all(g['seen'] for g in got) or height < 660, f'{what}: a game is below the screen: {got}')
+        check(page.locator('.gopt em').count() == 1 and page.locator('.gopt.up em').count() == 1, f'{what}: not exactly one game is suggested')
+        page.screenshot(path=str(OUT / f'{lang}_play_choice_{width}.png'), full_page=True)
+        for kind in ('pairs', 'sort', 'order'):
+            for gm in (None, {**later, 'at': page.evaluate('Date.now()')}):
+                to_game(page, {**profile(lang), 'big': big, **({'gm': gm} if gm else {})}, kind)
+                now = page.evaluate('NETO.play()')
+                check(now['kind'] == kind and page.get_attribute('#play', 'data-kind') == kind, f'{what}: {kind} opened {now}')
+                check(gm is not None or now['tier'] == 0, f"{what}: the first round of {kind} starts at {now['tier']}")
+                still(page)
+                fit = page.evaluate(FIT)
+                check(not fit['cut'] and not fit['wide'], f'{what}, {kind}: {fit}')
+                check(not fit['under'] or height < 600, f'{what}, {kind}: below the screen')
+    page.set_viewport_size({'width': 390, 'height': 844})
+    seed(page, profile(lang))
+    to_choice(page)
+    axe_here(page, lang, check, 'the choice of a game')
+    # one right move in each game, and on to the next: every round waits where it was left
+    left = {}
+    for kind in ('sort', 'pairs', 'order'):
+        choose(page, kind)
+        for q in page.evaluate('NETO.play().moves'):
+            page.click('#play ' + q)
+        still(page)
+        left[kind] = page.evaluate("[...document.querySelectorAll('#play .gone, #play .rungs .in, #play .bin .num')].map((e) => e.textContent).join()")
+        page.click('.topbar .back')
+        settle(page)
+    check(page.locator('.gopt em').count() == 3, 'play: the games left in the middle are not marked')
+    for kind in ('order', 'sort', 'pairs'):
+        choose(page, kind)
+        still(page)
+        back = page.evaluate("[...document.querySelectorAll('#play .gone, #play .rungs .in, #play .bin .num')].map((e) => e.textContent).join()")
+        check(back == left[kind] and page.evaluate('NETO.play().kind') == kind, f'play: {kind} did not wait where it was left: {left[kind]} / {back}')
+        finish_round(page)
+        check(page.evaluate('NETO.play().kind') == kind, f'play: the end of {kind} is of another game')
+        page.click('.ovb a')
+        settle(page)
+    gm = stored(page)['gm']
+    check((gm['r'], gm['run'], gm['v']) == (3, 3, 1), f"play: three games left and finished count as {gm['r']}, {gm['run']}, {gm['v']}")
+    # a game whose round has ended starts a new one from the choice, and another round keeps the game
+    choose(page, 'order')
+    check(not page.evaluate('NETO.play().over'), 'play: the choice opens a round that has ended')
+    finish_round(page)
+    page.click('[data-plmore]')
+    settle(page)
+    check(page.evaluate('NETO.play().kind') == 'order' and not page.evaluate('NETO.play().over'), 'play: another round changed the game')
+    check(not errors, f'play: JS errors {errors}')
+    page.close()
+
+
 def check_play_rounds(browser, lang, check):
-    """Eight rounds in a row: all three games come, each can be finished, and everything fits, on a narrow screen
+    """Eight rounds in a row, each the suggested one: all three games come, each can be finished, and everything fits, on a narrow screen
     with large letters too."""
     page = browser.new_page(viewport={'width': 390, 'height': 844})
     errors = []
@@ -123,8 +212,9 @@ def check_play_rounds(browser, lang, check):
         if i in (0, 3):
             still(page)
             page.screenshot(path=str(OUT / f'{lang}_play_end_{i}.png'), full_page=True)
-        page.click('[data-plmore]')
+        page.click('.ovb a')
         settle(page)
+        choose(page)
     check(set(seen) == {'pairs', 'sort', 'order'}, f'play: games seen in eight rounds: {seen}')
     gm = stored(page)['gm']
     check(gm['r'] == 8 and gm['run'] == 8 and gm['v'] == 1, f"play: rounds counted {gm['r']}, {gm['run']}, {gm['v']}")
@@ -168,7 +258,7 @@ def check_play_moves(browser, lang, check):
     # leaving and coming back keeps the board
     page.evaluate("location.hash = 'learn'")
     settle(page)
-    page.evaluate("location.hash = 'game'")
+    page.evaluate("location.hash = 'game-pairs'")
     settle(page)
     page.wait_for_selector('#play .pt')
     check(page.locator('#play .pt:not(.gone)').count() == left - 2, 'play: the board changed after leaving the page')
@@ -211,7 +301,7 @@ def check_play_moves(browser, lang, check):
 
 
 def check_play_later(browser, lang, check):
-    """Coming back an hour later opens another game than the last visit did; coins are kept, and one that is right again on
+    """Coming back an hour later suggests another game than the last visit did; coins are kept, and one that is right again on
     another day gets a star."""
     page = browser.new_page(viewport={'width': 390, 'height': 844})
     to_game(page, {**profile(lang), 'streak': 0})
@@ -221,13 +311,13 @@ def check_play_later(browser, lang, check):
     state['gm']['at'] -= 3600e3
     to_game(page, state)
     later = page.evaluate('NETO.play().kind')
-    check(later != first, f'play: an hour later the same game opens: {later}')
+    check(later != first, f'play: an hour later the same game is suggested: {later}')
     check(page.query_selector('#play .jar .c1, #play .pt, #play .bin, #play .amt') is not None, 'play: no round an hour later')
     # ten coins from another day: all of them are in the jar, and today's round gives five of them a star
     gm = {'r': 9, 'v': 3, 'run': 0, 'w': 0, 'at': 1, 'k': {f'work:p{i}': 1 for i in range(10)},
           'kd': {f'work:p{i}': '2026-01-01' for i in range(10)}, 'miss': {}}
     to_game(page, {**profile(lang), 'gm': gm})
-    check(page.evaluate('NETO.play().kind') == 'pairs', 'play: the fourth visit does not open with pairs')
+    check(page.evaluate('NETO.play().kind') == 'pairs', 'play: the fourth visit does not suggest pairs')
     check(page.locator('#play .plh .jar .c1').count() == 10, 'play: the jar does not show the ten coins that were earned before')
     finish_round(page)
     gold = [k for k, v in stored(page)['gm']['k'].items() if v == 2]

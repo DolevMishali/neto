@@ -14,7 +14,7 @@ const FILES = [
 ];
 const G = loadApp(
   ['lib/play.js', 'content/play.js'],
-  'PLAY,PLAY_NUM,PLAY_BOARDS,PLAY_KINDS,PLAY_GAP,playFree,playDeal,playPairs,playCards,playNums,playLines,playWorlds,playNew,playNext,playPick,playAmounts,playMark,playWould,playPart,playPartMark,playCoins,playSlots'.split(','),
+  'PLAY,PLAY_NUM,PLAY_BOARDS,PLAY_KINDS,PLAY_GAP,playFree,playDeal,playPairs,playCards,playNums,playLines,playWorlds,playNew,playNext,playSeen,playPick,playAmounts,playMark,playWould,playPart,playPartMark,playCoins,playSlots'.split(','),
 );
 const all = () => true;
 // a repeatable random source
@@ -79,6 +79,21 @@ suite('play: which round is next', () => {
     assert.equal(evening.kind, later.kind);
     g = { ...g, v: later.v, run: 1, at: T };
     assert.notEqual(G.playNext(g, worlds, T + G.PLAY_GAP + 1, true).kind, later.kind);
+  });
+  test('the player can choose any game at any time; one never played before stays easier', () => {
+    const g = { ...G.playNew(), v: 1, run: 6, at: T };
+    G.playPairs('work', () => true).forEach((x) => G.playMark(g, x.k, true, '2026-12-28'));
+    assert.deepEqual(Array.from(G.PLAY_KINDS, (k) => G.playSeen(g, k)), [true, false, false]);
+    for (const k of G.PLAY_KINDS)
+      for (const part of [true, false]) {
+        const n = G.playNext(g, worlds, T + 60e3, part, k);
+        assert.equal(n.kind, k);
+        assert.equal(n.w, k === 'order' ? 'num' : 'work');
+        assert.equal(n.tier, !part ? 1 : k === 'pairs' ? 4 : 2);
+      }
+    G.playMark(g, 'num:n0', false, '2026-12-28');
+    G.playMark(g, 'work:s1', true, '2026-12-28');
+    assert.ok(G.playSeen(g, 'order') && G.playSeen(g, 'sort'));
   });
   test('the parts of the day, and the first round of each', () => {
     assert.deepEqual([4, 5, 11, 12, 16, 17, 23, 0].map(G.playPart), [2, 0, 0, 1, 1, 2, 2, 2]);

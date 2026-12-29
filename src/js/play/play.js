@@ -1,4 +1,5 @@
-// The short game, on a screen of its own (#game) that a button on the home page opens: the round in hand, its frame, and what all three games share.
+// The short games. A button on the home page opens the choice of the three (#game), and each has a screen of its own
+// (#game-pairs, #game-sort, #game-order): the round in hand, its frame, and what all three share.
 /* ===== play: screen =====
    PG is the round being played. A move changes PG at once and the picture follows, so leaving the page in the middle
    of an animation loses nothing: coming back draws the same round from PG. GAMES[kind] is one game:
@@ -9,6 +10,9 @@
    The games are in pairs.js, sort.js and order.js; the end of a round is in finish.js. */
 /** @type {any} */
 let PG = null;
+// the rounds in hand, one for each game, so going to another game in the middle and back loses nothing
+/** @type {Record<string, any>} */
+const HAND = {};
 /** @type {Record<string, any>} */
 const GAMES = {};
 const gameState = () => S.gm || PLAY0;
@@ -17,10 +21,10 @@ const playFits = (t) => topicFits(t, S.age || 0);
 const playAreas = (kind) => playWorlds(kind, playFits, S.age);
 const partNow = () => playPart(new Date().getHours());
 const partPlayed = (i) => gameState().pd === day() && !!((gameState().pm || 0) & (1 << i));
-const playUp = () => playNext(gameState(), playAreas, Date.now(), partPlayed(partNow()));
-function playStart() {
-  PG = {
-    ...playUp(),
+const playUp = (kind) => playNext(gameState(), playAreas, Date.now(), partPlayed(partNow()), kind);
+function playStart(kind) {
+  PG = HAND[kind] = {
+    ...playUp(kind),
     age: S.age,
     state: S.gm,
     row: 0,
@@ -31,24 +35,34 @@ function playStart() {
     over: null,
     msg: '',
   };
-  GAMES[PG.kind].start(PG);
-  if (gameState().r < 3) PG.msg = GAMES[PG.kind].how;
+  GAMES[kind].start(PG);
+  if (!playSeen(gameState(), kind)) PG.msg = GAMES[kind].how;
 }
 // the round to show: the one in hand, or a new one when there is none, the profile changed or it is an old one
-function playNow() {
-  const stale =
-    !PG ||
-    PG.state !== S.gm ||
-    (PG.age !== S.age && (!PG.moved || PG.over)) ||
-    (PG.over && (Date.now() - PG.over.at > PLAY_GAP || !partPlayed(partNow())));
-  if (stale) playStart();
+function playNow(kind) {
+  const p = HAND[kind],
+    stale =
+      !p ||
+      p.state !== S.gm ||
+      (p.age !== S.age && (!p.moved || p.over)) ||
+      (p.over && (Date.now() - p.over.at > PLAY_GAP || !partPlayed(partNow())));
+  if (stale) playStart(kind);
+  else PG = p;
   return PG;
+}
+// a round of this game that was left in the middle
+const playMid = (kind) => !!HAND[kind] && HAND[kind].moved && !HAND[kind].over && HAND[kind].state === S.gm;
+// a new saved state that the rounds in hand go on with
+function playSet(gm) {
+  const was = S.gm;
+  S.gm = gm;
+  Object.values(HAND).forEach((p) => p.state === was && (p.state = gm));
 }
 const SPEAKER = 'M4 9v6h4l5 4V5L8 9z';
 function playDraw(focus) {
   const el = $('play');
   if (!el) return;
-  const p = playNow();
+  const p = playNow(PG.kind);
   el.style.setProperty('--n', worldColor(p.w));
   el.dataset.kind = p.over ? 'over' : p.kind;
   if (p.over) el.innerHTML = playOverHTML(p);
@@ -184,27 +198,56 @@ app.addEventListener('click', (e) => {
     playHint(PG);
     playNudge();
   } else if (b.dataset.plmute) {
-    S.gm = { ...gameState(), q: !gameState().q };
-    PG.state = S.gm;
+    playSet({ ...gameState(), q: !gameState().q });
     save();
     SND.pick();
     playDraw();
     focusBack(b);
   } else if (b.dataset.plmore) {
-    PG = null;
+    delete HAND[PG.kind];
     playDraw(true);
   }
 });
-// the game's own screen (#game)
-function gamePage() {
-  app.innerHTML = `<div class="topbar">${backBtn('', 'בית')}<span class="tbend"><span class="tstat"><span><b class="xpn">${S.xp}</b> נק׳</span></span>${langGlobe()}</span></div>
+// choosing a game whose last round has ended starts a new one; one left in the middle goes on
+app.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-plgo]');
+  if (b && HAND[b.dataset.plgo] && !playMid(b.dataset.plgo)) delete HAND[b.dataset.plgo];
+});
+const playBar = (href, label) =>
+  `<div class="topbar">${backBtn(href, label)}<span class="tbend"><span class="tstat"><span><b class="xpn">${S.xp}</b> נק׳</span></span>${langGlobe()}</span></div>`;
+// one game's own screen
+function gamePage(kind) {
+  app.innerHTML = `${playBar('game', 'המשחקים')}
  <section id="play" class="play" aria-labelledby="plH"></section>`;
+  playNow(kind);
   playDraw();
 }
-// the button on the home page that opens it: which game waits there, and that area's jar as it stands
+// the choice of a game (#game): the one that waits now is marked, and so is one left in the middle
+const KIND_ICON = {
+  pairs: 'M4 5h9v9H4zM11 10h9v9h-9z',
+  sort: 'M12 4v16M8 8l-4 4 4 4M16 8l4 4-4 4',
+  order: 'M5 20v-4M12 20V11M19 20V5',
+};
+const KIND_WHAT = {
+  pairs: 'מתאימים כל מושג לפירוש שלו',
+  sort: 'שולחים כל כרטיס לצד הנכון',
+  order: 'מסדרים סכומים מהקטן לגדול',
+};
+function gamesPage() {
+  const up = playUp();
+  const row = (k) => {
+    const mark = playMid(k) ? 'באמצע סיבוב' : k === up.kind ? 'מומלץ עכשיו' : '';
+    return `<li><a class="gobtn gopt${k === up.kind ? ' up' : ''}" href="#game-${k}" data-plgo="${k}" style="--n:${worldColor(playUp(k).w)}"><span class="gi">${SV(KIND_ICON[k])}</span><span class="gt">${mark ? `<em>${mark}</em>` : ''}<b>${KIND_NAME[k]}</b><small>${KIND_WHAT[k]}</small></span>${CHEV}</a></li>`;
+  };
+  app.innerHTML = `${playBar('', 'בית')}
+ <section id="plays" class="play" aria-labelledby="plsH"><h1 id="plsH">במה משחקים?</h1>
+  <ul class="gopts">${PLAY_KINDS.map(row).join('')}</ul>
+  ${jarsHTML(playAreas('pairs'), '')}</section>`;
+}
+// the button on the home page that opens the choice, with the jar of the area that waits there as it stands
 function gameButton() {
-  const p = PG && PG.moved && !PG.over && PG.state === S.gm ? PG : playUp(),
-    coins = playSlots(playCoins(gameState(), p.w, playFits)),
+  const w = playUp().w,
+    coins = playSlots(playCoins(gameState(), w, playFits)),
     got = coins.filter(Boolean).length;
-  return `<a class="gobtn" href="#game" style="--n:${worldColor(p.w)}">${jarSVG(coins, 56, '')}<span class="gt"><b>משחק</b><small>${KIND_NAME[p.kind]} · ${worldName(p.w)}</small></span><span class="gn"><span class="sr">מטבעות בצנצנת: </span><bdi class="num" dir="ltr">${got}/${coins.length}</bdi></span>${CHEV}</a>`;
+  return `<a class="gobtn" href="#game" style="--n:${worldColor(w)}">${jarSVG(coins, 56, '')}<span class="gt"><b>משחקים</b><small>שלושה משחקים קצרים · ${worldName(w)}</small></span><span class="gn"><span class="sr">מטבעות בצנצנת: </span><bdi class="num" dir="ltr">${got}/${coins.length}</bdi></span>${CHEV}</a>`;
 }

@@ -38,7 +38,7 @@ PAGES = {
     '#tool-budget': '#app input', '#tool-rights': '#app h1', '#tool-slip': '#app input',
     '#tool-invest': '#app button', '#tool-compound': '#app input', '#tool-tax': '#app h1',
     '#tool-retire': '#app input', '#tool-jobq': '#app input', '#tool-gloss': '#app h1',
-    '#cat-teen': '#app .topic', '#topic-tax': '#app .node', '#path': '#app .node', '#game': '#app #play .plh', '#a11y': '#app .prose', '#privacy': '#app .prose', '#terms': '#app .prose',
+    '#cat-teen': '#app .topic', '#topic-tax': '#app .node', '#path': '#app .node', '#game': '#app .gopt', '#game-pairs': '#app #play .plh', '#game-sort': '#app #play .plh', '#game-order': '#app #play .plh', '#a11y': '#app .prose', '#privacy': '#app .prose', '#terms': '#app .prose',
 }
 NO_H1 = {'#reels'}
 RTL = {'he', 'ar'}

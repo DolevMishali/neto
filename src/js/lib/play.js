@@ -2,8 +2,9 @@
 // Unit-tested in tests/unit/play.test.mjs.
 /* ===== play: rules =====
    A round is 40-60 seconds of one of three games: pairs (a pile of tiles), sort (cards to two sides) and
-   order (amounts from small to large). Rounds get harder as a visit goes on, and a visit opens with another game
-   than the last one did; a new part of the day (morning, noon, evening) opens one too. There are no lives, no clock and no waiting: a mistake only means that no coin was earned yet.
+   order (amounts from small to large). The player chooses, and one of the three is suggested. Rounds get harder as a
+   visit goes on, and a visit suggests another game than the last one did; a new part of the day (morning, noon,
+   evening) opens one too. There are no lives, no clock and no waiting: a mistake only means that no coin was earned yet.
    Each line is a coin in its area's jar: earned once it was right first time, with a star when that happens again on
    another day. S.gm holds it all (GameState in types/app.d.ts). */
 const PLAY_KINDS = ['pairs', 'sort', 'order'];
@@ -87,18 +88,24 @@ const playWorlds = (kind, fits, age) => {
 };
 /** @returns {GameState} */
 const playNew = () => ({ r: 0, v: 0, run: 0, w: 0, at: 0, k: {}, kd: {}, miss: {} });
+// whether this game was ever played to its end: each of its lines is then either right or missed
+const playSeen = (gm, kind) =>
+  [...Object.keys(gm.k), ...Object.keys(gm.miss)].some((k) =>
+    kind === 'order' ? k.startsWith('num:') : k.split(':')[1][0] === kind[0],
+  );
 // Which round is next. worlds: gives the areas for a kind of game; part: whether this part of the day was played.
-// In the answer, visit says whether the round opens a new visit.
-function playNext(gm, worlds, now, part) {
+// want: the game the player chose; without it, the one to suggest. In the answer, visit says whether the round opens a
+// new visit.
+function playNext(gm, worlds, now, part, want) {
   const visit = !gm.v || !part || now - gm.at > PLAY_GAP || now < gm.at,
     v = visit ? gm.v + 1 : gm.v,
     run = visit ? 0 : gm.run,
     lead = (v - 1) % 3,
-    kind = PLAY_KINDS[(lead + [0, 0, 1, 2][run % 4]) % 3],
+    kind = want || PLAY_KINDS[(lead + [0, 0, 1, 2][run % 4]) % 3],
     all = kind === 'order' ? ['num'] : worlds(kind),
     w = all[gm.w % all.length],
-    // the first round of all is the easiest; later visits start one step up
-    tier = Math.min(4, run + (v > 1 ? 1 : 0));
+    // the first round of all is the easiest; later visits start one step up; a game never played before stays easier
+    tier = Math.min(playSeen(gm, kind) ? 4 : 2, run + (v > 1 ? 1 : 0));
   return { kind, tier, visit, v, run, w };
 }
 // n lines for a round: first those missed before, then new ones, then those that can get a star today, then the rest
