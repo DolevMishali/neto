@@ -16,6 +16,15 @@ interface ClassState {
   mode?: 'class' | null; role?: 'teacher' | 'student' | null; tu?: string | null; demo?: boolean;
   tc?: Record<string, ClassRoom[]>; st?: ClassStudent | null; fails?: number; lock?: number;
 }
+/** The short game on the home page, see src/js/lib/play.js */
+interface GameState {
+  r: number; v: number; run: number; w: number; // rounds in all, visits, rounds in this visit, area counter
+  at: number; // when the last round ended (ms)
+  k: Record<string, number>; kd: Record<string, string>; // line -> 1 lit | 2 gold, and the day it changed
+  miss: Record<string, number>; // lines that were not right the last time
+  pd?: string; pm?: number; // the last day played, and its parts as bits (1 morning, 2 noon, 4 evening)
+  best?: number; q?: boolean; // longest run of right moves, sound off
+}
 /** The saved state S. Every key here is checked on load by S_SHAPE in src/js/lib/store.js. */
 interface State {
   v?: number;
@@ -27,7 +36,7 @@ interface State {
   bud?: { inc: string; v: Record<string, string> };
   rl?: Record<string, any>; rs?: Record<string, any>; rw?: Record<string, any>; rmute?: boolean;
   opens?: number; rfHide?: number; rf?: boolean[]; ev?: string[]; mq?: string[]; mt?: Record<string, string>;
-  rg?: Record<string, any>; ut?: Record<string, TestRecord>; cls?: ClassState;
+  rg?: Record<string, any>; ut?: Record<string, TestRecord>; cls?: ClassState; gm?: GameState;
 }
 
 /** A lesson step: 'c' a card, 'q' a question, others are special steps (src/js/content/helpers.js) */

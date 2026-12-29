@@ -13,6 +13,7 @@ function resetProgress() {
   Object.assign(S, { done: {}, xp: 0, streak: 0, last: '', days: [], miss: {}, mdue: {}, ach: {}, ut: {} });
   Object.assign(S, { rw: {}, rf: [], ev: [], mq: [], mt: {}, rg: {} });
   delete S.bud;
+  delete S.gm;
 }
 const doneN = () => ALL.filter((l) => S.done[l.id] != null).length;
 // all the lessons for this user: the ones that fit the age, and any other already done

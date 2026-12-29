@@ -105,6 +105,23 @@ const S_SHAPE = {
   bud: ckRec({ inc: ckField, v: ckMap(ckField) }, { inc: '', v: {} }),
   rg: ckMap(ck(isObj)), // each year is checked by rgYear() when it is read
   ut: ckMap(ckTest),
+  gm: ckRec(
+    {
+      r: ckNum,
+      v: ckNum,
+      run: ckNum,
+      w: ckNum,
+      at: ckNum,
+      k: ckMap(ckNum),
+      kd: ckMap(ckDate),
+      miss: ckMap(ckNum),
+      pd: ckDate,
+      pm: ckNum,
+      best: ckNum,
+      q: ckBool,
+    },
+    { r: 0, v: 0, run: 0, w: 0, at: 0, k: {}, kd: {}, miss: {} },
+  ),
   xp: ckNum,
   streak: ckNum,
   opens: ckNum,

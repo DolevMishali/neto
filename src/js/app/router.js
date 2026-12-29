@@ -51,6 +51,10 @@ function draw(h) {
   } // leaving reels: stop observing and drawing
   const P = {
     reels: reelsPage,
+    game: gamesPage,
+    'game-pairs': () => gamePage('pairs'),
+    'game-sort': () => gamePage('sort'),
+    'game-order': () => gamePage('order'),
     learn: learnPage,
     path: pathPage,
     tools: toolsPage,

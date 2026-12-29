@@ -1027,9 +1027,6 @@ html[lang=ar] *{letter-spacing:normal!important}
 .ageteen{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .ageteen .slbl{grid-column:1/-1;margin:4px 0 0}
 .ageb[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
-.oblang{display:flex;flex-direction:column;gap:6px}
-.oblang .slbl{margin:0}
-.ob .segd.langs{grid-template-columns:repeat(auto-fit,minmax(4.6rem,1fr))}
 .obf .clsin{min-height:44px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--ink);font:inherit;font-weight:600}
 .obnote{margin:4px 0 0;text-align:center;font-size:.75rem;color:var(--mute2)}
 /* settings */
@@ -1204,3 +1201,145 @@ body.clsboard .wrap{max-width:1100px}
 .xrq{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:8px 0}
 .xrq .linkbtn{min-height:44px;color:var(--link)}
 .xru{margin-top:14px}
+/* ===== the short game on the home page (src/js/play/): tiles of ivory and of the area's colour ===== */
+:root,html[data-theme=dark],html[data-theme=light]{--n-num:#a13a6c;--ivory:#f6f1e4;--ivoryS:#cbbf9f;--onivory:#1c1a26}
+/* every rule here starts with .play, so that none reaches another screen (tests/unit/play.test.mjs) */
+.play{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:12px;min-height:calc(100svh - 180px);margin:14px 0 6px;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.play .plh{display:flex;align-items:center;gap:10px}
+.play .plt{flex:1;min-width:0}
+.play .plt small{display:block;font-size:.78rem;color:var(--mute)}
+.play h1,.play h2{font-size:1.2rem;font-weight:700;letter-spacing:-.01em;outline:0}
+.play .plbtn{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;border-radius:12px;background:var(--tile);color:var(--ink)}
+.play .plbtn svg{width:22px;height:22px}
+.play .plbtn[aria-pressed=false]{color:var(--mute)}
+.play .plb{flex:1;display:flex;flex-direction:column;justify-content:center;touch-action:manipulation}
+.play .plf{display:flex;align-items:center;gap:10px;min-height:3.2rem}
+.play .plm{flex:1;margin:0;font-size:.95rem;line-height:1.35;color:var(--mute)}
+.play .plm b{color:var(--ink)}
+.play .plrow{flex:none;padding:6px 12px;border-radius:999px;background:var(--n);color:#fff;font-weight:700;font-size:.95rem}
+.play .plrow.up{animation:plpop .3s cubic-bezier(.3,1.6,.5,1)}
+/* jars: a coin for each line that was right; one that was right on another day too is brighter, with a star */
+.jar{flex:none;overflow:visible}
+.jar .jb{fill:#2a2f52;stroke:#4b527f;stroke-width:2}
+.jar .jl{fill:var(--n);transform-box:fill-box;transform-origin:100% 100%}
+.jar .c0{visibility:hidden}
+.jar .je{fill:#a87316}
+.jar .jf{fill:#f0b92c}
+.jar .c2 .je{fill:#c98f1c}
+.jar .c2 .jf{fill:#ffe9a3}
+.jar .js{display:none;fill:#a87316}
+.jar .c2 .js{display:inline}
+.jar .fall{animation:fall .55s cubic-bezier(.5,0,.8,.6)}
+.jar .star{transform-box:fill-box;transform-origin:50% 100%;animation:plpop .5s cubic-bezier(.3,1.6,.5,1)}
+.jar .jl.lift{animation:lift .55s}
+/* pairs */
+.play .pile{--th:clamp(4.1rem,10.5svh,5.8rem);position:relative;width:100%;height:calc(var(--rows)*var(--th))}
+.play .pt{position:absolute;top:calc(var(--y)*var(--th) - var(--z)*4px);inset-inline-start:calc(var(--x)*100%/3);z-index:calc(var(--z)*10 + 1);width:calc(100%/3 - 5px);height:calc(var(--th) - 9px);padding:0 5px;border:0;border-radius:12px;background:var(--ivory);color:var(--onivory);box-shadow:0 5px 0 var(--ivoryS),0 8px 12px rgba(5,6,14,.35);font-size:.86rem;font-weight:500;line-height:1.2;transition:transform .16s cubic-bezier(.3,1.5,.5,1),box-shadow .16s,background-color .25s,color .25s;animation:deal .38s cubic-bezier(.2,.9,.3,1.1) backwards;animation-delay:calc(var(--i)*28ms)}
+.play .pt span{display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;overflow:hidden;overflow-wrap:break-word;text-wrap:balance}
+.play .pt.term{background:var(--n);color:#fff;font-size:1rem;font-weight:700;box-shadow:0 5px 0 color-mix(in srgb,var(--n) 62%,#000),0 8px 12px rgba(5,6,14,.35)}
+.play .pt.cov{background:color-mix(in srgb,var(--ivory) 42%,#0e1020);color:#0e1020;box-shadow:0 5px 0 color-mix(in srgb,var(--ivoryS) 38%,#0e1020)}
+.play .pt.term.cov{background:color-mix(in srgb,var(--n) 45%,#0e1020);color:#c9cde0;box-shadow:0 5px 0 color-mix(in srgb,var(--n) 28%,#0e1020)}
+.play .pt:active:not(.cov){transform:translateY(3px)}
+.play .pt[aria-pressed=true]{transform:translateY(-7px) scale(1.05);z-index:60;outline:3px solid var(--ink);outline-offset:2px}
+.play .pt.open{animation:plpop .32s cubic-bezier(.3,1.6,.5,1)}
+.play .pt.hit{pointer-events:none;z-index:70;animation:take .4s cubic-bezier(.4,0,.6,1) forwards}
+.play .pt.gone,.play .amt.gone{visibility:hidden;pointer-events:none}
+.play .pt.no,.play .bin.no,.play .amt.no{animation:no .36s}
+.play .pt.knock{animation:knock .2s}
+/* a word too long for its tile, also in the smallest letters (playFit) */
+.play .brk{overflow-wrap:anywhere;hyphens:auto}
+/* sort */
+.play .deck{position:relative;flex:1;min-height:clamp(9rem,36svh,13rem);display:grid;place-items:center}
+.play .deck>*{grid-area:1/1}
+.play .sc,.play .scb{width:min(82%,19rem);height:min(12rem,30svh);border-radius:20px;background:var(--ivory);color:var(--onivory);box-shadow:0 6px 0 var(--ivoryS),0 14px 26px rgba(5,6,14,.4)}
+.play .sc{position:relative;z-index:2;padding:16px;touch-action:pan-y;cursor:grab;animation:plpop .3s cubic-bezier(.3,1.5,.5,1)}
+.play .sc b{display:flex;align-items:center;justify-content:center;height:100%;text-align:center;font-size:1.5rem;line-height:1.25;overflow:hidden;overflow-wrap:break-word;text-wrap:balance}
+.play .sc.held{cursor:grabbing;box-shadow:0 6px 0 var(--ivoryS),0 26px 40px rgba(5,6,14,.5)}
+.play .scb{transform:translateY(calc(var(--b)*11px)) scale(calc(1 - var(--b)*.05));z-index:calc(1 - var(--b));opacity:.75}
+.play .deck{isolation:isolate}
+.play .sc.off{z-index:5;transition:transform .32s cubic-bezier(.4,0,.8,.6),opacity .32s;animation:throw .32s cubic-bezier(.4,0,.8,.6) forwards;pointer-events:none}
+.play .sc.sunk{z-index:5;animation:sink .34s forwards;pointer-events:none}
+.play .bins{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.play .bin{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:6.4rem;padding:10px 8px;border:2px solid var(--n);border-radius:18px;background:color-mix(in srgb,var(--n) 14%,var(--bg));color:var(--ink);transition:transform .15s,background-color .15s}
+.play .bin svg{width:22px;height:22px}
+.play .bin b{font-size:1.05rem;line-height:1.2;text-align:center}
+.play .bin .num{font-size:1.3rem;color:var(--mute)}
+.play .bin.near,.play .bin:active{background:color-mix(in srgb,var(--n) 34%,var(--bg));transform:scale(1.04)}
+.play .bin.got{animation:plpop .3s cubic-bezier(.3,1.6,.5,1)}
+/* order */
+.play .rungs{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}
+.play .rungs li{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:clamp(2rem,5.4svh,2.7rem);padding:3px 12px;border-radius:10px;border:2px dashed var(--line);font-size:.88rem;line-height:1.2;overflow:hidden;isolation:isolate}
+.play .rungs li.in{border:0;background:var(--soft)}
+.play .rungs li.in::before{content:"";position:absolute;z-index:-1;inset-block:0;inset-inline-start:0;width:var(--w);background:color-mix(in srgb,var(--n) 34%,transparent);transform-origin:right;animation:grow .5s cubic-bezier(.2,.9,.3,1)}
+html[dir=ltr] .play .rungs li.in::before{transform-origin:left}
+.play .rungs .num{flex:none;font-size:1.1rem}
+.play .amts{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;border-radius:14px}
+.play .amt{height:clamp(3.1rem,8svh,4.2rem);padding:4px 10px;border:0;border-radius:12px;background:var(--ivory);color:var(--onivory);box-shadow:0 5px 0 var(--ivoryS),0 8px 12px rgba(5,6,14,.3);font-size:.95rem;font-weight:600;line-height:1.2;transition:transform .15s}
+.play .amt span{display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;overflow:hidden;overflow-wrap:break-word}
+.play .amt:active{transform:translateY(3px)}
+.play .glow{animation:glow 1.1s ease-in-out 3!important}
+.play .sparks{position:absolute;z-index:80;pointer-events:none}
+.play .sparks i{position:absolute;width:9px;height:9px;margin:-4px;border-radius:50%;background:var(--n);animation:spark .6s cubic-bezier(.1,.7,.3,1) forwards}
+.play .sparks i:nth-child(3n){background:var(--ivory)}
+.play .sparks i:nth-child(4n){background:#f5b400}
+/* the end of a round */
+.play .over{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0 0;text-align:center}
+.play .over>small{color:var(--mute);font-size:.85rem}
+.play .over h1,.play .over h2{font-size:1.7rem}
+.play .ovf{animation:plpop .45s cubic-bezier(.3,1.5,.5,1)}
+.play .ovn{margin:0;font-size:1.05rem;font-weight:600}
+.play .ovs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:.85rem;color:var(--mute)}
+.play .ovs .num{color:var(--ink);font-size:1.05rem}
+.play .ovm{list-style:none;width:100%;margin:4px 0;padding:0;border-top:1px solid var(--line);text-align:start;font-size:.92rem}
+.play .ovm li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;border-bottom:1px solid var(--line)}
+.play .ovm a{flex:none;display:inline-flex;align-items:center;min-height:44px;color:var(--link)}
+.play .ovb{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.play .ovb>*{flex:1 1 9rem;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+.play .plmore{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;margin-top:6px;line-height:1.3}
+.play .over .plmore small{margin:0;font-size:.8rem;font-weight:500;color:inherit}
+.play .ovd{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px;margin-top:6px;font-size:.82rem;color:var(--mute)}
+.play .ovd>span{display:inline-flex;align-items:center;gap:5px}
+.play .ovd .on{color:var(--ink);font-weight:600}
+.play .ovd svg{width:16px;height:16px;color:var(--ok)}
+.play .ovd i{width:14px;height:14px;border:2px solid var(--mute2);border-radius:50%}
+.play .jars{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(5rem,1fr));gap:12px 4px;width:100%;margin:10px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}
+.play .jars li{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.72rem;line-height:1.2}
+.play .jars b{font-weight:500}
+.play .jars .now b{font-weight:700}
+.play .jars small{color:var(--mute)}
+@keyframes deal{from{opacity:0;transform:translateY(-34px) scale(.9)}}
+@keyframes plpop{0%{transform:scale(.86)}60%{transform:scale(1.06)}}
+@keyframes fall{0%{transform:translateY(calc(var(--d)*-1))}62%{transform:none}78%{transform:translateY(-4px)}}
+@keyframes lift{25%,45%{transform:translateY(-9px) rotate(14deg)}}
+@keyframes take{45%{transform:translate(calc(var(--mx)*.9),var(--my)) scale(1.12);opacity:1}100%{transform:translate(var(--mx),var(--my)) scale(.2);opacity:0}}
+@keyframes no{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes knock{50%{transform:translateY(2px) scale(.98)}}
+@keyframes throw{to{transform:translateX(calc(var(--to)*120%)) translateY(60px) rotate(calc(var(--to)*18deg));opacity:0}}
+@keyframes sink{40%{transform:translateY(-14px) scale(.98)}100%{transform:translateY(24px) scale(.86);opacity:0}}
+@keyframes glow{50%{box-shadow:0 0 0 5px #f5b400}}
+@keyframes spark{0%{transform:translate(0,0) scale(1)}100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+/* the button on the home page: a tile of the game, with the jar of the area that waits there */
+.gobtn{display:flex;align-items:center;gap:14px;min-height:72px;margin:2px 0 16px;padding:10px 14px;border-radius:16px;background:var(--ivory);color:var(--onivory);text-decoration:none;box-shadow:0 5px 0 var(--ivoryS),0 10px 18px rgba(5,6,14,.3);transition:transform .15s}
+.gobtn:active{transform:translateY(3px)}
+.gobtn .gt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.gobtn .gt b{font-size:1.15rem}
+.gobtn small{font-size:.85rem;line-height:1.3;color:#5a5445}
+.gobtn .num{font-size:1.05rem}
+.gobtn .chev{width:20px;height:20px;flex:none;color:#5a5445}
+/* the choice of a game */
+.play .gopts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.gobtn.gopt{margin:0;min-height:84px}
+.gobtn .gi{width:52px;height:52px;flex:none;display:grid;place-items:center;border-radius:14px;background:var(--n);color:#fff}
+.gobtn .gi svg{width:28px;height:28px}
+.gobtn em{align-self:flex-start;padding:2px 10px;border-radius:999px;background:var(--onivory);color:var(--ivory);font-style:normal;font-size:.78rem;font-weight:600}
+/* the language choice as a globe (first screen and onboarding); the list opens under it */
+.tbend{position:relative;display:flex;align-items:center;gap:12px}
+.langw{position:relative;display:block;flex:none;margin-inline-start:auto}
+.tbend .langw{position:static}
+/* above the game under it, also while the first screen slides in (each part is then a layer of its own) */
+.topbar{position:relative;z-index:5}
+.langb{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:12px;background:var(--tile);color:var(--ink)}
+.langb svg{width:24px;height:24px;flex:none}
+.langb.named{width:auto;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:.95rem}
+.langl{position:absolute;z-index:20;top:52px;inset-inline-end:0;width:11rem;padding:6px;border-radius:14px;background:var(--soft);box-shadow:0 14px 34px rgba(5,6,14,.5),0 0 0 1px var(--line)}
+.langl .segd.langs{grid-template-columns:1fr;padding:0;background:none}

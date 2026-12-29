@@ -20,6 +20,11 @@ const langPick = (lbl) =>
     ([k, t]) =>
       `<button role="radio" aria-checked="${LANG === k}" data-lang="${k}" lang="${k}">${t}</button>`,
   ).join('')}</div>`;
+// the same choice folded into a globe, for a new visitor: the list opens on a press and closes once a language is
+// chosen (settings.js). The label is in English too, for someone who does not read the language on screen.
+// named: also write the language in use beside the globe (onboarding, where there is room)
+const langGlobe = (named) =>
+  `<span class="langw"><button class="langb${named ? ' named' : ''}" data-langopen="1" aria-expanded="false" aria-controls="langL" aria-label="${'שפה · Language'}: ${LANG_NAMES.find((x) => x[0] === LANG)[1]}" id="langB">${SV('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3.5 6 3.5 9s-.5 6-3.5 9c-3-3-3.5-6-3.5-9s.5-6 3.5-9z', 1.8)}${named ? LANG_NAMES.find((x) => x[0] === LANG)[1] : ''}</button><span class="langl" id="langL" hidden>${langPick('langB')}</span></span>`;
 /* ===== profile ===== */
 function profilePage() {
   document.body.classList.remove('onb');

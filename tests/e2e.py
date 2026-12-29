@@ -9,7 +9,8 @@ Checks:
   onboarding   a fresh visitor sees onboarding; a seeded profile skips it
   ages         "up to 17" asks for the exact age; the statuses offered fit the age, also after the age changes
   lesson moves a swipe goes the right way for the language, focus moves to each new card, answers change places
-  first screen the phone's language, a language row and a class-code button on the first screen
+  splash       the loading screen has nothing behind the logo and the name, in both themes
+  first screen the phone's language, a globe that opens the languages, and a class-code button on the first screen
   pages        every route renders its own page (title, not onboarding), with a screenshot
   fresh        the "new" and "coming soon" tags show on the tools page and the payslip upload
   lessons      every lesson can be played to the end
@@ -26,6 +27,8 @@ Checks:
   loading      only the language in use is loaded; a file that does not load shows a message and a retry button
   language     the page has the language's lang and direction (rtl for he and ar), and how much
                Hebrew is left on screen in other languages
+  play         the short game: a button on the home page opens the choice of three games, each of them opens from there and can be played to the end,
+               the board and its words fit the screen, mistakes cost only the coin, a later visit opens another game
   axe          accessibility (WCAG 2.1 A/AA) on the main screens with axe-core, when
                node_modules/axe-core is installed; serious and critical findings fail
 """
@@ -35,7 +38,7 @@ import re
 import sys
 import time
 
-from e2e_checks import class_mode, lessons, pages, start, state, tools
+from e2e_checks import class_mode, lessons, pages, play, start, state, tools
 from e2e_checks.common import LOCALES, OUT, SITE, Check, profile, seed
 from playwright.sync_api import sync_playwright
 
@@ -52,7 +55,8 @@ CHECKS = [
     tools.check_tool_answers, tools.check_slip_terms, tools.check_slip_xray, tools.check_slip_pdf, tools.check_chat_prompt,
     state.check_reloads, state.check_backup, state.check_hostile_state, state.check_crash, state.check_loading, state.check_artifact_download, state.check_two_tabs,
     class_mode.check_class, pages.check_path_search, state.check_blocked_storage,
-    start.check_teen_age, lessons.check_exam, start.check_first_screen, start.check_home_age,
+    start.check_teen_age, lessons.check_exam, start.check_first_screen, start.check_home_age, start.check_splash,
+    play.check_play_home, play.check_play_choice, play.check_play_rounds, play.check_play_moves, play.check_play_later, play.check_play_keeps,
 ]
 
 
