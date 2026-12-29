@@ -55,7 +55,7 @@ CHECKS = [
     state.check_reloads, state.check_backup, state.check_hostile_state, state.check_crash, state.check_loading, state.check_artifact_download, state.check_two_tabs,
     class_mode.check_class, pages.check_path_search, state.check_blocked_storage,
     start.check_teen_age, lessons.check_exam, start.check_first_screen, start.check_home_age,
-    play.check_play_first, play.check_play_rounds, play.check_play_moves, play.check_play_later,
+    play.check_play_first, play.check_play_rounds, play.check_play_moves, play.check_play_later, play.check_play_keeps,
 ]
 
 

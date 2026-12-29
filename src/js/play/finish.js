@@ -46,11 +46,13 @@ function playLineOf(p, x) {
   if (p.kind === 'sort') return [PLAY[p.w].s[2][x.i][0], PLAY[p.w].s[2][x.i][2], x.topic];
   return [PLAY_NUM[x.i][0], amountTxt(amountOf(x)), x.topic];
 }
+const nextTxt = 'לשיעור הבא';
 const petalsTxt = (n) => (n === 1 ? 'עלה אחד נפתח' : `עלים שנפתחו: ${n}`);
 const goldTxt = (n) => (n === 1 ? 'עלה אחד הזהיב' : `עלים שהזהיבו: ${n}`);
 function playOverHTML(p, h) {
   const o = p.over,
     next = playUp(),
+    lesson = S.ageSet == null ? null : recNext(),
     miss = p.lines.filter((x) => p.bad[x.k]).slice(0, 2),
     all = o.after.length,
     open = o.after.filter(Boolean).length,
@@ -81,6 +83,7 @@ function playOverHTML(p, h) {
   }
   <button class="big-btn plmore" data-plmore="1"><b>עוד סיבוב</b><small>${KIND_NAME[next.kind]} · ${worldName(next.w)}</small></button>
   ${S.ageSet == null ? '<button class="big-btn ghost" data-plskip="1">להתאים את נטו אליי</button>' : ''}
+  ${lesson ? `<button class="big-btn ghost" data-go="${lesson.id}">${nextTxt}</button>` : ''}
   <div class="ovd"><span>הסיבובים של היום</span>${PARTS.map((t, i) => `<span class="${partPlayed(i) ? 'on' : ''}">${partPlayed(i) ? SV('M5 12l5 5 9-10', 3) : '<i aria-hidden="true"></i>'}${t}<span class="sr">${partPlayed(i) ? 'היה סיבוב' : 'עוד לא היה סיבוב'}</span></span>`).join('')}</div>
   ${gardenHTML(playAreas('pairs'), p.w)}</div>`;
 }

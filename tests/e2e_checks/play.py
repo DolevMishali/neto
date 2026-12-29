@@ -207,3 +207,32 @@ def check_play_later(browser, lang, check):
     page.screenshot(path=str(OUT / f'{lang}_play_gold.png'), full_page=True)
     page.goto(URL)
     page.close()
+
+
+def check_play_keeps(browser, lang, check):
+    """Someone who used Neto before the game keeps everything after opening it and playing a round, and the next lesson
+    is one scroll away under the game and one tap away at its end."""
+    page = browser.new_page(viewport={'width': 390, 'height': 844})
+    before = {**profile(lang), 'v': 2, 'done': {'payslip-0': 100, 'payslip-1': 67, 'tax-0': 100}, 'xp': 145, 'streak': 4,
+              'last': '2026-12-20', 'days': ['2026-12-19', '2026-12-20'], 'miss': {'payslip-1:2': 1},
+              'mdue': {'payslip-1:2': '2026-12-22'}, 'ach': {'first': '2026-12-19'}, 'bud': {'inc': '9000', 'v': {}},
+              'ut': {'tax': {'best': 80, 'last': 80, 'tries': 1, 'prev': [], 'weak': [], 'pass': '2026-12-20'}},
+              'rw': {'r1': 1}, 'mq': ['x'], 'theme': 'dark'}
+    seed(page, before)
+    finish_round(page)
+    after = stored(page)
+    may_grow = {'xp', 'opens', 'ach'}
+    lost = [k for k in before if k not in may_grow and after.get(k) != before[k]]
+    check(not lost, f'play: saved data changed for someone who already used Neto: {lost}')
+    check(after['xp'] == 145 + 6 and after['ach'].get('first') == '2026-12-19', f"play: points or achievements lost: {after['xp']}, {after['ach']}")
+    check(page.evaluate("Object.keys(localStorage).every((k) => !k.endsWith('-bad'))"), 'play: the old data was read as damaged')
+    page.click('#play .over [data-go]')
+    settle(page)
+    check(page.evaluate("!document.getElementById('lesson').hidden"), 'play: the end of a round does not open the next lesson')
+    page.click('#closeL')
+    settle(page)
+    page.click('[data-plmore]')
+    settle(page)
+    top = page.evaluate("document.querySelector('.hero').getBoundingClientRect().top + scrollY")
+    check(top < 844 * 1.1, f'play: the next lesson starts {top:.0f} px down')
+    page.close()
