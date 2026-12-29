@@ -1,4 +1,4 @@
-// The end of a round: the petals that opened, what to look at again, and the next round.
+// The end of a round: the coins that were earned, what to look at again, and the next round.
 const PLAY_XP = 3; // points for a round; double for the first one in each part of the day
 const PARTS = ['בבוקר', 'בצהריים', 'בערב'];
 const KIND_NAME = { pairs: 'זוגות', sort: 'מיון', order: 'סולם הסכומים' };
@@ -7,7 +7,7 @@ function playEnd(p) {
     today = day(),
     part = partNow();
   if (S.gm.k === PLAY0.k) Object.assign(g, { k: {}, kd: {}, miss: {} });
-  const before = playPetals(g, p.w, playFits),
+  const before = playSlots(playCoins(g, p.w, playFits)),
     got = p.lines.map((x) => playMark(g, x.k, !p.bad[x.k], today));
   g.r++;
   g.v = p.v;
@@ -22,9 +22,9 @@ function playEnd(p) {
   p.over = {
     at: g.at,
     before,
-    after: playPetals(g, p.w, playFits),
-    opened: got.filter((x) => x === 1).length,
-    gold: got.filter((x) => x === 2).length,
+    after: playSlots(playCoins(g, p.w, playFits)),
+    coins: got.filter((x) => x === 1).length,
+    stars: got.filter((x) => x === 2).length,
     gain,
     fresh,
     part,
@@ -47,28 +47,28 @@ function playLineOf(p, x) {
   return [PLAY_NUM[x.i][0], amountTxt(amountOf(x)), x.topic];
 }
 const nextTxt = 'לשיעור הבא';
-const petalsTxt = (n) => (n === 1 ? 'עלה אחד נפתח' : `עלים שנפתחו: ${n}`);
-const goldTxt = (n) => (n === 1 ? 'עלה אחד הזהיב' : `עלים שהזהיבו: ${n}`);
+const coinsTxt = (n) => (n === 1 ? 'מטבע אחד נכנס לצנצנת' : `מטבעות שנכנסו לצנצנת: ${n}`);
+const starsTxt = (n) => (n === 1 ? 'מטבע אחד קיבל כוכב' : `מטבעות שקיבלו כוכב: ${n}`);
 function playOverHTML(p) {
   const o = p.over,
     next = playUp(),
     lesson = recNext(),
     miss = p.lines.filter((x) => p.bad[x.k]).slice(0, 2),
     all = o.after.length,
-    open = o.after.filter(Boolean).length,
-    full = open === all && o.before.some((x) => !x);
-  const news = [o.opened ? petalsTxt(o.opened) : '', o.gold ? goldTxt(o.gold) : '']
+    have = o.after.filter(Boolean).length,
+    full = have === all && o.before.some((x) => !x);
+  const news = [o.coins ? coinsTxt(o.coins) : '', o.stars ? starsTxt(o.stars) : '']
     .filter(Boolean)
     .join(', ');
   const title = full
-    ? 'הפרח נפתח כולו'
+    ? 'הצנצנת מלאה'
     : !miss.length
       ? 'בלי אף טעות'
       : { pairs: 'הלוח נקי', sort: 'הכול במקום', order: 'הסולם מלא' }[p.kind];
   return `<div class="over done2">${o.shown || (miss.length && !full) ? '' : confetti()}
-  <div class="ovf">${flowerSVG(o.shown ? o.after : o.before, 150, `עלים פתוחים: ${open} מתוך ${all}`)}</div>
+  <div class="ovf">${jarSVG(o.shown ? o.after : o.before, 150, `מטבעות בצנצנת: ${have} מתוך ${all}`)}</div>
   <small>${worldName(p.w)}</small><h1 id="plH" tabindex="-1">${title}</h1>
-  <p class="ovn">${news || 'העלים האלה כבר פתוחים. ביום אחר הם יזהיבו.'}</p>
+  <p class="ovn">${news || 'המטבעות האלה כבר בצנצנת. ביום אחר הם יקבלו כוכב.'}</p>
   <div class="ovs"><span>רצף הכי ארוך <b class="num">${p.best}</b></span><span>נקודות <b class="num" dir="ltr">+${o.gain}</b></span></div>
   ${
     miss.length
@@ -81,9 +81,9 @@ function playOverHTML(p) {
   <button class="big-btn plmore" data-plmore="1"><b>עוד סיבוב</b><small>${KIND_NAME[next.kind]} · ${worldName(next.w)}</small></button>
   ${lesson ? `<button class="big-btn ghost" data-go="${lesson.id}">${nextTxt}</button>` : ''}
   <div class="ovd"><span>הסיבובים של היום</span>${PARTS.map((t, i) => `<span class="${partPlayed(i) ? 'on' : ''}">${partPlayed(i) ? SV('M5 12l5 5 9-10', 3) : '<i aria-hidden="true"></i>'}${t}<span class="sr">${partPlayed(i) ? 'היה סיבוב' : 'עוד לא היה סיבוב'}</span></span>`).join('')}</div>
-  ${gardenHTML(playAreas('pairs'), p.w)}</div>`;
+  ${jarsHTML(playAreas('pairs'), p.w)}</div>`;
 }
-// the new petals open one after the other
+// the new coins fall in one after the other
 function playOverShow(el, p) {
   const o = p.over;
   const xp = app.querySelector('.topbar .xpn');
@@ -96,11 +96,9 @@ function playOverShow(el, p) {
   o.after.forEach((v, i) => {
     if (v === o.before[i]) return;
     const m = n++;
-    playLater(p, 350 + m * 130, () => {
-      const e = playEl(`.ovf [data-pp="${i}"]`);
-      if (!e) return;
-      e.setAttribute('class', `pp p${v} new`);
-      SND.petal(m);
+    playLater(p, 350 + m * 220, () => {
+      jarPut(playEl('.ovf .jar'), i, v);
+      SND.coin(m);
     });
   });
 }

@@ -3,8 +3,8 @@
 /* ===== play: rules =====
    A round is 40-60 seconds of one of three games: pairs (a pile of tiles), sort (cards to two sides) and
    order (amounts from small to large). Rounds get harder as a visit goes on, and a visit opens with another game
-   than the last one did; a new part of the day (morning, noon, evening) opens one too. There are no lives, no clock and no waiting: a mistake only means the line is not lit yet.
-   Each line is a petal of its area's flower: lit once it was right first time, gold when that happens again on
+   than the last one did; a new part of the day (morning, noon, evening) opens one too. There are no lives, no clock and no waiting: a mistake only means that no coin was earned yet.
+   Each line is a coin in its area's jar: earned once it was right first time, with a star when that happens again on
    another day. S.gm holds it all (GameState in types/app.d.ts). */
 const PLAY_KINDS = ['pairs', 'sort', 'order'];
 const PLAY_GAP = 30 * 60e3; // this long without playing, and the next round opens a new visit
@@ -75,7 +75,7 @@ const playCards = (w, fits) =>
   PLAY[w].s[2].map((x, i) => ({ k: `${w}:s${i}`, i, topic: x[3] })).filter((x) => fits(x.topic));
 const playNums = (fits) =>
   PLAY_NUM.map((x, i) => ({ k: `num:n${i}`, i, topic: x[2] })).filter((x) => fits(x.topic));
-// every petal of a flower
+// every line that has a coin in the jar
 const playLines = (w, fits) =>
   w === 'num' ? playNums(fits) : [...playPairs(w, fits), ...playCards(w, fits)];
 // the areas with enough lines for a game; the teen area is for up to 18, and comes first for them
@@ -101,7 +101,7 @@ function playNext(gm, worlds, now, part) {
     tier = Math.min(4, run + (v > 1 ? 1 : 0));
   return { kind, tier, visit, v, run, w };
 }
-// n lines for a round: first those missed before, then new ones, then those that can turn gold today, then the rest
+// n lines for a round: first those missed before, then new ones, then those that can get a star today, then the rest
 function playPick(lines, n, gm, today, rnd = Math.random) {
   const rank = (x) => (gm.miss[x.k] ? 0 : !gm.k[x.k] ? 1 : gm.k[x.k] < 2 && gm.kd[x.k] < today ? 2 : 3);
   return playShuffle(lines, rnd)
@@ -117,7 +117,7 @@ function playAmounts(lines, n, gap, val, gm, today, rnd = Math.random) {
   }
   return out;
 }
-// Record a line after a round. Returns 1 when it was lit now, 2 when it turned gold, 0 when nothing changed.
+// Record a line after a round. Returns 1 when it earned a coin, 2 when the coin got its star, 0 when nothing changed.
 function playMark(gm, k, clean, today) {
   if (!clean) {
     gm.miss[k] = 1;
@@ -150,5 +150,8 @@ function playPartMark(gm, today, part) {
   gm.pm |= 1 << part;
   return true;
 }
-// a flower's petals: [0 | 1 | 2 for each line]
-const playPetals = (gm, w, fits) => playLines(w, fits).map((x) => gm.k[x.k] || 0);
+// the coins of an area: [0 none | 1 coin | 2 with a star, for each line]
+const playCoins = (gm, w, fits) => playLines(w, fits).map((x) => gm.k[x.k] || 0);
+// How the coins lie in the jar: those with a star at the bottom, then the others, then the empty places. A place never
+// goes back as more is learned, so a new coin only ever falls on top.
+const playSlots = (coins) => coins.slice().sort((a, b) => b - a);

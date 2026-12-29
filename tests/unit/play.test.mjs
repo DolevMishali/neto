@@ -1,4 +1,4 @@
-// The rules of the short game on the home page: every board can be finished, rounds change, petals open and turn gold,
+// The rules of the short game on the home page: every board can be finished, rounds change, coins are earned and get a star,
 // and every line of its content is short enough, unique and tied to a real topic and figure.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -14,7 +14,7 @@ const FILES = [
 ];
 const G = loadApp(
   ['lib/play.js', 'content/play.js'],
-  'PLAY,PLAY_NUM,PLAY_BOARDS,PLAY_KINDS,PLAY_GAP,playFree,playDeal,playPairs,playCards,playNums,playLines,playWorlds,playNew,playNext,playPick,playAmounts,playMark,playWould,playPart,playPartMark,playPetals'.split(','),
+  'PLAY,PLAY_NUM,PLAY_BOARDS,PLAY_KINDS,PLAY_GAP,playFree,playDeal,playPairs,playCards,playNums,playLines,playWorlds,playNew,playNext,playPick,playAmounts,playMark,playWould,playPart,playPartMark,playCoins,playSlots'.split(','),
 );
 const all = () => true;
 // a repeatable random source
@@ -93,7 +93,7 @@ suite('play: which round is next', () => {
 });
 
 suite('play: what was learned', () => {
-  test('a petal opens on a right first time, and turns gold only on another day', () => {
+  test('a coin is earned on a right first time, and gets its star only on another day', () => {
     const g = G.playNew();
     assert.equal(G.playMark(g, 'work:p0', false, '2026-12-28'), 0);
     assert.equal(g.miss['work:p0'], 1);
@@ -103,9 +103,24 @@ suite('play: what was learned', () => {
     assert.equal(G.playMark(g, 'work:p0', true, '2026-12-28'), 0);
     assert.equal(G.playMark(g, 'work:p0', true, '2026-12-29'), 2);
     assert.equal(G.playMark(g, 'work:p0', true, '2026-12-30'), 0);
-    assert.equal(G.playPetals(g, 'work', all)[0], 2);
+    assert.equal(G.playCoins(g, 'work', all)[0], 2);
   });
-  test('missed lines come back first, then new ones, then those that can turn gold', () => {
+  test('in the jar a place never goes back as more is learned, so whoever has coins keeps every one of them', () => {
+    const g = G.playNew(),
+      rnd = seeded(5),
+      lines = G.playLines('work', all);
+    let was = Array.from(G.playSlots(G.playCoins(g, 'work', all)));
+    for (let i = 0; i < 120; i++) {
+      const x = lines[Math.floor(rnd() * lines.length)];
+      G.playMark(g, x.k, rnd() > 0.2, `2026-12-${String(1 + Math.floor(i / 10)).padStart(2, '0')}`);
+      const now = Array.from(G.playSlots(G.playCoins(g, 'work', all)));
+      assert.ok(now.every((v, j) => v >= was[j]) && now.length === lines.length);
+      assert.equal(now.filter(Boolean).length, Object.keys(g.k).length);
+      was = now;
+    }
+    assert.ok(was.includes(2));
+  });
+  test('missed lines come back first, then new ones, then those that can get a star', () => {
     const g = G.playNew(),
       lines = G.playPairs('work', all);
     lines.forEach((x) => G.playMark(g, x.k, true, '2026-12-27'));
@@ -114,7 +129,7 @@ suite('play: what was learned', () => {
     G.playMark(g, 'work:p1', true, '2026-12-28');
     const got = Array.from(G.playPick(lines, 9, g, '2026-12-28', seeded(3)), (x) => x.k);
     assert.deepEqual(got.slice(0, 2), ['work:p7', 'work:p4']);
-    assert.ok(!got.includes('work:p1'), 'a line that is gold today comes last');
+    assert.ok(!got.includes('work:p1'), 'a line that is starred today comes last');
   });
 });
 
@@ -131,7 +146,7 @@ suite('play: style', () => {
     const loose = [...rules.matchAll(/([^{}]+)\{[^{}]*\}/g)]
       .flatMap((m) => m[1].split(','))
       .map((s) => s.trim())
-      .filter((s) => !/^(html\[dir=ltr\] )?\.(play|flower|gobtn|tbend)\b/.test(s));
+      .filter((s) => !/^(html\[dir=ltr\] )?\.(play|jar|gobtn|tbend)\b/.test(s));
     assert.deepEqual(loose, []);
     // and no rule for one of its card classes stands outside that block
     const outside = css.slice(0, start) + css.slice(end);

@@ -86,7 +86,7 @@ def check_play_home(browser, lang, check):
     check(clicks == 8, f'play: the first round took {clicks} clicks')
     print(f'{lang}: first round {time.monotonic() - began:.1f}s, screenshots included')
     st = stored(page)
-    check(sorted((st.get('gm') or {}).get('k', {}).values()) == [1] * 4, f"play: petals after the first round: {st.get('gm')}")
+    check(sorted((st.get('gm') or {}).get('k', {}).values()) == [1] * 4, f"play: coins after the first round: {st.get('gm')}")
     check(st.get('xp') == 6, f"play: points after the first round of a part of the day: {st.get('xp')}")
     check(page.inner_text('.topbar .xpn') == '6', 'play: the points at the top did not change')
     still(page)
@@ -141,7 +141,7 @@ def check_play_rounds(browser, lang, check):
 
 
 def check_play_moves(browser, lang, check):
-    """A covered tile does nothing, a wrong pair costs only the petal, a card can be thrown, the sound choice is
+    """A covered tile does nothing, a wrong pair costs only the coin, a card can be thrown, the sound choice is
     kept, and leaving in the middle of a round loses nothing."""
     page = browser.new_page(viewport={'width': 390, 'height': 844})
     old = {'r': 5, 'v': 1, 'run': 1, 'w': 0, 'k': {}, 'kd': {}, 'miss': {}}
@@ -211,8 +211,8 @@ def check_play_moves(browser, lang, check):
 
 
 def check_play_later(browser, lang, check):
-    """Coming back an hour later opens another game than the last visit did; petals are kept, and one opened on another
-    day turns gold."""
+    """Coming back an hour later opens another game than the last visit did; coins are kept, and one that is right again on
+    another day gets a star."""
     page = browser.new_page(viewport={'width': 390, 'height': 844})
     to_game(page, {**profile(lang), 'streak': 0})
     first = page.evaluate('NETO.play().kind')
@@ -222,18 +222,19 @@ def check_play_later(browser, lang, check):
     to_game(page, state)
     later = page.evaluate('NETO.play().kind')
     check(later != first, f'play: an hour later the same game opens: {later}')
-    check(page.query_selector('#play .pp.p1, #play .pt, #play .bin, #play .amt') is not None, 'play: no round an hour later')
-    # the whole flower was opened yesterday: today's round turns its petals gold
+    check(page.query_selector('#play .jar .c1, #play .pt, #play .bin, #play .amt') is not None, 'play: no round an hour later')
+    # ten coins from another day: all of them are in the jar, and today's round gives five of them a star
     gm = {'r': 9, 'v': 3, 'run': 0, 'w': 0, 'at': 1, 'k': {f'work:p{i}': 1 for i in range(10)},
           'kd': {f'work:p{i}': '2026-01-01' for i in range(10)}, 'miss': {}}
     to_game(page, {**profile(lang), 'gm': gm})
     check(page.evaluate('NETO.play().kind') == 'pairs', 'play: the fourth visit does not open with pairs')
+    check(page.locator('#play .plh .jar .c1').count() == 10, 'play: the jar does not show the ten coins that were earned before')
     finish_round(page)
     gold = [k for k, v in stored(page)['gm']['k'].items() if v == 2]
-    check(len(gold) == 5, f'play: petals that turned gold: {gold}')
-    page.wait_for_function("() => document.querySelectorAll('#play .ovf .p2').length === 5")
+    check(len(gold) == 5, f'play: coins that got a star: {gold}')
+    page.wait_for_function("() => document.querySelectorAll('#play .ovf .c2').length === 5 && document.querySelectorAll('#play .ovf .c1').length === 5")
     still(page)
-    page.screenshot(path=str(OUT / f'{lang}_play_gold.png'), full_page=True)
+    page.screenshot(path=str(OUT / f'{lang}_play_star.png'), full_page=True)
     page.close()
 
 

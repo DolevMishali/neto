@@ -28,7 +28,7 @@ Checks:
   language     the page has the language's lang and direction (rtl for he and ar), and how much
                Hebrew is left on screen in other languages
   play         the short game: a button on the home page opens it on its own screen, all three games can be played to the end,
-               the board and its words fit the screen, mistakes cost only the petal, a later visit opens another game
+               the board and its words fit the screen, mistakes cost only the coin, a later visit opens another game
   axe          accessibility (WCAG 2.1 A/AA) on the main screens with axe-core, when
                node_modules/axe-core is installed; serious and critical findings fail
 """

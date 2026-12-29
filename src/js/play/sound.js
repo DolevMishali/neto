@@ -28,6 +28,6 @@ const SND = {
     tone(noteAt(n) + 12, 0.05, 0.22, 0.05, 'triangle');
   },
   miss: () => tone(-24, 0, 0.14, 0.09, 'triangle'),
-  petal: (i) => tone(noteAt(i + 2), 0, 0.35, 0.1),
+  coin: (i) => tone(noteAt(i + 2), 0, 0.35, 0.1),
   win: () => [0, 4, 7, 12].forEach((s, i) => tone(s, i * 0.09, 0.5, 0.1)),
 };
