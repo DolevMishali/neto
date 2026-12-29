@@ -73,7 +73,6 @@ const GOOD = {
     pm: 5,
     best: 7,
     q: true,
-    ob: 1,
   },
   cls: {
     mode: null,

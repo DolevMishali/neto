@@ -10047,12 +10047,9 @@
 "עלים פתוחים: ": "Petals open: ",
 "</b></span><span>נקודות <b class=\"num\" dir=\"ltr\">+": "</b></span><span>Points <b class=\"num\" dir=\"ltr\">+",
 "</p>\n  <div class=\"ovs\"><span>רצף הכי ארוך <b class=\"num\">": "</p>\n  <div class=\"ovs\"><span>Longest run <b class=\"num\">",
-"<button class=\"big-btn ghost\" data-plskip=\"1\">להתאים את נטו אליי</button>": "<button class=\"big-btn ghost\" data-plskip=\"1\">Fit Neto to me</button>",
 "<ul class=\"garden\" aria-label=\"הגינה שלי\">": "<ul class=\"garden\" aria-label=\"My garden\">",
-"></div>\n  <button class=\"plbtn\" data-plhint=\"1\" aria-label=\"רמז\">": "></div>\n  <button class=\"plbtn\" data-plhint=\"1\" aria-label=\"Hint\">",
 "\" aria-label=\"צלילים\">": "\" aria-label=\"Sounds\">",
 "\"10% בחודש, בלי סיכון\"": "\"10% a month, no risk\"",
-"\">לשיעורים</a>": "\">Lessons</a>",
 "\"אמא, זה המספר החדש שלי. תעבירי דחוף\"": "\"Mom, this is my new number. Send money now\"",
 "\"החשבון נחסם, היכנסו לקישור\"": "\"Your account is blocked, open the link\"",
 "\"התקינו תוכנה, ואטפל בזה מרחוק\"": "\"Install this app and I'll fix it remotely\"",
@@ -10260,6 +10257,10 @@
 "תשלום אחד אחרי לידה": "One payment after a birth",
 "תשלומים עם ריבית": "Instalments with interest",
 "</span><b style=\"font-size:1.1rem\">ברוכים הבאים לנטו</b><span style=\"margin-inline-start:auto\">": "</span><b style=\"font-size:1.1rem\">Welcome to Neto</b><span style=\"margin-inline-start:auto\">",
-"<button class=\"linkbtn plskip\" data-plskip=\"1\">ישר ללימוד</button></span></div>\n ": "<button class=\"linkbtn plskip\" data-plskip=\"1\">Straight to learning</button></span></div>\n ",
-"<span class=\"langw\"><button class=\"langb\" data-langopen=\"1\" aria-expanded=\"false\" aria-controls=\"langL\" aria-label=\"שפה · Language\" id=\"langB\">": "<span class=\"langw\"><button class=\"langb\" data-langopen=\"1\" aria-expanded=\"false\" aria-controls=\"langL\" aria-label=\"Language\" id=\"langB\">"
+"</b> נק׳</span></span>": "</b> pts</span></span>",
+"</h1></div>\n  <button class=\"plbtn\" data-plhint=\"1\" aria-label=\"רמז\">": "</h1></div>\n  <button class=\"plbtn\" data-plhint=\"1\" aria-label=\"Hint\">",
+"</small></span><span class=\"gn\"><span class=\"sr\">עלים פתוחים: </span><bdi class=\"num\" dir=\"ltr\">": "</small></span><span class=\"gn\"><span class=\"sr\">Petals open: </span><bdi class=\"num\" dir=\"ltr\">",
+"<span class=\"gt\"><b>משחק</b><small>": "<span class=\"gt\"><b>Game</b><small>",
+"\">לשיעורים</a></li>": "\">Lessons</a></li>",
+"שפה · Language": "Language"
 }

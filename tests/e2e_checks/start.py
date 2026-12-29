@@ -1,5 +1,5 @@
 """A first visit: onboarding, age, language, and what the home page shows by age."""
-from .common import KEY, LOCALES, OUT, URL, axe_here, on_onboarding, profile, reloaded, seed, settle, still, stored, to_onboarding
+from .common import KEY, LOCALES, OUT, URL, axe_here, on_onboarding, profile, reloaded, seed, settle, still, stored
 
 
 def check_onboarding(browser, lang, check):
@@ -8,9 +8,7 @@ def check_onboarding(browser, lang, check):
     page.evaluate('() => localStorage.clear()')
     page.reload()
     settle(page)
-    check(not on_onboarding(page) and page.query_selector('#play') is not None, 'fresh visitor should see the game first')
-    to_onboarding(page)
-    check(on_onboarding(page), 'fresh visitor should see onboarding after the game')
+    check(on_onboarding(page), 'fresh visitor should see onboarding')
     # three steps; choosing both "employee" and "student" keeps both
     page.click('[data-obage="30"]')
     page.click('[data-obnext]')
@@ -34,7 +32,6 @@ def check_ages(browser, lang, check):
     statuses that fit the age (a 12-year-old is not offered "retired"), also when the age changes afterwards."""
     page = browser.new_page(viewport={'width': 390, 'height': 844})
     seed(page, {'lang': lang})
-    to_onboarding(page)
     offered = lambda: page.evaluate("[...document.querySelectorAll('[data-obst]')].map(b => b.dataset.obst)")  # noqa: E731
     page.click('[data-obage="0"]')
     page.click('[data-obnext]')
@@ -95,7 +92,7 @@ def globe_list(page, lang, check, name):
         hidden = page.evaluate("""() => [...document.querySelectorAll('#langL [data-lang]')].filter((e) => { const r = e.getBoundingClientRect();
           return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) !== e }).map((e) => e.dataset.lang)""")
         check(not hidden, f'{name}, {width} wide: languages covered by something else: {hidden}')
-        over = page.evaluate("""() => { const a = document.querySelector('.topbar .brand'), b = document.querySelector('.topbar .tbend');
+        over = page.evaluate("""() => { const a = document.querySelector('.topbar .back'), b = document.querySelector('.topbar .tbend');
           if (!a || !b) return false; const r = a.getBoundingClientRect(), q = b.getBoundingClientRect(); return r.left < q.right && q.left < r.right }""")
         check(not over, f'{name}, {width} wide: the top bar overlaps itself')
         page.keyboard.press('Escape')
@@ -142,10 +139,8 @@ def check_first_screen(browser, lang, check):
     page.click('[data-langopen]')
     reloaded(page, lambda: page.click(f'#langL [data-lang="{target}"]'))
     check(not page.is_visible('#langL'), 'first screen: the language list stays open after a choice')
-    got = page.evaluate('[document.documentElement.lang, !!document.querySelector("#app #play .pt")]')
-    check(got == [target, True], f'first screen: language change lost or the game gone: {got}')
-    to_onboarding(page)
-    globe_list(page, target, check, 'onboarding')
+    got = page.evaluate('[document.documentElement.lang, !!document.querySelector("#app .ob")]')
+    check(got == [target, True], f'first screen: language change lost or onboarding gone: {got}')
     for _ in range(3):
         page.click('[data-obnext]')
         settle(page)
@@ -158,7 +153,6 @@ def check_first_screen(browser, lang, check):
     page.evaluate('() => localStorage.clear()')
     page.goto(URL)
     settle(page)
-    to_onboarding(page)
     reloaded(page, lambda: page.click('[data-clsjoin]'))
     check(stored(page).get('cls', {}).get('mode') == 'class', 'first screen: class code button did not turn class mode on')
     check(page.query_selector('#app #clsJC') is not None, 'first screen: class code button did not open the join form')

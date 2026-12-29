@@ -23,7 +23,7 @@ interface GameState {
   k: Record<string, number>; kd: Record<string, string>; // line -> 1 lit | 2 gold, and the day it changed
   miss: Record<string, number>; // lines that were not right the last time
   pd?: string; pm?: number; // the last day played, and its parts as bits (1 morning, 2 noon, 4 evening)
-  best?: number; q?: boolean; ob?: number; // longest run of right moves, sound off, left the first round for onboarding
+  best?: number; q?: boolean; // longest run of right moves, sound off
 }
 /** The saved state S. Every key here is checked on load by S_SHAPE in src/js/lib/store.js. */
 interface State {

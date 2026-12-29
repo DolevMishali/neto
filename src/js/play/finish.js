@@ -49,10 +49,10 @@ function playLineOf(p, x) {
 const nextTxt = 'לשיעור הבא';
 const petalsTxt = (n) => (n === 1 ? 'עלה אחד נפתח' : `עלים שנפתחו: ${n}`);
 const goldTxt = (n) => (n === 1 ? 'עלה אחד הזהיב' : `עלים שהזהיבו: ${n}`);
-function playOverHTML(p, h) {
+function playOverHTML(p) {
   const o = p.over,
     next = playUp(),
-    lesson = S.ageSet == null ? null : recNext(),
+    lesson = recNext(),
     miss = p.lines.filter((x) => p.bad[x.k]).slice(0, 2),
     all = o.after.length,
     open = o.after.filter(Boolean).length,
@@ -67,22 +67,18 @@ function playOverHTML(p, h) {
       : { pairs: 'הלוח נקי', sort: 'הכול במקום', order: 'הסולם מלא' }[p.kind];
   return `<div class="over done2">${o.shown || (miss.length && !full) ? '' : confetti()}
   <div class="ovf">${flowerSVG(o.shown ? o.after : o.before, 150, `עלים פתוחים: ${open} מתוך ${all}`)}</div>
-  <small>${worldName(p.w)}</small><${h} id="plH" tabindex="-1">${title}</${h}>
+  <small>${worldName(p.w)}</small><h1 id="plH" tabindex="-1">${title}</h1>
   <p class="ovn">${news || 'העלים האלה כבר פתוחים. ביום אחר הם יזהיבו.'}</p>
   <div class="ovs"><span>רצף הכי ארוך <b class="num">${p.best}</b></span><span>נקודות <b class="num" dir="ltr">+${o.gain}</b></span></div>
   ${
     miss.length
       ? `<ul class="ovm">${miss
           .map((x) => playLineOf(p, x))
-          .map(
-            ([a, b, t]) =>
-              `<li><span><b>${a}</b> ${b}</span>${S.ageSet == null ? '' : `<a href="#topic-${t}">לשיעורים</a>`}</li>`,
-          )
+          .map(([a, b, t]) => `<li><span><b>${a}</b> ${b}</span><a href="#topic-${t}">לשיעורים</a></li>`)
           .join('')}</ul>`
       : ''
   }
   <button class="big-btn plmore" data-plmore="1"><b>עוד סיבוב</b><small>${KIND_NAME[next.kind]} · ${worldName(next.w)}</small></button>
-  ${S.ageSet == null ? '<button class="big-btn ghost" data-plskip="1">להתאים את נטו אליי</button>' : ''}
   ${lesson ? `<button class="big-btn ghost" data-go="${lesson.id}">${nextTxt}</button>` : ''}
   <div class="ovd"><span>הסיבובים של היום</span>${PARTS.map((t, i) => `<span class="${partPlayed(i) ? 'on' : ''}">${partPlayed(i) ? SV('M5 12l5 5 9-10', 3) : '<i aria-hidden="true"></i>'}${t}<span class="sr">${partPlayed(i) ? 'היה סיבוב' : 'עוד לא היה סיבוב'}</span></span>`).join('')}</div>
   ${gardenHTML(playAreas('pairs'), p.w)}</div>`;

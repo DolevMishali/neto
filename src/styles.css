@@ -1204,7 +1204,7 @@ body.clsboard .wrap{max-width:1100px}
 /* ===== the short game on the home page (src/js/play/): tiles of ivory and of the area's colour ===== */
 :root,html[data-theme=dark],html[data-theme=light]{--n-num:#a13a6c;--ivory:#f6f1e4;--ivoryS:#cbbf9f;--onivory:#1c1a26}
 /* every rule here starts with .play, so that none reaches another screen (tests/unit/play.test.mjs) */
-.play{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:12px;min-height:calc(100svh - 212px);margin:14px 0 6px;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.play{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:12px;min-height:calc(100svh - 180px);margin:14px 0 6px;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .play .plh{display:flex;align-items:center;gap:10px}
 .play .plt{flex:1;min-width:0}
 .play .plt small{display:block;font-size:.78rem;color:var(--mute)}
@@ -1219,13 +1219,13 @@ body.clsboard .wrap{max-width:1100px}
 .play .plrow{flex:none;padding:6px 12px;border-radius:999px;background:var(--n);color:#fff;font-weight:700;font-size:.95rem}
 .play .plrow.up{animation:plpop .3s cubic-bezier(.3,1.6,.5,1)}
 /* flowers: closed petals are outlines, open ones take the area's colour, gold ones were right on another day too */
-.play .flower{flex:none;overflow:visible}
-.play .flower .pp{fill:none;stroke:var(--mute2);stroke-width:1.6;opacity:.55;transform-box:fill-box;transform-origin:50% 100%}
-.play .flower .p1{fill:var(--n);stroke:var(--n);opacity:1}
-.play .flower .p2{fill:#f5b400;stroke:#f5b400;opacity:1}
-.play .flower .new{animation:petal .55s cubic-bezier(.3,1.6,.5,1)}
-.play .flower .pc{fill:var(--tile);stroke:var(--mute2);stroke-width:1.6}
-.play .flower .pc.full{fill:#f5b400;stroke:#f5b400}
+.flower{flex:none;overflow:visible}
+.flower .pp{fill:none;stroke:var(--mute2);stroke-width:1.6;opacity:.55;transform-box:fill-box;transform-origin:50% 100%}
+.flower .p1{fill:var(--n);stroke:var(--n);opacity:1}
+.flower .p2{fill:#f5b400;stroke:#f5b400;opacity:1}
+.flower .new{animation:petal .55s cubic-bezier(.3,1.6,.5,1)}
+.flower .pc{fill:var(--tile);stroke:var(--mute2);stroke-width:1.6}
+.flower .pc.full{fill:#f5b400;stroke:#f5b400}
 /* pairs */
 .play .pile{--th:clamp(4.1rem,10.5svh,5.8rem);position:relative;width:100%;height:calc(var(--rows)*var(--th))}
 .play .pt{position:absolute;top:calc(var(--y)*var(--th) - var(--z)*4px);inset-inline-start:calc(var(--x)*100%/3);z-index:calc(var(--z)*10 + 1);width:calc(100%/3 - 5px);height:calc(var(--th) - 9px);padding:0 5px;border:0;border-radius:12px;background:var(--ivory);color:var(--onivory);box-shadow:0 5px 0 var(--ivoryS),0 8px 12px rgba(5,6,14,.35);font-size:.86rem;font-weight:500;line-height:1.2;transition:transform .16s cubic-bezier(.3,1.5,.5,1),box-shadow .16s,background-color .25s,color .25s;animation:deal .38s cubic-bezier(.2,.9,.3,1.1) backwards;animation-delay:calc(var(--i)*28ms)}
@@ -1297,7 +1297,6 @@ html[dir=ltr] .play .rungs li.in::before{transform-origin:left}
 .play .garden b{font-weight:500}
 .play .garden .now b{font-weight:700}
 .play .garden small{color:var(--mute)}
-.plskip{min-height:44px;color:var(--link);text-align:end;line-height:1.2}
 @keyframes deal{from{opacity:0;transform:translateY(-34px) scale(.9)}}
 @keyframes plpop{0%{transform:scale(.86)}60%{transform:scale(1.06)}}
 @keyframes petal{from{transform:scale(0)}}
@@ -1308,6 +1307,18 @@ html[dir=ltr] .play .rungs li.in::before{transform-origin:left}
 @keyframes sink{40%{transform:translateY(-14px) scale(.98)}100%{transform:translateY(24px) scale(.86);opacity:0}}
 @keyframes glow{50%{box-shadow:0 0 0 5px #f5b400}}
 @keyframes spark{0%{transform:translate(0,0) scale(1)}100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+/* the button on the home page: a tile of the game, with the flower of the area that waits there */
+.gobtn{display:flex;align-items:center;gap:14px;min-height:72px;margin:2px 0 16px;padding:10px 14px;border-radius:16px;background:var(--ivory);color:var(--onivory);text-decoration:none;box-shadow:0 5px 0 var(--ivoryS),0 10px 18px rgba(5,6,14,.3);transition:transform .15s}
+.gobtn:active{transform:translateY(3px)}
+.gobtn .gt{flex:1;display:flex;flex-direction:column;gap:2px}
+.gobtn .gt b{font-size:1.15rem}
+.gobtn small{font-size:.85rem;line-height:1.3;color:#5a5445}
+.gobtn .num{font-size:1.05rem}
+.gobtn .chev{width:20px;height:20px;flex:none;color:#5a5445}
+.gobtn .flower .pp{stroke:#8a826d}
+.gobtn .flower .p1{stroke:var(--n)}
+.gobtn .flower .p2{stroke:#c58f00}
+.gobtn .flower .pc{fill:var(--ivory);stroke:#8a826d}
 /* the language choice as a globe (first screen and onboarding); the list opens under it */
 .tbend{position:relative;display:flex;align-items:center;gap:12px}
 .langw{position:relative;flex:none}
@@ -1315,6 +1326,7 @@ html[dir=ltr] .play .rungs li.in::before{transform-origin:left}
 /* above the game under it, also while the first screen slides in (each part is then a layer of its own) */
 .topbar{position:relative;z-index:5}
 .langb{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:12px;background:var(--tile);color:var(--ink)}
-.langb svg{width:24px;height:24px}
+.langb svg{width:24px;height:24px;flex:none}
+.langb.named{width:auto;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:.95rem}
 .langl{position:absolute;z-index:20;top:52px;inset-inline-end:0;width:11rem;padding:6px;border-radius:14px;background:var(--soft);box-shadow:0 14px 34px rgba(5,6,14,.5),0 0 0 1px var(--line)}
 .langl .segd.langs{grid-template-columns:1fr;padding:0;background:none}

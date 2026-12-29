@@ -119,7 +119,6 @@ const S_SHAPE = {
       pm: ckNum,
       best: ckNum,
       q: ckBool,
-      ob: ckNum,
     },
     { r: 0, v: 0, run: 0, w: 0, at: 0, k: {}, kd: {}, miss: {} },
   ),

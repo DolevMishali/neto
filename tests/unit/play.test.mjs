@@ -120,7 +120,7 @@ suite('play: what was learned', () => {
 
 suite('play: style', () => {
   const css = fs.readFileSync(path.join(ROOT, 'src/styles.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-  test('every rule of the game starts with .play, so none reaches another screen (the splash once got a card behind its logo)', () => {
+  test('every rule of the game starts with .play or a name of its own, so none reaches another screen (the splash once got a card behind its logo)', () => {
     // the game's own classes: those its scripts put in markup or toggle, and no other script has
     const files = [...html.matchAll(/<script src="js\/([^"]+)"/g)].map((m) => m[1]);
     const code = (own) => files.filter((f) => f.startsWith('play/') === own).map((f) => fs.readFileSync(path.join(ROOT, 'src/js', f), 'utf8')).join('\n');
@@ -131,7 +131,7 @@ suite('play: style', () => {
     const loose = [...rules.matchAll(/([^{}]+)\{[^{}]*\}/g)]
       .flatMap((m) => m[1].split(','))
       .map((s) => s.trim())
-      .filter((s) => !/^(html\[dir=ltr\] )?\.(play|plskip|tbend)\b/.test(s));
+      .filter((s) => !/^(html\[dir=ltr\] )?\.(play|flower|gobtn|tbend)\b/.test(s));
     assert.deepEqual(loose, []);
     // and no rule for one of its card classes stands outside that block
     const outside = css.slice(0, start) + css.slice(end);

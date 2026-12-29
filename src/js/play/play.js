@@ -1,4 +1,4 @@
-// The short game at the top of the home page: the round in hand, its frame, and what all three games share.
+// The short game, on a screen of its own (#game) that a button on the home page opens: the round in hand, its frame, and what all three games share.
 /* ===== play: screen =====
    PG is the round being played. A move changes PG at once and the picture follows, so leaving the page in the middle
    of an animation loses nothing: coming back draws the same round from PG. GAMES[kind] is one game:
@@ -44,7 +44,6 @@ function playNow() {
   if (stale) playStart();
   return PG;
 }
-const playSection = () => `<section id="play" class="play" aria-labelledby="plH"></section>`;
 const SPEAKER = 'M4 9v6h4l5 4V5L8 9z';
 function playDraw(focus) {
   const el = $('play');
@@ -52,11 +51,9 @@ function playDraw(focus) {
   const p = playNow();
   el.style.setProperty('--n', worldColor(p.w));
   el.dataset.kind = p.over ? 'over' : p.kind;
-  // on the first screen of a new visitor the game's title is the page's title
-  const h = S.ageSet == null ? 'h1' : 'h2';
-  if (p.over) el.innerHTML = playOverHTML(p, h);
+  if (p.over) el.innerHTML = playOverHTML(p);
   else
-    el.innerHTML = `<div class="plh">${flowerSVG(playPetalsNow(p), 48, '')}<div class="plt"><small>${worldName(p.w)}</small><${h} id="plH" tabindex="-1">${GAMES[p.kind].goal}</${h}></div>
+    el.innerHTML = `<div class="plh">${flowerSVG(playPetalsNow(p), 48, '')}<div class="plt"><small>${worldName(p.w)}</small><h1 id="plH" tabindex="-1">${GAMES[p.kind].goal}</h1></div>
   <button class="plbtn" data-plhint="1" aria-label="רמז">${SV('M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z')}</button>
   <button class="plbtn" data-plmute="1" aria-pressed="${!gameState().q}" aria-label="צלילים">${SV(gameState().q ? SPEAKER + 'M17 9l5 6M22 9l-5 6' : SPEAKER + 'M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11')}</button></div>
   <div class="plb">${GAMES[p.kind].html(p)}</div>
@@ -181,7 +178,7 @@ function playHint(p) {
 }
 
 app.addEventListener('click', (e) => {
-  const b = e.target.closest('#play [data-plhint],#play [data-plmute],#play [data-plmore],[data-plskip]');
+  const b = e.target.closest('#play [data-plhint],#play [data-plmute],#play [data-plmore]');
   if (!b) return;
   if (b.dataset.plhint) {
     // a hint costs nothing but the petal: the line is marked as not known yet
@@ -198,20 +195,18 @@ app.addEventListener('click', (e) => {
   } else if (b.dataset.plmore) {
     PG = null;
     playDraw(true);
-  } else {
-    S.gm = { ...gameState(), ob: 1 };
-    if (PG) PG.state = S.gm;
-    save();
-    route();
   }
 });
-// the first screen of a new visitor: a round of the game, with the language choice in the globe at the top. The questions of
-// pages/onboarding.js come after it, or at once with the link.
-const playFirst = () => S.ageSet == null && !gameState().ob;
-function playFirstPage() {
-  document.body.classList.add('onb');
-  app.innerHTML = `<div class="topbar"><span class="brand">${LOGO}<span aria-hidden="true">${BRAND()}</span></span><span class="tbend">${langGlobe()}<button class="linkbtn plskip" data-plskip="1">ישר ללימוד</button></span></div>
- ${playSection()}`;
-  logoMotion(app);
+// the game's own screen (#game)
+function gamePage() {
+  app.innerHTML = `<div class="topbar">${backBtn('', 'בית')}<span class="tbend"><span class="tstat"><span><b class="xpn">${S.xp}</b> נק׳</span></span>${langGlobe()}</span></div>
+ <section id="play" class="play" aria-labelledby="plH"></section>`;
   playDraw();
+}
+// the button on the home page that opens it: which game waits there, and that area's flower as it stands
+function gameButton() {
+  const p = PG && PG.moved && !PG.over && PG.state === S.gm ? PG : playUp(),
+    petals = playPetals(gameState(), p.w, playFits),
+    open = petals.filter(Boolean).length;
+  return `<a class="gobtn" href="#game" style="--n:${worldColor(p.w)}">${flowerSVG(petals, 48, '')}<span class="gt"><b>משחק</b><small>${KIND_NAME[p.kind]} · ${worldName(p.w)}</small></span><span class="gn"><span class="sr">עלים פתוחים: </span><bdi class="num" dir="ltr">${open}/${petals.length}</bdi></span>${CHEV}</a>`;
 }

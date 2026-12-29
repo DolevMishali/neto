@@ -6,7 +6,7 @@ usage: python tests/e2e.py he|en|ar|ru|am [name ...]     screenshots -> tests/ou
 The checks are in tests/e2e_checks/, one file per area.
 
 Checks:
-  onboarding   a fresh visitor gets a round of the game, then onboarding; a seeded profile skips both
+  onboarding   a fresh visitor sees onboarding; a seeded profile skips it
   ages         "up to 17" asks for the exact age; the statuses offered fit the age, also after the age changes
   lesson moves a swipe goes the right way for the language, focus moves to each new card, answers change places
   splash       the loading screen has nothing behind the logo and the name, in both themes
@@ -27,7 +27,7 @@ Checks:
   loading      only the language in use is loaded; a file that does not load shows a message and a retry button
   language     the page has the language's lang and direction (rtl for he and ar), and how much
                Hebrew is left on screen in other languages
-  play         the short game: a new visitor can finish a round at once, all three games can be played to the end,
+  play         the short game: a button on the home page opens it on its own screen, all three games can be played to the end,
                the board and its words fit the screen, mistakes cost only the petal, a later visit opens another game
   axe          accessibility (WCAG 2.1 A/AA) on the main screens with axe-core, when
                node_modules/axe-core is installed; serious and critical findings fail
@@ -56,7 +56,7 @@ CHECKS = [
     state.check_reloads, state.check_backup, state.check_hostile_state, state.check_crash, state.check_loading, state.check_artifact_download, state.check_two_tabs,
     class_mode.check_class, pages.check_path_search, state.check_blocked_storage,
     start.check_teen_age, lessons.check_exam, start.check_first_screen, start.check_home_age, start.check_splash,
-    play.check_play_first, play.check_play_rounds, play.check_play_moves, play.check_play_later, play.check_play_keeps,
+    play.check_play_home, play.check_play_rounds, play.check_play_moves, play.check_play_later, play.check_play_keeps,
 ]
 
 

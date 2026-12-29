@@ -2,7 +2,7 @@
 import json
 import pathlib
 
-from .common import LOCALES, OUT, URL, on_onboarding, play_lesson, profile, reloaded, seed, settle, stored, to_onboarding
+from .common import LOCALES, OUT, URL, on_onboarding, play_lesson, profile, reloaded, seed, settle, stored
 
 
 def check_reloads(browser, lang, check):
@@ -198,7 +198,6 @@ def check_blocked_storage(browser, lang, check):
     page = ctx.new_page()
     page.goto(URL)
     settle(page)
-    to_onboarding(page)
     for _ in range(3):
         if page.query_selector('[data-obage]') and not page.query_selector('[data-obage][aria-pressed=true]'):
             page.click('[data-obage="30"]')

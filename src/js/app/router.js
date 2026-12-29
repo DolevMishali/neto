@@ -37,8 +37,7 @@ function draw(h) {
   document.body.classList.remove('clsm', 'clsboard');
   if (S.ageSet == null && h !== 'settings' && h !== 'a11y' && h !== 'privacy' && h !== 'terms') {
     OB.step = OB.step || 0;
-    if (playFirst()) playFirstPage();
-    else obPage();
+    obPage();
     setTab(h);
     window.scrollTo(0, 0);
     return;
@@ -52,6 +51,7 @@ function draw(h) {
   } // leaving reels: stop observing and drawing
   const P = {
     reels: reelsPage,
+    game: gamePage,
     learn: learnPage,
     path: pathPage,
     tools: toolsPage,

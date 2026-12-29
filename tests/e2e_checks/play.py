@@ -1,7 +1,8 @@
-"""The short game at the top of the home page (src/js/play/)."""
+"""The short game (src/js/play/): the button on the home page and the game's own screen."""
 import time
 
-from .common import OUT, URL, axe_here, profile, seed, settle, still, stored
+from .common import OUT, axe_here, profile, seed, settle, still, stored
+from .start import globe_list
 
 # how the round looks: words cut off, tiles outside the screen or behind the tab bar, sideways scrolling
 FIT = """() => {
@@ -40,34 +41,62 @@ def finish_round(page):
     return n
 
 
-def check_play_first(browser, lang, check):
-    """The first screen of a new visitor is a round that can be played at once, and its end leads to onboarding."""
+def to_game(page, state):
+    """Seed a saved state and open the game's screen."""
+    seed(page, state)
+    page.evaluate("location.hash = 'game'")
+    settle(page)
+    page.wait_for_selector('#play .plh, #play .over')
+
+
+def check_play_home(browser, lang, check):
+    """The game is on a screen of its own. The home page has a button near the top that says what waits there and opens
+    it, and Back returns home; a new visitor gets the onboarding first, also at the game's address."""
     page = browser.new_page(viewport={'width': 390, 'height': 844})
     seed(page, {'lang': lang})
+    check(page.query_selector('#app .ob') is not None and page.query_selector('#play') is None, 'play: a new visitor gets the game first')
+    page.evaluate("location.hash = 'game'")
+    settle(page)
+    check(page.query_selector('#app .ob') is not None, 'play: the game opens before the onboarding')
+    for width, big in ((390, False), (320, False), (360, True)):
+        page.set_viewport_size({'width': width, 'height': 700})
+        seed(page, {**profile(lang), 'big': big})
+        still(page)
+        check(page.query_selector('#play') is None, 'play: the game is on the home page')
+        got = page.evaluate("""() => { const b = document.querySelector('.gobtn'), r = b.getBoundingClientRect(), t = document.querySelector('.tabbar').getBoundingClientRect();
+          return { top: r.top, inside: r.left >= 0 && r.right <= innerWidth && r.bottom < t.top, tall: r.height, before: !!(b.compareDocumentPosition(document.querySelector('.hero')) & 4),
+            out: [...b.querySelectorAll('b, small, .num')].filter((e) => { const q = e.getBoundingClientRect(); return q.left < r.left || q.right > r.right || q.bottom > r.bottom || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline' }).length } }""")
+        check(got['inside'] and got['before'] and got['top'] < 260 and got['tall'] < 130 and not got['out'], f'play, {width} wide, big {big}: the button on the home page: {got}')
+        page.screenshot(path=str(OUT / f'{lang}_play_button_{width}.png'))
+    axe_here(page, lang, check, 'home with the game button')
+    page.set_viewport_size({'width': 390, 'height': 844})
+    seed(page, profile(lang))
+    said = page.inner_text('.gobtn')
+    page.click('.gobtn')
+    settle(page)
     began = time.monotonic()
     now = page.evaluate('NETO.play()')
     check(now['kind'] == 'pairs' and now['tier'] == 0, f'play: the first round is {now}')
     check(page.locator('#play .pt').count() == 8, 'play: the first board does not have 8 tiles')
-    check(page.locator('#app h1').count() == 1, 'play: the first screen has no single title')
+    check(page.locator('#app h1').count() == 1, 'play: the screen has no single title')
     still(page)
     look(page, check, 'play, first round')
     page.screenshot(path=str(OUT / f'{lang}_play_first.png'), full_page=True)
-    axe_here(page, lang, check, 'play, first round')
     clicks = finish_round(page)
     check(clicks == 8, f'play: the first round took {clicks} clicks')
     print(f'{lang}: first round {time.monotonic() - began:.1f}s, screenshots included')
     st = stored(page)
     check(sorted((st.get('gm') or {}).get('k', {}).values()) == [1] * 4, f"play: petals after the first round: {st.get('gm')}")
     check(st.get('xp') == 6, f"play: points after the first round of a part of the day: {st.get('xp')}")
+    check(page.inner_text('.topbar .xpn') == '6', 'play: the points at the top did not change')
     still(page)
     page.screenshot(path=str(OUT / f'{lang}_play_first_end.png'), full_page=True)
     axe_here(page, lang, check, 'play, end of the first round')
-    page.click('.over [data-plskip]')
+    globe_list(page, lang, check, 'the game')
+    page.click('.topbar .back')
     settle(page)
-    check(page.query_selector('#app .ob') is not None, 'play: "fit Neto to me" does not open onboarding')
-    page.reload()
-    settle(page)
-    check(page.query_selector('#app .ob') is not None, 'play: onboarding is lost after a reload')
+    check(page.query_selector('#app .hero') is not None and page.query_selector('#play') is None, 'play: Back does not return to the home page')
+    check(page.inner_text('.gobtn') != said, f'play: the button says the same after a round: {said}')
     page.close()
 
 
@@ -77,10 +106,7 @@ def check_play_rounds(browser, lang, check):
     page = browser.new_page(viewport={'width': 390, 'height': 844})
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
-    seed(page, profile(lang))
-    check(page.query_selector('#app .hero') is not None, 'play: the next lesson is gone from the home page')
-    top = page.evaluate("document.querySelector('.hero').compareDocumentPosition(document.querySelector('#play')) & 2")
-    check(bool(top), 'play: the game is not first on the home page')
+    to_game(page, profile(lang))
     seen = {}
     for i in range(8):
         now = page.evaluate('NETO.play()')
@@ -105,7 +131,7 @@ def check_play_rounds(browser, lang, check):
     for size, big in [((320, 568), False), ((360, 640), True)]:
         page.set_viewport_size({'width': size[0], 'height': size[1]})
         for run in (0, 2, 3, 4):
-            seed(page, {**profile(lang), 'big': big, 'gm': {**gm, 'run': run, 'at': page.evaluate('Date.now()')}})
+            to_game(page, {**profile(lang), 'big': big, 'gm': {**gm, 'run': run, 'at': page.evaluate('Date.now()')}})
             still(page)
             got = page.evaluate(FIT)
             check(not got['cut'] and not got['wide'], f'play, {size[0]} wide, big {big}, round {run}: {got}')
@@ -121,7 +147,7 @@ def check_play_moves(browser, lang, check):
     old = {'r': 5, 'v': 1, 'run': 1, 'w': 0, 'k': {}, 'kd': {}, 'miss': {}}
     today = page.evaluate(TODAY)
     fresh = lambda run: {**old, 'run': run, 'at': page.evaluate('Date.now()'), 'pd': today, 'pm': 7}  # noqa: E731
-    seed(page, {**profile(lang), 'gm': fresh(1)})
+    to_game(page, {**profile(lang), 'gm': fresh(1)})
     check(page.evaluate('NETO.play().kind') == 'pairs', 'play: the second round is not pairs')
     page.evaluate("document.querySelector('#play .pt.cov').click()")
     check(page.locator('#play .pt[aria-pressed=true]').count() == 0, 'play: a covered tile was taken in hand')
@@ -142,7 +168,7 @@ def check_play_moves(browser, lang, check):
     # leaving and coming back keeps the board
     page.evaluate("location.hash = 'learn'")
     settle(page)
-    page.evaluate("location.hash = ''")
+    page.evaluate("location.hash = 'game'")
     settle(page)
     page.wait_for_selector('#play .pt')
     check(page.locator('#play .pt:not(.gone)').count() == left - 2, 'play: the board changed after leaving the page')
@@ -158,7 +184,7 @@ def check_play_moves(browser, lang, check):
     settle(page)
     check(page.get_attribute('[data-plmute]', 'aria-pressed') == 'false', 'play: the sound came back after a reload')
     # throw a card to its side, then one to the wrong side
-    seed(page, {**profile(lang), 'gm': fresh(2)})
+    to_game(page, {**profile(lang), 'gm': fresh(2)})
     check(page.evaluate('NETO.play().kind') == 'sort', 'play: the third round is not the sorting game')
     still(page)
     cards = lambda: page.evaluate("[...document.querySelectorAll('#play .bin .num')].reduce((a, e) => a + +e.textContent, 0)")  # noqa: E731
@@ -188,19 +214,19 @@ def check_play_later(browser, lang, check):
     """Coming back an hour later opens another game than the last visit did; petals are kept, and one opened on another
     day turns gold."""
     page = browser.new_page(viewport={'width': 390, 'height': 844})
-    seed(page, {**profile(lang), 'streak': 0})
+    to_game(page, {**profile(lang), 'streak': 0})
     first = page.evaluate('NETO.play().kind')
     finish_round(page)
     state = stored(page)
     state['gm']['at'] -= 3600e3
-    seed(page, state)
+    to_game(page, state)
     later = page.evaluate('NETO.play().kind')
     check(later != first, f'play: an hour later the same game opens: {later}')
     check(page.query_selector('#play .pp.p1, #play .pt, #play .bin, #play .amt') is not None, 'play: no round an hour later')
     # the whole flower was opened yesterday: today's round turns its petals gold
     gm = {'r': 9, 'v': 3, 'run': 0, 'w': 0, 'at': 1, 'k': {f'work:p{i}': 1 for i in range(10)},
           'kd': {f'work:p{i}': '2026-01-01' for i in range(10)}, 'miss': {}}
-    seed(page, {**profile(lang), 'gm': gm})
+    to_game(page, {**profile(lang), 'gm': gm})
     check(page.evaluate('NETO.play().kind') == 'pairs', 'play: the fourth visit does not open with pairs')
     finish_round(page)
     gold = [k for k, v in stored(page)['gm']['k'].items() if v == 2]
@@ -208,13 +234,12 @@ def check_play_later(browser, lang, check):
     page.wait_for_function("() => document.querySelectorAll('#play .ovf .p2').length === 5")
     still(page)
     page.screenshot(path=str(OUT / f'{lang}_play_gold.png'), full_page=True)
-    page.goto(URL)
     page.close()
 
 
 def check_play_keeps(browser, lang, check):
     """Someone who used Neto before the game keeps everything after opening it and playing a round, and the next lesson
-    is one scroll away under the game and one tap away at its end."""
+    is one tap away at its end."""
     page = browser.new_page(viewport={'width': 390, 'height': 844})
     today = page.evaluate(TODAY)
     before = {**profile(lang), 'v': 2, 'done': {'payslip-0': 100, 'payslip-1': 67, 'tax-0': 100}, 'xp': 145, 'streak': 4,
@@ -222,7 +247,7 @@ def check_play_keeps(browser, lang, check):
               'mdue': {'payslip-1:2': '2026-12-22'}, 'ach': {'first': '2026-12-19'}, 'bud': {'inc': '9000', 'v': {}},
               'ut': {'tax': {'best': 80, 'last': 80, 'tries': 1, 'prev': [], 'weak': [], 'pass': '2026-12-20'}},
               'rw': {'r1': 1}, 'mq': ['x'], 'theme': 'dark'}
-    seed(page, before)
+    to_game(page, before)
     finish_round(page)
     after = stored(page)
     may_grow = {'xp', 'opens', 'ach'}
@@ -235,8 +260,4 @@ def check_play_keeps(browser, lang, check):
     check(page.evaluate("!document.getElementById('lesson').hidden"), 'play: the end of a round does not open the next lesson')
     page.click('#closeL')
     settle(page)
-    page.click('[data-plmore]')
-    settle(page)
-    top = page.evaluate("document.querySelector('.hero').getBoundingClientRect().top + scrollY")
-    check(top < 844 * 1.1, f'play: the next lesson starts {top:.0f} px down')
     page.close()
