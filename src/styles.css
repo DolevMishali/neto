@@ -1321,7 +1321,7 @@ html[dir=ltr] .play .rungs li.in::before{transform-origin:left}
 .gobtn .flower .pc{fill:var(--ivory);stroke:#8a826d}
 /* the language choice as a globe (first screen and onboarding); the list opens under it */
 .tbend{position:relative;display:flex;align-items:center;gap:12px}
-.langw{position:relative;flex:none}
+.langw{position:relative;display:block;flex:none;margin-inline-start:auto}
 .tbend .langw{position:static}
 /* above the game under it, also while the first screen slides in (each part is then a layer of its own) */
 .topbar{position:relative;z-index:5}

@@ -10256,11 +10256,11 @@
 "תשלום אוטומטי בכל חודש": "دفعة تلقائية كل شهر",
 "תשלום אחד אחרי לידה": "دفعة واحدة بعد الولادة",
 "תשלומים עם ריבית": "دفعات مع فائدة",
-"</span><b style=\"font-size:1.1rem\">ברוכים הבאים לנטו</b><span style=\"margin-inline-start:auto\">": "</span><b style=\"font-size:1.1rem\">أهلًا بكم في Neto</b><span style=\"margin-inline-start:auto\">",
 "</b> נק׳</span></span>": "</b> نقاط</span></span>",
 "</h1></div>\n  <button class=\"plbtn\" data-plhint=\"1\" aria-label=\"רמז\">": "</h1></div>\n  <button class=\"plbtn\" data-plhint=\"1\" aria-label=\"تلميح\">",
 "</small></span><span class=\"gn\"><span class=\"sr\">עלים פתוחים: </span><bdi class=\"num\" dir=\"ltr\">": "</small></span><span class=\"gn\"><span class=\"sr\">بتلات مفتوحة: </span><bdi class=\"num\" dir=\"ltr\">",
 "<span class=\"gt\"><b>משחק</b><small>": "<span class=\"gt\"><b>لعبة</b><small>",
 "\">לשיעורים</a></li>": "\">إلى الدروس</a></li>",
-"שפה · Language": "اللغة · Language"
+"שפה · Language": "اللغة · Language",
+"</span><b style=\"font-size:1.1rem\">ברוכים הבאים לנטו</b>": "</span><b style=\"font-size:1.1rem\">أهلًا بكم في Neto</b>"
 }

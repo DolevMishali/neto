@@ -10256,11 +10256,11 @@
 "תשלום אוטומטי בכל חודש": "በየወሩ በራሱ የሚፈጸም ክፍያ",
 "תשלום אחד אחרי לידה": "ከወሊድ በኋላ አንድ ክፍያ",
 "תשלומים עם ריבית": "ከወለድ ጋር ክፍልፋይ ክፍያ",
-"</span><b style=\"font-size:1.1rem\">ברוכים הבאים לנטו</b><span style=\"margin-inline-start:auto\">": "</span><b style=\"font-size:1.1rem\">እንኳን ወደ Neto በደህና መጡ</b><span style=\"margin-inline-start:auto\">",
 "</b> נק׳</span></span>": "</b> ነጥብ</span></span>",
 "</h1></div>\n  <button class=\"plbtn\" data-plhint=\"1\" aria-label=\"רמז\">": "</h1></div>\n  <button class=\"plbtn\" data-plhint=\"1\" aria-label=\"ፍንጭ\">",
 "</small></span><span class=\"gn\"><span class=\"sr\">עלים פתוחים: </span><bdi class=\"num\" dir=\"ltr\">": "</small></span><span class=\"gn\"><span class=\"sr\">ክፍት ቅጠሎች፦ </span><bdi class=\"num\" dir=\"ltr\">",
 "<span class=\"gt\"><b>משחק</b><small>": "<span class=\"gt\"><b>ጨዋታ</b><small>",
 "\">לשיעורים</a></li>": "\">ወደ ትምህርቶቹ</a></li>",
-"שפה · Language": "ቋንቋ · Language"
+"שפה · Language": "ቋንቋ · Language",
+"</span><b style=\"font-size:1.1rem\">ברוכים הבאים לנטו</b>": "</span><b style=\"font-size:1.1rem\">እንኳን ወደ Neto በደህና መጡ</b>"
 }
