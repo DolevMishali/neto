@@ -95,12 +95,15 @@ function playSlotsNow(p) {
 function playFit(root) {
   root.querySelectorAll('[data-fit]').forEach((e) => {
     const cut = () => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1;
+    // from the start each time: this runs again when the font has arrived
+    e.style.fontSize = '';
+    e.classList.remove('brk');
     let s = 100;
     while (s > 62 && cut()) {
       s -= 6;
       e.style.fontSize = s + '%';
     }
-    e.classList.toggle('brk', cut());
+    if (cut()) e.classList.add('brk');
   });
 }
 /* --- what a move does --- */

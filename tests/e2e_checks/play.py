@@ -157,7 +157,7 @@ def check_play_choice(browser, lang, check):
     to_game(page, profile(lang), 'pairs')
     cut = page.evaluate("""() => { const out = []; document.querySelectorAll('#play .pt span').forEach((e, i) => i && e.closest('.pt').remove());
       const t = document.querySelector('#play .pt'), e = t.querySelector('span');
-      for (const [n, text] of NETO.playWords()) { t.className = 'pt ' + n; e.style.fontSize = ''; e.className = ''; e.textContent = text; NETO.playFit();
+      for (const [n, text] of NETO.playWords()) { t.className = 'pt ' + n; e.style.fontSize = ''; e.className = ''; e.textContent = text; NETO.playFit(); NETO.playFit();
         if (e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1) out.push(text) } return out }""")
     check(not cut, f'play: words cut off on a tile of a narrow phone: {cut}')
     page.set_viewport_size({'width': 390, 'height': 844})
