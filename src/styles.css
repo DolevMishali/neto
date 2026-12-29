@@ -1246,6 +1246,8 @@ body.clsboard .wrap{max-width:1100px}
 .play .pt.gone,.play .amt.gone{visibility:hidden;pointer-events:none}
 .play .pt.no,.play .bin.no,.play .amt.no{animation:no .36s}
 .play .pt.knock{animation:knock .2s}
+/* a word too long for its tile, also in the smallest letters (playFit) */
+.play .brk{overflow-wrap:anywhere;hyphens:auto}
 /* sort */
 .play .deck{position:relative;flex:1;min-height:clamp(9rem,36svh,13rem);display:grid;place-items:center}
 .play .deck>*{grid-area:1/1}

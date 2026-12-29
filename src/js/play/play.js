@@ -90,14 +90,17 @@ function playSlotsNow(p) {
     playLines(p.w, playFits).map((x) => (p.lit && p.lit[x.k] && playWould(g, x.k, day())) || g.k[x.k] || 0),
   );
 }
-// long words, mostly in Russian and Amharic: smaller letters until the text fits its tile
+// long words, mostly in Russian and Amharic: smaller letters until the text fits its tile, and a word that is still too
+// long for a narrow phone goes on to the next line
 function playFit(root) {
   root.querySelectorAll('[data-fit]').forEach((e) => {
+    const cut = () => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1;
     let s = 100;
-    while (s > 62 && (e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1)) {
+    while (s > 62 && cut()) {
       s -= 6;
       e.style.fontSize = s + '%';
     }
+    e.classList.toggle('brk', cut());
   });
 }
 /* --- what a move does --- */
