@@ -205,13 +205,13 @@ app.addEventListener('click', (e) => {
     route();
   }
 });
-// the first screen of a new visitor: a round of the game, with the language choice under it. The questions of
+// the first screen of a new visitor: a round of the game, with the language choice in the globe at the top. The questions of
 // pages/onboarding.js come after it, or at once with the link.
 const playFirst = () => S.ageSet == null && !gameState().ob;
 function playFirstPage() {
   document.body.classList.add('onb');
-  app.innerHTML = `<div class="topbar"><span class="brand">${LOGO}<span aria-hidden="true">${BRAND()}</span></span><button class="linkbtn plskip" data-plskip="1">ישר ללימוד</button></div>
- ${playSection()}<div class="oblang plang"><p class="slbl" id="obLang">שפה</p>${langPick('obLang')}</div>`;
+  app.innerHTML = `<div class="topbar"><span class="brand">${LOGO}<span aria-hidden="true">${BRAND()}</span></span><span class="tbend">${langGlobe()}<button class="linkbtn plskip" data-plskip="1">ישר ללימוד</button></span></div>
+ ${playSection()}`;
   logoMotion(app);
   playDraw();
 }

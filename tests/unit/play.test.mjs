@@ -118,6 +118,32 @@ suite('play: what was learned', () => {
   });
 });
 
+suite('play: style', () => {
+  const css = fs.readFileSync(path.join(ROOT, 'src/styles.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  test('every rule of the game starts with .play, so none reaches another screen (the splash once got a card behind its logo)', () => {
+    // the game's own classes: those its scripts put in markup or toggle, and no other script has
+    const files = [...html.matchAll(/<script src="js\/([^"]+)"/g)].map((m) => m[1]);
+    const code = (own) => files.filter((f) => f.startsWith('play/') === own).map((f) => fs.readFileSync(path.join(ROOT, 'src/js', f), 'utf8')).join('\n');
+    const start = css.indexOf('.play{'),
+      end = css.indexOf('.langw{');
+    assert.ok(start > 0 && end > start);
+    const rules = css.slice(css.lastIndexOf('}', start) + 1, end).replace(/@keyframes [\w-]+\{(?:[^{}]*\{[^{}]*\})*\}/g, '');
+    const loose = [...rules.matchAll(/([^{}]+)\{[^{}]*\}/g)]
+      .flatMap((m) => m[1].split(','))
+      .map((s) => s.trim())
+      .filter((s) => !/^(html\[dir=ltr\] )?\.(play|plskip|tbend)\b/.test(s));
+    assert.deepEqual(loose, []);
+    // and no rule for one of its card classes stands outside that block
+    const outside = css.slice(0, start) + css.slice(end);
+    for (const c of ['pt', 'sc', 'bin', 'deck', 'amt', 'pile']) assert.ok(!new RegExp(`(^|[},])\\s*\\.${c}[{,. :]`).test(outside), c);
+    assert.ok(code(true).includes('class="sc"'));
+  });
+  test('no animation name is used twice', () => {
+    const names = [...css.matchAll(/@keyframes ([\w-]+)/g)].map((m) => m[1]);
+    assert.deepEqual(names.filter((n, i) => names.indexOf(n) !== i), []);
+  });
+});
+
 suite('play: content', () => {
   const R = loadApp(FILES, ['RATES', 'TOPICS', 'CATS', 'topicFits', 'playWorlds', 'playNums'], { S: {}, LANG: 'he' });
   test('every area has 10 terms and 8 cards, 4 on each side, all short, unique and of a real topic', () => {

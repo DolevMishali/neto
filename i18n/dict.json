@@ -9851,7 +9851,6 @@
 " שיעורים</small></summary>\n ": " lessons</small></summary>\n ",
 "</b>\n  <p class=\"bpath\">נכנסים לנטו ← יש לי קוד כיתה</p><p class=\"bpath2\">כבר משתמשים בנטו? פרופיל ← מצב כיתה ← אני תלמיד/ה</p>\n </div>\n ": "</b>\n  <p class=\"bpath\">Open Neto → I have a class code</p><p class=\"bpath2\">Already using Neto? Profile → Class mode → I'm a student</p>\n </div>\n ",
 "</button>\n <h3 class=\"slbl\" id=\"setLang\">שפה</h3>\n ": "</button>\n <h3 class=\"slbl\" id=\"setLang\">Language</h3>\n ",
-"</span><b style=\"font-size:1.1rem\">ברוכים הבאים לנטו</b></div><div class=\"oblang\"><p class=\"slbl\" id=\"obLang\">שפה</p>": "</span><b style=\"font-size:1.1rem\">Welcome to Neto</b></div><div class=\"oblang\"><p class=\"slbl\" id=\"obLang\">Language</p>",
 "<button class=\"clsin\" data-clsjoin=\"1\">יש לי קוד כיתה</button>": "<button class=\"clsin\" data-clsjoin=\"1\">I have a class code</button>",
 "<span>ככה ייראה הטקסט</span></div>\n ": "<span>This is how text will look</span></div>\n ",
 "\" novalidate>\n  <label class=\"fld\"><span>כינוי התלמיד/ה</span><input id=\"clsRN\" maxlength=\"20\" autocomplete=\"off\" aria-describedby=\"clsRErr\"></label>\n  <label class=\"fld\"><span>קוד התוצאה</span><input id=\"clsRC\" class=\"codein\" dir=\"ltr\" maxlength=\"9\" autocomplete=\"off\" autocapitalize=\"characters\" spellcheck=\"false\" placeholder=\"ABCD-EFGH\" aria-describedby=\"clsRErr\"></label>\n  <p class=\"err\" id=\"clsRErr\" role=\"alert\"></p>\n  <button class=\"big-btn\">הוספה לטבלה</button>\n </form>\n <details class=\"clsls clsbulk\"><summary><b>הדבקת כמה קודים בבת אחת</b><small>כינוי וקוד בכל שורה</small></summary>\n <form class=\"tbox\" id=\"clsResB\" data-i=\"": "\" novalidate>\n  <label class=\"fld\"><span>Student's nickname</span><input id=\"clsRN\" maxlength=\"20\" autocomplete=\"off\" aria-describedby=\"clsRErr\"></label>\n  <label class=\"fld\"><span>Result code</span><input id=\"clsRC\" class=\"codein\" dir=\"ltr\" maxlength=\"9\" autocomplete=\"off\" autocapitalize=\"characters\" spellcheck=\"false\" placeholder=\"ABCD-EFGH\" aria-describedby=\"clsRErr\"></label>\n  <p class=\"err\" id=\"clsRErr\" role=\"alert\"></p>\n  <button class=\"big-btn\">Add to the table</button>\n </form>\n <details class=\"clsls clsbulk\"><summary><b>Paste several codes at once</b><small>A nickname and a code on each line</small></summary>\n <form class=\"tbox\" id=\"clsResB\" data-i=\"",
@@ -10048,9 +10047,7 @@
 "עלים פתוחים: ": "Petals open: ",
 "</b></span><span>נקודות <b class=\"num\" dir=\"ltr\">+": "</b></span><span>Points <b class=\"num\" dir=\"ltr\">+",
 "</p>\n  <div class=\"ovs\"><span>רצף הכי ארוך <b class=\"num\">": "</p>\n  <div class=\"ovs\"><span>Longest run <b class=\"num\">",
-"</span></span><button class=\"linkbtn plskip\" data-plskip=\"1\">ישר ללימוד</button></div>\n ": "</span></span><button class=\"linkbtn plskip\" data-plskip=\"1\">Straight to learning</button></div>\n ",
 "<button class=\"big-btn ghost\" data-plskip=\"1\">להתאים את נטו אליי</button>": "<button class=\"big-btn ghost\" data-plskip=\"1\">Fit Neto to me</button>",
-"<div class=\"oblang plang\"><p class=\"slbl\" id=\"obLang\">שפה</p>": "<div class=\"oblang plang\"><p class=\"slbl\" id=\"obLang\">Language</p>",
 "<ul class=\"garden\" aria-label=\"הגינה שלי\">": "<ul class=\"garden\" aria-label=\"My garden\">",
 "></div>\n  <button class=\"plbtn\" data-plhint=\"1\" aria-label=\"רמז\">": "></div>\n  <button class=\"plbtn\" data-plhint=\"1\" aria-label=\"Hint\">",
 "\" aria-label=\"צלילים\">": "\" aria-label=\"Sounds\">",
@@ -10261,5 +10258,8 @@
 "תשואה מובטחת היא דגל אדום.": "A guaranteed return is a red flag.",
 "תשלום אוטומטי בכל חודש": "An automatic payment every month",
 "תשלום אחד אחרי לידה": "One payment after a birth",
-"תשלומים עם ריבית": "Instalments with interest"
+"תשלומים עם ריבית": "Instalments with interest",
+"</span><b style=\"font-size:1.1rem\">ברוכים הבאים לנטו</b><span style=\"margin-inline-start:auto\">": "</span><b style=\"font-size:1.1rem\">Welcome to Neto</b><span style=\"margin-inline-start:auto\">",
+"<button class=\"linkbtn plskip\" data-plskip=\"1\">ישר ללימוד</button></span></div>\n ": "<button class=\"linkbtn plskip\" data-plskip=\"1\">Straight to learning</button></span></div>\n ",
+"<span class=\"langw\"><button class=\"langb\" data-langopen=\"1\" aria-expanded=\"false\" aria-controls=\"langL\" aria-label=\"שפה · Language\" id=\"langB\">": "<span class=\"langw\"><button class=\"langb\" data-langopen=\"1\" aria-expanded=\"false\" aria-controls=\"langL\" aria-label=\"Language\" id=\"langB\">"
 }

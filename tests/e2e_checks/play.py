@@ -16,6 +16,9 @@ FIT = """() => {
   return { cut, under, wide: wide.slice(0, 5) } }"""
 
 
+TODAY = "(() => { const d = new Date(); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, 0), String(d.getDate()).padStart(2, 0)].join('-') })()"
+
+
 def look(page, check, what):
     got = page.evaluate(FIT)
     check(not got['cut'], f"{what}: words cut off: {got['cut']}")
@@ -116,7 +119,7 @@ def check_play_moves(browser, lang, check):
     kept, and leaving in the middle of a round loses nothing."""
     page = browser.new_page(viewport={'width': 390, 'height': 844})
     old = {'r': 5, 'v': 1, 'run': 1, 'w': 0, 'k': {}, 'kd': {}, 'miss': {}}
-    today = page.evaluate("(() => { const d = new Date(); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, 0), String(d.getDate()).padStart(2, 0)].join('-') })()")
+    today = page.evaluate(TODAY)
     fresh = lambda run: {**old, 'run': run, 'at': page.evaluate('Date.now()'), 'pd': today, 'pm': 7}  # noqa: E731
     seed(page, {**profile(lang), 'gm': fresh(1)})
     check(page.evaluate('NETO.play().kind') == 'pairs', 'play: the second round is not pairs')
@@ -213,8 +216,9 @@ def check_play_keeps(browser, lang, check):
     """Someone who used Neto before the game keeps everything after opening it and playing a round, and the next lesson
     is one scroll away under the game and one tap away at its end."""
     page = browser.new_page(viewport={'width': 390, 'height': 844})
+    today = page.evaluate(TODAY)
     before = {**profile(lang), 'v': 2, 'done': {'payslip-0': 100, 'payslip-1': 67, 'tax-0': 100}, 'xp': 145, 'streak': 4,
-              'last': '2026-12-20', 'days': ['2026-12-19', '2026-12-20'], 'miss': {'payslip-1:2': 1},
+              'last': today, 'days': [today], 'miss': {'payslip-1:2': 1},
               'mdue': {'payslip-1:2': '2026-12-22'}, 'ach': {'first': '2026-12-19'}, 'bud': {'inc': '9000', 'v': {}},
               'ut': {'tax': {'best': 80, 'last': 80, 'tries': 1, 'prev': [], 'weak': [], 'pass': '2026-12-20'}},
               'rw': {'r1': 1}, 'mq': ['x'], 'theme': 'dark'}

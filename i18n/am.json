@@ -9851,7 +9851,6 @@
 " שיעורים</small></summary>\n ": " ትምህርቶች</small></summary>\n ",
 "</b>\n  <p class=\"bpath\">נכנסים לנטו ← יש לי קוד כיתה</p><p class=\"bpath2\">כבר משתמשים בנטו? פרופיל ← מצב כיתה ← אני תלמיד/ה</p>\n </div>\n ": "</b>\n  <p class=\"bpath\">Netoን ክፈቱ → የክፍል ኮድ አለኝ</p><p class=\"bpath2\">Netoን አስቀድመው ይጠቀማሉ? መገለጫ → የክፍል ሁነታ → ተማሪ ነኝ</p>\n </div>\n ",
 "</button>\n <h3 class=\"slbl\" id=\"setLang\">שפה</h3>\n ": "</button>\n <h3 class=\"slbl\" id=\"setLang\">ቋንቋ</h3>\n ",
-"</span><b style=\"font-size:1.1rem\">ברוכים הבאים לנטו</b></div><div class=\"oblang\"><p class=\"slbl\" id=\"obLang\">שפה</p>": "</span><b style=\"font-size:1.1rem\">እንኳን ወደ Neto በደህና መጡ</b></div><div class=\"oblang\"><p class=\"slbl\" id=\"obLang\">ቋንቋ</p>",
 "<button class=\"clsin\" data-clsjoin=\"1\">יש לי קוד כיתה</button>": "<button class=\"clsin\" data-clsjoin=\"1\">የክፍል ኮድ አለኝ</button>",
 "<span>ככה ייראה הטקסט</span></div>\n ": "<span>ጽሑፉ እንዲህ ይታያል</span></div>\n ",
 "\" novalidate>\n  <label class=\"fld\"><span>כינוי התלמיד/ה</span><input id=\"clsRN\" maxlength=\"20\" autocomplete=\"off\" aria-describedby=\"clsRErr\"></label>\n  <label class=\"fld\"><span>קוד התוצאה</span><input id=\"clsRC\" class=\"codein\" dir=\"ltr\" maxlength=\"9\" autocomplete=\"off\" autocapitalize=\"characters\" spellcheck=\"false\" placeholder=\"ABCD-EFGH\" aria-describedby=\"clsRErr\"></label>\n  <p class=\"err\" id=\"clsRErr\" role=\"alert\"></p>\n  <button class=\"big-btn\">הוספה לטבלה</button>\n </form>\n <details class=\"clsls clsbulk\"><summary><b>הדבקת כמה קודים בבת אחת</b><small>כינוי וקוד בכל שורה</small></summary>\n <form class=\"tbox\" id=\"clsResB\" data-i=\"": "\" novalidate>\n  <label class=\"fld\"><span>የተማሪው ቅጽል ስም</span><input id=\"clsRN\" maxlength=\"20\" autocomplete=\"off\" aria-describedby=\"clsRErr\"></label>\n  <label class=\"fld\"><span>የውጤት ኮድ</span><input id=\"clsRC\" class=\"codein\" dir=\"ltr\" maxlength=\"9\" autocomplete=\"off\" autocapitalize=\"characters\" spellcheck=\"false\" placeholder=\"ABCD-EFGH\" aria-describedby=\"clsRErr\"></label>\n  <p class=\"err\" id=\"clsRErr\" role=\"alert\"></p>\n  <button class=\"big-btn\">ወደ ሰንጠረዡ ጨምር</button>\n </form>\n <details class=\"clsls clsbulk\"><summary><b>ብዙ ኮዶችን በአንድ ጊዜ ለጥፍ</b><small>በእያንዳንዱ መስመር ቅጽል ስምና ኮድ</small></summary>\n <form class=\"tbox\" id=\"clsResB\" data-i=\"",
@@ -10048,9 +10047,7 @@
 "עלים פתוחים: ": "ክፍት ቅጠሎች፦ ",
 "</b></span><span>נקודות <b class=\"num\" dir=\"ltr\">+": "</b></span><span>ነጥቦች <b class=\"num\" dir=\"ltr\">+",
 "</p>\n  <div class=\"ovs\"><span>רצף הכי ארוך <b class=\"num\">": "</p>\n  <div class=\"ovs\"><span>ረጅሙ ተከታታይ <b class=\"num\">",
-"</span></span><button class=\"linkbtn plskip\" data-plskip=\"1\">ישר ללימוד</button></div>\n ": "</span></span><button class=\"linkbtn plskip\" data-plskip=\"1\">በቀጥታ ወደ ትምህርት</button></div>\n ",
-"<button class=\"big-btn ghost\" data-plskip=\"1\">להתאים את נטו אליי</button>": "<button class=\"big-btn ghost\" data-plskip=\"1\">ኔቶን ለእኔ ማስተካከል</button>",
-"<div class=\"oblang plang\"><p class=\"slbl\" id=\"obLang\">שפה</p>": "<div class=\"oblang plang\"><p class=\"slbl\" id=\"obLang\">ቋንቋ</p>",
+"<button class=\"big-btn ghost\" data-plskip=\"1\">להתאים את נטו אליי</button>": "<button class=\"big-btn ghost\" data-plskip=\"1\">Neto ለእኔ ማስተካከል</button>",
 "<ul class=\"garden\" aria-label=\"הגינה שלי\">": "<ul class=\"garden\" aria-label=\"የአትክልት ቦታዬ\">",
 "></div>\n  <button class=\"plbtn\" data-plhint=\"1\" aria-label=\"רמז\">": "></div>\n  <button class=\"plbtn\" data-plhint=\"1\" aria-label=\"ፍንጭ\">",
 "\" aria-label=\"צלילים\">": "\" aria-label=\"ድምፆች\">",
@@ -10261,5 +10258,8 @@
 "תשואה מובטחת היא דגל אדום.": "የተረጋገጠ ትርፍ የአደጋ ምልክት ነው።",
 "תשלום אוטומטי בכל חודש": "በየወሩ በራሱ የሚፈጸም ክፍያ",
 "תשלום אחד אחרי לידה": "ከወሊድ በኋላ አንድ ክፍያ",
-"תשלומים עם ריבית": "ከወለድ ጋር ክፍልፋይ ክፍያ"
+"תשלומים עם ריבית": "ከወለድ ጋር ክፍልፋይ ክፍያ",
+"</span><b style=\"font-size:1.1rem\">ברוכים הבאים לנטו</b><span style=\"margin-inline-start:auto\">": "</span><b style=\"font-size:1.1rem\">እንኳን ወደ Neto በደህና መጡ</b><span style=\"margin-inline-start:auto\">",
+"<button class=\"linkbtn plskip\" data-plskip=\"1\">ישר ללימוד</button></span></div>\n ": "<button class=\"linkbtn plskip\" data-plskip=\"1\">በቀጥታ ወደ ትምህርት</button></span></div>\n ",
+"<span class=\"langw\"><button class=\"langb\" data-langopen=\"1\" aria-expanded=\"false\" aria-controls=\"langL\" aria-label=\"שפה · Language\" id=\"langB\">": "<span class=\"langw\"><button class=\"langb\" data-langopen=\"1\" aria-expanded=\"false\" aria-controls=\"langL\" aria-label=\"ቋንቋ · Language\" id=\"langB\">"
 }

@@ -2,6 +2,7 @@
 app.addEventListener('click', (e) => {
   const l = e.target.closest('[data-lang]');
   if (l) {
+    langFold(false);
     if (l.dataset.lang !== LANG) {
       S.lang = l.dataset.lang;
       save(true);
@@ -97,3 +98,19 @@ function termsPage() {
  <h2>יצירת קשר</h2><p>שאלות, טעות שמצאתם או בקשה בנושא פרטיות: ${opMail()}</p>
  <p><a href="#privacy">כל המספרים ומקורותיהם</a> · <a href="#a11y">הצהרת נגישות</a></p></div>`;
 }
+// the globe's list (langGlobe in profile.js): opens and closes, also with Escape or a press elsewhere
+function langFold(open, focus = true) {
+  const b = $('langB'),
+    l = $('langL');
+  if (!b || !l || l.hidden === !open) return;
+  l.hidden = !open;
+  b.setAttribute('aria-expanded', open);
+  if (focus) (open ? l.querySelector('[aria-checked=true]') : b).focus();
+}
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-langopen]')) langFold($('langL').hidden);
+  else if (!e.target.closest('.langl')) langFold(false, false);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') langFold(false);
+});

@@ -1,5 +1,5 @@
 """A first visit: onboarding, age, language, and what the home page shows by age."""
-from .common import LOCALES, OUT, URL, axe_here, on_onboarding, profile, reloaded, seed, settle, stored, to_onboarding
+from .common import KEY, LOCALES, OUT, URL, axe_here, on_onboarding, profile, reloaded, seed, settle, stored, to_onboarding
 
 
 def check_onboarding(browser, lang, check):
@@ -73,25 +73,78 @@ def check_ages(browser, lang, check):
     page.close()
 
 
+def globe_list(page, lang, check, name):
+    """The globe is on screen at once, says "Language" in English too, and opens a list of the five languages that
+    fits the screen and closes with Escape, with a press elsewhere and with the language already in use."""
+    visible = lambda: page.is_visible('#langL')  # noqa: E731
+    label = page.get_attribute('[data-langopen]', 'aria-label') or ''
+    check('Language' in label, f'{name}: the globe is called {label}')
+    for width in (390, 320):
+        page.set_viewport_size({'width': width, 'height': 844})
+        box = page.locator('[data-langopen]').bounding_box()
+        check(box['width'] >= 44 and box['height'] >= 44 and box['y'] + box['height'] < 420, f'{name}, {width} wide: the globe is at {box}')
+        check(not visible(), f'{name}: the language list is open from the start')
+        page.click('[data-langopen]')
+        check(page.locator('#langL [data-lang]').count() == 5 and visible(), f'{name}: the globe does not open five languages')
+        check(page.locator(f'#langL [data-lang="{lang}"][aria-checked=true]').count() == 1, f'{name}: current language not marked')
+        page.screenshot(path=str(OUT / f'{lang}_globe_{width}.png'))
+        wide = page.evaluate("""() => [...document.querySelectorAll('.topbar, .topbar *, .obb > div:first-child *, #langL, #langL *')].filter((e) => {
+          const r = e.getBoundingClientRect(); return r.width && !e.closest('svg') && (r.left < -1 || r.right > innerWidth + 1) }).map((e) => e.className)""")
+        check(not wide, f'{name}, {width} wide: outside the screen: {wide}')
+        hidden = page.evaluate("""() => [...document.querySelectorAll('#langL [data-lang]')].filter((e) => { const r = e.getBoundingClientRect();
+          return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) !== e }).map((e) => e.dataset.lang)""")
+        check(not hidden, f'{name}, {width} wide: languages covered by something else: {hidden}')
+        over = page.evaluate("""() => { const a = document.querySelector('.topbar .brand'), b = document.querySelector('.topbar .tbend');
+          if (!a || !b) return false; const r = a.getBoundingClientRect(), q = b.getBoundingClientRect(); return r.left < q.right && q.left < r.right }""")
+        check(not over, f'{name}, {width} wide: the top bar overlaps itself')
+        page.keyboard.press('Escape')
+        check(not visible(), f'{name}: Escape does not close the language list')
+        page.click('[data-langopen]')
+        page.evaluate('document.body.click()')
+        check(not visible(), f'{name}: a press elsewhere does not close the language list')
+        page.click('[data-langopen]')
+        page.click(f'#langL [data-lang="{lang}"]')
+        check(not visible(), f'{name}: choosing the same language does not close the list')
+    page.set_viewport_size({'width': 390, 'height': 844})
+
+
+def check_splash(browser, lang, check):
+    """The loading screen shows the logo, the name and the tag line on its own background, in both themes: nothing
+    with a background or a frame of its own behind them (a style of the game once drew a card there)."""
+    for theme in ('dark', 'light'):
+        page = browser.new_page(viewport={'width': 390, 'height': 844})
+        page.goto(URL)
+        page.evaluate('([k, v]) => localStorage.setItem(k, JSON.stringify(v))', [KEY, {'lang': lang, 'theme': theme}])
+        page.goto(URL + '?splash')
+        got = page.evaluate("""() => { const s = document.getElementById('splash'); if (!s) return null;
+          const c = s.querySelector('.sc'), g = getComputedStyle(c), w = getComputedStyle(s.querySelector('.wm'));
+          return { bg: g.backgroundColor, shadow: g.boxShadow, same: w.color === getComputedStyle(s).color, gap: g.padding,
+            holds: [...c.children].every((e) => e.offsetTop - c.offsetTop + e.offsetHeight <= c.offsetHeight || e.offsetTop + e.offsetHeight <= c.offsetHeight) } }""")
+        page.screenshot(path=str(OUT / f'{lang}_splash_{theme}.png'))
+        check(got == {'bg': 'rgba(0, 0, 0, 0)', 'shadow': 'none', 'same': True, 'gap': '0px', 'holds': True}, f'splash, {theme}: {got}')
+        page.close()
+
+
 def check_first_screen(browser, lang, check):
     """A new visitor gets the phone's language, can change it on the first screen, and keeps it after
-    onboarding; a profile saved before languages existed stays Hebrew; "I have a class code" opens the
+    onboarding; a profile saved before languages existed stays Hebrew; the globe opens the languages; "I have a class code" opens the
     student's join form."""
     ctx = browser.new_context(viewport={'width': 390, 'height': 844}, locale=LOCALES[lang])
     page = ctx.new_page()
     page.goto(URL)
     settle(page)
     check(page.evaluate('document.documentElement.lang') == lang, f'first screen: phone language {LOCALES[lang]} not used')
-    check(page.locator('#app .oblang [data-lang]').count() == 5, 'first screen: no language row')
-    check(page.locator(f'#app .oblang [data-lang="{lang}"][aria-checked=true]').count() == 1, 'first screen: current language not marked')
+    globe_list(page, lang, check, 'first screen')
     page.screenshot(path=str(OUT / f'{lang}_first_screen.png'), full_page=True)
     axe_here(page, lang, check, 'first screen')
     target = 'ar' if lang == 'en' else 'en'
-    reloaded(page, lambda: page.click(f'#app .oblang [data-lang="{target}"]'))
+    page.click('[data-langopen]')
+    reloaded(page, lambda: page.click(f'#langL [data-lang="{target}"]'))
+    check(not page.is_visible('#langL'), 'first screen: the language list stays open after a choice')
     got = page.evaluate('[document.documentElement.lang, !!document.querySelector("#app #play .pt")]')
     check(got == [target, True], f'first screen: language change lost or the game gone: {got}')
     to_onboarding(page)
-    check(page.locator('#app .ob .oblang [data-lang]').count() == 5, 'first screen: no language row in onboarding')
+    globe_list(page, target, check, 'onboarding')
     for _ in range(3):
         page.click('[data-obnext]')
         settle(page)

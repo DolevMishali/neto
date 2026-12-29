@@ -66,7 +66,7 @@ GAMES.sort = {
     } else {
       p.deck.push(n);
       playMiss(p, [k], [bin]);
-      old.classList.add('back');
+      old.classList.add('sunk');
     }
     // the next card is on the table at once, under the one that leaves
     const deck = playEl('.deck');

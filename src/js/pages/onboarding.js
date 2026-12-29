@@ -67,7 +67,7 @@ function obPage() {
   app.innerHTML = `<section class="ob">
   <div class="obtop"><button class="bk" data-obback="1" aria-label="חזרה" style="visibility:${st ? 'visible' : 'hidden'}">${SV('M9 6l6 6-6 6', 2.2)}</button>
    <div class="obbars" role="progressbar" aria-label="שלב בהיכרות" aria-valuemin="1" aria-valuemax="3" aria-valuenow="${st + 1}">${bars}</div><span class="n">${st + 1}/3</span></div>
-  <div class="obb">${st === 0 && !OB.edit ? `<div style="display:flex;align-items:center;gap:12px;margin-bottom:6px"><span class="wl">${LOGO}</span><b style="font-size:1.1rem">ברוכים הבאים לנטו</b></div><div class="oblang"><p class="slbl" id="obLang">שפה</p>${langPick('obLang')}</div>` : ''}${body}</div>
+  <div class="obb">${st === 0 && !OB.edit ? `<div style="display:flex;align-items:center;gap:12px;margin-bottom:6px"><span class="wl">${LOGO}</span><b style="font-size:1.1rem">ברוכים הבאים לנטו</b><span style="margin-inline-start:auto">${langGlobe()}</span></div>` : ''}${body}</div>
   <div class="obf"><button class="big-btn" data-obnext="1">${st < 2 ? 'המשך' : OB.edit ? 'שמירה' : 'בואו נתחיל'}</button>${OB.edit ? '' : `<button class="skip" data-obskip="1">${st < 2 ? 'דלג' : 'דלג, אראה את הכול'}</button>`}${st === 0 && !OB.edit ? '<button class="clsin" data-clsjoin="1">יש לי קוד כיתה</button>' : ''}<p class="obnote">נשמר רק במכשיר שלך. אפשר לשנות בכל רגע בפרופיל.</p></div>
  </section>`;
   logoMotion(app);
