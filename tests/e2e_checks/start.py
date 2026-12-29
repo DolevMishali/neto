@@ -1,5 +1,5 @@
 """A first visit: onboarding, age, language, and what the home page shows by age."""
-from .common import KEY, LOCALES, OUT, URL, axe_here, on_onboarding, profile, reloaded, seed, settle, stored, to_onboarding
+from .common import KEY, LOCALES, OUT, URL, axe_here, on_onboarding, profile, reloaded, seed, settle, still, stored, to_onboarding
 
 
 def check_onboarding(browser, lang, check):
@@ -81,6 +81,7 @@ def globe_list(page, lang, check, name):
     check('Language' in label, f'{name}: the globe is called {label}')
     for width in (390, 320):
         page.set_viewport_size({'width': width, 'height': 844})
+        still(page)
         box = page.locator('[data-langopen]').bounding_box()
         check(box['width'] >= 44 and box['height'] >= 44 and box['y'] + box['height'] < 420, f'{name}, {width} wide: the globe is at {box}')
         check(not visible(), f'{name}: the language list is open from the start')

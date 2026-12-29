@@ -1309,8 +1309,9 @@ html[dir=ltr] .play .rungs li.in::before{transform-origin:left}
 @keyframes glow{50%{box-shadow:0 0 0 5px #f5b400}}
 @keyframes spark{0%{transform:translate(0,0) scale(1)}100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
 /* the language choice as a globe (first screen and onboarding); the list opens under it */
-.tbend{display:flex;align-items:center;gap:12px}
+.tbend{position:relative;display:flex;align-items:center;gap:12px}
 .langw{position:relative;flex:none}
+.tbend .langw{position:static}
 .langb{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:12px;background:var(--tile);color:var(--ink)}
 .langb svg{width:24px;height:24px}
 .langl{position:absolute;z-index:20;top:52px;inset-inline-end:0;width:11rem;padding:6px;border-radius:14px;background:var(--soft);box-shadow:0 14px 34px rgba(5,6,14,.5),0 0 0 1px var(--line)}
