@@ -10348,7 +10348,7 @@
 " <a href=\"#terms\">תנאי שימוש ופרטיות</a> · <a href=\"#privacy\">מקורות המידע</a> · <a href=\"#a11y\">הצהרת נגישות</a></span></p>\n <button class=\"rowlink\" data-about=\"1\"><span>אודות נטו</span>": " <a href=\"#terms\">Terms of use and privacy</a> · <a href=\"#privacy\">Sources</a> · <a href=\"#a11y\">Accessibility statement</a></span></p>\n <button class=\"rowlink\" data-about=\"1\"><span>About Neto</span>",
 "</button>\n <p class=\"disc\">נטו · התוכן נבדק לאחרונה ב{{V}}</p>": "</button>\n <p class=\"disc\">Neto · Content last reviewed {{V}}</p>",
 "</dl><p class=\"mut\">הפרטים לא כוללים שם, תשובות או התקדמות. שום דבר לא נשלח לבד.</p>": "</dl><p class=\"mut\">The details don't include your name, answers or progress. Nothing is sent by itself.</p>",
-"<p class=\"stg\">אתר בדיקות · משתמשים מומצאים בלבד</p>": "<p class=\"stg\">Test site · made-up users only</p>",
+"<p class=\"testsite\">אתר בדיקות · משתמשים מומצאים בלבד</p>": "<p class=\"testsite\">Test site · made-up users only</p>",
 "אודות נטו": "About Neto",
 "גרסה": "Version",
 "מזהה": "ID",
