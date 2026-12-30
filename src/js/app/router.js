@@ -32,8 +32,13 @@ function route() {
 }
 function draw(h) {
   header();
+  if (ACCT) {
+    if (accGate(h)) return; // sign-in and the first-time notice come before every screen
+    accFeatures();
+    if (!featOn(h === 'cls-admin' ? 'class' : h)) h = ''; // switched off for this user: the home page
+  }
   // the account tool for Neto staff opens by its address in both modes; nothing links to it
-  if (clsOn() || h === 'cls-admin') return classRoute(h);
+  if (featOn('class') && (clsOn() || h === 'cls-admin')) return classRoute(h);
   document.body.classList.remove('clsm', 'clsboard');
   if (S.ageSet == null && h !== 'settings' && h !== 'a11y' && h !== 'privacy' && h !== 'terms') {
     OB.step = OB.step || 0;

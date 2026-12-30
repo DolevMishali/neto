@@ -26,6 +26,7 @@ window.addEventListener('hashchange', route);
 }
 if (checkAch().length) save(); // record achievements already earned, without celebrating them
 route();
+if (sb && UID) syncNow();
 /* ===== splash ===== */
 (function () {
   const sp = $('splash');
@@ -115,7 +116,9 @@ window.NETO = {
   },
   // nothing is about to change by itself: no screen transition, closing sheet or unsaved change
   // (an open sheet counts as busy only while it moves). Tests wait for this instead of a fixed time.
-  idle: () => !TRANS && !STORE.t && !SHEETS,
+  idle: () => !TRANS && !STORE.t && !SHEETS && !SYNC.run && !SYNC.t,
+  // accounts: ask now whether a newer version is up (account/update.js)
+  update: () => updCheck(true),
   back: () => {
     if (!$('chat').hidden) {
       closeChat();

@@ -1,0 +1,7 @@
+// Hosting of the accounts build on Cloudflare: static files only, no server code.
+// Published only by GitHub (.github/workflows/release.yml), after the owner's approval: docs/release.md
+{
+  "name": "neto-pilot",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist-accounts" }
+}

@@ -8,20 +8,25 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
+    extra = ()  # more headers, as (name, value)
+
     def end_headers(self):
         self.send_header('Cache-Control', 'no-store')
+        for name, value in self.extra:
+            self.send_header(name, value)
         super().end_headers()
 
     def log_message(self, *args):
         pass
 
 
-def serve(folder):
+def serve(folder, extra=()):
     """Serve the folder on a free port of this machine and return its address. The checks open the app from a server,
     as users do (the web page and the APK are both https). When a page opened as a file reads localStorage early in its
     load, Chromium at times gives it an empty one after a reload, even on a page with no code of ours, and what was
     saved is gone: about 1 in 350 reloads of the app, and none in thousands from a server (measured 27.12.2026)."""
-    server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=str(folder)))
+    # Python's own queue holds 5 connections: with a few browsers at once the next one was refused
+    server = type('Server', (http.server.ThreadingHTTPServer,), {'request_queue_size': 128})(('127.0.0.1', 0), functools.partial(type('Served', (Quiet,), {'extra': extra}), directory=str(folder)))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     return f'http://127.0.0.1:{server.server_port}/'
 
@@ -141,7 +146,7 @@ def axe_here(page, lang, check, name):
         return
     page.emulate_media(reduced_motion='reduce')
     still(page)
-    page.add_script_tag(content=AXE.read_text(encoding='utf-8'))
+    page.evaluate(AXE.read_text(encoding='utf-8') + ';0')
     res = page.evaluate("""() => axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } })
       .then(r => r.violations.map(v => ({ id: v.id, impact: v.impact, t: v.nodes.slice(0, 3).map(n => n.target.join(' ')).join('; ') })))""")
     for v in res:

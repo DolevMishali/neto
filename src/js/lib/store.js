@@ -1,9 +1,22 @@
 // State S and its persistence in localStorage.
 /* ===== store: versioned, validated local persistence with debounced writes =====
    Everything lives in this browser only (localStorage, one key). Schema 2 adds v, ach (achievements)
-   and mdue (review due dates); older data loads unchanged. If storage is blocked, progress stays in memory. */
-const STORE_KEY = 'shekel-v1',
-  SCHEMA = 2;
+   and mdue (review due dates); older data loads unchanged. If storage is blocked, progress stays in memory.
+   The accounts build (ACC, see i18n/build.py) keeps one key per signed-in user, and account/sync.js sends it to
+   the server. Which user it is, the language and the theme are in DEV_KEY, which the page reads before the app. */
+const SCHEMA = 2;
+const ACCT = typeof ACC === 'undefined' ? null : ACC;
+const DEV_KEY = 'neto-dev';
+function devRead() {
+  try {
+    return Object(JSON.parse(localStorage.getItem(DEV_KEY) || '{}'));
+  } catch (e) {
+    return {};
+  }
+}
+const devUid = () => (/^[0-9a-f-]{36}$/.test(devRead().uid) ? devRead().uid : null);
+const UID = ACCT ? devUid() : null;
+const STORE_KEY = !ACCT ? 'shekel-v1' : UID ? 'neto-u-' + UID : 'neto-out';
 // lang: the language the page opened in (LANG, injected by the build: the stored choice, or for a new
 // visitor the phone's language when Neto has it)
 /** @type {State} */
@@ -16,7 +29,8 @@ let S = {
   theme: 'auto',
   lang: typeof LANG === 'string' ? LANG : 'he',
 };
-const STORE = { mem: false, t: 0, raw: null };
+// off: the user is leaving, nothing more is written; saved: called after each write (accounts)
+const STORE = { mem: false, t: 0, raw: null, off: false, saved: () => {} };
 /* Checks for stored data. What is stored can come from a backup file, so it is not trusted: values of S are
    written into HTML and used in calculations. A check returns the clean value, or undefined to drop it. */
 const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
@@ -188,6 +202,7 @@ function adopt(raw) {
 // the same tab: switching language or class mode reloads the page, and the choice must not be lost.
 const HANDOFF = 'neto-s:';
 function handoff(raw) {
+  if (ACCT) return; // the name of the window can be read by the next site opened in it
   try {
     if (raw) window.name = HANDOFF + raw;
     else if (String(window.name).startsWith(HANDOFF)) window.name = '';
@@ -195,7 +210,7 @@ function handoff(raw) {
 }
 (function load() {
   let raw = null;
-  const kept = String(window.name).startsWith(HANDOFF) ? window.name.slice(HANDOFF.length) : null;
+  const kept = !ACCT && String(window.name).startsWith(HANDOFF) ? window.name.slice(HANDOFF.length) : null;
   try {
     raw = localStorage.getItem(STORE_KEY);
   } catch (e) {
@@ -212,6 +227,10 @@ function handoff(raw) {
   adopt(STORE.mem && kept ? kept : raw);
   STORE.raw = raw; // what storage holds, so changedElsewhere() does not take it for a newer copy
 })();
+if (ACCT) {
+  S.lang = typeof LANG === 'string' ? LANG : 'he';
+  S.theme = S_SHAPE.theme(devRead().theme) || 'auto';
+}
 // If the stored value changed behind our back (another tab, an import, a test), that newer data wins:
 // adopt it instead of overwriting it with this page's older copy. Our own unsaved debounced change is
 // small by design (lesson results are saved immediately), so dropping it is the safe side.
@@ -226,6 +245,8 @@ function changedElsewhere() {
 function flush() {
   clearTimeout(STORE.t);
   STORE.t = 0;
+  // signed out, or another user signed in, in another tab: this page's state must not come back
+  if (ACCT && !STORE.mem && (STORE.off || devUid() !== UID)) return;
   const ext = changedElsewhere();
   if (ext) {
     adopt(ext);
@@ -233,10 +254,14 @@ function flush() {
   }
   try {
     const raw = JSON.stringify(S);
-    localStorage.setItem(STORE_KEY, raw);
-    STORE.raw = raw;
+    if (ACCT) localStorage.setItem(DEV_KEY, JSON.stringify({ uid: UID, lang: S.lang, theme: S.theme }));
+    if (!ACCT || UID) {
+      localStorage.setItem(STORE_KEY, raw);
+      STORE.raw = raw;
+    }
     STORE.mem = false;
     handoff(null);
+    STORE.saved();
   } catch (e) {
     STORE.mem = true;
     handoff(JSON.stringify(S));

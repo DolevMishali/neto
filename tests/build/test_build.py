@@ -79,6 +79,29 @@ class Markup(unittest.TestCase):
         self.assertNotIn('</script>', build.js_json(['</script>']))
 
 
+class Accounts(unittest.TestCase):
+    URL = 'https://x.supabase.co'
+
+    def test_a_secret_key_is_refused(self):
+        old = lambda role: 'x.' + build.base64.urlsafe_b64encode(json.dumps({'role': role}).encode()).decode().rstrip('=') + '.x'  # noqa: E731
+        for key in ('sb_secret_abc', old('service_role'), 'abc', ''):
+            with self.assertRaises(SystemExit):
+                build.accounts_config({'NETO_SUPABASE_URL': self.URL, 'NETO_SUPABASE_KEY': key})
+        for key in ('sb_publishable_abc', old('anon')):
+            self.assertEqual(build.accounts_config({'NETO_SUPABASE_URL': self.URL, 'NETO_SUPABASE_KEY': key}), {'url': self.URL, 'key': key})
+
+    def test_half_an_environment_is_not_filled_in_from_the_file(self):
+        for env in ({'NETO_SUPABASE_URL': self.URL}, {'NETO_SUPABASE_KEY': 'sb_publishable_abc'},
+                    {'NETO_SUPABASE_URL': '', 'NETO_SUPABASE_KEY': 'sb_publishable_abc'}):
+            with self.assertRaises(SystemExit):
+                build.accounts_config(env)
+
+    def test_the_public_app_has_no_accounts(self):
+        page = build.build_files(Files.PAGE, build.Strings({'en': {}}))['index.html']
+        self.assertIn('ACC=null', page)
+        self.assertNotIn('supabase.co', page)
+
+
 class Files(unittest.TestCase):
     PAGE = ('<head><title>שלום</title></head>\n<body>\n<!-- fail: x -->\n<div id="fail">תקלה</div>\n<!-- /fail -->\n'
             '<p>בית</p>\n<script>\n{\na(\'כן\');\n}\n</script>\n</body>')

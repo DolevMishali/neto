@@ -17,6 +17,22 @@ def check_pages(page, lang, check):
         page.screenshot(path=str(OUT / f'{lang}_{name}.png'), full_page=True)
 
 
+def check_about(page, lang, check):
+    """the version and its details, without anything personal"""
+    page.goto(URL + '#profile')
+    still(page)
+    page.click('[data-about]')
+    page.wait_for_selector('.sheet .abl')
+    text = page.inner_text('.sheet .abl')
+    build = page.evaluate('() => BUILD')
+    check(build in text and 'UTC' in text, f'about: no version: {text}')
+    # the sheet slides in with a spring of our own, not a CSS animation
+    page.wait_for_function("() => document.querySelector('.sheet').style.transform === 'translateY(0px)'")
+    page.screenshot(path=str(OUT / f'{lang}_about.png'))
+    page.click('.sheet [data-shno]')
+    page.wait_for_selector('.sheet', state='detached')
+
+
 def check_fresh(page, check):
     """the "new" and "coming soon" tags (src/js/ui/fresh.js) show where they should"""
     page.goto(URL + '#tools')

@@ -76,6 +76,7 @@ function profilePage() {
  }).join('')}</ul>
  ${saved.length ? `<div class="sech"><h2>רילס ששמרת</h2></div>${saved.map((r) => `<button class="rowlink" data-reelgo="${r.id}"><span>${r.title}</span>${CHEV}</button>`).join('')}` : ''}
  ${STORE.mem ? `<p class="flagline">${SV(FLAG.warn, 2.2)}הדפדפן הזה לא מאפשר שמירה. ההתקדמות תישמר רק עד שהדף ייסגר.</p>` : ''}
+ ${ACCT ? accProfile() : ''}
  <h2 class="lbl" id="setH">הגדרות ונגישות</h2>
  <h3 class="slbl" id="setClass">מצב כיתה</h3>
  <button class="rowlink" data-clsmode="1"><span class="lt"><b>מעבר למצב כיתה</b><small>למורים ולתלמידים בשיעור: המורה פותח/ת כיתה, התלמידים נכנסים עם קוד</small></span>${CHEV}</button>
@@ -104,8 +105,9 @@ function profilePage() {
    .join('')}<span>ככה ייראה הטקסט</span></div>
  ${backupHTML()}
  <button class="rowlink" data-reset="1" style="color:var(--bad)"><span>איפוס התקדמות</span></button>
- <p class="privl">${IC.lock}<span>הכול נשמר רק במכשיר שלך. <a href="#terms">תנאי שימוש ופרטיות</a> · <a href="#privacy">מקורות המידע</a> · <a href="#a11y">הצהרת נגישות</a></span></p>
- <p class="disc">נטו · גרסה 2.0 · התוכן נבדק לאחרונה ב{{V}}</p>`);
+ <p class="privl">${IC.lock}<span>${ACCT ? 'ההתקדמות נשמרת בחשבון שלך.' : 'הכול נשמר רק במכשיר שלך.'} <a href="#terms">תנאי שימוש ופרטיות</a> · <a href="#privacy">מקורות המידע</a> · <a href="#a11y">הצהרת נגישות</a></span></p>
+ <button class="rowlink" data-about="1"><span>אודות נטו</span>${CHEV}</button>
+ <p class="disc">נטו · התוכן נבדק לאחרונה ב{{V}}</p>`);
 }
 app.addEventListener('click', (e) => {
   const bt = e.target.closest('[data-bigset]');

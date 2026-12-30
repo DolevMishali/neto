@@ -19,6 +19,7 @@ src/js/               The app script, split by area (Hebrew only). Load order = 
   lesson/             Lesson player, finish screen, sample payslip doc + tour, review
   app/                errors.js (error screen), router.js (route()), boot.js (window.NETO, startup)
 types/                app.d.ts: types of S, lessons, RATES and the injected names, for `npm run typecheck` (tsconfig.json)
+supabase/             Accounts build: database migrations and the admin function (see "Accounts build")
 i18n/                 Build step that produces the app in Hebrew, English, Arabic, Russian and Amharic
   build.py            src/ -> dist/index.html, app.js, lang/<code>.js (inlines local CSS, extracts Hebrew strings, swaps in _t(id))
   srcload.py          Reads src/index.html with local CSS inlined and src/js files joined into one script (used by build + extract)
@@ -84,6 +85,27 @@ Also: `npm run lint` (ESLint, incl. src/js), `npm run format` (Prettier, src/js;
 - More languages: `i18n/<code>.json` (same Hebrew keys as `dict.json`) for each code in `EXTRA` in `build.py` (now `ar`, `ru`, `am`). The build checks each one like `dict.json` (output under `[code]`; `--prune` prunes them too). `RTL` in `build.py` lists right-to-left languages (`he`, `ar`); every other language gets `dir=ltr`. To add a language: add its json, its code to `EXTRA` (and `RTL` if needed), its name to the language picker in `pages/profile.js`, its date locale to `DATE_LOC` there, a font rule in `styles.css` if the script needs one, and a CI e2e run.
 - Arabic uses Noto Sans Arabic and Amharic Noto Sans Ethiopic (bundled in `public/fonts/`, declared in `src/fonts.css`, applied by `html[lang=..]` rules in `styles.css`). The app loads nothing from outside servers; keep it that way.
 - `tests/e2e.py <lang>` also checks `lang`/`dir`, reports Hebrew letters left on screen, and runs axe-core (WCAG 2.1 A/AA) on the main screens when `node_modules/axe-core` is installed; serious and critical findings fail. It is a dev dependency (`npm ci`).
+
+## Accounts build (closed pilot)
+
+The same source has a second build with user accounts: `npm run build:accounts` → `dist-accounts/`. In it `ACC` (address and publishable key of the Supabase project, from `accounts.json`: `production`, or `staging` with `npm run build:staging`; `NETO_SUPABASE_URL`/`NETO_SUPABASE_KEY` override it) is set and `ACCT` is true; in the public app and the APK `ACC` is null, nothing is sent and nothing changes. Setup steps: `docs/setup.md`.
+
+- `supabase/migrations/` tables, row rules and functions: **every permission is decided there**. `supabase/functions/admin/` the steps that need the secret key. Tests on an in-memory Postgres: `npm run test:db`.
+- `src/js/account/` sign-in, sync, account part of the profile. `src/js/lib/sync.js` the pure merge (`mergeState`: three-way, against the last synced state). A new key of `S` that both devices may change needs a rule there only if "this device wins" is wrong for it; a key that must not leave the device goes in `SYNC_DEVICE` (and in the SQL). The budget and the answers in the tools (`bud, rf, rg, ev, mq, mt`) stay on the device for everybody: the server strips them too.
+- Users sign in with a user name; `@neto.invalid` and a fixed password beginning are added for Supabase, the same in `client.js` and in the admin function.
+- A new tool route needs a row in `public.features` (a new migration); `tests/unit/features.test.mjs` checks it. Switching a feature off only hides it.
+- Texts that say where data is kept must be true in both builds: use `ACCT`.
+- `src/admin/` the admin page (`/admin`, Hebrew only, not in the i18n build) and the admin's password recovery (`/recovery`).
+- The short game's `S.gm` is merged by `mergeGame` in `lib/sync.js`: a coin or star is never lost. Code that replaces `S.gm` calls `playKeep(was)`, so a round in the middle goes on.
+- A save carries `sv` (`syncStamp`), so a save whose answer was lost is never counted twice. An open page moves to a newer build by itself (`account/update.js`), only on the main lists; a new screen that keeps unsaved input must not be added to `updSafe`.
+- Releasing the pilot (`docs/release.md`): `npm run preview` puts the PR on the test site (`preview.yml`), then merge, then `npm run release:pilot` starts `release.yml`, which waits for the owner's approval. Only content that passed on the test site can go up, and a merge publishes nothing. `npm run release:status`, `rollback:pilot` and `doctor` are in `scripts/neto.mjs`. What was tested and what is live is kept as GitHub deployments (`scripts/releases.mjs`). Never publish from a computer and never run SQL by hand in production.
+- Every build carries `version.json` (`scripts/version.mjs`), shown in the "about" sheet (`pages/about.js`).
+- Every PR runs the job `gate`: `npm run release:gate -- --live <commit>` (`scripts/release-gate.mjs`) puts the new version next to the live one: `tests/compat/schema.mjs` (new migrations under the live version), `tests/compat/state.mjs` (saved data and storage names), `tests/e2e_transition.py` (open pages of both versions), `tests/e2e_upgrade.py`. It passes or stops; never add a list of known failures or a way to confirm one away.
+- A migration is a new file that only adds; the database goes first, then the site. A new key of `S` goes in `tests/fixtures/state.mjs`.
+- When the live version can't live with the new one: raise `CLIENT_V` in `client.js` and `private.client.min_v` (a new migration) in the same PR. The server then refuses saves of older pages (`NT001`); they keep what they hold and reload (`syncOld`). Reading `S`, `neto-m-` and `sv` as older versions left them must go on working: that is what makes the unsent work arrive once.
+- `main` is the only source of both builds. What must not change so that users stay signed in: `docs/release.md`. When something breaks: `docs/emergency.md`. Publish only with the owner's approval; never edit `dist-accounts/` by hand.
+- Browser checks: `python tests/e2e_accounts.py he` against `tests/db/server.mjs`, a local stand-in for Supabase.
+- The repo is public: never commit names of users, a secret key, or a password.
 
 ## Content accuracy (money + law = trust)
 

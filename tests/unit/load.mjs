@@ -9,7 +9,8 @@ const ROOT = path.resolve(import.meta.dirname, '..', '..');
 
 // files: paths under src/js, or { code } to run in between (for example, to change a figure before it is used).
 // ctx: globals the files need besides the language built-ins (for example crypto, btoa).
-export function loadApp(files, names, ctx = {}) {
-  const code = files.map((f) => f.code ?? fs.readFileSync(path.join(ROOT, 'src', 'js', f), 'utf8')).join('\n');
+// root: the repository to read from (another version of the app, tests/compat)
+export function loadApp(files, names, ctx = {}, root = ROOT) {
+  const code = files.map((f) => f.code ?? fs.readFileSync(path.join(root, 'src', 'js', f), 'utf8')).join('\n');
   return vm.runInNewContext(`${code}\n;({${names.join(',')}})`, ctx, { filename: files.filter((f) => !f.code).join('+') });
 }

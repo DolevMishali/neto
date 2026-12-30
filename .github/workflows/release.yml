@@ -1,0 +1,141 @@
+# Publish the pilot: only main, only content that passed on the test site, only after an approval.
+# Started by hand: npm run release:pilot, or npm run rollback:pilot. A merge by itself publishes nothing.
+# Order: database, admin function, site, a look from the outside. A step that fails stops the ones after it.
+name: Release pilot
+run-name: "${{ inputs.back_to && 'Go back' || 'Release' }}"
+on:
+  workflow_dispatch:
+    inputs:
+      back_to: { description: 'Only to go back: the full commit of a version that was live', required: false, type: string }
+
+permissions:
+  contents: read
+
+concurrency: { group: pilot-release, cancel-in-progress: false }
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { contents: read, deployments: read, checks: read }
+    outputs: { sha: '${{ steps.plan.outputs.sha }}', live: '${{ steps.plan.outputs.live }}', db: '${{ steps.plan.outputs.db }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: What would change (shown on the page of this run)
+        id: plan
+        env: { GH_TOKEN: '${{ github.token }}', BACK_TO: '${{ inputs.back_to }}' }
+        run: node scripts/release-plan.mjs
+
+  build:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs: { sum: '${{ steps.sum.outputs.sum }}' }
+    env: { SHA: '${{ needs.check.outputs.sha }}', LIVE: '${{ needs.check.outputs.live }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/checkout@v4 # the version that goes up; when going back, not the same as main
+        with: { ref: '${{ needs.check.outputs.sha }}', path: up, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13', cache: pip, cache-dependency-path: requirements-dev.txt }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Next to the version that is live
+        if: ${{ !inputs.back_to }}
+        run: |
+          pip install -r requirements-dev.txt && python -m playwright install --with-deps chromium
+          npm run release:gate -- --live "$LIVE"
+      - name: An older version, with the database as it is now
+        if: ${{ inputs.back_to }}
+        run: |
+          node tests/compat/schema.mjs up | tee out.txt
+          grep -qx 'LIVE together' out.txt || { echo '::error::The database no longer takes saves of that version'; exit 1; }
+          node tests/compat/state.mjs up
+      - name: Build, once, with the settings of production
+        run: |
+          cd up && npm ci && npm run build:accounts && cd ..
+          node scripts/check-pilot.mjs production up
+      - id: sum
+        run: echo "sum=$(node scripts/checksum.mjs up/dist-accounts)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: { name: pilot, path: up/dist-accounts, if-no-files-found: error, retention-days: 7 }
+
+  database:
+    needs: [check, build]
+    if: needs.check.outputs.db == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: pilot-db # asks for an approval; the only place with the keys of the database
+    permissions: { contents: read, deployments: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ needs.check.outputs.sha }}', persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: supabase/setup-cli@v3
+        with: { version: 3.8.0 }
+      - name: Still the newest main (an approval can come hours later)
+        env: { GH_TOKEN: '${{ github.token }}', SHA: '${{ needs.check.outputs.sha }}' }
+        run: '[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$SHA" ] || { echo "::error::main has moved on; nothing was changed"; exit 1; }'
+      - name: Database, then the admin function
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: |
+          ref=$(node scripts/project-ref.mjs production)
+          node scripts/db-history.mjs production
+          supabase db push --dry-run --remote="$ref"
+          supabase db push --remote="$ref" --yes
+          node scripts/db-history.mjs production --done
+          supabase functions deploy admin --remote="$ref" --yes
+      - name: Write down what the database has
+        env: { GH_TOKEN: '${{ github.token }}', SHA: '${{ needs.check.outputs.sha }}' }
+        run: node scripts/releases.mjs record pilot-db-live "$SHA"
+
+  publish:
+    needs: [check, build, database]
+    # the database job is skipped when nothing changed there, and then never had its keys
+    if: >-
+      !cancelled() && needs.check.result == 'success' && needs.build.result == 'success' &&
+      (needs.database.result == 'success' || (needs.database.result == 'skipped' && needs.check.outputs.db == 'false'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: pilot # asks for an approval; the only place with the key of the site
+    permissions: { contents: read, deployments: write }
+    env: { SHA: '${{ needs.check.outputs.sha }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@v4
+        with: { name: pilot, path: dist-accounts }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Exactly the files that were built and checked
+        env: { SUM: '${{ needs.build.outputs.sum }}' }
+        run: '[ -n "$SUM" ] && [ "$(node scripts/checksum.mjs dist-accounts)" = "$SUM" ] || { echo "::error::These are not the files that were built"; exit 1; }'
+      - name: Get wrangler (without its key)
+        run: npm install --prefix "$RUNNER_TEMP/w" --no-save wrangler@4.177.0
+      - name: Publish, if main did not move on
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo '::error::Not set up yet: docs/setup.md'; exit 1; }
+          [ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA" ] || { echo '::error::main has moved on; nothing was published'; exit 1; }
+          # the log of a public repository is public, and wrangler prints the address: keep its output out of it
+          "$RUNNER_TEMP/w/node_modules/.bin/wrangler" deploy --message "$SHA" > "$RUNNER_TEMP/out.txt" 2>&1 || { echo '::error::wrangler failed (output not shown)'; exit 1; }
+      - name: The site serves this build, and the database answers
+        env: { SITE: '${{ secrets.PILOT_URL }}' }
+        run: node scripts/site-check.mjs dist-accounts/version.json --wait
+      - name: Write down what is live
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          node scripts/releases.mjs record pilot-live "$SHA"
+          echo "## עלתה גרסה $(jq -r .version dist-accounts/version.json)" >> "$GITHUB_STEP_SUMMARY"

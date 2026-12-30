@@ -3,12 +3,14 @@
     python i18n/build.py             build, and report dictionary problems
     python i18n/build.py --strict    the same, and fail on any problem (CI)
     python i18n/build.py --prune     also delete dictionary entries the source no longer uses
+    python i18n/build.py --accounts  the version with user accounts, into dist-accounts/ (see accounts_config)
 
 How it works: the page is read as one document (srcload.py). Every Hebrew string in the script becomes
 _t(id), and every Hebrew text or attribute in the body becomes {{id}} inside <template id="shellT">.
 A small script in index.html picks the language and loads only that language's texts, then app.js,
 which fills the template and starts the app.
 """
+import base64
 import hashlib
 import json
 import os
@@ -32,7 +34,7 @@ BRAND, BRAND_KEY = 'נטו', 'נטו\u2060'
 # In index.html, after the markup: picks the language, then loads its texts and the app, in that order. Plain
 # script tags and not fetch(), so the page also opens from a file. Every file carries the build's stamp: a stale
 # copy of one of them (an old cache) would put the wrong text everywhere, so it counts as a failed load.
-LOADER = '''const LANGS=%(langs)s,RTL_LANGS=%(rtl)s,BUILD='%(build)s',FAIL=%(fail)s;
+LOADER = '''const LANGS=%(langs)s,RTL_LANGS=%(rtl)s,BUILD='%(build)s',FAIL=%(fail)s,ACC=%(acc)s;
 const LANG=(()=>{const rd=(r)=>{try{return JSON.parse(r||'{}')}catch(e){return {}}};let v=String(window.name).startsWith('neto-s:')?rd(window.name.slice(7)):null;if(!v)try{v=rd(localStorage.getItem('shekel-v1'))}catch(e){v={}}if(LANGS.includes(v.lang))return v.lang;if(v.ageSet!=null)return 'he';const m={he:'he',iw:'he',en:'en',ar:'ar',ru:'ru',am:'am'};let d=[];try{d=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language]}catch(e){}for(const l of d){const c=m[String(l||'').slice(0,2).toLowerCase()];if(c&&LANGS.includes(c))return c}return 'he'})();
 const RTL=RTL_LANGS.includes(LANG);
 const BK=RTL?'→':'←',FW=RTL?'←':'→';
@@ -42,7 +44,7 @@ document.getElementById('failGo').onclick=()=>location.reload();
 let TEXTS=[];
 const netoTexts=(build,t)=>{if(build!==BUILD)throw new Error('Neto: texts of another build');TEXTS=t};
 const _t=i=>TEXTS[i];
-for(const f of ['lang/'+LANG+'.js','app.js']){const s=document.createElement('script');s.src=f+'?v='+BUILD;s.async=false;s.onerror=()=>{document.getElementById('fail').hidden=false};document.body.appendChild(s)}
+for(const f of [...(ACC?['vendor/supabase.js']:[]),'lang/'+LANG+'.js','app.js']){const s=document.createElement('script');s.src=f+'?v='+BUILD;s.async=false;s.onerror=()=>{document.getElementById('fail').hidden=false};document.body.appendChild(s)}
 '''
 # At the top of app.js: the shell markup, in the chosen language, then the app.
 BOOT = '''if(BUILD!=='%(build)s'||!TEXTS.length)throw new Error('Neto: files of different builds');
@@ -165,8 +167,51 @@ def fill(html, table):
     return re.sub(r'\{\{(\d+)\}\}', lambda m: table[int(m.group(1))], html)
 
 
-def build_files(src, strings):
-    """The files of the app, {path: text}, from the source page with its CSS and scripts inlined."""
+def accounts_config(env=os.environ, target='production'):
+    """Address and publishable key of the Supabase project: from the environment (tests), or accounts.json (production, staging).
+    Both are public, as they are part of the page. A secret key here would open the whole database: refuse it."""
+    if 'NETO_SUPABASE_URL' in env or 'NETO_SUPABASE_KEY' in env:
+        # never filled in from the file: an empty or forgotten one must not turn a test build into the real project's
+        url, key = env.get('NETO_SUPABASE_URL', ''), env.get('NETO_SUPABASE_KEY', '')
+    else:
+        path = os.path.join(ROOT, 'accounts.json')
+        conf = (read_dict(path) if os.path.exists(path) else {}).get(target) or {}
+        url, key = conf.get('url', ''), conf.get('key', '')
+    # http only for a Supabase that runs on this computer (tests)
+    if not re.fullmatch(r'https://[a-z0-9.-]+|http://127\.0\.0\.1:\d+', url):
+        sys.exit(f'accounts: set "url" of "{target}" in accounts.json (https://<project>.supabase.co)')
+    if not key.startswith('sb_publishable_') and jwt_role(key) != 'anon':
+        sys.exit('accounts: "key" must be the publishable key of the project, never a secret one')
+    return {'url': url, 'key': key, **({'staging': True} if target == 'staging' else {})}
+
+
+def headers_file(page, acc):
+    """The _headers file for Cloudflare. Scripts run only from the site itself, plus the page's own inline ones (by
+    hash), and the only outside address the page may talk to is the Supabase project."""
+    inline = re.findall(r'<script(?: id="\w+")?>(.*?)</script>', page, re.S)
+    hashes = ' '.join(f"'sha256-{base64.b64encode(hashlib.sha256(s.encode()).digest()).decode()}'" for s in inline)
+    csp = '; '.join([
+        "default-src 'none'", f"script-src 'self' {hashes}", "style-src 'self' 'unsafe-inline'", "font-src 'self'",
+        "img-src 'self' data: blob:", "media-src 'self'", "worker-src 'self' blob:", f"connect-src 'self' {acc['url']}",
+        "form-action 'none'", "base-uri 'none'", "frame-ancestors 'none'",
+    ])
+    lines = [f'Content-Security-Policy: {csp}', 'X-Content-Type-Options: nosniff', 'Referrer-Policy: no-referrer',
+             'X-Robots-Tag: noindex', 'Permissions-Policy: camera=(), microphone=(), geolocation=()']
+    return '/*\n' + ''.join(f'  {x}\n' for x in lines)
+
+
+def jwt_role(key):
+    """The role inside an old-style Supabase key (anon or service_role)."""
+    try:
+        part = key.split('.')[1]
+        return json.loads(base64.urlsafe_b64decode(part + '=' * (-len(part) % 4))).get('role')
+    except (IndexError, ValueError, AttributeError):
+        return None
+
+
+def build_files(src, strings, acc=None):
+    """The files of the app, {path: text}, from the source page with its CSS and scripts inlined.
+    acc: the Supabase project, for the version with accounts."""
     body = src.index('<body>')
     script = src.index('<script>', body)
     js_start = script + len('<script>')
@@ -183,19 +228,26 @@ def build_files(src, strings):
     title_id = strings.id(re.search(r'<title>(.*?)</title>', src).group(1))
 
     # the stamp changes whenever anything that must fit together does
-    stamp = hashlib.sha256(json.dumps([js, shell, strings.tables], ensure_ascii=False).encode()).hexdigest()[:12]
+    stamp = hashlib.sha256(json.dumps([js, shell, strings.tables, acc], ensure_ascii=False).encode()).hexdigest()[:12]
     loader = LOADER % {
         'langs': js_json(list(strings.tables)),
         'rtl': js_json(sorted(RTL)),
         'build': stamp,
         'fail': js_json({code: fill(fail, t) for code, t in strings.tables.items()}),
+        'acc': js_json(acc),
     }
     page = ''.join([
         src[:body],
         '<body>\n', *styles, '\n<template id="shellT">', shell, '</template>\n',
         '<script>\n', loader, src[js_end:],
     ])
+    if acc:
+        # language and theme come from the device's own key (DEV_KEY in lib/store.js); search engines stay out
+        page = page.replace("'shekel-v1'", "'neto-dev'").replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1)
     files = {'index.html': page, 'app.js': BOOT % {'build': stamp, 'title': title_id} + js}
+    if acc:
+        files['_headers'] = headers_file(page, acc)
+        files['config.js'] = f'const ACC = {js_json(acc)};\n'  # for the admin page (src/admin)
     for code, table in strings.tables.items():
         files[f'lang/{code}.js'] = f"netoTexts('{stamp}',{js_json(table)});\n"
     return files
@@ -221,11 +273,12 @@ def check_dicts(strings, prune):
 
 def main(args):
     strings = Strings({code: read_dict(path) for code, path in dict_paths().items()})
-    files = build_files(load(ROOT), strings)
+    acc = accounts_config(target='staging' if '--staging' in args else 'production') if '--accounts' in args else None
+    files = build_files(load(ROOT), strings, acc)
     problems = check_dicts(strings, prune='--prune' in args)
 
     for name, text in files.items():
-        out = os.path.join(ROOT, 'dist', *name.split('/'))
+        out = os.path.join(ROOT, 'dist-accounts' if acc else 'dist', *name.split('/'))
         os.makedirs(os.path.dirname(out), exist_ok=True)
         with open(out, 'w', encoding='utf-8', newline='\n') as f:
             f.write(text)

@@ -27,6 +27,7 @@ Checks:
   loading      only the language in use is loaded; a file that does not load shows a message and a retry button
   language     the page has the language's lang and direction (rtl for he and ar), and how much
                Hebrew is left on screen in other languages
+  about        which version this is, without anything personal
   play         the short game: a button on the home page opens the choice of three games, each of them opens from there and can be played to the end,
                the board and its words fit the screen, mistakes cost only the coin, a later visit opens another game
   axe          accessibility (WCAG 2.1 A/AA) on the main screens with axe-core, when
@@ -50,7 +51,7 @@ VIEW = {'width': 390, 'height': 844}
 CHECKS = [
     start.check_onboarding, start.check_ages, lessons.check_lesson_moves,
     lessons.check_lessons, lessons.check_persistence,
-    pages.check_pages, lessons.check_lesson_tool_link, pages.check_fresh, pages.check_fast_nav,
+    pages.check_pages, pages.check_about, lessons.check_lesson_tool_link, pages.check_fresh, pages.check_fast_nav,
     pages.check_language, pages.check_axe,
     tools.check_tool_answers, tools.check_slip_terms, tools.check_slip_xray, tools.check_slip_pdf, tools.check_chat_prompt,
     state.check_reloads, state.check_backup, state.check_hostile_state, state.check_crash, state.check_loading, state.check_artifact_download, state.check_two_tabs,
