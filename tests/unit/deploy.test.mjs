@@ -238,3 +238,11 @@ test('doctor: finds what is missing, by names only', () => {
   assert.ok(bad(answer(), { ...conf, production: conf.staging }).includes('שני פרויקטים שונים'));
   assert.ok(bad(() => null, { production: {}, staging: {} }).length > 5);
 });
+// next to a package.json Deno looks only in node_modules, and there is none on Supabase: the function did not start (BOOT_ERROR)
+test('every edge function gets its packages from npm', () => {
+  const dir = path.join(ROOT, 'supabase/functions');
+  for (const f of fs.readdirSync(dir)) {
+    assert.ok(!fs.existsSync(path.join(dir, f, 'package.json')), f);
+    assert.equal(JSON.parse(fs.readFileSync(path.join(dir, f, 'deno.json'), 'utf8')).nodeModulesDir, 'none', f);
+  }
+});

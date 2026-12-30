@@ -171,7 +171,8 @@ def admin_steps(people, check):
     check(code == 200, f'the second factor was not taken: {code}')
     t = up['access_token']
     code, made = fn(make, t)
-    check(code == 200 and made.get('id'), f'the admin function made no user: {code} {made}')
+    if code != 200 or not made.get('id'):  # nothing after this can work
+        raise AssertionError(f'the admin function made no user: {code} {made}')
     people.ids.append(made['id'])
     got = sign_in(name + '@neto.invalid')
     check(rpc('load_me', got['access_token'])[1]['id'] == made['id'], 'the new user cannot start')

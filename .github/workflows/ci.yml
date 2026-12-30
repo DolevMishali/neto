@@ -119,6 +119,9 @@ jobs:
           for i in $(seq 20); do curl -fsS http://localhost:8787/version.json && break; sleep 1; done
           SITE=http://localhost:8787 node scripts/site-check.mjs dist-accounts/version.json
           SITE=http://localhost:8787 python tests/e2e_smoke.py --admin
+      - name: What the admin function wrote (made-up users only)
+        if: failure()
+        run: docker logs --tail 40 supabase_edge_runtime_neto 2>&1 || true
 
   # this version next to the one that is live: the database, saved data, and pages that stay open (docs/release.md)
   gate:

@@ -1,5 +1,7 @@
 // Edge function "admin": connects handler.js to this project's keys. Supabase provides the keys by itself;
 // the only value to set by hand is SITE_ORIGINS (the site's address, more than one separated by commas).
+// deno.json: get packages from npm. Next to a package.json, here or in a folder above, Deno looks only in node_modules,
+// and the function does not start (BOOT_ERROR).
 import { createClient } from 'npm:@supabase/supabase-js@2.121.0';
 import { makeHandler } from './handler.js';
 
