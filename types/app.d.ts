@@ -54,12 +54,15 @@ interface Rate { v: any; t: string; src: string; url: string; eff: string; f?: s
 
 // put in front of the app script by i18n/build.py
 declare const LANG: string;
+/** the accounts build: address and publishable key of the Supabase project; null in the public app */
+declare const ACC: { url: string; key: string } | null;
+declare const BUILD: string;
 declare const BK: string;
 declare const FW: string;
 // the Android wrapper, the Claude artifact frame, pdf.js (loaded when a payslip is read)
 declare const NetoNative: { setTheme(theme: string): void };
 declare const pdfjsLib: any;
-interface Window { NetoNative?: typeof NetoNative; NETO: any; claude?: any; pdfjsLib?: any }
+interface Window { NetoNative?: typeof NetoNative; NETO: any; claude?: any; pdfjsLib?: any; supabase?: any }
 
 // The pages find elements by selector and data-* attributes, and TypeScript can't know which kind of element
 // comes back. These say "an HTML element" instead of repeating a cast at each of the few hundred places.

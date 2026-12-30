@@ -27,6 +27,7 @@ jobs:
       - run: npm run format:check
       - run: npm run typecheck
       - run: npm run test:unit
+      - run: npm run test:db
       - run: npm run test:build
       - run: ruff check .
       - name: Build (fails on any i18n dictionary problem)
@@ -54,6 +55,53 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: 'e2e-screenshots-${{ matrix.lang }}', path: tests/out }
+
+  accounts:
+    name: accounts (${{ matrix.lang }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: lint
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [he, en, ar, ru, am]
+    # a made-up project: the checks route its address to a local server (tests/db/server.mjs)
+    env: { NETO_SUPABASE_URL: 'https://neto-test.supabase.co', NETO_SUPABASE_KEY: sb_publishable_test }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13', cache: pip, cache-dependency-path: requirements-dev.txt }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: pip install -r requirements-dev.txt && python -m playwright install --with-deps chromium
+      - run: npm run build:accounts
+      - run: python tests/e2e_accounts.py ${{ matrix.lang }}
+      - if: matrix.lang == 'he'
+        run: python tests/e2e_restore.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'accounts-screenshots-${{ matrix.lang }}', path: tests/out }
+
+  # this version next to the one that is live: the database, saved data, and pages that stay open (docs/pilot-release.md)
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: lint
+    permissions: { contents: read, deployments: read }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13', cache: pip, cache-dependency-path: requirements-dev.txt }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: pip install -r requirements-dev.txt && python -m playwright install --with-deps chromium
+      - env: { GH_TOKEN: '${{ github.token }}', PILOT_LIVE: "${{ vars.PILOT_LIVE || 'none' }}" }
+        run: |
+          live=$(node scripts/live-commit.mjs)
+          npm run release:gate -- --live "$live"
 
   mobile:
     runs-on: ubuntu-latest
@@ -87,7 +135,7 @@ jobs:
   # one check to require on main, whatever jobs and languages there are
   ci-ok:
     if: always()
-    needs: [lint, e2e, mobile, android]
+    needs: [lint, e2e, accounts, gate, mobile, android]
     runs-on: ubuntu-latest
     steps:
       - name: Every job passed

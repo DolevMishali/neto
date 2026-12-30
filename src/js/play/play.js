@@ -56,7 +56,11 @@ const playMid = (kind) => !!HAND[kind] && HAND[kind].moved && !HAND[kind].over &
 function playSet(gm) {
   const was = S.gm;
   S.gm = gm;
-  Object.values(HAND).forEach((p) => p.state === was && (p.state = gm));
+  playKeep(was);
+}
+// S.gm was replaced: the rounds that were dealt by the one before (was) go on with it
+function playKeep(was) {
+  Object.values(HAND).forEach((p) => p.state === was && (p.state = S.gm));
 }
 const SPEAKER = 'M4 9v6h4l5 4V5L8 9z';
 function playDraw(focus) {

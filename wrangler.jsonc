@@ -1,0 +1,7 @@
+// Hosting of the accounts build on Cloudflare: static files only, no server code.
+// Publish only with the owner's approval: npm run build:accounts, then npx wrangler deploy
+{
+  "name": "neto-pilot",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist-accounts" }
+}

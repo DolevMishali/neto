@@ -42,12 +42,12 @@ function logoMotion(root, t) {
   } catch (e) {}
 }
 let SHEETS = 0; // sheets sliding out now
-// modal bottom sheet: focus trap, Escape, tap outside, drag or flick down to dismiss
+// modal bottom sheet (without o.ok it only offers a way out; its body holds the choices): focus trap, Escape, tap outside, drag or flick down to dismiss
 function sheet(o) {
   const opener = document.activeElement,
     bg = document.createElement('div');
   bg.className = 'sheetbg';
-  bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="grab" aria-hidden="true"></div><h2 id="shT">${o.title}</h2><div class="shb">${o.body}</div><div class="sha"><button class="big-btn${o.danger ? ' danger' : ''}" data-shok="1">${o.ok}</button><button class="big-btn ghost" data-shno="1">ביטול</button></div></div>`;
+  bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="grab" aria-hidden="true"></div><h2 id="shT">${o.title}</h2><div class="shb">${o.body}</div><div class="sha">${o.ok ? `<button class="big-btn${o.danger ? ' danger' : ''}" data-shok="1">${o.ok}</button>` : ''}<button class="big-btn ghost" data-shno="1">ביטול</button></div></div>`;
   document.body.appendChild(bg);
   const sh = bg.firstElementChild,
     bgs = [app, $('tabbar')];
@@ -139,7 +139,7 @@ function sheet(o) {
   sh.addEventListener('pointerup', up);
   sh.addEventListener('pointercancel', up);
   setTimeout(() => {
-    const b = sh.querySelector(o.danger ? '[data-shno]' : '[data-shok]');
+    const b = sh.querySelector(o.danger || !o.ok ? '[data-shno]' : '[data-shok]');
     if (b) b.focus();
   }, 40);
 }

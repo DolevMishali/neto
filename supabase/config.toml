@@ -1,0 +1,21 @@
+# Settings of the Supabase project. The same values are set by hand in the dashboard (docs/accounts-setup.md);
+# this file is the record of what they should be.
+project_id = "neto"
+
+[auth]
+# accounts are made only by the admin
+enable_signup = false
+enable_anonymous_sign_ins = false
+minimum_password_length = 6 # the app puts a fixed beginning before short beta passwords
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+
+[auth.email]
+enable_signup = false
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+
+[functions.admin]
+verify_jwt = true
