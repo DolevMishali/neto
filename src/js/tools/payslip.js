@@ -52,7 +52,7 @@ function slipPage() {
     <button class="linkbtn slipclr" id="slipClear">מחיקת כל מה שהוזן</button>
   </section>
   <section id="slipRes"></section>`;
-  $('slipRes').insertAdjacentHTML('afterend', slipDictHTML());
+  $('slipRes').insertAdjacentHTML('afterend', slipAgentHTML() + slipDictHTML());
   app.querySelector('.tbox').insertAdjacentHTML('afterend', slipXrHTML() || '<div id="slipXr"></div>');
   if (SL.ran) slipResults();
 }
