@@ -1,0 +1,22 @@
+# Once a day: do the live site and its database answer? GitHub writes an email when it fails. Signs nobody in.
+name: Health
+on:
+  schedule: [{ cron: '17 5 * * *' }]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env: { SITE: '${{ secrets.PILOT_URL }}' }
+        run: |
+          [ -n "$SITE" ] || { echo 'PILOT_URL is not set yet: nothing to look at'; exit 0; }
+          node scripts/site-check.mjs || { sleep 60; node scripts/site-check.mjs; }

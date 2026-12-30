@@ -23,11 +23,11 @@ function broken(file, from, to) {
 }
 test('this version next to itself is compatible', () => assert.deepEqual(stateProblems(ROOT), []));
 const BAD = {
-  'another storage name': ['src/js/account/client.js', "storageKey: 'neto-auth'", "storageKey: 'neto-auth2'", /"neto-auth" is now "neto-auth2"/],
+  'another storage name': ['src/js/account/client.js', "storageKey: 'neto-session'", "storageKey: 'neto-session2'", /"neto-session" is now "neto-session2"/],
   'another password beginning': ['src/js/account/client.js', "ACC_PASS = 'neto:'", "ACC_PASS = 'neto2:'", /signed out/],
   'another name for the saved progress': ['src/js/lib/store.js', "'neto-u-' + UID", "'neto-v-' + UID", /neto-u-/],
   'another data version': ['src/js/lib/store.js', 'SCHEMA = 2', 'SCHEMA = 3', /SCHEMA changed/],
-  'a budget of a minor that is sent': ['src/js/lib/sync.js', "SYNC_MINOR = ['bud', ", 'SYNC_MINOR = [', /bud of a minor/],
+  'a budget that is sent': ['src/js/lib/sync.js', "'cls', 'bud', ", "'cls', ", /bud would leave/],
   'points counted once': ['src/js/lib/sync.js', 'xp: mergeSum', 'xp: mergeMax', /points are lost/],
   'a lesson that is lost': ['src/js/lib/sync.js', "'done.*': mergeMax", "'done.*': (b, m, t) => (m && t ? 1 : undefined)", /lesson is lost/],
 };

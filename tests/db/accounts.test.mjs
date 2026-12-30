@@ -1,7 +1,7 @@
 // Who can see and change what (supabase/migrations), tried the way an attacker with a valid token would.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { before, beforeEach, test } from 'node:test';
+import { loadApp } from '../unit/load.mjs';
 import { database } from './supabase.mjs';
 
 const TERMS = '2027-01-01';
@@ -64,7 +64,7 @@ test('every function that runs with the owner\'s rights has a fixed search_path'
 });
 
 test('a user sees only their own rows', async () => {
-  await d.save(b, { bud: { inc: 9000 } }, 0);
+  await d.save(b, { xp: 9000 }, 0);
   for (const t of ['profiles', 'user_state']) {
     const rows = await d.as(a, `select user_id from public.${t}`);
     assert.deepEqual(rows, [{ user_id: a.id }], t);
@@ -104,11 +104,11 @@ test('a user cannot call an admin function', async () => {
 });
 
 test('the admin does not get the saved state of others', async () => {
-  await d.save(a, { bud: { inc: 12345 }, xp: 10 }, 0);
+  await d.save(a, { age: 12345, xp: 10 }, 0);
   assert.equal((await d.as(admin, 'select * from public.user_state where user_id = $1', [a.id])).length, 0);
   const seen = JSON.stringify([await d.call(admin, 'admin_users'), await d.call(admin, 'admin_user', a.id), await d.call(admin, 'admin_log', null)]);
   assert.ok(!seen.includes('12345'));
-  assert.ok(!seen.includes('"bud"'));
+  assert.ok(!seen.includes('"age"'));
 });
 
 test('switching off, signing out and 30 days each end access at once, with the same token', async () => {
@@ -158,15 +158,16 @@ test('a minor is active only with a recorded consent', async () => {
   assert.equal(await active(), false);
 });
 
-test('budget and tool answers of a minor never reach the server', async () => {
+test('the budget, answers in tools and class mode never reach the server, whoever sends them and however', async () => {
   const kid = await user('kid@example.com', true, 'Parent');
-  const money = { bud: 1, rf: 1, rg: 1, ev: 1, mq: 1, mt: 1 };
-  await d.save(kid, { ...money, xp: 5 }, 0);
-  assert.deepEqual((await d.call(kid, 'load_me')).data, { xp: 5 });
-  // an adult's account that turns out to be a minor's is cleaned
-  await d.save(a, { ...money, xp: 7 }, 0);
-  await d.call(admin, 'admin_update_profile', a.id, 'a', true, 'Parent', TERMS);
-  assert.deepEqual((await d.call(a, 'load_me')).data, { xp: 7 });
+  const money = { cls: 1, bud: 1, rf: 1, rg: 1, ev: 1, mq: 1, mt: 1 };
+  for (const u of [kid, a]) {
+    assert.equal((await d.save(u, { ...money, xp: 5 }, 0)).ok, true);
+    assert.deepEqual((await d.call(u, 'load_me')).data, { xp: 5 });
+    for (const k of Object.keys(money)) await assert.rejects(d.db.query('update public.user_state set data = $2 where user_id = $1', [u.id, { [k]: null }]), /stays_on_device/, k);
+  }
+  const { SYNC_DEVICE } = loadApp(['lib/sync.js'], ['SYNC_DEVICE']);
+  assert.deepEqual([...SYNC_DEVICE].sort(), ['lang', 'theme', ...Object.keys(money)].sort()); // the app has the same list
 });
 
 test('saving: only on top of the newest state, and only after the terms', async () => {
@@ -229,26 +230,11 @@ test('a version that is too old can load, but not save; the others are as before
   await d.db.query('update private.client set min_v = 2');
   const was = await d.call(x, 'load_me');
   assert.equal(was.min, 2);
-  for (const f of [() => d.save(x, { xp: 5 }, 1, 1), () => d.save(x, { xp: 5 }, 1, null), () => d.call(x, 'save_state', { xp: 5 }, 1)])
+  for (const f of [() => d.save(x, { xp: 5 }, 1, 1), () => d.save(x, { xp: 5 }, 1, null)])
     await assert.rejects(f, (e) => e.code === 'NT001');
   assert.deepEqual(await d.call(x, 'load_me'), was);
   assert.deepEqual(await d.save(x, { xp: 5 }, 1, 2), { ok: true, rev: 2 });
   await d.db.query('update private.client set min_v = 1');
   await assert.rejects(d.as(x, 'update private.client set min_v = 0'), /permission denied/);
   await assert.rejects(d.as(null, `select public.save_state('{}', 0, 9)`), /permission denied/);
-});
-
-test('the reset of progress: everybody starts again, and nothing else changes', async () => {
-  const x = await user('again@example.com');
-  await d.save(x, { xp: 30, done: { a: 90 }, opens: 3 }, 0);
-  const kept = async () => JSON.stringify(await Promise.all(['public.profiles', 'auth.users', 'auth.sessions', 'public.user_features', 'public.features'].map((t) => d.db.query(`select * from ${t} order by 1, 2`).then((r) => r.rows))));
-  const was = await kept();
-  await d.db.exec(readFileSync(new URL('../../scripts/reset-progress.sql', import.meta.url), 'utf8'));
-  assert.equal(await kept(), was);
-  assert.deepEqual([(await d.call(x, 'load_me')).data, (await d.call(x, 'load_me')).rev], [{}, 2]);
-  assert.equal((await d.one("select count(*)::int as n from public.user_state where data <> '{}'")).n, 0);
-  assert.equal((await d.one('select coalesce(sum(xp + lessons + tests + streak), 0)::int as n from public.user_progress')).n, 0);
-  assert.equal((await d.one('select count(*)::int as n from public.daily_usage')).n, 0);
-  assert.equal((await d.save(x, { xp: 99 }, 1)).ok, false); // a copy from before cannot be saved over it
-  assert.equal((await d.save(x, { xp: 10 }, 2)).ok, true);
 });

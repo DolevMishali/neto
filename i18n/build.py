@@ -167,21 +167,22 @@ def fill(html, table):
     return re.sub(r'\{\{(\d+)\}\}', lambda m: table[int(m.group(1))], html)
 
 
-def accounts_config(env=os.environ):
-    """Address and publishable key of the Supabase project: from the environment (tests), or accounts.json.
+def accounts_config(env=os.environ, target='production'):
+    """Address and publishable key of the Supabase project: from the environment (tests), or accounts.json (production, staging).
     Both are public, as they are part of the page. A secret key here would open the whole database: refuse it."""
     if 'NETO_SUPABASE_URL' in env or 'NETO_SUPABASE_KEY' in env:
         # never filled in from the file: an empty or forgotten one must not turn a test build into the real project's
         url, key = env.get('NETO_SUPABASE_URL', ''), env.get('NETO_SUPABASE_KEY', '')
     else:
         path = os.path.join(ROOT, 'accounts.json')
-        conf = read_dict(path) if os.path.exists(path) else {}
+        conf = (read_dict(path) if os.path.exists(path) else {}).get(target) or {}
         url, key = conf.get('url', ''), conf.get('key', '')
-    if not re.fullmatch(r'https://[a-z0-9.-]+', url):
-        sys.exit('accounts: set "url" in accounts.json (https://<project>.supabase.co)')
+    # http only for a Supabase that runs on this computer (tests)
+    if not re.fullmatch(r'https://[a-z0-9.-]+|http://127\.0\.0\.1:\d+', url):
+        sys.exit(f'accounts: set "url" of "{target}" in accounts.json (https://<project>.supabase.co)')
     if not key.startswith('sb_publishable_') and jwt_role(key) != 'anon':
         sys.exit('accounts: "key" must be the publishable key of the project, never a secret one')
-    return {'url': url, 'key': key}
+    return {'url': url, 'key': key, **({'staging': True} if target == 'staging' else {})}
 
 
 def headers_file(page, acc):
@@ -272,7 +273,7 @@ def check_dicts(strings, prune):
 
 def main(args):
     strings = Strings({code: read_dict(path) for code, path in dict_paths().items()})
-    acc = accounts_config() if '--accounts' in args else None
+    acc = accounts_config(target='staging' if '--staging' in args else 'production') if '--accounts' in args else None
     files = build_files(load(ROOT), strings, acc)
     problems = check_dicts(strings, prune='--prune' in args)
 

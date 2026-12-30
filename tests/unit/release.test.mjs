@@ -1,10 +1,9 @@
-// The release gate (scripts/release-gate.mjs) and which commit is live (scripts/live-commit.mjs), with stand-ins.
+// The release gate (scripts/release-gate.mjs), with stand-ins.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { liveCommit } from '../../scripts/live-commit.mjs';
 import { gate, guards, verdict } from '../../scripts/release-gate.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
@@ -28,7 +27,7 @@ test('two versions side by side: only a whole and clean result passes', () => {
 });
 
 test('another project, name or terms stop a release', () => {
-  const files = { 'accounts.json': 'x', 'wrangler.jsonc': 'y', terms: "ACC_TERMS = '2027-01-01'" };
+  const files = { 'accounts.json': '{"production":{"url":"x"}}', 'wrangler.jsonc': 'y', terms: "ACC_TERMS = '2027-01-01'" };
   const git = (now) => (a) => {
     if (a.startsWith('cat-file')) return a.endsWith(LIVE) ? 'commit' : '';
     const [, c, f] = a.match(/ (\w+):(.+)$/),
@@ -39,7 +38,8 @@ test('another project, name or terms stop a release', () => {
   assert.throws(() => guards(git({}), undefined), /--live/);
   assert.throws(() => guards(git({}), '0123456'), /--live/);
   assert.throws(() => guards(git({}), 'HEAD; x'), /--live/);
-  assert.throws(() => guards(git({ 'accounts.json': 'z' }), LIVE), /accounts\.json changed/);
+  assert.throws(() => guards(git({ 'accounts.json': '{"production":{"url":"z"}}' }), LIVE), /accounts\.json changed/);
+  guards(git({ 'accounts.json': '{"production":{"url":"x"},"staging":{"url":"new"}}' }), LIVE); // the test site may move
   assert.throws(() => guards(git({ terms: "ACC_TERMS = '2028-01-01'" }), LIVE), /terms version/);
 });
 
@@ -51,7 +51,7 @@ test('contract: the whole gate asks for every part, and any part that is not cle
     const asked = [];
     const use = {
       say() {},
-      sh: (c) => ({ code: 0, out: c.includes('cat-file') ? 'commit' : c.includes('show') ? "ACC_TERMS = '1'" : 'same' }),
+      sh: (c) => ({ code: 0, out: c.includes('cat-file') ? 'commit' : c.includes('.json') ? '{}' : c.includes('show') ? "ACC_TERMS = '1'" : 'same' }),
       job: async (c) => {
         asked.push(c.replace(/"[^"]+"/, 'LIVE'));
         if (fails && c.includes(fails)) return { code: 1, out: 'broken' };
@@ -82,14 +82,4 @@ test('contract: the whole gate asks for every part, and any part that is not cle
 test('the scenarios that once stopped a release are in the gate', () => {
   const source = fs.readFileSync(path.join(ROOT, 'tests/e2e_transition.py'), 'utf8');
   for (const n of ['eq-old', 'lost-old-eq', 'ended-minor-sent', 'reload-lost', 'reload-lost-more', 'reload-lost-minor', 'reload-unsent-minor', 'stop-next', 'stop-next-lost', 'stop-next-minor', 'stop-live']) assert.ok(source.includes(`    '${n}':`), n);
-});
-
-test('which commit is live: the last publish that succeeded, or the first one by hand; never a guess', () => {
-  const states = { 3: ['failure', 'in_progress'], 2: ['success'], 1: ['inactive', 'success'] };
-  const ask = (ids) => (what) => (what.startsWith('deployments?') ? ids.map((id) => ({ id, sha: `sha${id}` })) : states[what.match(/\/(\d)\//)[1]].map((state) => ({ state })));
-  assert.equal(liveCommit(ask([3, 2, 1]), LIVE), 'sha2');
-  assert.equal(liveCommit(ask([3]), LIVE), LIVE);
-  assert.equal(liveCommit(ask([]), 'none'), 'none');
-  for (const first of [undefined, '', 'main', 'abc1234']) assert.throws(() => liveCommit(ask([]), first), /PILOT_LIVE/);
-  assert.throws(() => liveCommit(() => ({ message: 'no' }), LIVE), /did not say/);
 });

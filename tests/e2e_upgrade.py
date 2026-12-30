@@ -1,6 +1,6 @@
 """The live version -> this one -> back to the live one -> this one, in one browser at one address: the user stays signed in
-and keeps lessons, points and coins, also a lesson that was not sent when the site was replaced; a minor also keeps the budget
-and the answers in tools, which are on the device only. Made-up users, local server.
+and keeps lessons, points and coins, also a lesson that was not sent when the site was replaced, and the budget and the
+answers in tools, which are on the device only. Made-up users, local server.
 
 usage: python tests/e2e_upgrade.py <dist-accounts of the live version>     both builds with the made-up project
 """
@@ -50,18 +50,18 @@ def play(browser, server, check, minor=False):
     d.enter('kid' if minor else 'dana')
     one = d.lesson(0)
     d.synced()
-    only = E.ONLY_HERE if minor else {}
+    only = E.ONLY_HERE
     d.page.evaluate("""([id, only]) => { const k = 'neto-u-' + id;
       localStorage.setItem(k, JSON.stringify({ ...JSON.parse(localStorage.getItem(k)), ...only })) }""", [u['id'], only])
     d.open()
     d.synced()
 
     def same_person(when):
-        got = d.page.evaluate("() => [JSON.parse(localStorage.getItem('neto-dev')).uid, JSON.parse(localStorage.getItem('neto-auth')).user.id]")
+        got = d.page.evaluate("() => [JSON.parse(localStorage.getItem('neto-dev')).uid, JSON.parse(localStorage.getItem('neto-session')).user.id]")
         check(got == [u['id']] * 2, f'{when}: another account')
         lost = [k for k, v in only.items() if d.state().get(k) != v]
         check(not lost, f'{when}: gone from the device: {lost}')
-        check(not set(only) & set(state()), f"{when}: a minor's answers were sent")
+        check(not set(only) & set(state()), f"{when}: the answers were sent")
     same_person('before')
     old = build()
     d.online = False

@@ -55,7 +55,7 @@ interface Rate { v: any; t: string; src: string; url: string; eff: string; f?: s
 // put in front of the app script by i18n/build.py
 declare const LANG: string;
 /** the accounts build: address and publishable key of the Supabase project; null in the public app */
-declare const ACC: { url: string; key: string } | null;
+declare const ACC: { url: string; key: string; staging?: boolean } | null;
 declare const BUILD: string;
 declare const BK: string;
 declare const FW: string;

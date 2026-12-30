@@ -11,13 +11,12 @@ import { database, migrations } from '../db/supabase.mjs';
 import { GOOD } from '../fixtures/state.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
-const MINOR_ONLY = ['bud', 'rf', 'rg', 'ev', 'mq', 'mt'];
+const DEVICE_ONLY = ['cls', 'bud', 'rf', 'rg', 'ev', 'mq', 'mt'];
 const urlOf = (root) => pathToFileURL(path.join(root, 'supabase/migrations') + path.sep);
 const plain = (x) => JSON.parse(JSON.stringify(x));
 
-// the number a version sends with each save; the version of 27.12.2026 sends none
-export const clientOf = (root) => Number(fs.readFileSync(path.join(root, 'src/js/account/client.js'), 'utf8').match(/^const CLIENT_V = (\d+);$/m)?.[1] ?? 0);
-const saveAs = (d, v, who, data, rev) => (v ? d.save(who, data, rev, v) : d.call(who, 'save_state', data, rev));
+// the number a version sends with each save
+export const clientOf = (root) => Number(fs.readFileSync(path.join(root, 'src/js/account/client.js'), 'utf8').match(/^const CLIENT_V = (\d+);$/m)[1]);
 
 async function people(d, v) {
   const made = {};
@@ -30,7 +29,7 @@ async function people(d, v) {
     made[name] = await d.signIn(id);
     if (name === 'waits') continue;
     await d.call(made[name], 'accept_terms', '2027-01-01');
-    await saveAs(d, v, made[name], { ...GOOD, sv: { phone: 5 } }, 0);
+    await d.save(made[name], { ...GOOD, sv: { phone: 5 } }, 0, v);
   }
   await d.call(made.admin, 'admin_set_active', made.off.id, false);
   await d.call(made.admin, 'admin_set_feature', made.kid.id, 'reels', false);
@@ -67,22 +66,22 @@ async function liveClient(d, who, say, v, stopped) {
     for (const k of ['id', 'name', 'role', 'minor', 'terms', 'rev', 'data', 'features']) ok(k in was, `load_me no longer gives ${k}`);
     ok(was.id === me.id && was.minor === (name === 'kid') && was.terms === '2027-01-01' && was.rev === 1, `${name}: load_me gives another account, age group, terms or revision`);
     const want = { ...GOOD, sv: { phone: 5 } };
-    if (name === 'kid') MINOR_ONLY.forEach((k) => delete want[k]);
+    DEVICE_ONLY.forEach((k) => delete want[k]);
     ok(same(was.data, plain(want)), `${name}: the saved progress is not what was saved`);
     if (stopped) {
-      const code = await saveAs(d, v, me, { ...GOOD, xp: 999 }, was.rev).then(() => 'taken', (e) => e.code);
+      const code = await d.save(me, { ...GOOD, xp: 999 }, was.rev, v).then(() => 'taken', (e) => e.code);
       ok(code === 'NT001', `${name}: a save of a version that must stop was not turned away (${code})`);
       ok(same(await d.call(me, 'load_me'), was), `${name}: a save that was turned away changed something`);
       continue;
     }
     const more = { ...GOOD, xp: GOOD.xp + 10, done: { ...GOOD.done, 'new-0': 90 }, someday: { a: 1 }, sv: { phone: 6 } };
-    const saved = await saveAs(d, v, me, more, was.rev);
+    const saved = await d.save(me, more, was.rev, v);
     ok(saved && saved.ok === true && saved.rev === was.rev + 1, `${name}: a save of the live version is not taken`);
-    const late = await saveAs(d, v, me, { ...GOOD, done: {} }, was.rev);
+    const late = await d.save(me, { ...GOOD, done: {} }, was.rev, v);
     ok(late && late.ok === false && late.rev === was.rev + 1 && same(late.data?.done, more.done), `${name}: a save on an old copy is not turned away with the newest one`);
     const now = await d.call(me, 'load_me');
     ok(same(now?.data?.gm, GOOD.gm) && same(now?.data?.someday, { a: 1 }) && now?.data?.xp === more.xp, `${name}: coins, points or a key the server does not know were lost`);
-    if (name === 'kid') ok(!MINOR_ONLY.some((k) => k in (now?.data || {})), "a minor's budget or answers were kept on the server");
+    ok(!DEVICE_ONLY.some((k) => k in (now?.data || {})), `${name}: the budget or answers were kept on the server`);
   }
   ok((await d.call(who.off, 'load_me')) === null, 'an account that is off opens');
   const users = await d.call(who.admin, 'admin_users'),

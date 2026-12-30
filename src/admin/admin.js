@@ -258,24 +258,7 @@ async function logPage() {
 }
 
 /* ---------- actions ---------- */
-// What ends the session of a minor needs a second press: on a device that still runs the version of 27.12.2026 it
-// deletes the budget and the answers in tools, which are on that device only.
-let SURE = '';
-function sure(id, act) {
-  const u = USERS.find((x) => x.id === id);
-  if (!u || !u.minor || SURE === act + id) {
-    SURE = '';
-    return true;
-  }
-  SURE = act + id;
-  setTimeout(() => (SURE = ''), 15000);
-  toast(
-    'קטין/ה: במכשיר שעוד לא רוענן לגרסה החדשה, ניתוק מוחק תקציב ותשובות שאין להם עותק. אם כל המכשירים רועננו, לחצו שוב.',
-  );
-  return false;
-}
 async function setActive(id, on) {
-  if (!on && !sure(id, 'off')) return;
   await rpc('admin_set_active', { p_user: id, p_active: on });
   const u = USERS.find((x) => x.id === id);
   u.active = on;
@@ -370,7 +353,6 @@ const SUBMIT = {
   async pass() {
     const password = $('pP').value,
       id = $('pId').value;
-    if (!sure(id, 'pass')) return;
     await adminFn({ action: 'password', id, password });
     $('pass').insertAdjacentHTML('beforeend', readyHTML(USERS.find((u) => u.id === id).username, password));
     toast('הסיסמה הוחלפה');
@@ -407,7 +389,6 @@ document.addEventListener('click', (e) => {
   else if (d.active) run(b, () => setActive(d.active, b.getAttribute('aria-checked') !== 'true'));
   else if (d.kick)
     run(b, async () => {
-      if (!sure(d.kick, 'kick')) return;
       await rpc('admin_sign_out', { p_user: d.kick });
       toast('המשתמש נותק מכל המכשירים');
     });

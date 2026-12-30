@@ -77,8 +77,10 @@ function connect(url, key) {
 
 async function main([what, file]) {
   if (what !== 'backup' && !(what === 'restore' && file)) throw new Error('Use: backup, or restore <file>');
-  const conf = JSON.parse(fs.readFileSync(new URL('../accounts.json', import.meta.url), 'utf8'));
-  const url = what === 'restore' ? (await ask(`Project address to restore into [${conf.url}]: `)) || conf.url : conf.url;
+  const conf = JSON.parse(fs.readFileSync(new URL('../accounts.json', import.meta.url), 'utf8')).production;
+  // a restore has no default: it must never land in the live project by pressing Enter
+  const url = await ask(what === 'restore' ? 'Project address to restore into: ' : `Project address${conf.url && ` [${conf.url}]`}: `) || (what === 'backup' && conf.url);
+  if (!/^https:\/\/[a-z0-9.-]+$/.test(url || '')) throw new Error('The address looks like https://<project>.supabase.co');
   const db = connect(url, await ask('Secret key of the project (hidden): ', true));
   const pass = await ask('Password of the backup file (hidden, keep it in your password manager): ', true);
   if (what === 'restore') {

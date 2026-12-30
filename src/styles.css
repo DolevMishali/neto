@@ -1430,3 +1430,9 @@ html[dir=ltr] .play .rungs li.in::before{transform-origin:left}
 .langb.named{width:auto;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:.95rem}
 .langl{position:absolute;z-index:20;top:52px;inset-inline-end:0;width:11rem;padding:6px;border-radius:14px;background:var(--soft);box-shadow:0 14px 34px rgba(5,6,14,.5),0 0 0 1px var(--line)}
 .langl .segd.langs{grid-template-columns:1fr;padding:0;background:none}
+/* about: which version this is; and the mark of the test site */
+.abl{display:flex;flex-direction:column;margin:0 0 12px}
+.abl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.abl dt{color:var(--mute)}
+.abl dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.testsite{position:fixed;top:0;inset-inline:0;z-index:99;margin:0;padding:1px 8px;background:#7a1f1f;color:#fff;font-size:.7rem;line-height:1.4;text-align:center;pointer-events:none}

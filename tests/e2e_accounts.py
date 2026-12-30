@@ -7,6 +7,7 @@ Build it first with a made-up project; its address is routed to the local server
 """
 import json
 import re
+import secrets
 import subprocess
 import sys
 import urllib.request
@@ -21,6 +22,7 @@ PROJECT = 'https://neto-test.supabase.co'
 HEADERS = [line.strip().split(': ', 1) for line in (ROOT / 'dist-accounts/_headers').read_text().splitlines()[1:]]
 SITE = serve(ROOT / 'dist-accounts', HEADERS)
 READY = "() => window.NETO && !document.getElementById('splash')"
+PASSWORD = secrets.token_hex(4)  # of the made-up users, another one each run
 BUD = {'inc': '9000', 'v': {}}
 
 
@@ -30,6 +32,8 @@ class Server:
         self.url = f'http://127.0.0.1:{self.proc.stdout.readline().strip()}'
 
     def act(self, what, **body):
+        if what == 'user':
+            body.setdefault('password', PASSWORD)
         req = urllib.request.Request(f'{self.url}/test/{what}', json.dumps(body).encode(), {'content-type': 'application/json'})
         with urllib.request.urlopen(req) as r:
             return json.loads(r.read())
@@ -66,12 +70,12 @@ class Device:
         self.page.goto(SITE + 'index.html' + hash_)
         self.page.wait_for_function(READY)
 
-    def login(self, name, password='ab-c5'):
+    def login(self, name, password=PASSWORD):
         self.page.fill('#accU', name)
         self.page.fill('#accP', password)
         self.page.click('#accIn .big-btn')
 
-    def enter(self, name, password='ab-c5', first=True):
+    def enter(self, name, password=PASSWORD, first=True):
         """Sign in, and on the first time accept the notice and skip the onboarding."""
         self.open()
         self.login(name, password)
@@ -130,7 +134,7 @@ def check_login(new, server, lang, check):
     d.login('dana', 'wrong')
     p.wait_for_function("() => document.querySelector('#accIn .big-btn').disabled === false")
     wrong = p.inner_text('#accErr')
-    d.login('nobody', 'ab-c5')
+    d.login('nobody', PASSWORD)
     p.wait_for_function("() => document.querySelector('#accIn .big-btn').disabled === false")
     check(wrong and wrong == p.inner_text('#accErr'), 'login: the message tells whether the user exists')
     d.login(' Dana ')
@@ -231,20 +235,44 @@ def check_closed(new, server, lang, check):
     check(les in server.act('state', id=u['id'])['data']['done'], 'closed: an unsent lesson was lost')
 
 
-def check_minor(new, server, lang, check):
-    """A minor's budget stays on the device."""
-    u = server.act('user', username='kid', minor=True)
+def check_device_only(new, server, lang, check):
+    """The budget stays on the device, for everybody, and the page says so."""
+    for name, minor in (('dana', False), ('kid', True)):
+        u = server.act('user', username=name, minor=minor)
+        d = new()
+        d.enter(name)
+        d.open('#tool-budget')
+        d.synced()
+        d.page.locator('#app input').first.fill('4321')
+        d.page.wait_for_timeout(500)
+        if not minor:
+            d.page.locator('#app .hint').last.scroll_into_view_if_needed()
+            d.page.screenshot(path=str(OUT / f'{lang}_acc_budget.png'))
+        d.lesson(0)
+        d.synced()
+        check('4321' in json.dumps(d.state()), f'{name}: the budget is not on the device')
+        sent = server.act('state', id=u['id'])['data']
+        check('4321' not in json.dumps(sent) and sent['done'], f'{name}: the budget was sent: {sorted(sent)}')
+
+
+def check_first_pilot(new, server, lang, check):
+    """A browser that was signed in to the first pilot, on another project: the sign-in screen, and nothing of it goes on."""
+    u = server.act('user', username='dana')
     d = new()
-    d.enter('kid')
-    d.open('#tool-budget')
-    d.synced()
-    d.page.locator('#app input').first.fill('4321')
-    d.page.wait_for_timeout(500)
+    d.open()
+    d.page.evaluate("""() => { const id = '00000000-0000-4000-8000-000000000001';
+      localStorage.setItem('neto-auth', JSON.stringify({ access_token: 'x.y.z', refresh_token: 'old', expires_at: 9999999999, user: { id } }));
+      localStorage.setItem('neto-dev', JSON.stringify({ uid: id, lang: 'he' }));
+      localStorage.setItem('neto-u-' + id, JSON.stringify({ v: 2, xp: 500, done: { old: 90 } }));
+      localStorage.setItem('neto-m-' + id, JSON.stringify({ rev: 3, base: {}, me: { id, name: 'Old', terms: '2027-01-01', features: {} } })); }""")
+    d.open()
+    d.page.wait_for_selector('#accIn')
+    d.page.wait_for_function(READY)
+    d.enter('dana')
     d.lesson(0)
     d.synced()
-    check('4321' in json.dumps(d.state()), 'minor: the budget is not on the device')
     sent = server.act('state', id=u['id'])['data']
-    check('4321' not in json.dumps(sent) and sent['done'], f'minor: the budget was sent: {sorted(sent)}')
+    check('old' not in sent['done'] and sent['xp'] < 100, f"first pilot: its progress went on: {sent['xp']}")
 
 
 ONLY_HERE = {'bud': {'inc': '4321', 'v': {}}, 'rf': [True, False], 'rg': {'2024': {'e': 1, 'c': False, 'f': True, 'r': [], 'g': {}, 's': 2}},
@@ -358,7 +386,7 @@ def check_password(new, server, lang, check):
     d.page.click('[data-accout]')
     d.page.wait_for_selector('#accIn')
     d.page.wait_for_function(READY)
-    d.login('dana', 'ab-c5')
+    d.login('dana', PASSWORD)
     d.page.wait_for_function("() => document.getElementById('accErr').textContent")
     d.enter('dana', 'mine1', first=False)
 
@@ -419,7 +447,7 @@ def check_admin(new, server, lang, check):
     p.click('[data-many]')
     p.fill('#mU', 'dana, noam\nb@d\nDANA')
     check(p.input_value('#mP') == '', 'admin: a password is suggested for new users')
-    p.fill('#mP', 'ab-c5')
+    p.fill('#mP', PASSWORD)
     p.click('#many .big-btn')
     p.wait_for_selector('#mR .err')
     check(p.input_value('#mU') == 'b@d', 'admin: only the failed names should stay in the box')
@@ -428,7 +456,7 @@ def check_admin(new, server, lang, check):
     p.click('[data-new]')
     p.fill('#uU', 'kid')
     check(p.input_value('#uP') == '', 'admin: a password is suggested for a new user')
-    p.fill('#uP', 'ab-c5')
+    p.fill('#uP', PASSWORD)
     p.check('#uM')
     shot('new')
     p.click('#new .big-btn')
@@ -494,32 +522,22 @@ def check_admin(new, server, lang, check):
     shot('log')
     wide = p.evaluate('document.documentElement.scrollWidth > innerWidth')
     check(not wide, 'admin: the page scrolls sideways at 360px')
-    # what ends the session of a minor asks once more
+    # signing out from afar: the sessions are gone at once
     kid = server.act('user', username='kid2', minor=True)
     p.click('[data-tab=users]')
     p.locator('.usr', has_text='kid2').locator('.who').click()
     there = lambda: server.act('sessions', id=kid['id'])['n']  # noqa: E731
-    phone = new()
-    phone.enter('kid2')
-    n = there()
-    p.click('[data-kick]')
-    p.wait_for_selector('#toast.on')
-    check(n > 0 and there() == n, 'admin: a minor was signed out by one press')
-    p.fill('#pP', 'fresh2')
-    p.click('#pass .big-btn')
-    p.wait_for_function("() => !document.querySelector('#pass .big-btn').disabled")
-    check(there() == n and not p.query_selector('#pass [data-copy]'), "admin: a minor's password was changed by one press")
-    p.click('[data-kick]')
-    p.wait_for_function("() => document.getElementById('toast').textContent.includes('לחצו שוב')")
+    new().enter('kid2')
+    check(there() > 0, 'admin: no session to end')
     p.click('[data-kick]')
     p.wait_for_function("() => document.getElementById('toast').textContent.includes('נותק')")
-    check(there() == 0, 'admin: the second press did not sign out')
+    check(there() == 0, 'admin: the user was not signed out')
     # an ordinary user gets nothing here
     server.act('user', username='sly')
     q = new().page
     q.goto(SITE + 'admin.html')
     q.fill('#inE', 'sly@neto.invalid')
-    q.fill('#inP', 'neto:ab-c5')
+    q.fill('#inP', 'neto:' + PASSWORD)
     q.click('#in .big-btn')
     q.wait_for_selector('.qr')
     q.fill('#inC', '123456')
@@ -731,7 +749,7 @@ def axe_page(page, check, name):
         check(v[0] not in ('serious', 'critical'), f'admin, axe on {name}: {v}')
 
 
-CHECKS = [check_admin, check_features, check_login, check_keeps, check_two_users, check_closed, check_minor, check_minor_ended, check_ended_then_other, check_password, check_games, check_games_midway, check_lost_answer, check_lost_then_other, check_update, check_recovery]
+CHECKS = [check_admin, check_features, check_login, check_keeps, check_two_users, check_closed, check_device_only, check_first_pilot, check_minor_ended, check_ended_then_other, check_password, check_games, check_games_midway, check_lost_answer, check_lost_then_other, check_update, check_recovery]
 
 
 def main(args):

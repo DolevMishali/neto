@@ -1,4 +1,4 @@
-# Settings of the Supabase project. The same values are set by hand in the dashboard (docs/accounts-setup.md);
+# Settings of the Supabase project. The same values are set by hand in the dashboard (docs/setup.md);
 # this file is the record of what they should be.
 project_id = "neto"
 

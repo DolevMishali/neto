@@ -1,4 +1,4 @@
-// Can this version go up next to the one that is live? (docs/pilot-release.md)
+// Can this version go up next to the one that is live? (docs/release.md)
 //   npm run release:gate -- --live <commit>     the commit that is live
 //   npm run release:gate -- --live none         nothing to compare with: only this version next to a copy of itself
 // Two answers only: it passes (exit 0) or it stops (exit 1). There is no list of failures that are let through, and nobody can
@@ -13,7 +13,8 @@ import { pathToFileURL } from 'node:url';
 export class Stop extends Error {}
 const PARTS = 4;
 const MOCK = { NETO_SUPABASE_URL: 'https://neto-test.supabase.co', NETO_SUPABASE_KEY: 'sb_publishable_test' };
-const FIXED = ['accounts.json', 'wrangler.jsonc']; // another project or name signs everybody out
+// another project or name signs everybody out (the test site's project may change)
+const FIXED = { 'accounts.json': (t) => JSON.stringify(JSON.parse(t).production), 'wrangler.jsonc': (t) => t };
 const termsOf = (text) => text.match(/ACC_TERMS = '([^']+)'/)?.[1];
 
 // io: sh(command, {cwd}) -> {code, out}; job(command, {cwd, env}) -> the same, later; say(text). Stand-ins in the tests.
@@ -35,8 +36,8 @@ const io = {
 export function guards(git, live) {
   const show = (c, f) => git(`show ${c}:${f}`);
   if (!/^[0-9a-f]{7,40}$/.test(live || '') || git(`cat-file -t ${live}`, true) !== 'commit') throw new Stop('Which commit is live? --live <commit>');
-  for (const f of FIXED)
-    if (git(`rev-parse ${live}:${f}`) !== git(`rev-parse HEAD:${f}`)) throw new Stop(`${f} changed. That can sign everybody out: it needs a plan of its own, not a release.`);
+  for (const [f, part] of Object.entries(FIXED))
+    if (part(show(live, f)) !== part(show('HEAD', f))) throw new Stop(`${f} changed. That can sign everybody out: it needs a plan of its own, not a release.`);
   const [was, now] = [live, 'HEAD'].map((c) => termsOf(show(c, 'src/js/account/client.js')));
   if (!now || was !== now) throw new Stop(`The terms version changed (${was} -> ${now}), so everybody would be asked again. That needs a plan of its own.`);
 }

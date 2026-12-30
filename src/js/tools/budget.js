@@ -15,7 +15,7 @@ function budgetPage() {
   app.innerHTML = `${backBtn('tools', 'כלים')}<div class="ph" style="padding-top:8px"><div><h1>תקציב חודשי</h1><p>כמה נכנס, כמה יוצא, ומה נשאר</p></div></div>
  <section class="tbox"><label class="fld"><span>הכנסה נטו בחודש (₪)</span><input data-bg="inc" inputmode="numeric" value="${esc(B.inc)}" placeholder="למשל 9,000"></label>
   <h2 style="margin:16px 0 4px">הוצאות</h2>${BGR.map(([k, t]) => `<label class="erow"><span>${t}</span><input data-bg="${k}" inputmode="numeric" value="${esc(B.v[k] || '')}" placeholder="0"></label>`).join('')}
-  <p class="hint">${accSaves() ? 'נשמר בחשבון שלך, ולא מוצג במסך הניהול.' : 'הכול נשמר רק במכשיר שלך.'}</p></section>
+  <p class="hint">${ACCT ? 'התקציב נשמר רק במכשיר הזה ולא נשלח לחשבון. הוא לא יופיע במכשיר אחר, ויציאה מהחשבון מוחקת אותו מכאן.' : 'הכול נשמר רק במכשיר שלך.'}</p></section>
  <div id="bgRes" aria-live="polite"></div>`;
   bgRes();
 }

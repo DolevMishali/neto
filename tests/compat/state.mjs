@@ -7,7 +7,6 @@ import { isDeepStrictEqual as same } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { GOOD } from '../fixtures/state.mjs';
 import { loadApp } from '../unit/load.mjs';
-import { clientOf } from './schema.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const plain = (x) => JSON.parse(JSON.stringify(x));
@@ -15,7 +14,7 @@ const has = (o, k) => Object.hasOwn(o, k);
 function version(root) {
   const files = ['lib/store.js', 'lib/play.js', 'lib/sync.js'].filter((f) => fs.existsSync(path.join(root, 'src/js', f)));
   const ctx = { localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, window: { name: '' }, document: { addEventListener() {} }, addEventListener() {}, setTimeout, clearTimeout };
-  return loadApp(files, ['S_SHAPE', 'SCHEMA', 'sanitize', 'mergeState', 'syncPart', 'SYNC_MINOR', 'SYNC_DEVICE'], ctx, root);
+  return loadApp(files, ['S_SHAPE', 'SCHEMA', 'sanitize', 'mergeState', 'syncPart', 'SYNC_DEVICE'], ctx, root);
 }
 // names that find a person's account and data again: another one signs people out or leaves their data behind
 const NAMES = [
@@ -63,7 +62,7 @@ export function stateProblems(liveRoot, newRoot = ROOT, rounds = 300) {
     if (!has(GOOD, k)) say(`tests/fixtures/state.mjs has no ${k}, so nothing says that it is kept`);
     if (!has(now.S_SHAPE, k)) say(`the check of ${k} is gone from S_SHAPE`);
   }
-  for (const k of was.SYNC_MINOR) if (!now.SYNC_MINOR.includes(k)) say(`${k} of a minor would leave the device`);
+  for (const k of was.SYNC_DEVICE) if (!now.SYNC_DEVICE.includes(k)) say(`${k} would leave the device`);
   // both read what the other wrote, whole
   for (const [who, v] of [['this version', now], ['the live version (after going back)', was]]) {
     const r = v.sanitize({ ...plain(GOOD), someday: { a: 1 } });
@@ -82,9 +81,8 @@ export function stateProblems(liveRoot, newRoot = ROOT, rounds = 300) {
         if (Object.keys(x).some((k) => k.startsWith('later_') && !has(m, k))) say(`${who}: data of a later version is lost when two devices meet`);
         if (Object.keys(x.gm.k).some((k) => !(m.gm?.k?.[k] >= x.gm.k[k]))) say(`${who}: a coin is lost when two devices meet`);
       }
-      // the version of 27.12.2026 (no number) counts some points wrong; the server no longer takes its saves
       // (one lesson done twice with the very same result, and nothing else, is one state and counts once)
-      if ((v === now || clientOf(liveRoot)) && m.xp !== (same(a, b) ? a.xp : a.xp + b.xp - base.xp)) say(`${who}: points are lost or counted twice when two devices meet`);
+      if (m.xp !== (same(a, b) ? a.xp : a.xp + b.xp - base.xp)) say(`${who}: points are lost or counted twice when two devices meet`);
     }
   }
   return [...bad];

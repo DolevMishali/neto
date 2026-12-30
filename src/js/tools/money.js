@@ -8,7 +8,7 @@ let mqI = null; // the question on screen; MQ.length = all answered (shows the l
 function moneyPage() {
   if (mqI == null) mqI = mqState().length ? MQ.length : 0;
   app.innerHTML = `${backBtn('tools', 'כלים')}<div class="ph" style="padding-top:8px"><div><h1>הכסף שלי על השולחן</h1><p>עונים על כמה שאלות, ורואים מה שווה לבדוק, עד מתי ואיך</p></div></div>
- <p class="privs">${IC.lock}<span>${accSaves() ? 'נשמר בחשבון שלך, ולא מוצג במסך הניהול.' : 'התשובות נשמרות רק במכשיר ולא נשלחות לשום מקום'}</span></p>
+ <p class="privs">${IC.lock}<span>התשובות נשמרות רק במכשיר ולא נשלחות לשום מקום</span></p>
  <div id="mqAsk"></div>
  <div class="mqsum" id="mqSum" aria-live="polite"></div>
  <div id="mqRes"></div>`;

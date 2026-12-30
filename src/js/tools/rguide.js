@@ -10,7 +10,7 @@ function rguidePage() {
   if (!W.years.includes(rgOpen))
     rgOpen = W.soon ? W.oldest : (W.years.find((y) => rgYear(st[y]).s < 2) ?? W.years[0]);
   app.innerHTML = `${backBtn('tool-refund', 'החזר מס')}<div class="ph" style="padding-top:8px"><div><h1>מעקב החזר מס לפי שנה</h1><p>לכל שנה פתוחה: מה לאסוף, מה כבר הגשתם ומתי לבדוק</p></div></div>
- <div class="priv"><i>${IC.lock}</i><p>${accSaves() ? 'נשמר בחשבון שלך, ולא מוצג במסך הניהול.' : '<b>הכול נשאר במכשיר.</b> מה שמסמנים כאן נשמר רק בדפדפן שלך.'}</p></div>
+ <div class="priv"><i>${IC.lock}</i><p><b>הכול נשאר במכשיר.</b> מה שמסמנים כאן נשמר רק בדפדפן שלך.</p></div>
  <p class="mqsum" id="rgSum" aria-live="polite"></p>
  ${W.years.map((y) => rgCard(y, W)).join('')}
  <section class="tbox"><h2>איך מגישים</h2><ol class="steps"><li>נכנסים לאזור האישי באתר רשות המסים.</li><li>בוחרים בקשה להחזר מס לשכירים, ושנה אחת בכל פעם.</li><li>מעלים את המסמכים שאספתם לאותה שנה.</li><li>אחרי ההגשה בודקים מדי פעם את מצב הבקשה באזור האישי.</li></ol>

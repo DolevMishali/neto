@@ -3,19 +3,18 @@
    taken from that side, also when it was removed there (a fixed mistake, a progress reset). Only what both changed
    needs a rule, below. Without a rule the copy on this device wins. */
 
-// stay on the device: language and look are chosen per device, and class mode holds other people's results
-const SYNC_DEVICE = ['lang', 'theme', 'cls'];
-// under 18: the budget and the answers in tools stay too (the server drops them as well, see save_state)
-const SYNC_MINOR = ['bud', 'rf', 'rg', 'ev', 'mq', 'mt'];
-const syncKept = (minor) => (minor ? [...SYNC_DEVICE, ...SYNC_MINOR] : SYNC_DEVICE);
+// Stay on the device: language and look are chosen per device, class mode holds other people's results, and the budget
+// and the answers in tools are nobody else's business. The database refuses them too (save_state, stays_on_device).
+const SYNC_DEVICE = ['lang', 'theme', 'cls', 'bud', 'rf', 'rg', 'ev', 'mq', 'mt'];
 
 // the part of a state that is sent; or, with only = true, the part that stays
-function syncPart(s, minor, only = false) {
-  const kept = syncKept(minor);
+function syncPart(s, only = false) {
   return Object.fromEntries(
-    Object.entries(s).filter(([k, v]) => k !== 'sv' && v !== undefined && kept.includes(k) === only),
+    Object.entries(s).filter(([k, v]) => k !== 'sv' && v !== undefined && SYNC_DEVICE.includes(k) === only),
   );
 }
+// does it hold anything a person entered? Opening a tool already makes an empty record (no text, 0, false)
+const holds = (v) => (v && typeof v === 'object' ? Object.values(v).some(holds) : !!v);
 // equal content; the order of keys does not matter (the database changes it)
 function same(a, b) {
   if (a === b) return true;
@@ -46,8 +45,6 @@ const MERGE = {
     const all = mergeSet(b, m, t);
     return Array.isArray(all) ? all.sort() : all;
   },
-  ev: mergeSet,
-  mq: mergeSet,
   'ach.*': mergeFirst,
   'ut.*.best': mergeMax,
   'ut.*.tries': mergeMax,

@@ -12,7 +12,8 @@ const metaKey = (uid) => 'neto-m-' + uid;
 const sb =
   ACCT && window.supabase
     ? window.supabase.createClient(ACCT.url, ACCT.key, {
-        auth: { storageKey: 'neto-auth', detectSessionInUrl: false },
+        // (neto-auth was the first pilot, on another Supabase project: a sign-in kept there is never used here)
+        auth: { storageKey: 'neto-session', detectSessionInUrl: false },
         // a request made while the page is closing is let finish (browsers allow this up to 64 KB)
         global: {
           fetch: (url, o = {}) =>
@@ -32,9 +33,7 @@ const syncMeta = () => readKey(metaKey(UID)) || { rev: 0, base: {}, me: null };
 const accMe = () => (UID ? syncMeta().me : null);
 const newDev = () => Math.random().toString(36).slice(2, 10) || 'd';
 const setMeta = (m) => localStorage.setItem(metaKey(UID), JSON.stringify({ ...m, dev: m.dev || newDev() }));
-// a record without dev is of the version of 27.12.2026: what it holds can't be joined rightly, so the account's copy is taken
-const isCut = (m) => !!m && !m.dev;
-const syncDirty = (m = syncMeta()) => !same(syncPart(S, m.me && m.me.minor), noStamp(m.base));
+const syncDirty = (m = syncMeta()) => !same(syncPart(S), noStamp(m.base));
 
 /* ---------- sync ---------- */
 const SYNC = { st: 'ok', t: 0, wait: 0, run: null, at: 0 }; // st: ok | wait | off (no connection) | err | old (a newer version is needed)
@@ -81,7 +80,7 @@ async function syncRun() {
     if (!m.me || m.me.terms !== ACC_TERMS) return;
     if (!syncDirty(m)) return syncState('ok');
     syncState('wait');
-    const sent = syncStamp(JSON.parse(JSON.stringify(syncPart(S, m.me.minor))), m.base.sv, m.dev, Date.now());
+    const sent = syncStamp(JSON.parse(JSON.stringify(syncPart(S))), m.base.sv, m.dev, Date.now());
     setMeta({ ...m, sent });
     const { data, error, status } = await sb.rpc('save_state', {
       p_data: sent,
@@ -142,10 +141,9 @@ async function syncPull() {
 // the server has a newer state: join it with this one
 function syncTake(m, { data, rev }) {
   if (STORE.t) flush();
-  const minor = m.me && m.me.minor,
-    mine = JSON.parse(JSON.stringify(syncPart(S, minor)));
+  const mine = JSON.parse(JSON.stringify(syncPart(S)));
   const merged = syncJoin(m, mine, data),
-    kept = syncPart(S, minor, true),
+    kept = syncPart(S, true),
     was = S.gm;
   setMeta({ rev, base: data, me: m.me, dev: m.dev });
   S = Object.assign(JSON.parse(DEFAULTS), sanitize(merged).out, kept);
@@ -187,12 +185,12 @@ function accEnter({ data, rev, min, ...me }) {
   // something this user did here before and never reached the server is joined now
   const key = 'neto-u-' + me.id,
     meta = readKey(metaKey(me.id)),
-    left = isCut(meta) ? null : readKey(key);
+    left = readKey(key);
   const state =
     left && meta
       ? {
-          ...syncJoin(meta, syncPart(left, me.minor), data),
-          ...syncPart(left, me.minor, true),
+          ...syncJoin(meta, syncPart(left), data),
+          ...syncPart(left, true),
         }
       : noStamp(data);
   localStorage.setItem(key, JSON.stringify(state));
@@ -205,14 +203,14 @@ function accGo(uid, why) {
   history.replaceState(null, '', location.pathname);
   location.reload();
 }
-// What is only on this device: a minor's budget and answers in tools, and class mode (SYNC_* in lib/sync.js)
-const syncOnlyHere = (me) =>
-  Object.keys(syncPart(S, me && me.minor, true)).some((k) => k !== 'lang' && k !== 'theme');
+// What is only on this device: the budget, the answers in tools and class mode (SYNC_DEVICE in lib/sync.js)
+const onlyHere = (s) =>
+  Object.entries(syncPart(s, true)).filter(([k, v]) => k !== 'lang' && k !== 'theme' && holds(v));
 // Leave this account on this device. What was not sent yet is kept for the next sign-in, unless force. When the server
 // ended the session (signed out from afar, 30 days) and not the user, what is only here is kept too: it has no other copy.
 function accLeave(why, force) {
   if (STORE.t) flush();
-  if (force || (!syncDirty() && !(why === 'ended' && syncOnlyHere(accMe()))))
+  if (force || (!syncDirty() && !(why === 'ended' && onlyHere(S).length)))
     for (const k of [STORE_KEY, STORE_KEY + '-bad', metaKey(UID)]) localStorage.removeItem(k);
   localStorage.removeItem('neto-jobq');
   STORE.off = true;
@@ -234,7 +232,7 @@ async function accSignOut() {
       onOk: () => location.reload(),
     });
   if (!syncDirty()) {
-    if (!syncOnlyHere(accMe())) return accLeave();
+    if (!onlyHere(S).length) return accLeave();
     return sheet({
       title: 'יש נתונים שנמצאים רק במכשיר הזה',
       danger: true,
@@ -247,7 +245,7 @@ async function accSignOut() {
     title: 'יש התקדמות שעוד לא נשמרה בחשבון',
     danger: true,
     ok: 'יציאה בכל זאת',
-    body: '<p>אין כרגע חיבור לשרת. מה שעוד לא נשלח יימחק מהמכשיר הזה. עדיף לנסות שוב כשיהיה חיבור.</p>',
+    body: '<p>אין כרגע חיבור לשרת. מה שעוד לא נשלח, וגם התקציב והתשובות בכלים, יימחקו מהמכשיר הזה. עדיף לנסות שוב כשיהיה חיבור.</p>',
     onOk: () => accLeave('', true),
   });
 }
@@ -270,26 +268,18 @@ async function accRestore({ data, sync }) {
   await syncNow();
   while (SYNC.run) await SYNC.run;
   const m = syncMeta(),
-    minor = m.me && m.me.minor,
     file = JSON.parse(JSON.stringify(sanitize(data).out)),
-    here = Object.entries(syncPart(file, minor, true)).filter(([k]) => k !== 'lang' && k !== 'theme');
+    here = onlyHere(file);
   if (STORE.off) return 'off';
   if (SYNC.st !== 'ok') return 'off';
-  if (syncDirty(m) || here.some(([k, v]) => own(S, k) && !same(S[k], v))) return 'work';
+  if (syncDirty(m) || here.some(([k, v]) => holds(S[k]) && !same(S[k], v))) return 'work';
   if (sync.rev > m.rev) return 'bad';
-  if (!same(syncPart(file, minor), sync.base)) return 'unsure';
+  if (!same(syncPart(file), sync.base)) return 'unsure';
   Object.assign(S, Object.fromEntries(here));
   save(true);
   return '';
 }
 
-if (sb && UID && isCut(readKey(metaKey(UID)))) {
-  // start from the account's copy; the first sync joins it with an untouched state
-  const old = readKey(metaKey(UID));
-  localStorage.setItem(STORE_KEY, JSON.stringify({ lang: S.lang, theme: S.theme }));
-  setMeta({ rev: 0, base: syncPart(JSON.parse(DEFAULTS), false), me: old.me });
-  accGo(UID);
-}
 if (sb && UID) {
   STORE.saved = () => {
     if (syncDirty()) syncSoon();

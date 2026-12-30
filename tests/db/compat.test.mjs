@@ -50,7 +50,7 @@ const BAD = {
 for (const [name, [sql, re]] of Object.entries(BAD)) test(`stops: ${name}`, async () => assert.match(await check(sql), re));
 
 test('stops: a function that answers otherwise, though it looks the same', async () => {
-  const first = migrations().find((f) => f.includes('client_version'));
+  const first = migrations().find((f) => fs.readFileSync(path.join(ROOT, 'supabase/migrations', f), 'utf8').includes('function public.save_state('));
   const sql = fs.readFileSync(path.join(ROOT, 'supabase/migrations', first), 'utf8').replace(/\r/g, '');
   const from = sql.search(/create (or replace )?function public\.save_state\(p_data jsonb, p_rev integer, p_client/),
     end = sql.indexOf('$$;', from) + 3;

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { loadApp } from './load.mjs';
 
-const { mergeState, same, syncBase, syncJoin, syncPart, syncStamp } = loadApp(['lib/store.js', 'lib/play.js', 'lib/sync.js'], ['mergeState', 'same', 'syncBase', 'syncJoin', 'syncPart', 'syncStamp'], {
+const { holds, mergeState, same, syncBase, syncJoin, syncPart, syncStamp } = loadApp(['lib/store.js', 'lib/play.js', 'lib/sync.js'], ['holds', 'mergeState', 'same', 'syncBase', 'syncJoin', 'syncPart', 'syncStamp'], {
   localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
   window: { name: '' },
   document: { addEventListener() {} },
@@ -52,8 +52,8 @@ test('the mark of a save: newer each time, a few devices, never part of the stat
   const many = Object.fromEntries(Array.from({ length: 40 }, (_, i) => ['d' + i, i]));
   const { sv } = syncStamp({}, many, 'me', 1000);
   assert.ok(Object.keys(sv).length === 20 && sv.me === 1000 && sv.d39 === 39 && !('d0' in sv));
-  assert.deepEqual(plain(syncPart({ xp: 1, sv: { me: 1 } }, false)), { xp: 1 });
-  assert.deepEqual(plain(syncPart({ xp: 1, sv: { me: 1 } }, false, true)), {});
+  assert.deepEqual(plain(syncPart({ xp: 1, sv: { me: 1 } })), { xp: 1 });
+  assert.deepEqual(plain(syncPart({ xp: 1, sv: { me: 1 } }, true)), {});
 });
 
 test('a mistake fixed on one device does not come back from the other', () => {
@@ -70,7 +70,6 @@ test('a reset removes what was known, and keeps what the other device did since'
 test('a choice changed on both: this device wins', () => {
   assert.equal(merge({ age: 30 }, { age: 31 }, { age: 32 }).age, 31);
   assert.deepEqual(merge({ status: ['emp'] }, { status: ['self'] }, { status: ['student'] }).status, ['self']);
-  assert.deepEqual(merge({ ev: ['a', 'b'] }, { ev: ['a', 'c'] }, { ev: ['a', 'b', 'd'] }).ev, ['a', 'c', 'd']);
 });
 
 test('topic tests and achievements: the best result and the first date', () => {
@@ -129,14 +128,18 @@ test('names of object members are ordinary keys', () => {
   assert.equal(JSON.stringify(r), '{"done":{"a":1,"constructor":5,"__proto__":7}}');
 });
 
-test('what is sent: never language, theme or class mode; for a minor no money answers', () => {
+test('what is sent: never language, theme, class mode, the budget or answers in tools', () => {
   const s = { xp: 1, lang: 'he', theme: 'dark', cls: {}, bud: {}, mq: [], rg: undefined };
-  assert.deepEqual(plain(syncPart(s, false)), { xp: 1, bud: {}, mq: [] });
-  assert.deepEqual(plain(syncPart(s, true)), { xp: 1 });
-  assert.deepEqual(Object.keys(syncPart(s, true, true)).sort(), ['bud', 'cls', 'lang', 'mq', 'theme']);
+  assert.deepEqual(plain(syncPart(s)), { xp: 1 });
+  assert.deepEqual(Object.keys(syncPart(s, true)).sort(), ['bud', 'cls', 'lang', 'mq', 'theme']);
 });
 
 test('same() ignores the order of keys but not of lists', () => {
   assert.ok(same({ a: 1, b: { c: [1, 2] } }, { b: { c: [1, 2] }, a: 1 }));
   for (const [a, b] of [[[1, 2], [2, 1]], [{}, []], [{ a: undefined }, { b: 1 }], [null, {}], [1, '1']]) assert.ok(!same(a, b));
+});
+
+test('an empty record, as opening a tool leaves it, is not something a person entered', () => {
+  for (const v of [undefined, {}, [], { inc: '', v: {} }, [false, false], { 2024: { e: 0, r: [], g: {} } }]) assert.equal(holds(v), false, JSON.stringify(v));
+  for (const v of [{ inc: '1', v: {} }, [false, true], ['baby'], { 2024: { e: 1 } }]) assert.equal(holds(v), true, JSON.stringify(v));
 });

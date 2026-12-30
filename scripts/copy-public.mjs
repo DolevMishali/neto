@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { writeVersion } from './version.mjs';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const accounts = process.argv.includes('--accounts');
@@ -15,4 +16,5 @@ if (accounts) {
   for (const f of ['admin.html', 'admin.css', 'admin.js', 'recovery.html', 'recovery.js']) fs.copyFileSync(path.join(root, 'src', 'admin', f), path.join(dist, f));
   for (const f of ['styles.css', 'fonts.css']) fs.copyFileSync(path.join(root, 'src', f), path.join(dist, f));
 }
-console.log('dist ready:', path.join(dist, 'index.html'));
+const v = writeVersion(root, dist, !accounts ? 'public' : process.env.NETO_SUPABASE_URL ? 'test' : process.argv.includes('--staging') ? 'staging' : 'production');
+console.log('dist ready:', path.join(dist, 'index.html'), v.version);

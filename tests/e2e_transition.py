@@ -40,7 +40,7 @@ NUMBER = re.compile(r'\bconst CLIENT_V = (\d+);')
 
 def number(folder):
     m = NUMBER.search((folder / 'app.js').read_text(encoding='utf-8'))
-    return int(m[1]) if m else 0
+    return int(m[1])
 
 
 def another(name, stamp, client=None):
@@ -224,7 +224,7 @@ class Run:
         d.enter('kid')
         lessons = [d.lesson(0)]
         d.synced()
-        only = E.ONLY_HERE if minor else {}
+        only = E.ONLY_HERE
         d.page.evaluate("""([id, only]) => { const k = 'neto-u-' + id;
           localStorage.setItem(k, JSON.stringify({ ...JSON.parse(localStorage.getItem(k)), ...only })) }""", [uid, only])
         d.open()
@@ -262,7 +262,7 @@ class Run:
         """One device, no other: it learned, and loads the site again, now with version `then`. lost: the server has the last
         lesson but its answer never came; otherwise the lesson was never sent. more: one more lesson that was never sent."""
         self.user = self.server.act('user', username='kid', minor=minor)
-        only = E.ONLY_HERE if minor else {}
+        only = E.ONLY_HERE
         self.swap['dir'] = first
         d = self.device(self.sites[2])
         d.enter('kid')
@@ -314,10 +314,9 @@ class Run:
 
     def stopped(self, first, then, high, lost=False, minor=False):
         """The server stops taking saves of `first`, which is open with work that was not sent. Nothing of it is taken, it keeps
-        what it holds, and after the reload into `then` each thing counts once. The version of 27.12.2026 (no number) can't be
-        joined rightly: it gets the account's copy, and learning goes on from there."""
+        what it holds, and after the reload into `then` each thing counts once."""
         self.user = self.server.act('user', username='kid', minor=minor)
-        uid, only, known = self.user['id'], E.ONLY_HERE if minor else {}, number(first) > 0
+        uid, only = self.user['id'], E.ONLY_HERE
         row = lambda: self.server.act('state', id=uid)  # noqa: E731
         build = lambda: d.page.evaluate('() => BUILD')  # noqa: E731
         self.server.act('min', v=number(first))
@@ -351,17 +350,15 @@ class Run:
         kept = 10 * len(lessons)
         self.check(row() == before, 'account', 'a save of the stopped version changed the account')
         self.check(build() == was and not d.page.query_selector('#accIn'), 'account', 'signed out, or reloaded with nothing new to load')
-        # (the version of 27.12.2026 counts a save without an answer twice in its own copy, which is not used any more)
-        self.check(set(lessons) <= set(d.state()['done']) and (d.state()['xp'] == kept or not known), 'device', f"while stopped: {d.state()['xp']} instead of {kept}")
-        if known:
-            d.page.evaluate("() => { location.hash = 'profile' }")
-            d.page.wait_for_selector('#accSt')
-            self.check('יש גרסה חדשה' in d.page.inner_text('#accSt') and d.page.query_selector('[data-accnew]') is not None, 'account', f"what the user is told: {d.page.inner_text('#accSt')}")
-            d.page.click('[data-accout]')
-            d.page.wait_for_selector('.sheet')
-            self.check('רענון' in d.page.inner_text('.sheet [data-shok]'), 'device', 'signing out offers to delete')
-            d.page.click('.sheet [data-shno]')
-            d.page.wait_for_selector('.sheet', state='detached')
+        self.check(set(lessons) <= set(d.state()['done']) and d.state()['xp'] == kept, 'device', f"while stopped: {d.state()['xp']} instead of {kept}")
+        d.page.evaluate("() => { location.hash = 'profile' }")
+        d.page.wait_for_selector('#accSt')
+        self.check('יש גרסה חדשה' in d.page.inner_text('#accSt') and d.page.query_selector('[data-accnew]') is not None, 'account', f"what the user is told: {d.page.inner_text('#accSt')}")
+        d.page.click('[data-accout]')
+        d.page.wait_for_selector('.sheet')
+        self.check('רענון' in d.page.inner_text('.sheet [data-shok]'), 'device', 'signing out offers to delete')
+        d.page.click('.sheet [data-shno]')
+        d.page.wait_for_selector('.sheet', state='detached')
         # meanwhile another phone, already with the new version
         n = self.device(serve(then, headers(then)))
         n.enter('kid', first=False)
@@ -370,21 +367,18 @@ class Run:
         there = self.saved()['xp']
         self.check(there == before['data']['xp'] + 10, 'points', f'the other phone: {there}')
         self.swap['dir'] = then
-        if known:  # by itself, once it asks again
-            d.page.evaluate("() => { dispatchEvent(new Event('online')) }")
-        else:
-            d.page.reload()
+        d.page.evaluate("() => { dispatchEvent(new Event('online')) }")  # by itself, once it asks again
         d.page.wait_for_function(f"() => typeof BUILD === 'string' && BUILD !== '{was}' && {E.READY[6:]}", timeout=20000)
         d.synced()
-        want = {*lessons, theirs} if known else {*before['data']['done'], theirs}
-        points = kept + 10 if known else there
+        want = {*lessons, theirs}
+        points = kept + 10
         for when in ('after the reload', 'after one more lesson', 'after one more reload'):
             sent, now = self.saved(), d.state()
             print(f"     {self.name}, {when}: server {sent['xp']}, device {now['xp']}, right {points}", flush=True)
             self.check(not d.page.query_selector('#accIn') and not d.page.query_selector('[data-accok]'), 'account', f'{when}: signed out, or terms asked again')
             self.check(set(sent['done']) == want == set(now['done']), 'lesson', f"{when}: server {sorted(sent['done'])}, device {sorted(now['done'])}, right {sorted(want)}")
             self.check(sent['xp'] == now['xp'] == points, 'points', f"{when}: server {sent['xp']}, device {now['xp']} instead of {points}")
-            self.check(not known or not [k for k, v in only.items() if now.get(k) != v], 'device', f'{when}: gone')
+            self.check(not [k for k, v in only.items() if now.get(k) != v], 'device', f'{when}: gone')
             self.check(not set(only) & set(sent), 'account', f'{when}: what is only for the device was sent')
             if when == 'after the reload':
                 want = {*want, d.fixed(5)}

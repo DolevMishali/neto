@@ -5,7 +5,8 @@
 --   * a request counts only if the account is active and its session still exists (private.me_ok), so
 --     switching an account off or signing it out works at once and not only when the access token runs out
 --   * a user reads only their own rows, and writes only through save_state() and accept_terms()
---   * the admin never gets user_state (budget, answers in tools): only counts from user_progress
+--   * the budget, the answers in tools and class mode stay on the user's device: user_state can't hold them
+--   * the admin never gets user_state: only counts from user_progress
 --   * admin functions need the admin's own session with a second factor (private.admin_ok)
 --   * there is one admin, who can't be switched off or deleted from the app
 
@@ -37,7 +38,9 @@ create table public.user_state (
   user_id uuid primary key references public.profiles (user_id) on delete cascade,
   data jsonb not null default '{}' check (jsonb_typeof(data) = 'object'),
   rev integer not null default 0,
-  updated_at timestamptz not null default now()
+  updated_at timestamptz not null default now(),
+  -- the same list as SYNC_DEVICE in src/js/lib/sync.js; save_state takes them out, and nothing else can put them in
+  constraint stays_on_device check (not data ?| array['cls', 'bud', 'rf', 'rg', 'ev', 'mq', 'mt'])
 );
 
 create table public.user_progress (
@@ -81,6 +84,19 @@ create table public.audit_log (
   detail jsonb not null default '{}'
 );
 create index audit_log_target on public.audit_log (target, id desc);
+
+-- The oldest version of the app that may save. A page can stay open for days, and a page that is already open can't be
+-- repaired: this is how a version that must no longer write is stopped, without touching anything it holds.
+-- The app sends its number (CLIENT_V in src/js/account/client.js). To stop older versions, a new migration:
+--   update private.client set min_v = <the new CLIENT_V>;
+create table private.client (
+  one boolean primary key default true check (one),
+  min_v integer not null check (min_v >= 0)
+);
+insert into private.client (min_v) values (1);
+
+create function private.client_min() returns integer
+language sql stable security definer set search_path = '' as $$ select min_v from private.client; $$;
 
 /* ---------- who is asking ---------- */
 
@@ -192,12 +208,12 @@ create trigger state_saved after update of data on public.user_state
 /* ---------- what a user can call ---------- */
 
 -- Everything the app needs after sign-in. Runs with the caller's rights: the policies below decide what it sees,
--- and an account that is off, or a session that was ended, gets null.
+-- and an account that is off, or a session that was ended, gets null. A version below min neither saves nor joins what it loads.
 create function public.load_me() returns jsonb
 language sql stable security invoker set search_path = '' as $$
   select jsonb_build_object(
     'id', p.user_id, 'name', p.name, 'role', p.role, 'minor', p.minor, 'terms', p.terms_version,
-    'rev', s.rev, 'data', s.data,
+    'rev', s.rev, 'data', s.data, 'min', private.client_min(),
     'features', (
       select coalesce(jsonb_object_agg(f.key, coalesce(u.is_on, f.on_default)), '{}')
       from public.features f
@@ -218,21 +234,22 @@ end $$;
 
 -- Save the state if it was built on the newest one (p_rev). Otherwise nothing is written and the newest one comes
 -- back, for the app to merge and try again.
-create function public.save_state(p_data jsonb, p_rev integer) returns jsonb
+create function public.save_state(p_data jsonb, p_rev integer, p_client integer) returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare
   me uuid := auth.uid();
-  is_minor boolean;
   has_terms boolean;
   r public.user_state;
 begin
   if not private.me_ok() then raise exception 'not allowed' using errcode = '42501'; end if;
-  select minor, terms_version is not null into is_minor, has_terms from public.profiles where user_id = me;
+  -- NT001: our own code, known to the app; the API passes it on with HTTP 400
+  if coalesce(p_client, 0) < private.client_min() then raise exception 'old version' using errcode = 'NT001'; end if;
+  select terms_version is not null into has_terms from public.profiles where user_id = me;
   if not has_terms then raise exception 'terms not accepted' using errcode = '42501'; end if;
   if p_data is null or jsonb_typeof(p_data) <> 'object' then raise exception 'bad state' using errcode = '22023'; end if;
   if octet_length(p_data::text) > 262144 then raise exception 'state too big' using errcode = '22023'; end if;
-  -- under 18: the budget and the answers in tools stay on the device
-  if is_minor then p_data := p_data - array['bud', 'rf', 'rg', 'ev', 'mq', 'mt']; end if;
+  -- the app does not send these; whatever it sends, they stay on the device
+  p_data := p_data - array['cls', 'bud', 'rf', 'rg', 'ev', 'mq', 'mt'];
 
   update public.user_state set data = p_data, rev = rev + 1, updated_at = now()
   where user_id = me and rev = p_rev returning * into r;
@@ -322,11 +339,6 @@ begin
     guardian_consent_version = case when p_minor and p_guardian is not null then p_consent_version end
   where user_id = p_user;
   if not found then raise exception 'no such user' using errcode = 'P0002'; end if;
-  -- an account marked as a minor's: what was saved before the change must not stay on the server
-  if p_minor then
-    update public.user_state set data = data - array['bud', 'rf', 'rg', 'ev', 'mq', 'mt'], rev = rev + 1
-    where user_id = p_user and data ?| array['bud', 'rf', 'rg', 'ev', 'mq', 'mt'];
-  end if;
   perform private.log('update', p_user, jsonb_build_object('minor', p_minor, 'consent', p_minor and p_guardian is not null));
 end $$;
 
@@ -397,8 +409,10 @@ alter table public.daily_usage enable row level security;
 alter table public.features enable row level security;
 alter table public.user_features enable row level security;
 alter table public.audit_log enable row level security;
+alter table private.client enable row level security;
 
 revoke all on all tables in schema public from public, anon, authenticated;
+revoke all on all tables in schema private from public, anon, authenticated;
 revoke all on all sequences in schema public from public, anon, authenticated;
 revoke all on all functions in schema public from public, anon, authenticated;
 revoke all on all functions in schema private from public, anon, authenticated;
@@ -408,7 +422,7 @@ alter default privileges in schema public revoke all on functions from anon, aut
 -- the secret key (backup and restore, scripts/accounts-backup.mjs); written out, not left to the project's defaults
 grant select, insert, update, delete on all tables in schema public to service_role;
 
-grant execute on function private.me_ok() to authenticated; -- used by the policies
+grant execute on function private.me_ok(), private.client_min() to authenticated; -- used by the policies and by load_me
 grant select on public.profiles, public.user_state, public.features, public.user_features to authenticated;
 
 create policy own on public.profiles for select to authenticated using (user_id = (select auth.uid()) and (select private.me_ok()));
@@ -417,7 +431,7 @@ create policy own on public.user_features for select to authenticated using (use
 create policy signed_in on public.features for select to authenticated using ((select private.me_ok()));
 
 grant execute on function
-  public.load_me(), public.accept_terms(text), public.save_state(jsonb, integer),
+  public.load_me(), public.accept_terms(text), public.save_state(jsonb, integer, integer),
   public.admin_check(), public.admin_users(), public.admin_user(uuid), public.admin_features(), public.admin_log(bigint),
   public.admin_add_profile(uuid, text, boolean, text, text), public.admin_update_profile(uuid, text, boolean, text, text),
   public.admin_set_active(uuid, boolean), public.admin_sign_out(uuid), public.admin_set_feature(uuid, text, boolean),

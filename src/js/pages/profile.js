@@ -106,7 +106,8 @@ function profilePage() {
  ${backupHTML()}
  <button class="rowlink" data-reset="1" style="color:var(--bad)"><span>איפוס התקדמות</span></button>
  <p class="privl">${IC.lock}<span>${ACCT ? 'ההתקדמות נשמרת בחשבון שלך.' : 'הכול נשמר רק במכשיר שלך.'} <a href="#terms">תנאי שימוש ופרטיות</a> · <a href="#privacy">מקורות המידע</a> · <a href="#a11y">הצהרת נגישות</a></span></p>
- <p class="disc">נטו · גרסה 2.0 · התוכן נבדק לאחרונה ב{{V}}</p>`);
+ <button class="rowlink" data-about="1"><span>אודות נטו</span>${CHEV}</button>
+ <p class="disc">נטו · התוכן נבדק לאחרונה ב{{V}}</p>`);
 }
 app.addEventListener('click', (e) => {
   const bt = e.target.closest('[data-bigset]');

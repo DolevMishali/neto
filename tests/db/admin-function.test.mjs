@@ -1,11 +1,13 @@
 // The admin edge function (supabase/functions/admin/handler.js) on the real migrations, with a stand-in for
 // Supabase's Auth API that works on the same tables.
 import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
 import { before, beforeEach, test } from 'node:test';
 import { DOMAIN, PASS, makeHandler } from '../../supabase/functions/admin/handler.js';
 import { database } from './supabase.mjs';
 
 const SITE = 'https://neto.example';
+const PW = randomUUID().slice(0, 8);
 let d, admin, a, tokens, calls, fail, handle;
 const passwords = {};
 
@@ -70,7 +72,7 @@ beforeEach(async () => {
   await d.db.query('select private.make_admin($1, $2)', ['admin@example.com', 'Admin']);
   admin = await d.signIn(id, 'aal2');
   tokens = { admin, half: { ...admin, aal: 'aal1' } };
-  a = await d.signIn((await send({ action: 'create', username: ' Dana', password: 'ab-c5', name: 'A' })).id);
+  a = await d.signIn((await send({ action: 'create', username: ' Dana', password: PW, name: 'A' })).id);
   tokens.a = a;
   tokens.a2 = { ...a, aal: 'aal2' };
   calls = [];
@@ -95,19 +97,19 @@ test('only the site can call it from a browser', async () => {
 });
 
 test('create: a sign-in with a user name and a simple password', async () => {
-  const r = await send({ action: 'create', username: 'Noa', password: 'ab-c5', name: ' Noa ' });
+  const r = await send({ action: 'create', username: 'Noa', password: PW, name: ' Noa ' });
   assert.equal(r.status, 200);
   const p = await d.one('select name, role, active from public.profiles where user_id = $1', [r.id]);
   assert.deepEqual(p, { name: 'Noa', role: 'user', active: true });
   assert.ok((await users()).includes('noa' + DOMAIN));
-  assert.equal(passwords[r.id], PASS + 'ab-c5');
-  assert.equal((await send({ action: 'create', username: 'noa', password: 'ab-c5', name: 'x' })).error, 'username_taken');
+  assert.equal(passwords[r.id], PASS + PW);
+  assert.equal((await send({ action: 'create', username: 'noa', password: PW, name: 'x' })).error, 'username_taken');
   assert.ok((await d.call(admin, 'admin_users')).some((u) => u.username === 'noa'));
 });
 
 test('create: wrong details make nothing', async () => {
   const had = await users();
-  const ok = { username: 'xy', password: 'ab-c5', name: 'x' };
+  const ok = { username: 'xy', password: PW, name: 'x' };
   for (const b of [{ username: 'x' }, { username: 'שלום' }, { username: 'a b' }, { username: 'a@b.co' }, { password: '1234' }, { password: 54321 }, { name: ' ' }, { name: 'x'.repeat(81) }])
     assert.equal((await send({ action: 'create', ...ok, ...b })).status, 400, JSON.stringify(b));
   // the profile is refused after the sign-in was made: it is taken back
@@ -119,7 +121,7 @@ test('create: wrong details make nothing', async () => {
 });
 
 test('create: a minor is active only with a recorded consent', async () => {
-  const kid = { action: 'create', password: 'ab-c5', name: 'K', minor: true };
+  const kid = { action: 'create', password: PW, name: 'K', minor: true };
   const no = await send({ ...kid, username: 'k1' });
   const yes = await send({ ...kid, username: 'k2', guardian: 'Parent', consentVersion: '2027-01-01' });
   const active = await d.db.query('select active from public.profiles where user_id in ($1, $2) order by active', [no.id, yes.id]);
@@ -143,7 +145,7 @@ test('delete needs the user name typed', async () => {
 
 test('the admin cannot use it on their own account', async () => {
   for (const action of ['password', 'delete'])
-    assert.equal((await send({ action, id: admin.id, username: 'admin', password: 'ab-c5' })).error, 'own_account', action);
+    assert.equal((await send({ action, id: admin.id, username: 'admin', password: PW })).error, 'own_account', action);
 });
 
 test('bad requests are refused, and an error tells nothing about the user', async (t) => {
@@ -152,14 +154,14 @@ test('bad requests are refused, and an error tells nothing about the user', asyn
   assert.equal((await send('x'.repeat(5000))).status, 413);
   const log = t.mock.method(console, 'error', () => {});
   fail = 'updateUserById';
-  const r = await send({ action: 'password', id: a.id, password: 'ab-c5' });
+  const r = await send({ action: 'password', id: a.id, password: PW });
   assert.deepEqual([r.status, r.error], [500, 'failed']);
   assert.ok(!JSON.stringify(log.mock.calls.map((c) => c.arguments)).includes('neto.invalid'));
 });
 
 test('the log says what was done, without the password', async () => {
-  await send({ action: 'password', id: a.id, password: 'ab-c5' });
+  await send({ action: 'password', id: a.id, password: PW });
   const log = await d.db.query('select action, detail from public.audit_log order by id');
   assert.deepEqual(log.rows.map((r) => r.action), ['create', 'password', 'signout']);
-  assert.ok(!JSON.stringify(log.rows).includes('ab-c5'));
+  assert.ok(!JSON.stringify(log.rows).includes(PW));
 });
