@@ -79,9 +79,11 @@ jobs:
           RESET: ${{ inputs.reset }}
         run: |
           ref=$(node scripts/project-ref.mjs staging)
-          if [ "$RESET" = true ]; then supabase db reset --remote="$ref" --no-seed --yes; fi
+          # Link the staging project so --remote uses its pooler on IPv4 runners.
+          supabase link "$ref"
+          if [ "$RESET" = true ]; then supabase db reset --remote --no-seed --yes; fi
           node scripts/db-history.mjs staging || { echo '::error::The test database is not at a state this version can go on from. If another pull request was tested before: npm run preview -- --reset'; exit 1; }
-          supabase db push --remote="$ref" --yes
+          supabase db push --remote --yes
           node scripts/db-history.mjs staging --done
           supabase functions deploy admin --remote="$ref" --yes
       - name: Site

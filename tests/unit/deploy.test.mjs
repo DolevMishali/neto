@@ -60,6 +60,14 @@ test('the order: database, admin function, site, a look from the outside, and on
   assert.match(R.database, /if: needs\.check\.outputs\.db == 'true'/);
   assert.ok(!release.includes('db reset') && !/continue-on-error|\|\| true/.test(release + preview));
 });
+test('preview links staging before database commands', () => {
+  const p = P.publish;
+  const ref = p.indexOf('ref=$(node scripts/project-ref.mjs staging)');
+  const link = p.indexOf('supabase link "$ref"');
+  const reset = p.indexOf('if [ "$RESET" = true ]; then supabase db reset --remote --no-seed --yes; fi');
+  const push = p.indexOf('supabase db push --remote --yes');
+  assert.ok(ref >= 0 && link > ref && reset > link && push > reset);
+});
 test('what a person typed never becomes part of a command', () => {
   for (const t of [release, preview]) for (const m of t.matchAll(/run: (?:\|\n((?: {10}.*\n)+)|(.*))/g)) assert.ok(!/\$\{\{\s*(inputs|github\.event)/.test(m[1] || m[2]), m[0]);
 });
