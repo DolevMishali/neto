@@ -178,7 +178,7 @@ def admin_steps(people, check):
     rpc('admin_sign_out', t, user=made['id'])
     check(rpc('load_me', got['access_token'])[1] is None, 'signing out from afar does not end the session')
     check(api('/auth/v1/token?grant_type=refresh_token', body={'refresh_token': got['refresh_token']})[0] >= 400, 'a session that was ended goes on')
-    code, _ = fn({'action': 'password', 'id': made['id'], 'password': 'new-' + E.PASSWORD}, t)
+    code, _ = fn({'action': 'password', 'id': made['id'], 'password': secrets.token_hex(8)}, t)
     check(code == 200, f'a new password was not set: {code}')
     check(api('/auth/v1/token?grant_type=password', body={'email': name + '@neto.invalid', 'password': 'neto:' + E.PASSWORD})[0] >= 400, 'the old password still works')
     check(fn({'action': 'delete', 'id': made['id'], 'username': name}, t)[0] == 200, 'the user was not deleted')

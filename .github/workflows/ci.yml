@@ -98,11 +98,21 @@ jobs:
       - run: pip install -r requirements-dev.txt && python -m playwright install --with-deps chromium
       - uses: supabase/setup-cli@v3
         with: { version: 3.8.0 }
+      - name: This CLI knows the flags that preview.yml and release.yml use
+        run: |
+          has() { what=$1; shift; supabase $what --help > help.txt 2>&1 || true; for f in "$@"; do grep -q -e "$f" help.txt || { echo "::error::supabase $what has no $f"; exit 1; }; done; }
+          has 'db push' --remote --yes --dry-run
+          has 'db reset' --remote --yes --no-seed
+          has 'functions deploy' --remote --yes
       - run: supabase start
       - name: Its address and keys (made for this job only)
+        shell: bash # with pipefail: a status that fails must stop here
         run: |
-          supabase status --env --override-name API_URL=NETO_SUPABASE_URL,PUBLISHABLE_KEY=NETO_SUPABASE_KEY,SECRET_KEY=SUPABASE_SECRET_KEY |
-            grep -E '^(NETO_SUPABASE_URL|NETO_SUPABASE_KEY|SUPABASE_SECRET_KEY)=' | tr -d '"' >> "$GITHUB_ENV"
+          supabase status -o env | tr -d '"\r' > "$RUNNER_TEMP/status.txt"
+          take() { v=$(sed -n "s/^$1=//p" "$RUNNER_TEMP/status.txt"); [ -n "$v" ] || { echo "::error::supabase status gave no $1. It has: $(cut -d= -f1 "$RUNNER_TEMP/status.txt" | xargs)"; exit 1; }; }
+          take API_URL; echo "NETO_SUPABASE_URL=$v" >> "$GITHUB_ENV"
+          take PUBLISHABLE_KEY; echo "NETO_SUPABASE_KEY=$v" >> "$GITHUB_ENV"
+          take SECRET_KEY; echo "::add-mask::$v"; echo "SUPABASE_SECRET_KEY=$v" >> "$GITHUB_ENV"
       - run: npm run build:accounts
       - run: |
           python scripts/serve-accounts.py &
