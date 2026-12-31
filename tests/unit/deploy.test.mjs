@@ -68,6 +68,10 @@ test('preview links staging before database commands', () => {
   const push = p.indexOf('supabase db push --remote --yes');
   assert.ok(ref >= 0 && link > ref && reset > link && push > reset);
 });
+test('release links production before database commands', () => {
+  const at = ['ref=$(node scripts/project-ref.mjs production)', 'supabase link "$ref"', 'supabase db push --dry-run --remote\n', 'supabase db push --remote --yes'].map((x) => R.database.indexOf(x));
+  assert.ok(at[0] >= 0 && at.every((x, i) => !i || x > at[i - 1]), String(at));
+});
 test('what a person typed never becomes part of a command', () => {
   for (const t of [release, preview]) for (const m of t.matchAll(/run: (?:\|\n((?: {10}.*\n)+)|(.*))/g)) assert.ok(!/\$\{\{\s*(inputs|github\.event)/.test(m[1] || m[2]), m[0]);
 });

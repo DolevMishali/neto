@@ -43,7 +43,17 @@ def fetch(url, method='GET', headers=None, body=None):
         return code, text
 
 
-CONF = json.loads(re.search(r'const ACC = (\{.*\});', fetch(SITE + '/config.js')[1])[1])
+def site_config():
+    """The project the site talks to. Right after a publish some files of the new build can still be missing for a moment."""
+    for left in range(12, -1, -1):
+        found = re.search(r'const ACC = (\{.*\});', str(fetch(SITE + '/config.js')[1]))
+        if found:
+            return json.loads(found[1])
+        time.sleep(5 if left else 0)
+    sys.exit('The site has no config.js of this build')
+
+
+CONF = site_config()
 live = json.loads((ROOT / 'accounts.json').read_text(encoding='utf-8'))['production']['url']
 if CONF['url'] == live:
     sys.exit('This is the live site: made-up users have no place there')

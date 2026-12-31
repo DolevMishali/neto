@@ -6,7 +6,7 @@
 
 | | בדיקות | ייצור |
 |---|---|---|
-| Supabase | `neto` | `neto-prod`, פרנקפורט |
+| Supabase | `neto-staging` | `neto-prod`, פרנקפורט |
 | Cloudflare Worker | `neto-staging` | `neto-pilot` |
 | משתמשים | מומצאים בלבד | אנשי הפיילוט |
 
@@ -30,10 +30,10 @@
 4. Edge Functions ← Secrets: `SITE_ORIGINS` = כתובת האתר, בלי `/` בסוף.
 5. את הכתובת ואת מפתח ה-`publishable` מכניסים ל-`accounts.json`, ב-PR.
 
-**את המסד ואת פונקציית הניהול לא מתקינים ידנית.** GitHub עושה זאת. את פרויקט הבדיקות הוא גם מנקה: `npm run preview -- --reset`. **הפקודה מוחקת את מה שיש שם**, ולכן קודם מוודאים שאין ב-`neto` דבר שצריך.
+**את המסד ואת פונקציית הניהול לא מתקינים ידנית.** GitHub עושה זאת. את פרויקט הבדיקות הוא גם מנקה: `npm run preview -- --reset`. **הפקודה מוחקת את מה שיש שם**, ולכן יש שם רק נתונים מומצאים.
 
 ## 2. מפתחות
-- **Supabase**, אחד לכל פרויקט (Account ← Access Tokens): מוגבל לפרויקט הזה, עם Edge Functions: read and write ו-Migrations: read.
+- **Supabase**, אחד לכל פרויקט (Account ← Access Tokens): מוגבל לפרויקט הזה. Edge Functions: read and write. עוד ארבע, read בלבד: Migrations, Project settings, API keys, Connection pooling. בלי האחרונה GitHub לא מתחבר למסד (`IPv6 is not supported`). **לא** מוסיפים API key secrets: בלעדיה מופיעה רק אזהרה.
 - **Cloudflare**, אחד לכל Worker: הרשאת Editor ל-Worker הזה בלבד. אם `neto-staging` עוד לא קיים, קודם יוצרים אותו ריק בלוח הבקרה.
 
 ## 3. GitHub (Settings)
