@@ -89,9 +89,10 @@ jobs:
           SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
         run: |
           ref=$(node scripts/project-ref.mjs production)
+          supabase link "$ref" # so --remote goes through the project's pooler: GitHub's machines have no IPv6
           node scripts/db-history.mjs production
-          supabase db push --dry-run --remote="$ref"
-          supabase db push --remote="$ref" --yes
+          supabase db push --dry-run --remote
+          supabase db push --remote --yes
           node scripts/db-history.mjs production --done
           supabase functions deploy admin --remote="$ref" --yes
       - name: Write down what the database has
