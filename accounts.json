@@ -1,4 +1,4 @@
 {
-  "production": { "url": "", "key": "" },
+  "production": { "url": "https://ypgssqlypmixqjfyvglq.supabase.co", "key": "sb_publishable_gbwGTAllvILZReT_qeTSAg_DL69ZJmI" },
   "staging": { "url": "https://nfkdqjcwquffbqfujzrk.supabase.co", "key": "sb_publishable_ZqbI9GdosGninva7ngyntA_n7QFalNA" }
 }
