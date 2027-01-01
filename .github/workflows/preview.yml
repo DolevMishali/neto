@@ -38,18 +38,18 @@ jobs:
           ok=$(gh api "repos/$GITHUB_REPOSITORY/commits/$tested/check-runs?check_name=ci-ok" --jq '[.check_runs[] | select(.app.slug == "github-actions")] | sort_by(.started_at) | last | .conclusion')
           [ "$ok" = success ] || { echo '::error::ci-ok has not passed on this version'; exit 1; }
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { ref: '${{ steps.what.outputs.sha }}', persist-credentials: false }
       - id: tree
         run: echo "tree=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.13' }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run build:staging
       - run: node scripts/check-pilot.mjs staging
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: staging, path: dist-accounts, if-no-files-found: error, retention-days: 7 }
 
   publish:
@@ -59,13 +59,13 @@ jobs:
     environment: staging # its keys reach only the test project and the test site
     permissions: { contents: read, deployments: write }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { ref: '${{ needs.build.outputs.sha }}', persist-credentials: false }
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with: { name: staging, path: dist-accounts }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: 22 }
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.13', cache: pip, cache-dependency-path: requirements-dev.txt }
       - run: pip install -r requirements-dev.txt && python -m playwright install --with-deps chromium
       - uses: supabase/setup-cli@v3
