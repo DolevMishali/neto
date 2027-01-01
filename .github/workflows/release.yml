@@ -21,9 +21,9 @@ jobs:
     permissions: { contents: read, deployments: read, checks: read }
     outputs: { sha: '${{ steps.plan.outputs.sha }}', live: '${{ steps.plan.outputs.live }}', db: '${{ steps.plan.outputs.db }}' }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { fetch-depth: 0, persist-credentials: false }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - name: What would change (shown on the page of this run)
         id: plan
@@ -37,13 +37,13 @@ jobs:
     outputs: { sum: '${{ steps.sum.outputs.sum }}' }
     env: { SHA: '${{ needs.check.outputs.sha }}', LIVE: '${{ needs.check.outputs.live }}' }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { fetch-depth: 0, persist-credentials: false }
-      - uses: actions/checkout@v4 # the version that goes up; when going back, not the same as main
+      - uses: actions/checkout@v7 # the version that goes up; when going back, not the same as main
         with: { ref: '${{ needs.check.outputs.sha }}', path: up, persist-credentials: false }
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.13', cache: pip, cache-dependency-path: requirements-dev.txt }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - name: Next to the version that is live
@@ -63,7 +63,7 @@ jobs:
           node scripts/check-pilot.mjs production up
       - id: sum
         run: echo "sum=$(node scripts/checksum.mjs up/dist-accounts)" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: pilot, path: up/dist-accounts, if-no-files-found: error, retention-days: 7 }
 
   database:
@@ -74,9 +74,9 @@ jobs:
     environment: pilot-db # asks for an approval; the only place with the keys of the database
     permissions: { contents: read, deployments: write }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { ref: '${{ needs.check.outputs.sha }}', persist-credentials: false }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - uses: supabase/setup-cli@v3
         with: { version: 3.8.0 }
@@ -111,11 +111,11 @@ jobs:
     permissions: { contents: read, deployments: write }
     env: { SHA: '${{ needs.check.outputs.sha }}' }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { persist-credentials: false }
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with: { name: pilot, path: dist-accounts }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - name: Exactly the files that were built and checked
         env: { SUM: '${{ needs.build.outputs.sum }}' }
